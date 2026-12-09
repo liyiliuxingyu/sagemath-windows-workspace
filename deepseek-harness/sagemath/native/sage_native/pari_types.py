@@ -1,0 +1,11 @@
+from sage.libs.pari import pari
+print('type(pari):', type(pari), type(pari).__module__)
+x = pari(2**127-1)
+print('type(x):', type(x), type(x).__module__)
+print('pari.isprime(x):', pari.isprime(x), type(pari.isprime(x)))
+print('x.isprime():', x.isprime() if hasattr(x,'isprime') else 'n/a')
+print('x.ispseudoprime():', x.ispseudoprime() if hasattr(x,'ispseudoprime') else 'n/a', type(x.ispseudoprime()) if hasattr(x,'ispseudoprime') else '')
+print('pari("isprime(2^127-1)"):', pari('isprime(2^127-1)'))
+print('pari(str):', pari('170141183460469231731687303715884105727'))
+print('x == pari(str):', x == pari('170141183460469231731687303715884105727'))
+print('pari.isprime(pari(str(2^127-1))):', pari.isprime(pari('170141183460469231731687303715884105727')))

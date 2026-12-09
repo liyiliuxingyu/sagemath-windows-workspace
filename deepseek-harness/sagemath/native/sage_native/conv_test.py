@@ -1,0 +1,15 @@
+from cypari2 import Pari
+p = Pari()
+n = 2**127 - 1
+a = p(n)
+b = p('2^127-1')
+print('a:', str(a)[:60])
+print('b:', str(b)[:60])
+print('a==b:', a == b)
+print('isprime(a):', p.isprime(a))
+print('isprime(b):', p.isprime(b))
+print('isprime(p(1000003)):', p.isprime(p(1000003)))
+print('p(2**64):', p(2**64))
+print('p(2**63):', p(2**63))
+print('p(2**62):', p(2**62))
+print('p(-(2**127-1)):', p(-(2**127-1)))
