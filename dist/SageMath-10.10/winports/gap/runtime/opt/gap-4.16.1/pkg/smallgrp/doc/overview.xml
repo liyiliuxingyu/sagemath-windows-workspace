@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Chapter Label="Small Groups">
+<Heading>The Small Groups Library</Heading>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<Section Label="Overview">
+<Heading>Overview</Heading>
+
+The Small Groups library gives access to all groups of certain <Q>small</Q>
+orders. The groups are sorted by their orders and they are listed up to
+isomorphism; that is, for each of the available orders a complete and
+irredundant list of isomorphism type representatives of groups is given.
+Currently, the library contains the following groups:
+<P/>
+<List>
+<Item>
+ those of order at most 2000 except 1024 &nbsp; (<M>423\;164\;062</M> groups);
+</Item>
+<Item>
+ those of cubefree order at most 50 000 &nbsp; (<M>395 \; 703</M> groups);
+</Item>
+<Item>
+ those of order <M>p^7</M> for the primes <M>p = 3,5,7,11</M>
+ &nbsp; (<M>907 \; 489</M> groups);
+</Item>
+<Item>
+ those of order <M>p^n</M> for <M>n \leq 6</M> and all primes <M>p</M>;
+</Item>
+<Item>
+ those of order <M>q^n \cdot p</M> for <M>q^n</M> dividing <M>2^8</M>, 
+                   <M>3^6</M>, <M>5^5</M> or <M>7^4</M> and all primes <M>p</M> with <M>p \neq q</M>;
+</Item>
+<Item>
+ those of squarefree order;
+</Item>
+<Item>
+ those whose order factorises into at most 3 primes.
+</Item>
+</List>
+<P/>
+The first three items in this list cover an explicit range of orders; the 
+last four provide access to infinite families of groups having orders of 
+certain types.
+<P/>
+The library also has an identification function: it returns the library 
+number of a given group. This function determines library numbers using
+invariants of groups. The function is available for all orders in the 
+library except for the orders 512 and 1536 and except for the orders
+<M>p^5</M>, <M>p^6</M> and <M>p^7</M> above 2000.
+<P/>
+The library is organised in 11 layers. Each layer contains the groups of
+certain orders and their corresponding group identification routines. It
+is possible to install the first <M>n</M> layers of the group library and the
+first <M>m</M> layers of the group identification for each <M>1 \leq m \leq n
+\leq 11</M>. This might be useful to save disk space. Which orders belong
+to which layer is described in Chapter <Ref Chap="Organisation"/>, along
+with detailed information on how the groups were determined, how they are
+stored, and how they are identified.
+<P/>
+The data in this library has been carefully checked and cross-checked.
+It is believed to be reliable. However, no absolute guarantees are given
+and users should, as always, make their own checks in critical cases.
+<P/>
+This library has been constructed by Hans Ulrich Besche, Bettina Eick and 
+E.&nbsp;A.&nbsp;O'Brien. A survey on this topic and an account of the history of 
+group constructions can be found in <Cite Key="BEO01"/>. Further detailed 
+information on the construction of this library is available in <Cite Key="New77"/>, 
+<Cite Key="OBr90"/>, <Cite Key="OBr91"/>, <Cite Key="BescheEick98"/>, <Cite Key="BescheEick1000"/>, 
+<Cite Key="BescheEick768"/>, <Cite Key="BEO00"/>, <Cite Key="EOB99"/>, <Cite Key="EOB98"/>, <Cite Key="NOV04"/>, 
+<Cite Key="Gir03"/>, <Cite Key="DEi05"/>, <Cite Key="OV05"/>.
+
+<Index Key="TwoGroup library"><C>TwoGroup</C> library</Index>
+<Index Key="ThreeGroup library"><C>ThreeGroup</C> library</Index>
+The Small Groups library incorporates the &GAP;&nbsp;3 libraries <C>TwoGroup</C> and
+<C>ThreeGroup</C>. The data from these libraries was directly included into the
+Small Groups library, and the ordering there was preserved. The Small
+Groups library replaces the &GAP;&nbsp;3 library of solvable groups of order
+at most 100. However, both the organisation and the data descriptions of
+these groups have changed in the Small Groups library.
+<P/>
+
+As of version 1.4 of this library, the arrangement of groups is the same as in
+Magma, version 2.23. In earlier releases of this library, the arrangement in
+orders <M>p^7</M>, <M>p=3,5,7,11</M> disagreed. An attempt to fix this was
+made in version 1.1 of this library, but a wrong permutation was used. If
+you would like to refer to index numbers for these orders in older versions of
+the library, see <Ref Var="SMALL_GROUPS_OLD_ORDER"/>. The arrangement of
+all other orders has always agreed and has remained stable.
+<P/>
+
+In version 1.5, the number of groups of order 1024 was corrected.
+For more information, refer to <Cite Key="Burrell2021"/>.
+</Section>
+
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<Section Label="Related packages">
+<Heading>Related packages</Heading>
+
+Several other &GAP; packages give access to groups of orders which are not
+covered by this library, or which are covered only in part. A package can
+make its groups available through the functions of this chapter by calling
+<Ref Func="SmallGroupsAddLayer"/>.
+
+<P/>
+<Index Key="SglPPow package"><Package>SglPPow</Package> package</Index>
+The <Package>SglPPow</Package> package provides the groups of order
+<M>p^7</M> for primes <M>p > 11</M> and the groups of order <M>3^8</M>.
+It extends this library: once it is loaded, its groups are available
+through the usual functions
+<Ref Func="SmallGroup" Label="for group order and index"/>,
+<Ref Func="NumberSmallGroups"/> and so on, and
+<Ref Func="SmallGroupsAvailable"/> takes them into account. See
+<URL>https://gap-packages.github.io/sglppow/</URL>.
+
+<P/>
+<Index Key="SOTGrps package"><Package>SOTGrps</Package> package</Index>
+The <Package>SOTGrps</Package> package constructs and identifies the groups
+whose order factorises into at most 4 primes, as well as those of order
+<M>p^4 q</M> for distinct primes <M>p</M> and <M>q</M>. It extends this
+library for those of its orders this one does not cover, and comes with its
+own functions <C>SOTGroup</C>, <C>AllSOTGroups</C> and <C>IdSOTGroup</C> for
+all of them. Be aware that where the orders covered by both overlap,
+the numbering used by <Package>SOTGrps</Package> in general differs from
+the one used here. See <URL>https://gap-packages.github.io/sotgrps/</URL>.
+
+</Section>
+
+<Section Label="Reference">
+  <Heading>Function Reference</Heading>
+  <#Include Label="SmallGroup">
+  <#Include Label="SmallGroupsAvailable">
+  <#Include Label="AllSmallGroups">
+  <#Include Label="OneSmallGroup">
+  <#Include Label="NumberSmallGroups">
+  <#Include Label="NumberSmallGroupsAvailable">
+  <#Include Label="SelectSmallGroups">
+  <#Include Label="IdSmallGroup">
+  <#Include Label="IdGroupsAvailable">
+  <#Include Label="IdsOfAllSmallGroups">
+  <#Include Label="IdGap3SolvableGroup">
+  <#Include Label="SmallGroupsInformation">
+  <#Include Label="SmallGroupsAddLayer">
+  <#Include Label="UnloadSmallGroupsData">
+  <#Include Label="SMALL_GROUPS_OLD_ORDER">
+</Section>
+
+
+</Chapter>

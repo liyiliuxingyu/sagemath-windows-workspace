@@ -1,0 +1,314 @@
+  
+  [1X3 [33X[0;0Yp-power-poly-pcp-groups[133X[101X
+  
+  [33X[0;0YEick  and  Leedham-Green  [EL08] defined for a prime [3Xp[103X and a fixed coclass [3Xr[103X
+  infinite  coclass  sequences.  These sequences consist of finite [3Xp[103X-groups of
+  coclass  [3Xr[103X.  For  each  infinite  coclass sequence there exists a consistent
+  pp-presentation  (see  Section [14X2.2[114X)  such that if we choose a natural number
+  for  the  parameter  and  possibly  reduce the exponents modulo the relative
+  orders,  we  obtain  a consistent polycyclic presentation for a group in the
+  sequence;  and  for each group in the sequence there exists a natural number
+  such  that  using  this as a value for the parameter, we obtain a polycyclic
+  presentation for the group.[133X
+  
+  [33X[0;0YWe  use  these  consistent  pp-presentations to compute parametrised groups,
+  which  we  call  [3Xp[103X-power-poly-pcp-groups. Furthermore, methods for these are
+  presented.  Without  specifying  the parameter we compute certain properties
+  and  using  the  [3Xp[103X-power-poly-pcp-groups  we  do  this  for  all groups they
+  represent at once.[133X
+  
+  [33X[0;0YThe   [3Xp[103X-power-poly-pcp-groups   have   a   consistent  pp-presentation  with
+  generators  [22Xg_1,  ...,  g_n,  t_1,  ...  t_d[122X  and  [22Xc_1,  ...,  c_m[122X, for some
+  non-negative  integers [3Xn[103X, [3Xd[103X and [3Xm[103X, and relations of the form, where [22Xrel[i,j][122X
+  stores  the  right  hand  sides  of  the relations (see Section [14X2.2[114X for more
+  information on pp-presentations),[133X
+  
+  
+  [24X[33X[0;6Y\begin{array}{rl}&   g_i^p=rel[i,i],\\  &  t_i^{expo}  =  rel[n+i,n+i],\\  &
+  c_i^{expo\_vec[i]}  =  rel[n+d+i,n+d+i],\\  &  g_i^{g_j}  =  rel[j,i],  \\ &
+  t_i^{g_j} = rel[j,n+i], \\ & t_i^{t_j} = rel[n+j,n+i],\end{array}[133X
+  
+  [124X
+  
+  [33X[0;0Ywhere the [22Xt_i[122X's commute modulo [22X⟨ c_1,..., c_m⟩[122X and the [22Xc_i[122X's are central. So
+  [3Xrel[103X  (see Section [14X3.2[114X) are the right hand sides of the relations, where some
+  depend  on  the  parameter.  The relative orders [3Xexpo[103X and [3Xexpo_vec[i][103X of the
+  generators [22Xt_j[122X and [22Xc_i[122X depend on the parameter.[133X
+  
+  
+  [1X3.1 [33X[0;0YExample[133X[101X
+  
+  [33X[0;0YIn  this  section  we  present  the  well-known example of quaternion groups
+  [22XQ_2^x+3}[122X. They have a pp-presentation of the following form:[133X
+  
+  
+  [24X[33X[0;6Y\begin{array}{rl}\{  g_1,g_2,t_1  \mid &g_1^{2} = t_1^{2^x}, g_2^{g_1} = g_2
+  t_1^{-1+2^{x+1}},\\  &  g_2^{2}  =  t_1,  t_1^{g_1}  = t_1^{-1+2^{x+1}},\\ &
+  t_1^{2^{x+1}} = 1 \}.\end{array}[133X
+  
+  [124X
+  
+  
+  [1X3.2 [33X[0;0YObtaining p-power-poly-pcp-groups[133X[101X
+  
+  [33X[0;0YTo obtain [3Xp[103X-power-poly-pcp-groups:[133X
+  
+  [1X3.2-1 PPPPcpGroups[101X
+  
+  [33X[1;0Y[29X[2XPPPPcpGroups[102X( [3Xrel[103X, [3Xn[103X, [3Xd[103X, [3Xm[103X, [3Xexpo[103X, [3Xexpo_vec[103X, [3Xprime[103X, [3Xcc[103X, [3Xname[103X ) [32X function[133X
+  [33X[1;0Y[29X[2XPPPPcpGroups[102X( [3Xrec[103X ) [32X function[133X
+  
+  [33X[0;0Yreturns    the   [3Xp[103X-power-poly-pcp-groups   described   by   the   consistent
+  pp-presentation  with generators [22Xg_1, ..., g_n[122X, [22Xt_1, ... t_d[122X, [22Xc_1, ..., c_m[122X,
+  for some non-negative integers [3Xn[103X, [3Xd[103X and [3Xm[103X, and relations of the form[133X
+  
+  
+  [24X[33X[0;6Y\begin{array}{rl}&   g_i^p=rel[i,i],\\  &  t_i^{expo}  =  rel[n+i,n+i],\\  &
+  c_i^{expo\_vec[i]}  =  rel[n+d+i,n+d+i],\\  &  g_i^{g_j}  =  rel[j,i],  \\ &
+  t_i^{g_j} = rel[j,n+i], \\ & t_i^{t_j} = rel[n+j,n+i].\end{array}[133X
+  
+  [124X
+  
+  [33X[0;0YThe input consists of the following:[133X
+  
+  [8X[10X[3Xrel[103X[8X[10X[110X[8X[108X
+        [33X[0;6Yis  the  list  of  the  right  hand sides of the relations, where each
+        relation  is  represented  by  a  list consisting of tuples; the first
+        entry  [3Xi[103X  of  a tuple is the index of the generator (if [22Xi ≤ n[122X, then it
+        represents generator [22Xg_i[122X, if [22Xn < i ≤ n+d[122X, then it represents generator
+        [22Xt_i-n[122X  and  otherwise  it represents generator [22Xc_i-n-d[122X) and the second
+        entry  of  the  tuple  is  the  corresponding  exponent. Note that the
+        exponents  of  the [22Xg_i[122X's are saved as integers and all other exponents
+        as lists, representing elements depending on the parameter.[133X
+  
+  [8X[10X[3Xn[103X[8X[10X[110X[8X[108X
+        [33X[0;6Yis the number of generators [22Xg_i[122X,[133X
+  
+  [8X[10X[3Xd[103X[8X[10X[110X[8X[108X
+        [33X[0;6Yis the number of generators [22Xt_i[122X,[133X
+  
+  [8X[10X[3Xm[103X[8X[10X[110X[8X[108X
+        [33X[0;6Yis the number of generators [22Xc_i[122X,[133X
+  
+  [8X[10X[3Xexpo[103X[8X[10X[110X[8X[108X
+        [33X[0;6Yis  the relative order of all generators [22Xt_i[122X; note that [3Xexpo[103X is a list
+        that represents an element depending on the parameter,[133X
+  
+  [8X[10X[3Xexpo_vec[103X[8X[10X[110X[8X[108X
+        [33X[0;6Yis  the list of relative orders, where the [3Xi[103Xth entry of the list gives
+        the relative order of the generator [22Xc_i[122X; note that each relative order
+        is a list that represents an element depending on the parameter,[133X
+  
+  [8X[10X[3Xprime[103X[8X[10X[110X[8X[108X
+        [33X[0;6Yis the underlying prime [3Xp[103X,[133X
+  
+  [8X[10X[3Xcc[103X[8X[10X[110X[8X[108X
+        [33X[0;6Yif  the [3Xp[103X-power-poly-pcp-groups represent an infinite coclass sequence
+        of  [3Xp[103X-groups  of  coclass  [3Xr[103X,  then  [3Xcc[103X  =  [3Xr[103X. If they represent Schur
+        extensions  of  groups in an infinite coclass sequence, then [3Xcc[103X is the
+        coclass of the groups in this infinite coclass sequence.[133X
+  
+  [8X[10X[3Xname[103X[8X[10X[110X[8X[108X
+        [33X[0;6Ya string to name the [3Xp[103X-power-poly-pcp-groups.[133X
+  
+  [8X[10X[3Xrec[103X[8X[10X[110X[8X[108X
+        [33X[0;6Yis  a record of the form [10Xrec( rel, expo, n, d, m, prime, cc, expo_vec,
+        name )[110X.[133X
+  
+  [33X[0;0YThe  pp-presentation  is  described at the beginning of Chapter [14X3[114X. Note that
+  the consistency of the presentation is checked and that the presentation has
+  to be consistent.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XParPresGlobalVar_2_1[1];[127X[104X
+    [4X[28Xrec( cc := 1, d := 1, expo := [ 2, [ 0, 2 ], true, [ 1, 1 ] ], [128X[104X
+    [4X[28X  expo_vec := [  ], m := 0, n := 2, name := "D", prime := 2, [128X[104X
+    [4X[28X  rel := [128X[104X
+    [4X[28X    [ [ [ [ 1, 0 ] ] ], [128X[104X
+    [4X[28X      [ [ [ 2, 1 ], [ 3, [ 2, [ -1, 2 ], true ] ] ], [128X[104X
+    [4X[28X          [ [ 3, [ 2, [ 1 ], true, [ 0, 0 ] ] ] ] ], [128X[104X
+    [4X[28X      [ [ [ 3, [ 2, [ -1, 2 ], true ] ] ], [128X[104X
+    [4X[28X          [ [ 3, [ 2, [ 1 ], true, [ 0, 0 ] ] ] ], [128X[104X
+    [4X[28X          [ [ 3, [ 2, [  ], true, [ infinity, infinity ] ] ] ] ] ] )[128X[104X
+    [4X[25Xgap>[125X [27XG := PPPPcpGroups( ParPresGlobalVar_2_1[1] );[127X[104X
+    [4X[28X< P-Power-Poly-pcp-groups with 3 generators of relative orders [ 2,2,2*2^x ] >[128X[104X
+  [4X[32X[104X
+  
+  [1X3.2-2 PPPPcpGroupsElement[101X
+  
+  [33X[1;0Y[29X[2XPPPPcpGroupsElement[102X( [3XG[103X, [3Xword[103X ) [32X operation[133X
+  
+  [33X[0;0Yconstructs   an   element   in   [3Xp[103X-power-poly-pcp-groups,   where   [3XG[103X  is  a
+  [3Xp[103X-power-poly-pcp-group  (thus  representing  an  infinite  coclass  sequence
+  through  a  pp-presentation)  with  generators [22Xg_1, ..., g_n, t_1, ..., t_d,
+  c_1,  ...,  c_m[122X and [3Xword[103X is a list of tuples, where the first entry [3Xi[103X in the
+  tuple  gives  the  index  of  the  generator  (if  [22Xi ≤ n[122X, then it represents
+  generator  [22Xg_i[122X,  if  [22Xn  <  i  ≤  n+d[122X, then it represents generator [22Xt_i-n[122X and
+  otherwise it represents generator [22Xc_i-n-d[122X) and the second entry of the tuple
+  is  the corresponding exponent. Note that the exponents of the [22Xg_i[122X's must be
+  integers,  while  all other exponents can be integers or lists, representing
+  an element depending on the parameter.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XG := PPPPcpGroups( ParPresGlobalVar_2_1[3] );[127X[104X
+    [4X[28X< P-Power-Poly-pcp-groups with 3 generators of relative orders [ 2,2,2*2^x ] >[128X[104X
+    [4X[25Xgap>[125X [27Xg1 := PPPPcpGroupsElement( G , [[1,1]] );[127X[104X
+    [4X[28Xg1[128X[104X
+    [4X[25Xgap>[125X [27Xg := PPPPcpGroupsElement( G , [[1,1],[2,1],[3,1]] );[127X[104X
+    [4X[28Xg1*g2*t1[128X[104X
+    [4X[25Xgap>[125X [27Xh := PPPPcpGroupsElement( G , [[1,1],[2,1],[3,G!.expo-1]] );[127X[104X
+    [4X[28XError, no method found! For debugging hints type ?Recovery from NoMethodFound[128X[104X
+    [4X[28XError, no 1st choice method found for `+' on 2 arguments[128X[104X
+  [4X[32X[104X
+  
+  
+  [1X3.3 [33X[0;0YOperations and functions for p-power-poly-pcp-group elements[133X[101X
+  
+  [33X[0;0YThe   typical   operations  for  group  elements  can  be  carried  out  for
+  [3Xp[103X-power-poly-pcp-group  elements,  like  [10X*[110X,  [10X/[110X,  Inverse,  One, equality and
+  ShallowCopy.[133X
+  
+  [1X3.3-1 CollectPPPPcp[101X
+  
+  [33X[1;0Y[29X[2XCollectPPPPcp[102X( [3Xa[103X ) [32X operation[133X
+  
+  [33X[0;0Ycollects  the  [3Xp[103X-power-poly-pcp-group  element  [3Xa[103X  so that after reducing to
+  integers  for  every  specific  value  for  the  parameter [3Xx[103X, the element is
+  collected  in  the  polycyclic  group,  represented  by  [3Xx[103X in the underlying
+  pp-presentation.[133X
+  
+  [33X[0;0YNote  that  the  global  variable  [10XCOLLECT_PPOWERPOLY_PCP[110X determines whether
+  every  element  will  be  collected  immediately,  when created, or not, see
+  [2XCOLLECT_PPOWERPOLY_PCP[102X ([14X3.6-1[114X).[133X
+  
+  
+  [1X3.4 [33X[0;0YOperations and functions for p-power-poly-pcp-groups[133X[101X
+  
+  [33X[0;0YFor [3Xp[103X-power-poly-pcp-groups:[133X
+  
+  [1X3.4-1 GeneratorsOfGroup[101X
+  
+  [33X[1;0Y[29X[2XGeneratorsOfGroup[102X( [3XG[103X ) [32X attribute[133X
+  
+  [33X[0;0Yreturns a set of generators for the [3Xp[103X-power-poly-pcp-groups [3XG[103X.[133X
+  
+  [1X3.4-2 One[101X
+  
+  [33X[1;0Y[29X[2XOne[102X( [3XG[103X ) [32X attribute[133X
+  
+  [33X[0;0Yreturns the identity element of the [3Xp[103X-power-poly-pcp-groups [3XG[103X.[133X
+  
+  [1X3.4-3 IsConsistentPPPPcp[101X
+  
+  [33X[1;0Y[29X[2XIsConsistentPPPPcp[102X( [3XG[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XIsConsistentPPPPcp[102X( [3XParPres[103X ) [32X operation[133X
+  
+  [33X[0;0Ychecks if the underlying pp-presentation of the [3Xp[103X-power-poly-pcp-groups [3XG[103X is
+  consistent or if the pp-presentation [3XParPres[103X is consistent.[133X
+  
+  [1X3.4-4 GetPcGroupPPowerPoly[101X
+  
+  [33X[1;0Y[29X[2XGetPcGroupPPowerPoly[102X( [3XParPres[103X, [3Xn[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XGetPcGroupPPowerPoly[102X( [3XG[103X, [3Xn[103X ) [32X operation[133X
+  
+  [33X[0;0Ytakes  the  pp-presentation  given  by the record [3XParPres[103X as in [2XPPPPcpGroups[102X
+  ([14X3.2-1[114X)  or  the  [3Xp[103X-power-poly-pcp-groups  [3XG[103X  and  takes  [3Xn[103X,  a non-negative
+  integer,  as  a  value for the parameter to obtain a pc-presentation for the
+  corresponding finite [3Xp[103X-group.[133X
+  
+  [1X3.4-5 GetPcpGroupPPowerPoly[101X
+  
+  [33X[1;0Y[29X[2XGetPcpGroupPPowerPoly[102X( [3XParPres[103X, [3Xn[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XGetPcpGroupPPowerPoly[102X( [3XG[103X, [3Xn[103X ) [32X operation[133X
+  
+  [33X[0;0Ytakes  the  pp-presentation  given  by the record [3XParPres[103X as in [2XPPPPcpGroups[102X
+  ([14X3.2-1[114X)  or  the  [3Xp[103X-power-poly-pcp-groups  [3XG[103X  and  takes  [3Xn[103X,  a non-negative
+  integer, as the parameter to obtain a pcp-presentation for the corresponding
+  finite [3Xp[103X-group; for further information we refer to the [5Xpolycyclic[105X package.[133X
+  
+  [1X3.4-6 GAPInputPPPPcpGroups[101X
+  
+  [33X[1;0Y[29X[2XGAPInputPPPPcpGroups[102X( [3Xfile[103X, [3XG[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XGAPInputPPPPcpGroups[102X( [3Xfile[103X, [3XParPres[103X ) [32X operation[133X
+  
+  [33X[0;0Yprints  the [3Xp[103X-power-poly-pcp-groups [3XG[103X defined by [3XParPres[103X in the file [3Xfile[103X as
+  a  record  that  could  be  used  as input to [2XPPPPcpGroups[102X ([14X3.2-1[114X) to create
+  [3Xp[103X-power-poly-pcp-groups.[133X
+  
+  [1X3.4-7 GAPInputPPPPcpGroupsAppend[101X
+  
+  [33X[1;0Y[29X[2XGAPInputPPPPcpGroupsAppend[102X( [3Xfile[103X, [3XG[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XGAPInputPPPPcpGroupsAppend[102X( [3Xfile[103X, [3XParPres[103X ) [32X operation[133X
+  
+  [33X[0;0Yappends  the  pp-presentation  of  the  [3Xp[103X-power-poly-pcp-groups [3XG[103X defined by
+  [3XParPres[103X  to  the  file  [3Xfile[103X  as  a  record  that  could be used as input to
+  [2XPPPPcpGroups[102X ([14X3.2-1[114X) to create [3Xp[103X-power-poly-pcp-groups.[133X
+  
+  [1X3.4-8 LatexInputPPPPcpGroups[101X
+  
+  [33X[1;0Y[29X[2XLatexInputPPPPcpGroups[102X( [3Xfile[103X, [3XG[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XLatexInputPPPPcpGroups[102X( [3Xfile[103X, [3XParPres[103X ) [32X operation[133X
+  
+  [33X[0;0Yprints  the  pp-presentation  of  [3XG[103X as given by [3XParPres[103X in LaTeX code to the
+  file [3Xfile[103X. Note that only non-trivial relations are printed.[133X
+  
+  [1X3.4-9 LatexInputPPPPcpGroupsAppend[101X
+  
+  [33X[1;0Y[29X[2XLatexInputPPPPcpGroupsAppend[102X( [3Xfile[103X, [3XG[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XLatexInputPPPPcpGroupsAppend[102X( [3Xfile[103X, [3XParPres[103X ) [32X operation[133X
+  
+  [33X[0;0Yappends  the  pp-presentation  of [3XG[103X as given by [3XParPres[103X in LaTeX code to the
+  file [3Xfile[103X. Note that only non-trivial relations are appended.[133X
+  
+  [1X3.4-10 LatexInputPPPPcpGroupsAllAppend[101X
+  
+  [33X[1;0Y[29X[2XLatexInputPPPPcpGroupsAllAppend[102X( [3Xfile[103X, [3XG[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XLatexInputPPPPcpGroupsAllAppend[102X( [3Xfile[103X, [3XParPres[103X ) [32X operation[133X
+  
+  [33X[0;0Yappends  the  pp-presentation  of [3XG[103X as given by [3XParPres[103X in LaTeX code to the
+  file [3Xfile[103X. Note that all relations are appended.[133X
+  
+  
+  [1X3.5 [33X[0;0YInfo classes for the p-power-poly-pcp-groups[133X[101X
+  
+  [33X[0;0YThe following info classes are available:[133X
+  
+  [1X3.5-1 InfoConsistencyPPPPcp[101X
+  
+  [33X[1;0Y[29X[2XInfoConsistencyPPPPcp[102X [32X info class[133X
+  
+  [33X[0;0Yis an InfoClass with the following levels.[133X
+  
+  [8X[10Xlevel 1[110X[8X[108X
+        [33X[0;6Ydisplays   the  first  consistency  relation  that  fails  during  the
+        consistency check;[133X
+  
+  [8X[10Xlevel 2[110X[8X[108X
+        [33X[0;6Ydisplays  which  families  of  consistency relations have been checked
+        during a consistency check.[133X
+  
+  [33X[0;0YThe default value is 1.[133X
+  
+  [1X3.5-2 InfoCollectingPPPPcp[101X
+  
+  [33X[1;0Y[29X[2XInfoCollectingPPPPcp[102X [32X info class[133X
+  
+  [33X[0;0Yis an InfoClass with the following levels.[133X
+  
+  [8X[10Xlevel 1[110X[8X[108X
+        [33X[0;6Ydisplays some information during collecting;[133X
+  
+  [33X[0;0YThe default value is 0.[133X
+  
+  
+  [1X3.6 [33X[0;0YGlobal variables for the p-power-poly-pcp-groups[133X[101X
+  
+  [33X[0;0YThe following global variables are available with default value:[133X
+  
+  [1X3.6-1 COLLECT_PPOWERPOLY_PCP[101X
+  
+  [33X[1;0Y[29X[2XCOLLECT_PPOWERPOLY_PCP[102X [32X global variable[133X
+  
+  [33X[0;0Yis  a  global  variable  determining  whether  every  [3Xp[103X-power-poly-pcp-group
+  element is collected when created; the default value is true.[133X
+  

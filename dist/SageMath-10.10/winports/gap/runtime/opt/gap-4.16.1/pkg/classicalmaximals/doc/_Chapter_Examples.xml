@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- This is an automatically generated file. -->
+<Chapter Label="Chapter_Examples">
+<Heading>Examples</Heading>
+
+ The following examples illustrate the use of
+ <Ref Func="ClassicalMaximalsGeneric"/>.
+<P/>
+ Consider the maximal subgroups of <Math>{\rm SU}_5(7)</Math>.
+ These can be obtained directly as follows:
+<Log><![CDATA[
+gap> L := ClassicalMaximalsGeneric("U", 5, 7);
+[ <matrix group of size 223883102951424 with 6 generators>,
+  <matrix group of size 32541148684800 with 6 generators>,
+  <matrix group of size 37298309529600 with 4 generators>,
+  <matrix group of size 15223799808 with 5 generators>,
+  <matrix group of size 491520 with 4 generators>,
+  <matrix group of size 10505 with 2 generators>,
+  <matrix group of size 276595200 with 4 generators>,
+  <matrix group of size 660 with 2 generators> ]
+gap> DefaultFieldOfMatrixGroup(L[1]);
+GF(7^2)
+]]></Log>
+
+ Note that unitary groups are defined over
+ <Math>\mathbb{F}_{q^2}</Math>, even though they are parametrised by <Math>q</Math>
+ (see <Ref Sect="Subsection_Theory:ClassicalGroups:U"/>).
+<P/>
+ It is often useful to restrict attention to certain Aschbacher classes.
+ For example, the reducible and imprimitive maximal subgroups of
+ <Math>{\rm Sp}_6(9)</Math> (that is, classes <Math>{\cal C}_1</Math> and <Math>{\cal C}_2</Math>) can be
+ obtained by specifying the optional argument <A>classes</A>:
+<Log><![CDATA[
+gap> ClassicalMaximalsGeneric("S", 6, 9, [1, 2]);
+[ <matrix group of size 1626546181017600 with 6 generators>,
+  <matrix group of size 19835929036800 with 6 generators>,
+  <matrix group of size 180506954234880 with 3 generators>,
+  <matrix group of size 2479113216000 with 4 generators>,
+  <matrix group of size 2239488000 with 4 generators>,
+  <matrix group of size 679311360 with 3 generators> ]
+]]></Log>
+
+<P/>
+ The groups returned by <Ref Func="ClassicalMaximalsGeneric"/> are
+ realised as subgroups of the corresponding standard classical group
+ and therefore preserve the standard form. This can be verified using
+ the stored invariant forms. For example, consider a maximal subgroup
+ of <Math>{\rm \Omega}^-_8(5)</Math> in class <Math>{\cal C}_9</Math>:
+<P/>
+<Log><![CDATA[
+gap> G := ClassicalMaximalsGeneric("O-", 8, 5, [9])[1];
+<matrix group of size 372000 with 2 generators>
+gap> Display(InvariantBilinearForm(G).matrix);
+ . . . . . . . 1
+ . . . . . . 1 .
+ . . . . . 1 . .
+ . . . 3 4 . . .
+ . . . 4 1 . . .
+ . . 1 . . . . .
+ . 1 . . . . . .
+ 1 . . . . . . .
+gap> Display(InvariantBilinearForm(Omega(-1, 8, 5)).matrix);
+ . . . . . . . 1
+ . . . . . . 1 .
+ . . . . . 1 . .
+ . . . 3 4 . . .
+ . . . 4 1 . . .
+ . . 1 . . . . .
+ . 1 . . . . . .
+ 1 . . . . . . .
+]]></Log>
+
+ The two matrices coincide, confirming that the subgroup preserves our
+ standard orthogonal form.
+</Chapter>
+

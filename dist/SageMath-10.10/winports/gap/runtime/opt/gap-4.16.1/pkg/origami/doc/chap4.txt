@@ -1,0 +1,217 @@
+  
+  [1X4 [33X[0;0YCyclic Torus Covers[133X[101X
+  
+  [33X[0;0YLet  [22XT_n[122X  be  the  [22Xn  ×  n[122X-Torus. Hence topologically it is a torus with [22Xn^2[122X
+  punctures.  A [13Xcyclic [22Xn[122X-torus cover of degree [22Xd[122X[113X is a normal covering [22XX -> T_n[122X
+  whose  Deck-group  is  cyclic with [22Xd[122X elements. We can obtain an origami from
+  each  cyclic [22Xn[122X-torus cover by appending the map [22Xp_n: T_n -> T_1[122X, which sends
+  each  square  to  the  singular  square  of  the trivial torus. We call such
+  origamis  [13Xcyclic  torus  cover  origamis[113X.  The  functions  described in this
+  chapter  were  programmed  and  used in the context of [Rog21] and provide a
+  toolkit to work with this special class of origamis.[133X
+  
+  
+  [1X4.1 [33X[0;0YMonodromy vectors and bases of the fundamental group[133X[101X
+  
+  [33X[0;0YA  [13Xcyclic  [22Xn[122X-torus  cover  of degree [22Xd[122X[113X is determined by its monodromy map [22Xm:
+  π_1(T_n) -> ℤ/dℤ[122X. Recall that the fundamental group [22Xπ_1(T_n)[122X is a free group
+  in  [22XN  =  n^2 + 1[122X generators. If we choose a basis of [22Xπ_1(T_n)[122X, every cyclic
+  torus  cover  origami  can  be described as vector in [22X(ℤ/dℤ)^N[122X. We call this
+  vector  [13X  monodromy  vector  with respect to this basis[113X. There are two bases
+  (which  we  will call [22XL[122X and [22XS[122X) of the fundamental group of [22XT_n[122X which we will
+  use. The base point is chosen as the midpoint of the lower left square.[133X
+  
+  [33X[0;0YThe  basis  [22XL[122X  consists  of  the full horizontal path to the right, the full
+  vertical  path upwards and loops around each of the [22Xn^2 - 1[122X corner points of
+  the squares (numbered left to right and bottom up; the loop on the rightmost
+  upper corner excluded) in this order.[133X
+  
+  [33X[0;0YThe  basis [22XS[122X consists of picking a maximal set of slits between squares such
+  that  [22XT_n[122X  without these is still simply connected. The crossing of one such
+  slit bottom up (for horizontal slits) and left to right (for vertical slits)
+  is then an element of the basis.[133X
+  
+  [33X[0;0YConversion between these two bases is performed with [2XBaseChangeLToS[102X ([14X4.3-1[114X)[133X
+  
+  [33X[0;0YSee  [Rog21] for more information regarding the construction of cyclic torus
+  covers and the bases [22XL[122X and [22XS[122X.[133X
+  
+  
+  [1X4.2 [33X[0;0YGeneral Cyclic Torus Cover functions[133X[101X
+  
+  [1X4.2-1 GeneralizedCyclicTorusCover[101X
+  
+  [33X[1;0Y[29X[2XGeneralizedCyclicTorusCover[102X( [3Xn[103X, [3Xd[103X, [3Xvslits[103X, [3Xhslits[103X ) [32X function[133X
+  [6XReturns:[106X  [33X[0;10Ya cyclic torus cover origami[133X
+  
+  [33X[0;0YA  cyclic  torus cover consists of [22Xd[122X copies of the trivial origami [22XT_n[122X. Each
+  of  the  [22Xn^2[122X fields of [22XT_n[122X gets assigned a label from [22X1[122X to [22Xn^2[122X row-wise from
+  left  to  right and bottom up. Let [22Xf[122X be a field with the label [22Xk[122X in the [22Xi[122X-th
+  copy  of  the  cyclic  torus  cover.  Then  [22Xf[122X's  right  neighbour's label is
+  determined  by  determining the usual right neighbour in [22XT_n[122X and its copy is
+  [22X((i+[122X [10Xvslits[k][110X[22X) mod d)[122X. It works in the same way for the upper neighbour and
+  [10Xhslits[110X.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XGeneralizedCyclicTorusCover(2, 2, [1,0,0,0], [0,0,0,0]);[127X[104X
+    [4X[28XOrigami((1,6,5,2)(3,4)(7,8), (1,3)(2,4)(5,7)(6,8), 8)[128X[104X
+  [4X[32X[104X
+  
+  [1X4.2-2 CombOrigami[101X
+  
+  [33X[1;0Y[29X[2XCombOrigami[102X( [3Xn[103X, [3Xx[103X, [3Xy[103X ) [32X function[133X
+  [6XReturns:[106X  [33X[0;10Ya  comb  origami,  which  is  a  cyclic  torus  cover  of degree 2
+            specified by a single point [22XP=(x,y)[122X[133X
+  
+  [33X[0;0YA  comb  origami is a special cyclic torus cover of degree 2, specified by a
+  single  point  [22XP[122X  on [22XT_n[122X. The coordinates are given in the range [22X0,..,n-1^2[122X,
+  where  the  point [22X(0,0)[122X is located in the lower left corner. [22XP[122X must not be a
+  2-torsion  point,  that  is,  it  must  not be [22X(0,0)[122X, [22X(n/2, n/2)[122X, [22X(n/2,0)[122X or
+  [22X(0,n/2)[122X.  The  coordinates  are  considered  modulo  [22Xn[122X.  See [HS07] for more
+  details.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XCombOrigami(3, 1, 0);[127X[104X
+    [4X[28XOrigami((1,2,3)(4,5,6,13,14,15)(7,8,9)(10,11,12)(16,17,18), [128X[104X
+    [4X[28X(1,4,7)(2,5,8,11,14,17)(3,6,9)(10,13,16)(12,15,18), 18)[128X[104X
+  [4X[32X[104X
+  
+  [1X4.2-3 SearchForCyclicTorusOrigamiWithVeechGroup[101X
+  
+  [33X[1;0Y[29X[2XSearchForCyclicTorusOrigamiWithVeechGroup[102X( [3Xn[103X, [3Xp[103X, [3XH[103X ) [32X function[133X
+  [6XReturns:[106X  [33X[0;10Ya  monodromy  vector  in  [22X(ℤ/pℤ)^n^2+1[122X representing a cyclic torus
+            cover  origami with respect to the basis [22XL[122X that has [22XH[122X as its Veech
+            group or [10Xfalse[110X if no such vector is found.[133X
+  
+  [33X[0;0Y[22Xp[122X  must be prime. [22XH[122X must be a congruence subgroup of level [22Xp[122X and [22Xn[122X must be [22X≥
+  2[122X.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XS := [ [ 0, -1 ], [ 1, 0 ] ];; T := [ [ 1, 1 ], [ 0, 1 ] ];;[127X[104X
+    [4X[25Xgap>[125X [27XH := ModularSubgroup([S^-2, T*S^-1, T^-1*S^-1]);;[127X[104X
+    [4X[25Xgap>[125X [27XSearchForCyclicTorusOrigamiWithVeechGroup(4, 3, H);[127X[104X
+    [4X[28X[ 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1 ][128X[104X
+  [4X[32X[104X
+  
+  
+  [1X4.2-4 [33X[0;0YCyclic torus cover origamis from monodromy vectors[133X[101X
+  
+  [33X[1;0Y[29X[2XCyclicTorusCoverOrigamiS[102X( [3Xn[103X, [3Xd[103X, [3Xv[103X ) [32X function[133X
+  [33X[1;0Y[29X[2XCyclicTorusCoverOrigamiL[102X( [3Xn[103X, [3Xd[103X, [3Xv[103X ) [32X function[133X
+  [6XReturns:[106X  [33X[0;10Ya  cyclic  torus cover origami whose monodromy vector with respect
+            to the basis [22XS[122X (respectively [22XL[122X) is [22Xv[122X.[133X
+  
+  [33X[0;0Y[22Xn[122X  must  be  [22X≥  2[122X, [22Xd≥ 1[122X and [22Xv ∈ (ℤ/dℤ)^n^2+1[122X a vector such that its elements
+  generate [22Xℤ/dℤ[122X.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XCyclicTorusCoverOrigamiS(2,2,[1,0,1,0,0]);[127X[104X
+    [4X[28XOrigami((1,2,5,6)(3,4)(7,8), (1,3,5,7)(2,4)(6,8), 8)[128X[104X
+  [4X[32X[104X
+  
+  
+  [1X4.3 [33X[0;0YMatrices acting on the homology of the n-Torus[133X[101X
+  
+  [33X[0;0YGiven a homeomorphism [22Xf: T_n -> T_n[122X, one can consider the induced linear map
+  on  the homology of [22XT_n[122X. If we furthermore choose two bases of the homology,
+  we  can  consider this linear map as a matrix. This section computes some of
+  these matrices.[133X
+  
+  [1X4.3-1 BaseChangeLToS[101X
+  
+  [33X[1;0Y[29X[2XBaseChangeLToS[102X( [3Xn[103X ) [32X function[133X
+  [6XReturns:[106X  [33X[0;10Ya matrix [22XM = D_SL[122X representing a change of basis between the bases
+            [22XL[122X and [22XS[122X.[133X
+  
+  [33X[0;0YReturns  a  matrix  corresponding  to the change of basis from [22XL[122X to [22XS[122X on the
+  homology  of  [22XT_n[122X.  The  matrix has the following property: given any cyclic
+  torus cover origami as a monodromy vector [22Xv[122X with respect to the basis [22XS[122X, you
+  may  obtain the corresponding monodromy vector with respect to basis [22XL[122X using
+  [22Xv ⋅ D_SL[122X.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XDisplay(BaseChangeLToS(2));[127X[104X
+    [4X[28X[ [   0,   1,   1,  -1,   0 ],[128X[104X
+    [4X[28X  [   0,   0,  -1,   1,   0 ],[128X[104X
+    [4X[28X  [   1,   0,  -1,   0,   1 ],[128X[104X
+    [4X[28X  [   0,   0,   1,   0,  -1 ],[128X[104X
+    [4X[28X  [   0,   1,   0,   0,   1 ] ][128X[104X
+  [4X[32X[104X
+  
+  [1X4.3-2 TranslationGroupOnHomologyOfTn[101X
+  
+  [33X[1;0Y[29X[2XTranslationGroupOnHomologyOfTn[102X( [3Xn[103X ) [32X function[133X
+  [6XReturns:[106X  [33X[0;10Ythe  group  of  translations  (as  matrices)  acting  on monodromy
+            vectors with respect to [22XL[122X.[133X
+  
+  [33X[0;0YThis  group  of  order  [22Xn^2[122X  is  generated  by the matrices representing the
+  translation  by one square to the right and the translation by one square up
+  with respect to the basis [22XL[122X.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XOrder(TranslationGroupOnHomologyOfTn(3));[127X[104X
+    [4X[28X9[128X[104X
+  [4X[32X[104X
+  
+  [1X4.3-3 ActionOfTOnHomologyOfTn[101X
+  
+  [33X[1;0Y[29X[2XActionOfTOnHomologyOfTn[102X( [3Xn[103X ) [32X function[133X
+  [6XReturns:[106X  [33X[0;10Ya  matrix representing the action of the generator [22XT[122X of [22XSL_2(ℤ)[122X on
+            the homology of [22XT_n[122X with respect to [22XL[122X.[133X
+  
+  [33X[0;0YThe  generator  [22XT[122X  (shearing  to  the  right) of [22XSL_2(ℤ)[122X can be viewed as an
+  affine  map  on  [22XT_n[122X  if we assume that the lower left corner is fixed. This
+  function  returns  the  corresponding  map  on the homology as a matrix with
+  respect to [22XL[122X.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XDisplay(ActionOfTOnHomologyOfTn(2));[127X[104X
+    [4X[28X[ [   1,   1,   0,   0,   0 ],[128X[104X
+    [4X[28X  [   0,   1,   0,   0,   0 ],[128X[104X
+    [4X[28X  [   0,   0,   1,   0,  -1 ],[128X[104X
+    [4X[28X  [   0,   0,   0,   1,  -1 ],[128X[104X
+    [4X[28X  [   0,  -1,   0,   0,  -1 ] ][128X[104X
+  [4X[32X[104X
+  
+  [1X4.3-4 ActionOfSOnHomologyOfTn[101X
+  
+  [33X[1;0Y[29X[2XActionOfSOnHomologyOfTn[102X( [3Xn[103X ) [32X function[133X
+  [6XReturns:[106X  [33X[0;10Ya  matrix representing the action of the generator [22XS[122X of [22XSL_2(ℤ)[122X on
+            the homology of [22XT_n[122X with respect to [22XL[122X.[133X
+  
+  [33X[0;0YThe  generator [22XS[122X (rotation by [22Xπ/2[122X counterclockwise) of [22XSL_2(ℤ)[122X can be viewed
+  as  an  affine  map on [22XT_n[122X if we assume that the lower left corner is fixed.
+  This function returns the corresponding map on the homology as a matrix with
+  respect to [22XL[122X.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XDisplay(ActionOfSOnHomologyOfTn(2));[127X[104X
+    [4X[28X[ [   0,  -1,   0,   0,   0 ],[128X[104X
+    [4X[28X  [   1,   0,   0,   0,   0 ],[128X[104X
+    [4X[28X  [  -1,   0,   1,   0,   0 ],[128X[104X
+    [4X[28X  [   0,   0,   0,   0,   1 ],[128X[104X
+    [4X[28X  [  -1,   0,   0,   1,   0 ] ][128X[104X
+  [4X[32X[104X
+  
+  [1X4.3-5 ActionOfMatrixOnHomologyOfTn[101X
+  
+  [33X[1;0Y[29X[2XActionOfMatrixOnHomologyOfTn[102X( [3Xn[103X, [3XA[103X ) [32X function[133X
+  [6XReturns:[106X  [33X[0;10Ya matrix representing the action of [22XA ∈ SL_2(ℤ)[122X on the homology of
+            [22XT_n[122X with respect to [22XL[122X.[133X
+  
+  [33X[0;0YAny  matrix  [22XA∈  SL_2(ℤ)[122X  can be viewed as an affine map on [22XT_n[122X if we assume
+  that  the lower left corner is fixed. [22XA[122X must be in [22XSL_2(ℤ)[122X. It is written as
+  a  word  in  the  generators [22XS[122X and [22XT[122X of [22XSL_2(ℤ)[122X, then the corresponding word
+  with   the   matrices  calculated  by  [2XActionOfTOnHomologyOfTn[102X  ([14X4.3-3[114X)  and
+  [2XActionOfSOnHomologyOfTn[102X ([14X4.3-4[114X) is taken and returned.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XM := [ [ 0, -1 ], [ 1, 1 ] ];; # = S * T[127X[104X
+    [4X[25Xgap>[125X [27XDisplay(ActionOfMatrixOnHomologyOfTn(2, M));[127X[104X
+    [4X[28X[ [   0,  -1,   0,   0,   0 ],[128X[104X
+    [4X[28X  [   1,   1,   0,   0,   0 ],[128X[104X
+    [4X[28X  [  -1,  -1,   1,   0,  -1 ],[128X[104X
+    [4X[28X  [   0,  -1,   0,   0,  -1 ],[128X[104X
+    [4X[28X  [  -1,  -1,   0,   1,  -1 ] ][128X[104X
+  [4X[32X[104X
+  

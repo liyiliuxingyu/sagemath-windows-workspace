@@ -1,0 +1,2 @@
+DeclareGlobalFunction("AllOrigamisByDegree");
+DeclareGlobalFunction("AllOrigamisInStratum");

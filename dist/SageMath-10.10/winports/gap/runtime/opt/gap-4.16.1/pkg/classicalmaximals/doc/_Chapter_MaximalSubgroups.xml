@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- This is an automatically generated file. -->
+<Chapter Label="Chapter_MaximalSubgroups">
+<Heading>Maximal Subgroups of Classical Groups</Heading>
+
+<Section Label="Chapter_Maximal_Subgroups_of_Classical_Groups_Section_The_Main_function">
+<Heading>The Main function</Heading>
+
+<ManSection>
+  <Func Arg="type, n, q[, classes]" Name="ClassicalMaximalsGeneric" />
+ <Description>
+ Returns a list of representatives of the conjugacy classes of maximal subgroups
+ of the quasisimple classical group of the specified type in dimension <A>n</A>
+ over the finite field <Math>\mathbb{F}_q</Math>.
+<P/>
+ The parameter <A>type</A> must be one of the strings
+ <Code>&quot;L&quot;</Code>, <Code>&quot;U&quot;</Code>, <Code>&quot;O&quot;</Code>, <Code>&quot;O+&quot;</Code>, <Code>&quot;O-&quot;</Code>, corresponding to the quasisimple groups
+ <Math>{\rm SL}_n(q)</Math>, <Math>{\rm SU}_n(q)</Math>, <Math>{\rm Sp}_n(q)</Math>, <Math>\Omega_n(q)</Math>,
+ <Math>\Omega^+_n(q)</Math> and <Math>\Omega^-_n(q)</Math>, respectively
+ (see Chapter <Ref Chap="Chapter_Theory"/>).
+<P/>
+ The returned subgroups are realized as subgroups of the standard classical group
+ (as returned by the corresponding &GAP; functions), so in particular they preserve
+ our standard classical form
+ (see <Ref Sect="Subsection_Theory:ClassicalGroups:StandardForms"/>).
+<P/>
+ The optional argument <A>classes</A> must be a subset of <Code>[1..9]</Code> and specifies
+ which Aschbacher classes are to be computed.
+ If omitted, all classes <Math>{\cal C}_1, \dots, {\cal C}_9</Math> are considered.
+<P/>
+ The lists are complete for <Math>n \leq 12</Math>.
+ For <Math>n > 12</Math>, no completeness guarantee is given. In particular, maximal subgroups
+ in class <Math>{\cal C}_9</Math> are not included in these cases.
+<P/>
+ The orders of the returned subgroups are precomputed and stored with the groups.
+<P/>
+ Section <Ref Chap="Chapter_Examples"/> provides some illustrations
+ of this function's usage.
+ </Description>
+</ManSection>
+
+</Section>
+
+<Section Label="Chapter_Maximal_Subgroups_of_Classical_Groups_Section_Conjugating_elements_in_the_ambient_classical_group">
+<Heading>Conjugating elements in the ambient classical group</Heading>
+
+ In several constructions it is necessary to pass between a classical group
+ and larger groups in which it is naturally embedded, such as the corresponding
+ general linear, unitary, or orthogonal groups, or their normalisers in the
+ general linear group. In particular, one often needs explicit elements that lie
+ outside a given subgroup but still preserve the relevant form (possibly up to scalars).
+ Such elements can be used to conjugate subgroups and to obtain representatives from
+ different conjugacy classes inside the ambient group.
+ The following functions provide explicit elements in the various overgroups
+ of the classical groups considered in this package.
+<ManSection>
+  <Func Arg="n q" Name="GLMinusSL" />
+ <Returns>an element of <Math>{\rm GL}_n(q) \setminus {\rm SL}_n(q)</Math>.
+</Returns>
+ <Description>
+<P/>
+ </Description>
+</ManSection>
+
+<ManSection>
+  <Func Arg="n q" Name="GUMinusSU" />
+ <Returns>an element of <Math>{\rm GU}_n(q) \setminus {\rm SU}_n(q)</Math>.
+</Returns>
+ <Description>
+<P/>
+ </Description>
+</ManSection>
+
+<ManSection>
+  <Func Arg="n q" Name="NormSpMinusSp" />
+ <Returns>an element of  <Math>{\rm N}_{{\rm GL}_n(q)}({\rm Sp}_n(q)) \setminus {\rm Sp}_n(q)</Math>
+  which preserves our standard symplectic form modulo a scalar.
+</Returns>
+ <Description>
+<P/>
+ </Description>
+</ManSection>
+
+<ManSection>
+  <Func Arg="epsilon n q" Name="SOMinusOmega" />
+ <Returns>an element of  <Math>{\rm SO}^\varepsilon_n(q) \setminus \Omega^\varepsilon_n(q)</Math>
+  which preserves our standard orthogonal form
+  (see <Ref Sect="Subsection_Theory:ClassicalGroups:StandardForms"/>).
+</Returns>
+ <Description>
+<P/>
+ </Description>
+</ManSection>
+
+<ManSection>
+  <Func Arg="epsilon n q" Name="GOMinusSO" />
+ <Returns>an element of  <Math>{\rm GO}^\varepsilon_n(q) \setminus {\rm SO}^\varepsilon_n(q)</Math>
+  which preserves our standard orthogonal form
+  (see <Ref Sect="Subsection_Theory:ClassicalGroups:StandardForms"/>).
+</Returns>
+ <Description>
+<P/>
+ </Description>
+</ManSection>
+
+<ManSection>
+  <Func Arg="epsilon n q" Name="NormGOMinusGO" />
+ <Returns>an element of  <Math>{\rm N}_{{\rm GL}_n(q)}({\rm GO}^\varepsilon_n(q)) \setminus {\rm GO}^\varepsilon_n(q)</Math>
+  which preserves our standard orthogonal form
+  (see <Ref Sect="Subsection_Theory:ClassicalGroups:StandardForms"/>)
+  modulo a scalar.
+</Returns>
+ <Description>
+<P/>
+ </Description>
+</ManSection>
+
+<Subsection Label="Chapter_Maximal_Subgroups_of_Classical_Groups_Section_Conjugating_elements_in_the_ambient_classical_group_Subsection_Warning_concerning_orthogonal_groups_of_minus_type">
+<Heading>Warning concerning orthogonal groups of minus type</Heading>
+
+ <Ref Func="SOMinusOmega"/>, <Ref Func="GOMinusSO"/> and <Ref Func="NormGOMinusGO"/>
+ are affected by a historical inconsistency in &GAP;'s choice of the
+ invariant bilinear form for orthogonal groups of minus type:
+ For <Math>\varepsilon = -1</Math> the forms kept invariant by
+ <Code>Omega(-1,n,q)</Code> and <Code>SO(-1,n,q)</Code> need not coincide.
+<P/>
+ Consequently the element returned by <Code>GOMinusSO(-1,n,q)</Code>
+ preserves the form associated with <Code>Omega(-1,n,q)</Code>
+ (our standard orthogonal form, see
+ <Ref Sect="Subsection_Theory:ClassicalGroups:StandardForms"/>)
+ but does <Emph>not</Emph> necessarily preserve the form associated with <Code>SO(-1,n,q)</Code>
+ (as one would expect from the name).
+<P/>
+ The element returned by <Code>NormGOMinusGO(-1,n,q)</Code> is guaranteed
+ to normalise a group preserving the <Code>Omega</Code> form (our standard orthogonal form).
+<P/>
+<Log><![CDATA[
+gap> q := 5;;
+gap> G := Omega(-1, 8, q);;
+gap> H := SO(-1, 8, q);;
+gap> Display(InvariantBilinearForm(G).matrix);
+ . . . . . . . 1
+ . . . . . . 1 .
+ . . . . . 1 . .
+ . . . 3 4 . . .
+ . . . 4 1 . . .
+ . . 1 . . . . .
+ . 1 . . . . . .
+ 1 . . . . . . .
+gap> Display(InvariantBilinearForm(H).matrix);
+ . 1 . . . . . .
+ 1 . . . . . . .
+ . . 4 . . . . .
+ . . . 2 . . . .
+ . . . . 2 . . .
+ . . . . . 2 . .
+ . . . . . . 2 .
+ . . . . . . . 2
+gap> MG := InvariantBilinearForm(G).matrix;;
+gap> MH := InvariantBilinearForm(H).matrix;;
+gap> a := GOMinusSO(-1, 8, q);;
+gap> b := NormGOMinusGO(-1, 8, q);
+gap> a*MG*TransposedMat(a) = MG;
+true
+gap> a*MH*TransposedMat(a) = MH;
+false
+gap> (G.1^b)*MG*TransposedMat(G.1^b) = MG;
+true
+gap> (G.2^b)*MG*TransposedMat(G.2^b) = MG;
+true
+]]></Log>
+
+</Subsection>
+
+</Section>
+
+</Chapter>
+

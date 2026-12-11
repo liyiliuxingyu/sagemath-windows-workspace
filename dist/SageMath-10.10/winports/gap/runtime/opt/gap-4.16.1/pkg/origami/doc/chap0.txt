@@ -1,0 +1,203 @@
+  
+  
+                              [1XThe [5XOrigami[105X Package[101X
+  
+  
+                       [1XComputing Veech groups of origamis[101X
+  
+  
+                                 Version 2.0.4
+  
+  
+                                 15 August 2026
+  
+  
+                                  Leo Emmerich
+  
+                              Sebastian Engelhardt
+  
+                                   Simon Ertl
+  
+                                  Luca L. Junk
+  
+                                 Pascal Kattler
+  
+                              Alexander Rogovskyy
+  
+                                Pascal Schumann
+  
+                                 Andrea Thevis
+  
+                                 Hannah Wagmann
+  
+                          Gabriela Weitze-Schmithüsen
+  
+  
+  
+  Leo Emmerich
+      Email:    [7Xmailto:leem00001@stud.uni-saarland.de[107X
+      Homepage: [7Xhttps://www.uni-saarland.de/lehrstuhl/weitze-schmithuesen.html[107X
+  Sebastian Engelhardt
+      Email:    [7Xmailto:seen00001@stud.uni-saarland.de[107X
+      Homepage: [7Xhttps://www.uni-saarland.de/lehrstuhl/weitze-schmithuesen.html[107X
+  Simon Ertl
+      Email:    [7Xmailto:s8siertl@stud.uni-saarland.de[107X
+      Homepage: [7Xhttps://www.uni-saarland.de/lehrstuhl/weitze-schmithuesen.html[107X
+  Luca L. Junk
+      Email:    [7Xmailto:junk@math.uni-sb.de[107X
+      Homepage: [7Xhttps://www.uni-saarland.de/lehrstuhl/weber-moritz/team/luca-junk.html[107X
+  Pascal Kattler
+      Email:    [7Xmailto:kattler@math.uni-sb.de[107X
+      Homepage: [7Xhttps://www.uni-saarland.de/lehrstuhl/weitze-schmithuesen/team/pascal-kattler.html[107X
+  Alexander Rogovskyy
+      Email:    [7Xmailto:s8alrogo@stud.uni-saarland.de[107X
+      Homepage: [7Xhttps://www.uni-saarland.de/lehrstuhl/weitze-schmithuesen.html[107X
+  Pascal Schumann
+      Email:    [7Xmailto:s8pcschu@stud.uni-saarland.de[107X
+      Homepage: [7Xhttps://www.uni-saarland.de/lehrstuhl/weitze-schmithuesen.html[107X
+  Andrea Thevis
+      Email:    [7Xmailto:thevis@math.uni-frankfurt.de[107X
+      Homepage: [7Xhttps://www.uni-frankfurt.de/115635174/Dr__Andrea_Thevis[107X
+  Hannah Wagmann
+      Email:    [7Xmailto:wagmann@math.uni-sb.de[107X
+      Homepage: [7Xhttps://www.uni-saarland.de/lehrstuhl/weitze-schmithuesen/team/hannah-wagmann.html[107X
+  Gabriela Weitze-Schmithüsen
+      Email:    [7Xmailto:weitze@math.uni-sb.de[107X
+      Homepage: [7Xhttps://www.uni-saarland.de/lehrstuhl/weitze-schmithuesen/team/gabriela-weitze-schmithuesen.html[107X
+  
+  -------------------------------------------------------
+  [1XCopyright[101X
+  [33X[0;0Y©  2018-2026  by  Leo Emmerich, Sebastian Engelhardt, Simon Ertl, Luca Junk,
+  Pascal  Kattler, Alexander Rogovskyy, Pascal Schumann, Andrea Thevis, Hannah
+  Wagmann and Gabriela Weitze-Schmithüsen[133X
+  
+  
+  -------------------------------------------------------
+  [1XAcknowledgements[101X
+  [33X[0;0YWe  thank  Sergio Siccha for his support and valuable input at the beginning
+  of  this  project. Furthermore, we would like to thank Vincent Delecroix and
+  Samuel Lelièvre for fruitful discussions about algorithms implemented in the
+  surface_dynamics  package  in  sage.  Moreover,  we  thank Thomas Breuer for
+  helpful ideas and comments on some algorithms implemented in this package.[133X
+  
+  [33X[0;0YThis  software package is part of the project I.8 'Algorithmic approaches to
+  Teichmüller  curves'  (AG Weitze-Schmithüsen, Saarland University) supported
+  by  SFB-TRR 195 'Symbolic Tools in Mathematics and their Application' of the
+  German Research Foundation (DFG).[133X
+  
+  
+  -------------------------------------------------------
+  
+  
+  [1XContents (Origami)[101X
+  
+  1 [33X[0;0YIntroduction[133X
+    1.1 [33X[0;0YOverview[133X
+    1.2 [33X[0;0YNotations[133X
+  2 [33X[0;0YThe functionality of this package[133X
+    2.1 [33X[0;0YBasic construction of origamis[133X
+      2.1-1 Origami
+      2.1-2 OrigamiNC
+      2.1-3 HorizontalPerm
+      2.1-4 VerticalPerm
+      2.1-5 DegreeOrigami
+    2.2 [33X[0;0YThe [22XSL_2(ℤ)[122X-action[133X
+      2.2-1 ActionOfS
+      2.2-2 ActionOfT
+      2.2-3 ActionOfSInv
+      2.2-4 ActionOfTInv
+      2.2-5 ActionOfSL2
+    2.3 [33X[0;0YEquivalence of origamis and normal forms[133X
+      2.3-1 OrigamiNormalForm
+      2.3-2 CopyOrigamiInNormalForm
+      2.3-3 OrigamisEquivalent
+    2.4 [33X[0;0YComputing attributes of origamis[133X
+      2.4-1 Stratum
+      2.4-2 Genus
+      2.4-3 IndexOfMonodromyGroup
+      2.4-4 VeechGroup
+      2.4-5 VeechGroupAndOrbit
+      2.4-6 DeckGroup
+      2.4-7 IsElementOfDeckGroup
+      2.4-8 IsNormalOrigami
+      2.4-9 SumOfLyapunovExponents
+      2.4-10 CylinderStructure
+    2.5 [33X[0;0YNormal Origamis[133X
+      2.5-1 NormalStoredOrigami
+      2.5-2 NormalStoredOrigamiNC
+      2.5-3 HorizontalElement
+      2.5-4 VerticalElement
+      2.5-5 AsPermutationRepresentation
+      2.5-6 AllNormalOrigamisFromGroup
+      2.5-7 AllNormalOrigamisByDegree
+    2.6 [33X[0;0YConstructing examples of origamis[133X
+      2.6-1 AllOrigamisByDegree
+      2.6-2 AllOrigamisInStratum
+      2.6-3 QuasiRegularOrigami
+      2.6-4 QROFromGroup
+      2.6-5 QROFromOrder
+      2.6-6 NormalformConjugators
+      2.6-7 TranslationsOfOrigami
+      2.6-8 IsHyperelliptic
+      2.6-9 PointReflectionsOfOrigami
+      2.6-10 AutomorphismsOfOrigami
+      2.6-11 FixedPointsOfPointReflections
+      2.6-12 FixedPointsOfTranslation
+      2.6-13 FixedPointsOfAutomorphism
+      2.6-14 GenusOfQuotient
+      2.6-15 OrigamiQuotient
+  3 [33X[0;0YThe homology of origamis and the action of the Veech group.[133X
+    3.1 [33X[0;0YThe non-tautological part of homology[133X
+    3.2 [33X[0;0YFunctions for the action on homology[133X
+      3.2-1 HomologyOrigami
+      3.2-2 NonTautPartOfHomologyOrigami
+      3.2-3 HomologyToString
+      3.2-4 ActionOfMatrixOnHom
+      3.2-5 ActionOfMatrixOnHom
+      3.2-6 ActionOfMatrixOnNonTaut
+      3.2-7 ActionOfMatrixOnNonTaut
+      3.2-8 ActionOfMatrixOnNonTaut
+      3.2-9 ShadowVeechGroup
+      3.2-10 ShadowVeechGroup
+  4 [33X[0;0YCyclic Torus Covers[133X
+    4.1 [33X[0;0YMonodromy vectors and bases of the fundamental group[133X
+    4.2 [33X[0;0YGeneral Cyclic Torus Cover functions[133X
+      4.2-1 GeneralizedCyclicTorusCover
+      4.2-2 CombOrigami
+      4.2-3 SearchForCyclicTorusOrigamiWithVeechGroup
+      4.2-4 [33X[0;0YCyclic torus cover origamis from monodromy vectors[133X
+    4.3 [33X[0;0YMatrices acting on the homology of the n-Torus[133X
+      4.3-1 BaseChangeLToS
+      4.3-2 TranslationGroupOnHomologyOfTn
+      4.3-3 ActionOfTOnHomologyOfTn
+      4.3-4 ActionOfSOnHomologyOfTn
+      4.3-5 ActionOfMatrixOnHomologyOfTn
+  5 [33X[0;0YFunctions for Dessins d'enfants[133X
+    5.1 [33X[0;0YFunctions for Dessins d'enfants[133X
+      5.1-1 BlackPerm
+      5.1-2 WhitePerm
+      5.1-3 DegreeDessin
+      5.1-4 Dessin
+      5.1-5 ValencyList
+      5.1-6 Genus
+      5.1-7 IsConnectedDessin
+      5.1-8 ConnectedComponentsDessin
+      5.1-9 OrigamiGraph
+      5.1-10 DessinOfOrigami
+      5.1-11 AllDessinsOfOrigami
+  6 [33X[0;0YMore special Origamis[133X
+    6.1 [33X[0;0YFunctions for constructing special origamis[133X
+      6.1-1 RandomOrigami
+      6.1-2 XOrigami
+      6.1-3 ElevatorOrigami
+      6.1-4 StaircaseOrigami
+  7 [33X[0;0YSytoles of Translation Surfaces[133X
+    7.1 [33X[0;0YComputing Systoles of Origamis[133X
+      7.1-1 SystoleLength
+      7.1-2 SystolicRatio
+      7.1-3 MaximalSystolicRatioInStratum
+      7.1-4 MaximalSystolicRatioByDegree
+      7.1-5 MaximalSystolicRatioOfList
+  
+  
+  [32X

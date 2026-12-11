@@ -1,0 +1,142 @@
+  
+  [1X2 [33X[0;0YIntroduction[133X[101X
+  
+  
+  [1X2.1 [33X[0;0YOverview[133X[101X
+  
+  [33X[0;0YThe  coclass  of  a  finite  [22Xp[122X-group  of order [22Xp^n[122X and nilpotency class [22Xc[122X is
+  defined  as  [22Xn-c[122X.  This  invariant  of  finite  [22Xp[122X-groups  was  introduced by
+  Leedham-Green and Newman in [LN80] and became of major importance in [22Xp[122X-group
+  theory.[133X
+  
+  [33X[0;0YA  first  tool  in  the  classification  of all [22Xp[122X-groups of coclass [22Xr[122X is the
+  coclass  graph  [22XG(p,r)[122X.  Its  vertices  are  the isomorphism types of finite
+  [22Xp[122X-groups  of  coclass  [22Xr[122X. Two vertices [22XG[122X and [22XH[122X are joined by an edge if [22XG[122X is
+  isomorphic to the quotient [22XH/γ(H)[122X where [22Xγ(H)[122X is the last non-trivial term of
+  the lower central series of [22XH[122X.[133X
+  
+  [33X[0;0YDu  Sautoy  [{du  }00]  and Eick and Leedham-Green [EL08] proved that [22XG(p,r)[122X
+  contains  certain  periodic  patterns.  Eick and Leedham-Green [EL08] define
+  infinite  coclass  sequences  of finite [22Xp[122X-groups of coclass [22Xr[122X which underpin
+  this  periodic pattern. In [22XG(2,r)[122X and [22XG(3,1)[122X almost all groups are contained
+  in an infinite coclass sequence.[133X
+  
+  [33X[0;0YEick  and Leedham-Green [EL08] also proved that the infinitely many [22Xp[122X-groups
+  in  an  infinite  coclass  sequence  can be defined by a single parametrised
+  presentation.[133X
+  
+  [33X[0;0YThe  first  aim of this package is the definition of polycyclic parametrised
+  presentations;  these  are parametrised presentations as defined by Eick and
+  Leedham-Green   [EL08]  and  additionally  they  have  various  features  of
+  polycyclic  presentations. Each such presentation defines all the infinitely
+  many finite [22Xp[122X-groups in an infinite coclass sequence.[133X
+  
+  [33X[0;0YWe  then  provide  some  algorithms  to compute with polycyclic parametrised
+  presentations.   In   particular,  we  introduce  a  generalisation  of  the
+  collection  algorithm  for  polycyclic  parametrised presentations. Based on
+  this,   we   describe   algorithms   to   compute   polycyclic  parametrised
+  presentations for Schur extensions, for the Schur multiplicator and for some
+  low-dimensional  cohomology  groups.  We  refer to [EF11] for details on the
+  underlying algorithms and further references.[133X
+  
+  [33X[0;0YFinally,  we exhibit a database of polycyclic parametrised presentations for
+  the  infinite  coclass  families of the finite [22X2[122X-groups of coclass at most [22X2[122X
+  and the finite [22X3[122X-groups of coclass [22X1[122X.[133X
+  
+  
+  [1X2.2 [33X[0;0YBackground on (polycyclic) parametrised presentations[133X[101X
+  
+  [33X[0;0YIn  this  section  we  describe  the  polycyclic  parametrised presentations
+  (pp-presentations) for infinite coclass sequences.[133X
+  
+  [33X[0;0YLet  [22X(G_x  |  x∈  ℕ)[122X,  where  [22Xℕ[122X  denotes the natural numbers, be an infinite
+  coclass sequence; [22Xx[122X is the parameter of this infinite coclass sequence. Then
+  every  group  [22XG_x[122X  is  an extension of a finite [22Xp[122X-group [22XP[122X of order [22Xp^n[122X by an
+  abelian  [22Xp[122X-group  [22XT_x[122X  of  rank  [22Xd[122X.  Furthermore, every [22XG_x[122X has a polycyclic
+  parametrised  presentation  (pp-presentation  for  short) on generators [22Xg_1,
+  ..., g_n, t_1, ..., t_d[122X with relations of the form[133X
+  
+  
+  [24X[33X[0;6Y\begin{array}{rl}&g_i^{p}        =        g_{i+1}^{a_{i,i,i+1}}       \cdots
+  g_n^{a_{i,i,n}}t_1^{\alpha_{i,i,1}(x)}  \cdots  t_d^{\alpha_{i,i,d}(x)},  \\
+  &g_i^{g_j}             =             g_{j+1}^{a_{i,j,j+1}}            \cdots
+  g_n^{a_{i,j,n}}t_1^{\alpha_{i,j,1}(x)}  \cdots  t_d^{\alpha_{i,j,d}(x)},  \\
+  &t_k^{g_i}  =  t_1^{b_{k,i,1}(x)} \cdots t_d^{b_{k,i,d}(x)}, \\ &t_k^{t_l} =
+  t_k, \\ &t_k^{p^{x+e}} = 1,\end{array}[133X
+  
+  [124X
+  
+  [33X[0;0Ywhere  [22X1≤  j  <  i≤  n[122X  and  [22X1 ≤ k < l≤ d[122X; certain [22Xa_i,j,m∈ {0, ..., p-1}[122X, a
+  non-negative  integer  [22Xe[122X,  [22Xα_k,l,m(x)[122X  of  the  form  [22Xc_k,l,m+p^xd_k,l,m[122X and
+  [22Xb_k,l,m[122X  with  [22Xb_k,l,m,c_k,l,m,d_k,l,m[122X  certain  [22Xp[122X-adic integers. The [22Xp[122X-adic
+  exponents arising in the relations can be reduced modulo the relative orders
+  of  the  involved  elements  and  thus  can be reduced to integers for every
+  specific [22Xx[122X.[133X
+  
+  [33X[0;0YWe  call  such a pp-presentation [13Xintegral[113X if all the [22Xp[122X-adic numbers [22Xb_k,l,m,
+  c_k,l,m,  d_k,l,m[122X  are  integers.  Our algorithms introduced in this package
+  compute with integral pp-presentations only.[133X
+  
+  [33X[0;0YWe  call  such  a  pp-presentation  [13Xconsistent[113X  if  for  every  [22Xx  ∈  ℕ[122X  the
+  presentation  is  consistent as a polycyclic presentation; where we possibly
+  reduce  the  exponents in the presentation modulo the relative orders of the
+  generators.[133X
+  
+  
+  [1X2.3 [33X[0;0YComputation of Schur multiplicators[133X[101X
+  
+  [33X[0;0YIn  this  section  we  recall  briefly the method of [EF11] to determine the
+  Schur  multiplicators  of  almost  all  groups  [22XG_x[122X  in  an infinite coclass
+  sequence.[133X
+  
+  [33X[0;0YSuppose  we  are  given  a consistent integral pp-presentation [22XF/R_x[122X for the
+  groups  [22XG_x[122X in an infinite coclass sequence, where [22XF[122X is a free group and [22XR_x[122X
+  is  generated by parametrised relations as above. Note that the exponents in
+  these  relations  depend on [22Xx[122X, while the number of generators and the number
+  of relations do not depend on the parameter.[133X
+  
+  [33X[0;0YUsing  this  presentation  we can define a parametrised presentation for the
+  Schur  extensions  [22XG_x^*  =  F/[F,R_x][122X,  corresponding  to  the parametrised
+  presentation  [22XF/R_x[122X. The next step is to find the isomorphism types of [22XY_x =
+  R_x/[F,R_x][122X  since [22XM(G_x) ≅ (F^' ∩ R_x)/[F,R_x][122X are the torsion subgroups of
+  [22XY_x[122X as all [22XG_x[122X are finite [22Xp[122X-groups.[133X
+  
+  [33X[0;0YThen  [22XY_x  =  R_x/[F,R_x][122X  are  generated  by  certain so-called consistency
+  relations.  Using  this we can compute the isomorphism types of [22XY_x[122X and thus
+  the  isomorphism  types  of [22XM(G_x)[122X for almost all [22XG_x[122X in the chosen infinite
+  coclass sequence.[133X
+  
+  
+  [1X2.4 [33X[0;0YComputation of low-dimensional cohomology[133X[101X
+  
+  [33X[0;0YFrom  the  parametrised  presentation  [22XF/R_x[122X  we  can  see  that the abelian
+  invariants  are the same for all groups [22XG_x[122X in an infinite coclass sequence,
+  and  we  can  compute  them.  Using  this  and  the computation of the Schur
+  multiplicators  one  obtains  [22XH^n(G_x,ℤ)[122X  and  [22XH^n(G_x,GF(p))[122X for [22X0 ≤ n ≤ 2[122X,
+  where the [22XG_x[122X act trivially on [22Xℤ[122X and [22XGF(p)[122X, respectively.[133X
+  
+  
+  [1X2.5 [33X[0;0YExample[133X[101X
+  
+  [33X[0;0YIn  this  section  we  present  the  well-known example of quaternion groups
+  [22XQ_2^x+3}[122X. They have a parametrised presentation of the following form:[133X
+  
+  
+  [24X[33X[0;6Y\begin{array}{rl}\{  g_1,g_2,t_1  |  &  g_1^{2}  =  t_1^{2^x},  g_2^{g_1}  =
+  g_2t_1^{-1+2^{x+1}},\\  &  g_2^{2}  = t_1, t_1^{g_1} = t_1^{-1+2^{x+1}},\\ &
+  t_1^{2^{x+1}} = 1 \}.\end{array}[133X
+  
+  [124X
+  
+  [33X[0;0YUsing this we can define the Schur extensions [22XQ_2^x+3}^*[122X[133X
+  
+  
+  [24X[33X[0;6Y\begin{array}{rl}\{  g_1,g_2,t_1,c_1,  c_2,  c_3  | &g_1^{2} = t_1^{2^x}c_3,
+  g_2^{g_1}   =  g_2t_1^{-1+2^{x+1}}c_2^{1-2^{x+1}},\\  &  g_2^{2}  =  t_1c_1,
+  t_1^{g_1}    =    t_1^{-1+2^{x+1}}c_2^{2-2^{x+1}},\\   &   t_1^{2^{x+1}}   =
+  c_2^{2^{x+1}}, \\ & c_1,c_2,c_3\ \mathrm{central} \}.\end{array}[133X
+  
+  [124X
+  
+  [33X[0;0YThis yields [22XM(Q_2^x+3}) = 1[122X.[133X
+  

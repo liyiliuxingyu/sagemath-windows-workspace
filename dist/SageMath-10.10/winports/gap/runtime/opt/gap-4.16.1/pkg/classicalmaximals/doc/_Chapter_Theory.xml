@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- This is an automatically generated file. -->
+<Chapter Label="Chapter_Theory">
+<Heading>Classical Groups and Aschbacher's Theorem</Heading>
+
+<P/>
+<Section Label="Section_Theory:ClassicalForms">
+<Heading>Classical Forms</Heading>
+
+<P/>
+Let <Math>V</Math> be an <Math>n</Math>-dimensional vector space over a finite field <Math>K=\mathbb{F}_q</Math>.
+A classical form on <Math>V</Math> is either a <Math>\sigma</Math>-sesquilinear form
+<Math>\beta: V \times V \to K</Math> (for some field automorphism
+<Math>\sigma \in {\rm Aut}(K)</Math>) or a quadratic form <Math>Q: V \to K</Math>.
+<P/>
+<Subsection Label="Subsection_Theory:ClassicalGroups:SesquilinearForms">
+<Heading>Sesquilinear forms</Heading>
+
+A map <Math>\beta: V \times V \to K</Math> is a <Math>\sigma</Math>-sesquilinear form if it is
+additive in both arguments and satisfies
+<Display>\beta(\lambda u, \mu v) = \lambda \mu^\sigma \beta(u, v)</Display>
+for all <Math>u, v \in V</Math> and <Math>\lambda, \mu \in K</Math>.
+When <Math>\sigma = 1</Math> (the identity automorphism), <Math>\beta</Math> is simply called
+<Emph>bilinear</Emph>.
+The form is <Emph>symmetric</Emph> if <Math>\beta(u, v) = \beta(v, u)</Math> for all <Math>u, v</Math>.
+<P/>
+</Subsection>
+
+<Subsection Label="Subsection_Theory:ClassicalGroups:QuadraticForms">
+<Heading>Quadratic forms</Heading>
+
+A map <Math>Q: V \to K</Math> is a <Emph>quadratic form</Emph> if <Math>Q(\lambda v) = \lambda^2 Q(v)</Math>
+for all <Math>v \in V</Math> and <Math>\lambda \in K</Math>, and the associated <Emph>polar form</Emph>
+<Display>\beta(u, v) := Q(u + v) - Q(u) - Q(v)</Display>
+is a symmetric bilinear form. Note that <Math>Q</Math> and <Math>\beta</Math> uniquely determine
+each other if <Math>{\rm char}(K) \neq 2</Math>.
+<P/>
+</Subsection>
+
+<Subsection Label="Subsection_Theory:ClassicalGroups:MatrixRealizations">
+<Heading>Matrix realizations of classical forms</Heading>
+
+In this package, classical forms on <Math>V</Math>
+are realized as (Gram) matrices.
+<P/>
+For a <Math>\sigma</Math>-sesquilinear form <Math>\beta</Math>, the Gram matrix <Math>B</Math> satisfies
+<Display>\beta(u, v) = u B v^{\sigma {\rm T}}</Display>
+for all column vectors <Math>u, v \in V</Math>.
+For a quadratic form <Math>Q</Math>, the Gram matrix <Math>A</Math> satisfies
+<Display>Q(v) = v A v^{\rm T}</Display>
+for all column vectors <Math>v \in V</Math>.
+<P/>
+For relevant classical forms, the package fixes a standard choice of
+Gram matrices in Subsection
+<Ref Sect="Subsection_Theory:ClassicalGroups:StandardForms"/>.
+<P/>
+</Subsection>
+
+<Subsection Label="Subsection_Theory:ClassicalGroups:NonDegeneracy">
+<Heading>Non-degeneracy</Heading>
+
+A sesquilinear form <Math>\beta</Math> is <Emph>non-degenerate</Emph> if its radical
+<Display>{\rm Rad}(\beta) = \{v \in V \mid \forall u \in V: \beta(u, v) = 0 \}</Display>
+is trivial. A quadratic form is non-degenerate if its polar form is
+non-degenerate.
+<P/>
+</Subsection>
+
+<Subsection Label="Subsection_Theory:ClassicalGroups:Isometries">
+<Heading>Isometries and similarities</Heading>
+
+Let <Math>g \in {\rm GL}(V)</Math>. Then <Math>g</Math> is an <Emph>isometry of <Math>\beta</Math></Emph> if
+<Display>\forall u, v \in V: \beta(ug, vg) = \beta(u, v)</Display>
+and an isometry of <Math>Q</Math> if <Math>Q(vg) = Q(v)</Math> for all <Math>v</Math>.
+If instead equality holds up to a non-zero scalar <Math>\lambda \in K^\times</Math>,
+<Math>g</Math> is a <Emph>similarity</Emph>.
+<P/>
+</Subsection>
+
+<Subsection Label="Subsection_Theory:ClassicalGroups:FormsClassification">
+<Heading>Classification of sesquilinear forms</Heading>
+
+Let <Math>\beta</Math> be a <Math>\sigma</Math>-sesquilinear form on <Math>V</Math>. Then following
+<Cite Key="BHR13" Where="Theorem 1.5.13" />, we focus on the following four classes
+of such forms, and the corresponding isometry groups:
+<Enum>
+ <Item><Math>\beta = 0</Math>.</Item>
+ <Item><Math>\sigma = 1</Math>, <Math>\beta(u, v) = -\beta(v, u)</Math> for all <Math>u, v</Math>, and <Math>\beta(v, v) = 0</Math> for all <Math>v</Math>.
+       Then <Math>\beta</Math> is called <Emph>alternating</Emph> or <Emph>symplectic</Emph>.</Item>
+ <Item><Math>\sigma^2 = 1 \neq \sigma</Math> and <Math>\beta(v, u) = \beta(u, v)^\sigma</Math> for all <Math>u, v</Math>.
+       Then <Math>\beta</Math> is called <Emph><Math>\sigma</Math>-Hermitian</Emph> or <Emph>unitary</Emph>.</Item>
+ <Item><Math>\sigma = 1</Math> and <Math>\beta(v, u) = \beta(u, v)</Math> for all <Math>u, v</Math>.
+       Then <Math>\beta</Math> is <Emph>symmetric bilinear</Emph>.</Item>
+</Enum>
+In characteristic 2 the symplectic and symmetric cases overlap.
+Otherwise all cases are mutually exclusive.
+<P/>
+</Subsection>
+
+</Section>
+
+<Section Label="Section_Theory:ClassicalGroups">
+<Heading>Classical Groups</Heading>
+
+Classical groups in this package are realized as matrix groups over finite
+fields that preserve a specific form on a vector space. These forms are
+represented explicitly by their Gram matrices (with respect to a standard
+basis), and all constructions in the package are carried out relative to
+fixed choices of such matrices.
+<P/>
+<Subsection Label="Subsection_Theory:ClassicalGroups:L">
+<Heading>Linear Groups (Case <M>{\bf L}</M>)</Heading>
+
+Linear groups preserve the zero form. We will denote the isometry group by <Math>{\rm GL}_n(q)</Math>.
+<P/>
+</Subsection>
+
+<Subsection Label="Subsection_Theory:ClassicalGroups:S">
+<Heading>Symplectic Groups (Case <M>{\bf S}</M>)</Heading>
+
+Symplectic groups preserve non-degenerate symplectic forms. We will use
+<Math>{\rm antidiag}(1,\dots,1,-1,\dots,-1)</Math> as our standard symplectic form matrix and
+denote the isometry group by <Math>{\rm Sp}_n(q)</Math>. Note that <Math>n</Math> must be even.
+<P/>
+</Subsection>
+
+<Subsection Label="Subsection_Theory:ClassicalGroups:U">
+<Heading>Unitary Groups (Case <M>{\bf U}</M>)</Heading>
+
+Unitary groups preserve non-degenerate unitary forms, where <Math>\sigma</Math> is
+a field automorphism of order 2. So they are only defined over <Math>\mathbb{F}_{q^2}</Math>
+with <Math>\sigma: x\mapsto x^q</Math>. We will use <Math>{\rm antidiag}(1,\dots,1)</Math>
+as our standard unitary form matrix and denote the isometry group by <Math>{\rm GU}_n(q)</Math>.
+<P/>
+</Subsection>
+
+<Subsection Label="Subsection_Theory:ClassicalGroups:Oodd">
+<Heading>Orthogonal groups in odd dimension (Case <M>{\bf O}</M>)</Heading>
+
+If <Math>Q</Math> is a quadratic form on <Math>\mathbb{F}_q^n</Math> with <Math>q</Math> even and <Math>n</Math> odd,
+then the isometry group of <Math>Q</Math> is isomorphic to a symplectic group of dimension <Math>n-1</Math>.
+<P/>
+For this reason, we restrict attention to orthogonal groups of odd dimension over fields
+of odd characteristic.
+It is sufficient to define the polar form of <Math>Q</Math>.
+We will use <Math>{\rm antidiag}(1,\dots,1,\frac{1}{2},1,\dots,1)</Math> as our standard non-degenerate
+symmetric bilinear form matrix and denote the isometry group by <Math>{\rm GO}_n(q)</Math>.
+In odd dimension, there are two isometry classes of non-degenerate symmetric bilinear forms,
+distinguished by whether the determinant of the form matrix is a square or a non-square in
+<Math>\mathbb{F}_q^\times</Math>.
+These two isometry classes, however, belong to the same similarity class.
+<P/>
+</Subsection>
+
+<Subsection Label="Subsection_Theory:ClassicalGroups:Oeven">
+<Heading>Orthogonal groups in even dimension (Cases <M>{\bf O}^+</M> and <M>{\bf O}^-</M>)</Heading>
+
+In even dimension, non-degenerate quadratic forms fall into two distinct isometry classes,
+which also correspond to two different similarity classes.
+Let <Math>\beta</Math> denote the polar form associated with a quadratic form <Math>Q</Math>.
+Over a field of odd characteristic, <Math>\beta</Math> and <Math>Q</Math> uniquely determine each other.
+<P/>
+Assume that <Math>q</Math> is odd, let <Math>\beta</Math> be a non-degenerate symmetric bilinear form on
+<Math>\mathbb{F}_q^n</Math> with <Math>n</Math> even.
+Then <Math>\beta</Math> is of <Emph>plus-type</Emph> if it is isometric to our standard form matrix
+<Math>{\rm antidiag}(1,\dots,1)</Math>, and otherwise of <Emph>minus-type</Emph>.
+<P/>
+In even characteristic, a non-degenerate quadratic form <Math>Q</Math> in even dimension
+is of plus-type if it is isometric to our standard form matrix
+<Math>{\rm antidiag}(1,\dots,1,0,\dots,0)</Math> and of minus-type otherwise.
+We denote the isometry group of a standard quadratic or bilinear form of plus-type
+by <Math>{\rm GO}_n^+(q)</Math> and the isometry group of a standard form of minus-type
+(see <Ref Sect="Subsection_Theory:ClassicalGroups:StandardForms"/>) by <Math>{\rm GO}_n^-(q)</Math>.
+<P/>
+</Subsection>
+
+<Subsection Label="Subsection_Theory:ClassicalGroups:StandardForms">
+<Heading>Standard forms in &ClassicalMaximals;</Heading>
+
+Let <Math>G</Math> be the isometry group of one of the following forms on <Math>\mathbb{F}_q^n</Math>:
+the zero form, a unitary form, a symplectic form, a symmetric bilinear form,
+or a quadratic form, as described above.
+<P/>
+The following table lists the corresponding form matrices preserved by <Math>G</Math>,
+which we adopt as our <Emph>standard form matrices</Emph>.
+<P/>
+In odd characteristic, we specify quadratic forms via the matrix of their
+associated polar form rather than the quadratic form itself.
+We use the notation <Math>\nu=Z(q^2)</Math> and <Math>\xi=Z(q)</Math>.
+<P/>
+<Table Align="c|c|c|c|c">
+  <Caption>Standard classical forms</Caption>
+  <HorLine/>
+  <Row>
+    <Item>Case</Item>
+    <Item>conditions</Item>
+    <Item>form type</Item>
+    <Item>isom. grp.</Item>
+    <Item>form</Item>
+  </Row>
+  <HorLine/>
+  <Row>
+    <Item><Math>{\bf L}</Math></Item>
+    <Item>—</Item>
+    <Item>zero</Item>
+    <Item><Math>{\rm GL}_n(q)</Math></Item>
+    <Item><Math>0_{n \times n}</Math></Item>
+  </Row>
+  <HorLine/>
+  <Row>
+    <Item><Math>{\bf U}</Math></Item>
+    <Item>—</Item>
+    <Item>hermitian</Item>
+    <Item><Math>{\rm GU}_n(q)</Math></Item>
+    <Item><Math>{\rm antidiag}(1,\dots,1)</Math></Item>
+  </Row>
+  <HorLine/>
+  <Row>
+    <Item><Math>{\bf S}</Math></Item>
+    <Item><Math>n</Math> even</Item>
+    <Item>alternating</Item>
+    <Item><Math>{\rm Sp}_n(q)</Math></Item>
+    <Item><Math>{\rm antidiag}(1,\dots,1,-1,\dots,-1)</Math></Item>
+  </Row>
+  <HorLine/>
+  <Row>
+    <Item><Math>{\bf O}</Math></Item>
+    <Item><Math>q</Math> odd, <Math>n</Math> odd</Item>
+    <Item>symmetric</Item>
+    <Item><Math>{\rm GO}_n(q)</Math></Item>
+    <Item><Math>{\rm antidiag}(1,\dots,1,\frac{1}{2},1,\dots,1)</Math></Item>
+  </Row>
+  <HorLine/>
+  <Row>
+    <Item><Math>{\bf O}^+</Math></Item>
+    <Item><Math>q</Math> odd, <Math>n</Math> even</Item>
+    <Item>symmetric</Item>
+    <Item><Math>{\rm GO}^+_n(q)</Math></Item>
+    <Item><Math>{\rm antidiag}(1,\dots,1)</Math></Item>
+  </Row>
+  <HorLine/>
+  <Row>
+    <Item><Math>{\bf O}^-</Math></Item>
+    <Item>
+      <Alt Not="LaTeX"><Math>q</Math> odd, <Math>n</Math> even<Br/><Math>n>2</Math></Alt>
+      <Alt Only="LaTeX">\begin{tabular}[c]{c}<Math>q</Math> odd, <Math>n</Math> even \\ <Math>n>2</Math>\end{tabular}</Alt>
+    </Item>
+    <Item>symmetric</Item>
+    <Item><Math>{\rm GO}^-_n(q)</Math></Item>
+    <Item>
+      <Alt Not="LaTeX"><Math>{\rm antidiag}(1,\dots,1,-\nu-\nu^q,-\nu-\nu^q,1,\dots,1)</Math><Br/><Math>-2E_{m,m}-2\xi E_{m+1,m+1}</Math></Alt>
+      <Alt Only="LaTeX">\begin{tabular}[c]{c}<Math>{\rm antidiag}(1,\dots,1,-\nu-\nu^q,-\nu-\nu^q,1,\dots,1)</Math> \\ <Math>-2E_{m,m}-2\xi E_{m+1,m+1}</Math>\end{tabular}</Alt>
+    </Item>
+  </Row>
+  <HorLine/>
+  <Row>
+    <Item><Math>{\bf O}^+</Math></Item>
+    <Item><Math>q</Math> even, <Math>n</Math> even</Item>
+    <Item>quadratic</Item>
+    <Item><Math>{\rm GO}^+_n(q)</Math></Item>
+    <Item><Math>{\rm antidiag}(1,\dots,1,0,\dots,0)</Math></Item>
+  </Row>
+  <HorLine/>
+  <Row>
+    <Item><Math>{\bf O}^-</Math></Item>
+    <Item>
+      <Alt Not="LaTeX"><Math>q</Math> even, <Math>n</Math> even<Br/><Math>n>2</Math></Alt>
+      <Alt Only="LaTeX">\begin{tabular}[c]{c}<Math>q</Math> even, <Math>n</Math> even \\ <Math>n>2</Math>\end{tabular}</Alt>
+    </Item>
+    <Item>quadratic</Item>
+    <Item><Math>{\rm GO}^-_n(q)</Math></Item>
+    <Item>
+      <Alt Not="LaTeX"><Math>{\rm antidiag}(1,\dots,1,-\nu-\nu^q,0,0,\dots,0)</Math><Br/><Math>-E_{m,m}-\xi E_{m+1,m+1}</Math></Alt>
+      <Alt Only="LaTeX">\begin{tabular}[c]{c}<Math>{\rm antidiag}(1,\dots,1,-\nu-\nu^q,0,0,\dots,0)</Math> \\ <Math>-E_{m,m}-\xi E_{m+1,m+1}</Math>\end{tabular}</Alt>
+    </Item>
+  </Row>
+  <HorLine/>
+</Table>
+<P/>
+These are exactly the forms preserved by the groups returned by &GAP;'s
+constructors <Code>SL</Code>, <Code>SU</Code>, <Code>Sp</Code>, and <Code>Omega</Code>.
+<P/>
+</Subsection>
+
+</Section>
+
+<Section Label="Section_Theory:Aschbacher">
+<Heading>Aschbacher's Theorem</Heading>
+
+Aschbacher's theorem is the organising principle behind the entire package.
+It says that maximal subgroups of finite classical groups fall into nine broad families:
+<P/>
+Let <Math>G</Math> be a quasisimple classical group acting naturally
+on a vector space <Math>V</Math> of dimension <Math>n \geq 2</Math> over <Math>\mathbb{F}_q</Math>
+and one of <Math>{\rm SL}_n(q)</Math>, <Math>{\rm SU}_n(q)</Math>, <Math>{\rm Sp}_n(q)</Math> or <Math>\Omega^\varepsilon_n(q)</Math>.
+<P/>
+Let <Math>H</Math> be a maximal subgroup of <Math>G</Math>. Then one of the following holds:
+<Enum>
+ <Item><Math>H</Math> is a <Emph>geometric subgroup</Emph> and
+  belongs to one of the <Emph>geometric</Emph> Aschbacher classes
+  <Math>{\cal C}_1,\dots,{\cal C}_8</Math>. These classes consist roughly of
+  groups that preserve some kind of geometric structure on <Math>V</Math>.</Item>
+ <Item><Math>H</Math> belongs to the <Emph>non-geometric</Emph> class <Math>{\cal S}</Math>
+  (sometimes called <Math>{\cal C}_9</Math>). In this case,
+  <List>
+   <Item><Math>H</Math> is almost simple modulo scalars,</Item>
+   <Item><Math>H^\infty</Math> acts absolutely irreducibly,</Item>
+   <Item>there does not exist a <Math>g \in {\rm GL}_n(q)</Math> such that
+    <Math>(H^\infty)^g</Math> is defined over a proper subfield of <Math>\mathbb{F}_q</Math>,</Item>
+   <Item><Math>H^\infty</Math> does not preserve a non-zero classical form on <Math>V</Math>
+    other than those already preserved by <Math>G</Math>.</Item>
+  </List></Item>
+</Enum>
+<P/>
+The following table gives a rough description of the eight geometric Aschbacher classes,
+based on <Cite Key="KL90" Where="Table 1.2.A" />.
+<P/>
+<Table Align="c|c|c">
+  <Caption>Rough descriptions of geometric Aschbacher classes</Caption>
+  <HorLine/>
+  <Row>
+    <Item>Class</Item>
+    <Item>Type</Item>
+    <Item>Rough description</Item>
+  </Row>
+  <HorLine/>
+  <Row>
+    <Item><Math>{\cal C}_1</Math></Item>
+    <Item><Emph>reducible groups</Emph></Item>
+    <Item>stabilisers of totally singular or non-singular subspaces</Item>
+  </Row>
+  <HorLine/>
+  <Row>
+    <Item><Math>{\cal C}_2</Math></Item>
+    <Item><Emph>imprimitive groups</Emph></Item>
+    <Item>stabilisers of decompositions <Math>V=\bigoplus_{i=1}^t V_i, {\rm dim}(V_i)=n/t</Math></Item>
+  </Row>
+  <HorLine/>
+  <Row>
+    <Item><Math>{\cal C}_3</Math></Item>
+    <Item><Emph>semilinear groups</Emph></Item>
+    <Item>stabilisers of extension fields of <Math>\mathbb{F}_q</Math> of prime index dividing <Math>n</Math></Item>
+  </Row>
+  <HorLine/>
+  <Row>
+    <Item><Math>{\cal C}_4</Math></Item>
+    <Item><Emph>tensor product groups</Emph></Item>
+    <Item>stabilisers of tensor product decompositions <Math>V=V_1 \otimes V_2</Math></Item>
+  </Row>
+  <HorLine/>
+  <Row>
+    <Item><Math>{\cal C}_5</Math></Item>
+    <Item><Emph>subfield groups</Emph></Item>
+    <Item>stabilisers of subfields of <Math>\mathbb{F}_q</Math> of prime index</Item>
+  </Row>
+  <HorLine/>
+  <Row>
+    <Item><Math>{\cal C}_6</Math></Item>
+    <Item>
+      <Alt Not="LaTeX"><Emph>extraspecial normaliser</Emph><Br/><Emph>groups</Emph></Alt>
+      <Alt Only="LaTeX">\begin{tabular}[c]{c}\textit{extraspecial normaliser} \\ \textit{groups}\end{tabular}</Alt>
+    </Item>
+    <Item>
+      <Alt Not="LaTeX">normalisers of symplectic-type or extraspecial groups<Br/>in absolutely irreducible representations</Alt>
+      <Alt Only="LaTeX">\begin{tabular}[c]{c}normalisers of symplectic-type or extraspecial groups \\ in absolutely irreducible representations\end{tabular}</Alt>
+    </Item>
+  </Row>
+  <HorLine/>
+  <Row>
+    <Item><Math>{\cal C}_7</Math></Item>
+    <Item><Emph>tensor induced groups</Emph></Item>
+    <Item>stabilisers of decompositions <Math>V=\bigotimes_{i=1}^t V_i, {\rm dim}(V_i)=a, n=a^t</Math></Item>
+  </Row>
+  <HorLine/>
+  <Row>
+    <Item><Math>{\cal C}_8</Math></Item>
+    <Item><Emph>classical normaliser groups</Emph></Item>
+    <Item>groups of similarities of non-degenerate classical forms</Item>
+  </Row>
+  <HorLine/>
+</Table>
+</Section>
+
+</Chapter>
+

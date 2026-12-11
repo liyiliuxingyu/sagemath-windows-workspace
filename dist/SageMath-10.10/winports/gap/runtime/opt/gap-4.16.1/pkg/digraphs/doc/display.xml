@@ -1,0 +1,485 @@
+#############################################################################
+##
+#W  display.xml
+#Y  Copyright (C) 2011-17                                James D. Mitchell
+##
+##  Licensing information can be found in the README file of this package.
+##
+#############################################################################
+##
+
+
+<#GAPDoc Label="Splash">
+  <ManSection>
+    <Func Name="Splash" Arg="str, [opts]"/>
+    <Returns>Nothing.</Returns>
+    <Description>
+      This function attempts to convert the string <A>str</A> into a pdf
+      document and open this document, i.e. to splash it all over your monitor.<P/>
+
+      The string <A>str</A> must correspond to a valid <C>dot</C> or
+      <C>LaTeX</C> text file and you must have have <C>GraphViz</C> and
+      <C>pdflatex</C> installed on your computer.  For details about these file
+      formats, see <URL>https://www.latex-project.org</URL> and
+      <URL>https://www.graphviz.org</URL>.<P/>
+
+      This function is provided to allow convenient, immediate viewing of the
+      pictures produced by the function <Ref Attr="DotDigraph"/>.<P/>
+
+      The optional second argument <A>opts</A> should be a record with
+      components corresponding to various options, given below.
+
+      <List>
+        <Mark>path</Mark>
+        <Item>
+          this should be a string representing the path to the directory where
+          you want <C>Splash</C> to do its work. The default value of this
+          option is <C>"~/"</C>.
+        </Item>
+
+        <Mark>directory</Mark>
+        <Item>
+          this should be a string representing the name of the directory in
+          <C>path</C> where you want <C>Splash</C> to do its work. This function
+          will create this directory if does not already exist. <P/>
+
+          The default value of this option is <C>"tmp.viz"</C> if the option
+          <C>path</C> is present, and the result of
+          <Ref Func="DirectoryTemporary" BookName="ref"/> is used otherwise.
+        </Item>
+
+        <Mark>filename</Mark>
+        <Item>
+          this should be a string representing the name of the file where
+          <A>str</A> will be written.  The default value of this option is
+          <C>"vizpicture"</C>.
+        </Item>
+
+        <Mark>viewer</Mark>
+        <Item>
+          this should be a string representing the name of the program which
+          should open the files produced by <C>GraphViz</C> or <C>pdflatex</C>.
+        </Item>
+
+        <Mark>type</Mark>
+        <Item>
+          this option can be used to specify that the string <A>str</A> contains
+          a &LaTeX; or <C>dot</C> document. You can specify this option in
+          <A>str</A> directly by making the first line <C>"%latex"</C> or
+          <C>"//dot"</C>.  There is no default value for this option, this
+          option must be specified in <A>str</A> or in <A>opt.type</A>.
+        </Item>
+
+        <Mark>engine</Mark>
+        <Item>
+          this option can be used to specify the GraphViz engine to use
+          to render a <C>dot</C> document. The valid choices are <C>"dot"</C>,
+          <C>"neato"</C>, <C>"circo"</C>, <C>"twopi"</C>, <C>"fdp"</C>,
+          <C>"sfdp"</C>, and <C>"patchwork"</C>. Please refer to the
+          GraphViz documentation for details on these engines.
+          The default value for this option is <C>"dot"</C>, and it
+          must be specified in <A>opt.engine</A>.
+        </Item>
+
+        <Mark>filetype</Mark>
+        <Item>
+          this should be a string representing the type of file which
+          <C>Splash</C> should produce. For &LaTeX; files, this option is
+          ignored and the default value <C>"pdf"</C> is used.
+        </Item>
+      </List>
+
+      This function was written by Attila Egri-Nagy and Manuel Delgado with some
+      minor changes by J. D. Mitchell.<P/>
+      <Log><![CDATA[
+gap> Splash(DotDigraph(RandomDigraph(4)));
+]]></Log>
+    </Description>
+  </ManSection>
+<#/GAPDoc>
+
+<#GAPDoc Label="DotDigraph">
+  <ManSection>
+    <Attr Name="DotDigraph" Arg="digraph"/>
+    <Oper Name="DotColoredDigraph" Arg="digraph, vert, edge"/>
+    <Oper Name="DotColoredEdgeLabelledDigraph" Arg="digraph, vert, edge, labels"/>
+    <Oper Name="DotVertexLabelledDigraph" Arg="digraph"/>
+    <Oper Name="DotVertexColoredDigraph" Arg="digraph, vert"/>
+    <Oper Name="DotEdgeColoredDigraph" Arg="digraph, edge"/>
+    <Returns>A string.</Returns>
+    <Description>
+      <C>DotDigraph</C> produces a graphical representation of the digraph
+      <A>digraph</A>. Vertices are displayed as circles, numbered consistently
+      with <A>digraph</A>. Edges are displayed as arrowed lines between
+      vertices, with the arrowhead of each line pointing towards the range
+      of the edge.<P/>
+
+      <C>DotColoredDigraph</C> differs from <C>DotDigraph</C> only in
+      that the values in given in the two lists are used to color the vertices and
+      edges of the graph when displayed. The list for vertex colours should be
+      a list of length equal to the number of vertices, containing strings that
+      are accepted by the graphviz software, which is the one used for graph
+      representation. The list for edge colours should be a list of lists
+      with the same shape of the outneighbours of the digraph that contains strings 
+      that correspond to colours accepted by the graphviz software. If the lists 
+      are not the appropriate size, or have holes then the function will return
+      an error.<P/>
+
+      <C>DotColoredEdgeLabelledDigraph</C> differs from <C>DotColoredDigraph</C>
+      only in that the values given in the third list <A>labels</A> is used to
+      label the edges of the graph when displayed. The list <A>labels</A> should
+      be a list of equal length to the lists for vertex and edge colours. If the
+      lists are not the appropriate size, or have holes, then the function will
+      return an error.<P/>
+
+      <C>DotVertexColoredDigraph</C> differs from <C>DotDigraph</C> only in
+      that the values in given in the list are used to color the vertices
+      of the graph when displayed. The list for vertex colours should be
+      a list of length equal to the number of vertices, containing strings that
+      are accepted by the graphviz software, which is the one used for graph
+      representation. If the list is not the appropriate size, or has holes 
+      then the function will return an error.<P/>
+
+      <C>DotEdgeColoredDigraph</C> differs from <C>DotDigraph</C> only in
+      that the values in given in the list are used to color the vertices and
+      edges of the graph when displayed. The list for edge colours should be a list
+      of lists with the same shape of the outneighbours of the digraph that contains
+      strings that correspond to colours accepted by the graphviz software. If the 
+      list is not the appropriate size, or has holes then the function will return
+      an error.<P/>
+
+      <C>DotVertexLabelledDigraph</C> differs from <C>DotDigraph</C> only in
+      that the values in <Ref Oper="DigraphVertexLabels"/> are used to label
+      the vertices in the produced picture rather than the numbers <C>1</C> to
+      the number of vertices of the digraph. <P/>
+
+      The output is in <C>dot</C> format (also known as <C>GraphViz</C>)
+      format. For details about this file format, and information about how to
+      display or edit this format see <URL>https://www.graphviz.org</URL>. <P/>
+
+      The string returned by <C>DotDigraph</C> or
+      <C>DotVertexLabelledDigraph</C> can be written to a file using
+      the command <Ref Func="FileString" BookName="GAPDoc"/>.<P/>
+
+      See also <Ref Oper="DotEdgeWeightedDigraph"/>. <P/>
+      <Example><![CDATA[
+gap> D := CompleteDigraph(4);
+<immutable complete digraph with 4 vertices>
+gap> vertcolors := ["blue", "green", "red", "yellow"];;
+gap> Print(DotVertexLabelledDigraph(D));
+//dot
+digraph hgn{
+node [shape=circle]
+1 [label="1"]
+2 [label="2"]
+3 [label="3"]
+4 [label="4"]
+1 -> 2
+1 -> 3
+1 -> 4
+2 -> 1
+2 -> 3
+2 -> 4
+3 -> 1
+3 -> 2
+3 -> 4
+4 -> 1
+4 -> 2
+4 -> 3
+}
+gap> Print(DotVertexColoredDigraph(D, vertcolors));
+//dot
+digraph hgn{
+node [shape=circle]
+1[color=blue, style=filled]
+2[color=green, style=filled]
+3[color=red, style=filled]
+4[color=yellow, style=filled]
+1 -> 2
+1 -> 3
+1 -> 4
+2 -> 1
+2 -> 3
+2 -> 4
+3 -> 1
+3 -> 2
+3 -> 4
+4 -> 1
+4 -> 2
+4 -> 3
+}
+gap> colors := ["lightblue", "pink", "purple"];;
+gap> edgecolors := ListWithIdenticalEntries(4, colors);;
+gap> Print(DotEdgeColoredDigraph(D, edgecolors));
+//dot
+digraph hgn{
+node [shape=circle]
+1
+2
+3
+4
+1 -> 2[color=lightblue]
+1 -> 3[color=pink]
+1 -> 4[color=purple]
+2 -> 1[color=lightblue]
+2 -> 3[color=pink]
+2 -> 4[color=purple]
+3 -> 1[color=lightblue]
+3 -> 2[color=pink]
+3 -> 4[color=purple]
+4 -> 1[color=lightblue]
+4 -> 2[color=pink]
+4 -> 3[color=purple]
+}
+gap> Print(DotColoredDigraph(D, vertcolors, edgecolors));
+//dot
+digraph hgn{
+node [shape=circle]
+1[color=blue, style=filled]
+2[color=green, style=filled]
+3[color=red, style=filled]
+4[color=yellow, style=filled]
+1 -> 2[color=lightblue]
+1 -> 3[color=pink]
+1 -> 4[color=purple]
+2 -> 1[color=lightblue]
+2 -> 3[color=pink]
+2 -> 4[color=purple]
+3 -> 1[color=lightblue]
+3 -> 2[color=pink]
+3 -> 4[color=purple]
+4 -> 1[color=lightblue]
+4 -> 2[color=pink]
+4 -> 3[color=purple]
+}
+gap> FileString("k4.dot", DotDigraph(D));
+133
+gap> D := Digraph([[2, 3], [1, 3], [1]]);
+<immutable digraph with 3 vertices, 5 edges>
+gap> vertcolors := ["blue", "red", "green"];;
+gap> edgecolors := [["orange", "yellow"], ["orange", 
+> "pink"], ["yellow"]];;
+gap> Print(DotColoredDigraph(D, vertcolors, edgecolors));
+//dot
+digraph hgn{
+node [shape=circle]
+1[color=blue, style=filled]
+2[color=red, style=filled]
+3[color=green, style=filled]
+1 -> 2[color=orange]
+1 -> 3[color=yellow]
+2 -> 1[color=orange]
+2 -> 3[color=pink]
+3 -> 1[color=yellow]
+}
+gap> FileString("digraph.dot", DotDigraph(D));
+82]]></Example>
+    </Description>
+  </ManSection>
+ <#/GAPDoc>
+
+<#GAPDoc Label="DotSymmetricDigraph">
+  <ManSection>
+    <Attr Name="DotSymmetricDigraph" Arg="digraph"/>
+    <Oper Name="DotSymmetricColoredDigraph" Arg="digraph, vert, edge"/>
+    <Oper Name="DotSymmetricVertexColoredDigraph" Arg="digraph, vert"/>
+    <Oper Name="DotSymmetricEdgeColoredDigraph" Arg="digraph, edge"/>
+    <Returns>A string.</Returns>
+    <Description>
+      This function produces a graphical representation of the symmetric
+      digraph <A>digraph</A>. <C>DotSymmetricDigraph</C> will return an
+      error if <A>digraph</A> is not a symmetric digraph. See
+      <Ref Prop="IsSymmetricDigraph"/>.<P/>
+
+      The function <C>DotSymmetricColoredDigraph</C> differs from <C>DotDigraph</C>
+      only in that the values given in the two lists are used to color the vertices
+      and edges of the graph when displayed. The list for vertex colours should be
+      a list of length equal to the number of vertices, containing strings that
+      are accepted by the graphviz software, which is the one used for graph
+      representation.  The list for edge colours should be a list of lists
+      with the same shape of the outneighbours of the digraph that contains strings 
+      that correspond to colours accepted by the graphviz software.
+      If the list is not the appropriate size, or has holes then the function
+      will return an error.  <P/>
+
+      The function <C>DotSymmetricVertexColoredDigraph</C> differs from <C>DotDigraph</C>
+      only in that the values in given in the list is used to color the vertices
+      of the graph when displayed. The list for vertex colours should be
+      a list of length equal to the number of vertices, containing strings that
+      are accepted by the graphviz software, which is the one used for graph
+      representation. If the list is not the appropriate size, or has holes 
+      then the function will return an error.  <P/>
+
+      The function <C>DotSymmetricEdgeColoredDigraph</C> differs from <C>DotDigraph</C>
+      only in that the values given in the list are used to color the edges
+      of the graph when displayed. The list for edge colours should be
+      a list of lists with the same shape of the outneighbours, containing strings that
+      are accepted by the graphviz software, which is the one used for graph
+      representation. If the list is not the appropriate size, or has holes 
+      then the function will return an error.  <P/>
+
+      Vertices are displayed as circles, numbered consistently with
+      <A>digraph</A>. Since <A>digraph</A> is symmetric, for every non-loop
+      edge there is a complementary edge with opposite source and range.
+      <C>DotSymmetricDigraph</C> displays each pair of complementary edges
+      as a single line between the relevant vertices, with no arrowhead.<P/>
+
+      The output is in <C>dot</C> format (also known as <C>GraphViz</C>)
+      format. For details about this file format, and information about how
+      to display or edit this format see
+      <URL>https://www.graphviz.org</URL>. <P/>
+
+      The string returned by <C>DotSymmetricDigraph</C> can be written to a
+      file using the command <Ref Func="FileString" BookName="GAPDoc"/>.<P/>
+
+      <Example><![CDATA[
+
+gap> D := Digraph([[2], [1, 3], [2]]);
+<immutable digraph with 3 vertices, 4 edges>
+gap> IsSymmetricDigraph(D);
+true
+gap> vertcolors := ["blue", "pink", "purple"];;
+gap> edgecolors := [["green"], ["green", "red"], ["red"]];;
+gap> Print(DotSymmetricColoredDigraph(D, vertcolors, edgecolors));
+//dot
+graph hgn{
+node [shape=circle]
+
+1[color=blue, style=filled]
+2[color=pink, style=filled]
+3[color=purple, style=filled]
+1 -- 2[color=green]
+2 -- 3[color=red]
+}
+gap> Print(DotSymmetricVertexColoredDigraph(D, vertcolors));
+//dot
+graph hgn{
+node [shape=circle]
+
+1[color=blue, style=filled]
+2[color=pink, style=filled]
+3[color=purple, style=filled]
+1 -- 2
+2 -- 3
+}
+
+gap> Print(DotSymmetricEdgeColoredDigraph(D, edgecolors));
+//dot
+graph hgn{
+node [shape=circle]
+
+1
+2
+3
+1 -- 2[color=green]
+2 -- 3[color=red]
+}
+]]></Example>
+    </Description>
+  </ManSection>
+<#/GAPDoc>
+
+<#GAPDoc Label="DotPartialOrderDigraph">
+  <ManSection>
+    <Attr Name="DotPartialOrderDigraph" Arg="digraph"/>
+    <Returns>A string.</Returns>
+    <Description>
+      This function produces a graphical representation of a partial order
+      digraph <A>digraph</A>. <C>DotPartialOrderDigraph</C> will return an error
+      if <A>digraph</A> is not a partial order digraph. See <Ref
+        Prop="IsPartialOrderDigraph"/>.<P/>
+
+      Since <A>digraph</A> is a partial order, it is both reflexive and
+      transitive. The output of <C>DotPartialOrderDigraph</C> is the
+      <Ref Attr="DotDigraph"/> of the
+      <Ref Oper="DigraphReflexiveTransitiveReduction"/> of <A>digraph</A>.<P/>
+
+      The output is in <C>dot</C> format (also known as <C>GraphViz</C>)
+      format. For details about this file format, and information about how
+      to display or edit this format see
+      <URL>https://www.graphviz.org</URL>. <P/>
+
+      The string returned by <C>DotPartialOrderDigraph</C> can be written to a
+      file using the command <Ref Func="FileString" BookName="GAPDoc"/>.<P/>
+
+      <Example><![CDATA[
+gap> poset := Digraph([[1, 4], [2], [2, 3, 4], [4]]);
+<immutable digraph with 4 vertices, 7 edges>
+gap> IsPartialOrderDigraph(poset);
+true
+gap> FileString("poset.dot", DotPartialOrderDigraph(poset));
+70]]></Example>
+    </Description>
+  </ManSection>
+<#/GAPDoc>
+
+<#GAPDoc Label="DotPreorderDigraph">
+  <ManSection>
+    <Attr Name="DotPreorderDigraph" Arg="digraph"/>
+    <Attr Name="DotQuasiorderDigraph" Arg="digraph"/>
+    <Returns>A string.</Returns>
+    <Description>
+      This function produces a graphical representation of a preorder
+      digraph <A>digraph</A>. <C>DotPreorderDigraph</C> will return an error
+      if <A>digraph</A> is not a preorder digraph. See <Ref
+        Prop="IsPreorderDigraph"/>.<P/>
+
+      A preorder digraph is reflexive and transitive but in general it is
+      not anti-symmetric and may have strongly connected components
+      containing more than one vertex. The <Ref Oper="QuotientDigraph"/>
+      <A>Q</A> obtained by forming the quotient of <A>digraph</A> by the
+      partition of its vertices into the strongly connected components
+      satisfies <Ref Prop="IsPartialOrderDigraph"/>. Thus every vertex of
+      <A>Q</A> corresponds to a strongly connected component of <A>digraph</A>.
+      The output of <C>DotPreorderDigraph</C> displays the 
+      <Ref Oper="DigraphReflexiveTransitiveReduction"/> of <A>Q</A> with
+      vertices displayed as rounded rectangles labelled by all of the vertices
+      of <A>digraph</A> in the corresponding strongly connected component. <P/>
+
+      The output is in <C>dot</C> format (also known as <C>GraphViz</C>)
+      format. For details about this file format, and information about how
+      to display or edit this format see
+      <URL>https://www.graphviz.org</URL>. <P/>
+
+      The string returned by <C>DotPreorderDigraph</C> can be written to a
+      file using the command <Ref Func="FileString" BookName="GAPDoc"/>.<P/>
+
+      <Example><![CDATA[
+gap> preset := Digraph([[1, 2, 4, 5], [1, 2, 4, 5], [3, 4], [4], 
+> [1, 2, 4, 5]]);
+<immutable digraph with 5 vertices, 15 edges>
+gap> IsPreorderDigraph(preset);
+true
+gap> FileString("preset.dot", DotPreorderDigraph(preset));
+179]]></Example>
+    </Description>
+  </ManSection>
+<#/GAPDoc>
+
+<#GAPDoc Label="DotHighlightedDigraph">
+  <ManSection>
+    <Oper Name="DotHighlightedDigraph" Arg="digraph, verts [, colour1, colour2]"/>
+    <Returns>A string.</Returns>
+    <Description>
+      <C>DotHighlightedDigraph</C> produces a graphical representation of the
+      digraph <A>digraph</A>, where the vertices in the list <A>verts</A>, and
+      edges between them, are drawn with colour <A>colour1</A> and all other
+      vertices and edges in <A>digraph</A> are drawn with colour <A>colour2</A>.
+      If <A>colour1</A> and <A>colour2</A> are not given then
+      <C>DotHighlightedDigraph</C> uses black and grey respectively. <P/>
+
+      Note that <C>DotHighlightedDigraph</C> does not validate the colours
+      <A>colour1</A> and <A>colour2</A> - consult the GraphViz documentation to
+      see what is available.
+
+      See <Ref Attr="DotDigraph"/> for more details on the output.<P/>
+
+      <Example><![CDATA[
+gap> digraph := Digraph([[2, 3], [2], [1, 3]]);
+<immutable digraph with 3 vertices, 5 edges>
+gap> FileString("my_digraph.dot", DotHighlightedDigraph(digraph, 
+> [1, 2], "red", "black"));
+264]]></Example>
+    </Description>
+  </ManSection>
+<#/GAPDoc>
