@@ -1,0 +1,1422 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../../..%5Cgenindex.html"><link rel="search" title="Search" href="../../../..%5Csearch.html"><link rel="next" title="Morphisms on affine schemes" href="affine_morphism.html"><link rel="prev" title="Divisor groups" href="../generic/divisor_group.html">
+        <link rel="prefetch" href="../../../_static/logo_sagemath_black.svg" as="image">
+        <link rel="prefetch" href="../../../_static/logo_sagemath_white.svg" as="image">
+
+    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>Affine \(n\) space over a ring - Schemes</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=9e535fb7" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/plot_directive.css?v=7f9a90b1" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/jupyter-sphinx.css?v=572af1d6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/thebelab.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom-furo.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom-jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom-codemirror-monokai.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom-tabs.css" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #eeffcc;
+  --color-code-foreground: black;
+  --color-brand-primary: #0f0fff;
+  --color-brand-content: #0f0fff;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../../index.html"><div class="brand">Schemes</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><div class="sidebar-scroll"><a class="sidebar-brand" href="..\..\..\..\index.html">
+  
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../../../_static/logo_sagemath_black.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../../../_static/logo_sagemath_white.svg" alt="Dark Logo"/>
+  </div>
+  
+      <span class="sidebar-brand-text">Version 10.10 Reference Manual</span>
+  
+</a><div class="select-wrapper">
+  <select id="versions-menu" onchange="changeVersion()">
+    <option value="" selected>other version</option>
+    <option value="https://doc-develop--sagemath.netlify.app">develop</option>
+  </select>
+</div><form class="sidebar-search-container" method="get" action="../../../..%5Csearch.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-home">
+  <div class="sidebar-tree">
+    <ul><li class="toctree-l1">
+      <a class="reference internal" href="../../../index.html">Home - Schemes</a>
+    </li></ul>
+  </div>
+</div><div class="sidebar-tree">
+  <ul>
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Scheme implementation overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generic/scheme.html">Schemes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generic/spec.html">The Spec functor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generic/glue.html">Scheme obtained by gluing two other schemes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generic/point.html">Points on schemes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generic/ambient_space.html">Ambient spaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generic/algebraic_scheme.html">Algebraic schemes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generic/hypersurface.html">Hypersurfaces in affine and projective space</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generic/homset.html">Set of homomorphisms between two schemes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generic/morphism.html">Scheme morphism</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generic/divisor.html">Divisors on schemes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../generic/divisor_group.html">Divisor groups</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Affine <span class="math notranslate nohighlight">\(n\)</span> space over a ring</a></li>
+<li class="toctree-l1"><a class="reference internal" href="affine_morphism.html">Morphisms on affine schemes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="affine_point.html">Points on affine varieties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="affine_subscheme.html">Subschemes of affine space</a></li>
+<li class="toctree-l1"><a class="reference internal" href="affine_rational_point.html">Enumeration of rational points on affine schemes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="affine_homset.html">Set of homomorphisms between two affine schemes</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../projective/projective_space.html">Projective <span class="math notranslate nohighlight">\(n\)</span> space over a ring</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../projective/projective_morphism.html">Morphisms on projective schemes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../projective/projective_point.html">Points on projective varieties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../projective/projective_subscheme.html">Subschemes of projective space</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../projective/projective_rational_point.html">Enumeration of rational points on projective schemes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../projective/projective_homset.html">Set of homomorphisms between two projective schemes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../projective/proj_bdd_height.html">Points of bounded height in projective spaces</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../weighted_projective/weighted_projective_space.html">Weighted projective spaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weighted_projective/weighted_projective_point.html">Points on projective schemes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weighted_projective/weighted_projective_homset.html">Hom-sets of weighted projective schemes</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../product_projective/space.html">Products of projective spaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../product_projective/homset.html">Set of homomorphisms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../product_projective/morphism.html">Polynomial morphisms for products of projective spaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../product_projective/point.html">Points for products of projective spaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../product_projective/subscheme.html">Subschemes of products of projective spaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../product_projective/rational_point.html">Enumeration of rational points on product projective schemes</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../toric/variety.html">Toric varieties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../toric/fano_variety.html">Fano toric varieties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../toric/library.html">Library of toric varieties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../toric/divisor.html">Toric divisors and divisor classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../toric/divisor_class.html">Toric rational divisor classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../toric/chow_group.html">The Chow group of a toric variety</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../toric/ideal.html">Toric ideals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../toric/morphism.html">Morphisms of toric varieties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../toric/toric_subscheme.html">Subschemes of toric space</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../toric/weierstrass.html">Weierstrass form of a toric elliptic curve</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../toric/weierstrass_covering.html">Map to the Weierstrass form of a toric elliptic curve</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../toric/weierstrass_higher.html">Weierstrass for elliptic curves in higher codimension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../toric/homset.html">Set of homomorphisms between two toric varieties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../toric/points.html">Enumerate points of a toric variety</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../toric/sheaf/constructor.html">Construct sheaves on toric varieties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../toric/sheaf/klyachko.html">Klyachko bundles and sheaves</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../cyclic_covers/cycliccover_finite_field.html">Cyclic covers over a finite field</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cyclic_covers/cycliccover_generic.html">Cyclic covers curves over a general ring</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cyclic_covers/charpoly_frobenius.html">Computation of the Frobenius polynomial using Newton’s identities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cyclic_covers/constructor.html">Cyclic cover curve constructor</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../berkovich/berkovich_cp_element.html">Elements of Berkovich space.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../berkovich/berkovich_space.html">Berkovich Space over <span class="math notranslate nohighlight">\(\CC_p\)</span></a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/sagemath/sage/blob/develop/src\sage/schemes/affine/affine_space.py" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/sagemath/sage/edit/develop/src\sage/schemes/affine/affine_space.py" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="affine-n-space-over-a-ring">
+<span id="sage-schemes-affine-affine-space"></span><h1>Affine <span class="math notranslate nohighlight">\(n\)</span> space over a ring<a class="headerlink" href="#affine-n-space-over-a-ring" title="Link to this heading">¶</a></h1>
+<dl class="py function" id="module-sage.schemes.affine.affine_space">
+<dt class="sig sig-object py" id="sage.schemes.affine.affine_space.AffineSpace">
+<span class="sig-prename descclassname"><span class="pre">sage.schemes.affine.affine_space.</span></span><span class="sig-name descname"><span class="pre">AffineSpace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">R</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ambient_projective_space</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_embedding_index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/schemes/affine/affine_space.py#L41"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.schemes.affine.affine_space.AffineSpace" title="Link to this definition">¶</a></dt>
+<dd><p>Return affine space of dimension <code class="docutils literal notranslate"><span class="pre">n</span></code> over the ring <code class="docutils literal notranslate"><span class="pre">R</span></code>.</p>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">The dimension and ring can be given in either order:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--0-input--1" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">QQ</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">)</span>
+<span class="go">Affine Space of dimension 3 over Rational Field</span>
+<span class="gp">sage:</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">QQ</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">)</span>
+<span class="go">Affine Space of dimension 5 over Rational Field</span>
+<span class="gp">sage:</span> <span class="n">A</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">QQ</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="s1">&#39;XY&#39;</span><span class="p">);</span> <span class="n">A</span>
+<span class="go">Affine Space of dimension 2 over Rational Field</span>
+<span class="gp">sage:</span> <span class="n">A</span><span class="o">.</span><span class="n">coordinate_ring</span><span class="p">()</span>
+<span class="go">Multivariate Polynomial Ring in X, Y over Rational Field</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--0-input--2" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">QQ</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">)</span>
+<span class="go">Affine Space of dimension 3 over Rational Field</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">QQ</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">)</span>
+<span class="go">Affine Space of dimension 5 over Rational Field</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">QQ</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="s1">&#39;XY&#39;</span><span class="p">);</span> <span class="n">A</span>
+<span class="go">Affine Space of dimension 2 over Rational Field</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span><span class="o">.</span><span class="n">coordinate_ring</span><span class="p">()</span>
+<span class="go">Multivariate Polynomial Ring in X, Y over Rational Field</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Use the divide operator for base extension:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--1-input--1" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="s1">&#39;x&#39;</span><span class="p">)</span><span class="o">/</span><span class="n">GF</span><span class="p">(</span><span class="mi">17</span><span class="p">)</span>
+<span class="go">Affine Space of dimension 5 over Finite Field of size 17</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--1-input--2" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">names</span><span class="o">=</span><span class="s1">&#39;x&#39;</span><span class="p">)</span><span class="o">/</span><span class="n">GF</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">17</span><span class="p">))</span>
+<span class="go">Affine Space of dimension 5 over Finite Field of size 17</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">The default base ring is <span class="math notranslate nohighlight">\(\ZZ\)</span>:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--2-input--1" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="s1">&#39;x&#39;</span><span class="p">)</span>
+<span class="go">Affine Space of dimension 5 over Integer Ring</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--2-input--2" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">names</span><span class="o">=</span><span class="s1">&#39;x&#39;</span><span class="p">)</span>
+<span class="go">Affine Space of dimension 5 over Integer Ring</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">There is also an affine space associated to each polynomial ring:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--3-input--1" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">R</span> <span class="o">=</span> <span class="n">GF</span><span class="p">(</span><span class="mi">7</span><span class="p">)[</span><span class="s1">&#39;x, y, z&#39;</span><span class="p">]</span>
+<span class="gp">sage:</span> <span class="n">A</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">R</span><span class="p">);</span> <span class="n">A</span>
+<span class="go">Affine Space of dimension 3 over Finite Field of size 7</span>
+<span class="gp">sage:</span> <span class="n">A</span><span class="o">.</span><span class="n">coordinate_ring</span><span class="p">()</span> <span class="ow">is</span> <span class="n">R</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--3-input--2" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">R</span> <span class="o">=</span> <span class="n">GF</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">7</span><span class="p">))[</span><span class="s1">&#39;x, y, z&#39;</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">R</span><span class="p">);</span> <span class="n">A</span>
+<span class="go">Affine Space of dimension 3 over Finite Field of size 7</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span><span class="o">.</span><span class="n">coordinate_ring</span><span class="p">()</span> <span class="ow">is</span> <span class="n">R</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="sage.schemes.affine.affine_space.AffineSpace_field">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sage.schemes.affine.affine_space.</span></span><span class="sig-name descname"><span class="pre">AffineSpace_field</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">R</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">names</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ambient_projective_space</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_embedding_index</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/schemes/affine/affine_space.py#L953"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.schemes.affine.affine_space.AffineSpace_field" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#sage.schemes.affine.affine_space.AffineSpace_generic" title="sage.schemes.affine.affine_space.AffineSpace_generic"><code class="xref py py-class docutils literal notranslate"><span class="pre">AffineSpace_generic</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.schemes.affine.affine_space.AffineSpace_field.curve">
+<span class="sig-name descname"><span class="pre">curve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">F</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/schemes/affine/affine_space.py#L1111"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.schemes.affine.affine_space.AffineSpace_field.curve" title="Link to this definition">¶</a></dt>
+<dd><p>Return a curve defined by <code class="docutils literal notranslate"><span class="pre">F</span></code> in this affine space.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">F</span></code> – a polynomial, or a list or tuple of polynomials in
+the coordinate ring of this affine space</p></li>
+</ul>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--4-input--1" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">A</span><span class="o">.&lt;</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">z</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">A</span><span class="o">.</span><span class="n">curve</span><span class="p">([</span><span class="n">y</span> <span class="o">-</span> <span class="n">x</span><span class="o">^</span><span class="mi">4</span><span class="p">,</span> <span class="n">z</span> <span class="o">-</span> <span class="n">y</span><span class="o">^</span><span class="mi">5</span><span class="p">])</span>                                           <span class="c1"># needs sage.schemes</span>
+<span class="go">Affine Curve over Rational Field defined by -x^4 + y, -y^5 + z</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--4-input--2" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">names</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="s1">&#39;y&#39;</span><span class="p">,</span> <span class="s1">&#39;z&#39;</span><span class="p">,));</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,)</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">_first_ngens</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span><span class="o">.</span><span class="n">curve</span><span class="p">([</span><span class="n">y</span> <span class="o">-</span> <span class="n">x</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="n">z</span> <span class="o">-</span> <span class="n">y</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">)])</span>                                           <span class="c1"># needs sage.schemes</span>
+<span class="go">Affine Curve over Rational Field defined by -x^4 + y, -y^5 + z</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.schemes.affine.affine_space.AffineSpace_field.line_through">
+<span class="sig-name descname"><span class="pre">line_through</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/schemes/affine/affine_space.py#L1129"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.schemes.affine.affine_space.AffineSpace_field.line_through" title="Link to this definition">¶</a></dt>
+<dd><p>Return the line through <code class="docutils literal notranslate"><span class="pre">p</span></code> and <code class="docutils literal notranslate"><span class="pre">q</span></code>.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">p</span></code>, <code class="docutils literal notranslate"><span class="pre">q</span></code> – distinct rational points of the affine space</p></li>
+</ul>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--5-input--1" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="c1"># needs sage.libs.singular sage.schemes</span>
+<span class="gp">sage:</span> <span class="n">A3</span><span class="o">.&lt;</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">z</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">QQ</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">p1</span> <span class="o">=</span> <span class="n">A3</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">p2</span> <span class="o">=</span> <span class="n">A3</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">L</span> <span class="o">=</span> <span class="n">A3</span><span class="o">.</span><span class="n">line_through</span><span class="p">(</span><span class="n">p1</span><span class="p">,</span> <span class="n">p2</span><span class="p">);</span> <span class="n">L</span>
+<span class="go">Affine Curve over Rational Field defined by -1/6*x + 1/6*y - 1/6,</span>
+<span class="go">  -1/6*x + 1/6*z - 1/3, -1/6*y + 1/6*z - 1/6, -1/6*x + 1/3*y - 1/6*z</span>
+<span class="gp">sage:</span> <span class="n">L</span><span class="p">(</span><span class="n">p1</span><span class="p">)</span>
+<span class="go">(1, 2, 3)</span>
+<span class="gp">sage:</span> <span class="n">L</span><span class="p">(</span><span class="n">p2</span><span class="p">)</span>
+<span class="go">(4, 5, 6)</span>
+<span class="gp">sage:</span> <span class="n">A3</span><span class="o">.</span><span class="n">line_through</span><span class="p">(</span><span class="n">p1</span><span class="p">,</span> <span class="n">p1</span><span class="p">)</span>
+<span class="go">Traceback (most recent call last):</span>
+<span class="gp">...</span>
+<span class="go">ValueError: not distinct points</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--5-input--2" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="c1"># needs sage.libs.singular sage.schemes</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A3</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">QQ</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="s1">&#39;y&#39;</span><span class="p">,</span> <span class="s1">&#39;z&#39;</span><span class="p">,));</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,)</span> <span class="o">=</span> <span class="n">A3</span><span class="o">.</span><span class="n">_first_ngens</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">p1</span> <span class="o">=</span> <span class="n">A3</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">p2</span> <span class="o">=</span> <span class="n">A3</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">L</span> <span class="o">=</span> <span class="n">A3</span><span class="o">.</span><span class="n">line_through</span><span class="p">(</span><span class="n">p1</span><span class="p">,</span> <span class="n">p2</span><span class="p">);</span> <span class="n">L</span>
+<span class="go">Affine Curve over Rational Field defined by -1/6*x + 1/6*y - 1/6,</span>
+<span class="go">  -1/6*x + 1/6*z - 1/3, -1/6*y + 1/6*z - 1/6, -1/6*x + 1/3*y - 1/6*z</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">L</span><span class="p">(</span><span class="n">p1</span><span class="p">)</span>
+<span class="go">(1, 2, 3)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">L</span><span class="p">(</span><span class="n">p2</span><span class="p">)</span>
+<span class="go">(4, 5, 6)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A3</span><span class="o">.</span><span class="n">line_through</span><span class="p">(</span><span class="n">p1</span><span class="p">,</span> <span class="n">p1</span><span class="p">)</span>
+<span class="go">Traceback (most recent call last):</span>
+<span class="gp">...</span>
+<span class="go">ValueError: not distinct points</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.schemes.affine.affine_space.AffineSpace_field.points_of_bounded_height">
+<span class="sig-name descname"><span class="pre">points_of_bounded_height</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwds</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/schemes/affine/affine_space.py#L985"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.schemes.affine.affine_space.AffineSpace_field.points_of_bounded_height" title="Link to this definition">¶</a></dt>
+<dd><p>Return an iterator of the points in this affine space of
+absolute height of at most the given bound.</p>
+<p>Bound check  is strict for the rational field.
+Requires this space to be affine space over a number field. Uses the
+Doyle-Krumm algorithm 4 (algorithm 5 for imaginary quadratic) for
+computing algebraic numbers up to a given height <a class="reference internal" href="../../../..%5Creferences%5Cindex.html#dk2013" id="id1"><span>[DK2013]</span></a>.</p>
+<p>The algorithm requires floating point arithmetic, so the user is
+allowed to specify the precision for such calculations.
+Additionally, due to floating point issues, points
+slightly larger than the bound may be returned. This can be controlled
+by lowering the tolerance.</p>
+<p>INPUT: keyword arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">bound</span></code> – a real number</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tolerance</span></code> – a rational number in (0,1] used in Doyle-Krumm algorithm-4</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">precision</span></code> – the precision to use for computing the elements of bounded height of number fields</p></li>
+</ul>
+<p>OUTPUT: an iterator of points in self</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--6-input--1" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">A</span><span class="o">.&lt;</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="nb">list</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">points_of_bounded_height</span><span class="p">(</span><span class="n">bound</span><span class="o">=</span><span class="mi">3</span><span class="p">))</span>
+<span class="go">[(0, 0), (1, 0), (-1, 0), (1/2, 0), (-1/2, 0), (2, 0), (-2, 0), (0, 1),</span>
+<span class="go"> (1, 1), (-1, 1), (1/2, 1), (-1/2, 1), (2, 1), (-2, 1), (0, -1), (1, -1),</span>
+<span class="go"> (-1, -1), (1/2, -1), (-1/2, -1), (2, -1), (-2, -1), (0, 1/2), (1, 1/2),</span>
+<span class="go"> (-1, 1/2), (1/2, 1/2), (-1/2, 1/2), (2, 1/2), (-2, 1/2), (0, -1/2), (1, -1/2),</span>
+<span class="go"> (-1, -1/2), (1/2, -1/2), (-1/2, -1/2), (2, -1/2), (-2, -1/2), (0, 2), (1, 2),</span>
+<span class="go"> (-1, 2), (1/2, 2), (-1/2, 2), (2, 2), (-2, 2), (0, -2), (1, -2), (-1, -2),</span>
+<span class="go"> (1/2, -2), (-1/2, -2), (2, -2), (-2, -2)]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--6-input--2" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">names</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="s1">&#39;y&#39;</span><span class="p">,));</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,)</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">_first_ngens</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">list</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">points_of_bounded_height</span><span class="p">(</span><span class="n">bound</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)))</span>
+<span class="go">[(0, 0), (1, 0), (-1, 0), (1/2, 0), (-1/2, 0), (2, 0), (-2, 0), (0, 1),</span>
+<span class="go"> (1, 1), (-1, 1), (1/2, 1), (-1/2, 1), (2, 1), (-2, 1), (0, -1), (1, -1),</span>
+<span class="go"> (-1, -1), (1/2, -1), (-1/2, -1), (2, -1), (-2, -1), (0, 1/2), (1, 1/2),</span>
+<span class="go"> (-1, 1/2), (1/2, 1/2), (-1/2, 1/2), (2, 1/2), (-2, 1/2), (0, -1/2), (1, -1/2),</span>
+<span class="go"> (-1, -1/2), (1/2, -1/2), (-1/2, -1/2), (2, -1/2), (-2, -1/2), (0, 2), (1, 2),</span>
+<span class="go"> (-1, 2), (1/2, 2), (-1/2, 2), (2, 2), (-2, 2), (0, -2), (1, -2), (-1, -2),</span>
+<span class="go"> (1/2, -2), (-1/2, -2), (2, -2), (-2, -2)]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab"></p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--7-input--1" name="tab-set--7" type="radio" /><label class="tab-label" for="tab-set--7-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">u</span> <span class="o">=</span> <span class="n">QQ</span><span class="p">[</span><span class="s1">&#39;u&#39;</span><span class="p">]</span><span class="mf">.0</span>
+<span class="gp">sage:</span> <span class="n">A</span><span class="o">.&lt;</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">NumberField</span><span class="p">(</span><span class="n">u</span><span class="o">^</span><span class="mi">2</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">&#39;v&#39;</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span>                   <span class="c1"># needs sage.rings.number_field</span>
+<span class="gp">sage:</span> <span class="nb">len</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">points_of_bounded_height</span><span class="p">(</span><span class="n">bound</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">tolerance</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)))</span>         <span class="c1"># needs sage.rings.number_field</span>
+<span class="go">529</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--7-input--2" name="tab-set--7" type="radio" /><label class="tab-label" for="tab-set--7-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">u</span> <span class="o">=</span> <span class="n">QQ</span><span class="p">[</span><span class="s1">&#39;u&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">gen</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">NumberField</span><span class="p">(</span><span class="n">u</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">-</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="s1">&#39;v&#39;</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">names</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="s1">&#39;y&#39;</span><span class="p">,));</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,)</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">_first_ngens</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="c1"># needs sage.rings.number_field</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">points_of_bounded_height</span><span class="p">(</span><span class="n">bound</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">tolerance</span><span class="o">=</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.1&#39;</span><span class="p">))))</span>         <span class="c1"># needs sage.rings.number_field</span>
+<span class="go">529</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.schemes.affine.affine_space.AffineSpace_field.translation">
+<span class="sig-name descname"><span class="pre">translation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/schemes/affine/affine_space.py#L1162"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.schemes.affine.affine_space.AffineSpace_field.translation" title="Link to this definition">¶</a></dt>
+<dd><p>Return the automorphism of the affine space translating <code class="docutils literal notranslate"><span class="pre">p</span></code> to the origin.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">q</span></code> is given, the automorphism translates <code class="docutils literal notranslate"><span class="pre">p</span></code> to <code class="docutils literal notranslate"><span class="pre">q</span></code>.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">p</span></code> – a rational point</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">q</span></code> – (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>) a rational point</p></li>
+</ul>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--8-input--1" name="tab-set--8" type="radio" /><label class="tab-label" for="tab-set--8-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">A</span><span class="o">.&lt;</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">z</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">p</span> <span class="o">=</span> <span class="n">A</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">q</span> <span class="o">=</span> <span class="n">A</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">A</span><span class="o">.</span><span class="n">translation</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span>
+<span class="go">Scheme endomorphism of Affine Space of dimension 3 over Rational Field</span>
+<span class="go">  Defn: Defined on coordinates by sending (x, y, z) to</span>
+<span class="go">        (x + 3, y + 3, z + 3)</span>
+<span class="gp">sage:</span> <span class="n">phi</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">translation</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">psi</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">translation</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">origin</span><span class="p">(),</span> <span class="n">q</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">psi</span> <span class="o">*</span> <span class="n">phi</span>
+<span class="go">Scheme endomorphism of Affine Space of dimension 3 over Rational Field</span>
+<span class="go">  Defn: Defined on coordinates by sending (x, y, z) to</span>
+<span class="go">        (x + 3, y + 3, z + 3)</span>
+<span class="gp">sage:</span> <span class="n">psi</span> <span class="o">*</span> <span class="n">phi</span> <span class="o">==</span> <span class="n">A</span><span class="o">.</span><span class="n">translation</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--8-input--2" name="tab-set--8" type="radio" /><label class="tab-label" for="tab-set--8-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">names</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="s1">&#39;y&#39;</span><span class="p">,</span> <span class="s1">&#39;z&#39;</span><span class="p">,));</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,)</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">_first_ngens</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">p</span> <span class="o">=</span> <span class="n">A</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">q</span> <span class="o">=</span> <span class="n">A</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span><span class="o">.</span><span class="n">translation</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span>
+<span class="go">Scheme endomorphism of Affine Space of dimension 3 over Rational Field</span>
+<span class="go">  Defn: Defined on coordinates by sending (x, y, z) to</span>
+<span class="go">        (x + 3, y + 3, z + 3)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">phi</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">translation</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">psi</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">translation</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">origin</span><span class="p">(),</span> <span class="n">q</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">psi</span> <span class="o">*</span> <span class="n">phi</span>
+<span class="go">Scheme endomorphism of Affine Space of dimension 3 over Rational Field</span>
+<span class="go">  Defn: Defined on coordinates by sending (x, y, z) to</span>
+<span class="go">        (x + 3, y + 3, z + 3)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">psi</span> <span class="o">*</span> <span class="n">phi</span> <span class="o">==</span> <span class="n">A</span><span class="o">.</span><span class="n">translation</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.schemes.affine.affine_space.AffineSpace_field.weil_restriction">
+<span class="sig-name descname"><span class="pre">weil_restriction</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/schemes/affine/affine_space.py#L1067"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.schemes.affine.affine_space.AffineSpace_field.weil_restriction" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the Weil restriction of this affine space over some extension
+field.</p>
+<p>If the field is a finite field, then this computes
+the Weil restriction to the prime subfield.</p>
+<p>OUTPUT: affine space of dimension <code class="docutils literal notranslate"><span class="pre">d</span> <span class="pre">*</span> <span class="pre">self.dimension_relative()</span></code>
+over the base field of <code class="docutils literal notranslate"><span class="pre">self.base_ring()</span></code>.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--9-input--1" name="tab-set--9" type="radio" /><label class="tab-label" for="tab-set--9-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="c1"># needs sage.rings.number_field</span>
+<span class="gp">sage:</span> <span class="n">R</span><span class="o">.&lt;</span><span class="n">x</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">QQ</span><span class="p">[]</span>
+<span class="gp">sage:</span> <span class="n">K</span><span class="o">.&lt;</span><span class="n">w</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">NumberField</span><span class="p">(</span><span class="n">x</span><span class="o">^</span><span class="mi">5</span> <span class="o">-</span> <span class="mi">2</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">AK</span><span class="o">.&lt;</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">AK</span><span class="o">.</span><span class="n">weil_restriction</span><span class="p">()</span>
+<span class="go">Affine Space of dimension 10 over Rational Field</span>
+<span class="gp">sage:</span> <span class="n">R</span><span class="o">.&lt;</span><span class="n">x</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">K</span><span class="p">[]</span>
+<span class="gp">sage:</span> <span class="n">L</span><span class="o">.&lt;</span><span class="n">v</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">K</span><span class="o">.</span><span class="n">extension</span><span class="p">(</span><span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">AL</span><span class="o">.&lt;</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">AL</span><span class="o">.</span><span class="n">weil_restriction</span><span class="p">()</span>
+<span class="go">Affine Space of dimension 4 over Number Field in w</span>
+<span class="go"> with defining polynomial x^5 - 2</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--9-input--2" name="tab-set--9" type="radio" /><label class="tab-label" for="tab-set--9-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="c1"># needs sage.rings.number_field</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">R</span> <span class="o">=</span> <span class="n">QQ</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">];</span> <span class="p">(</span><span class="n">x</span><span class="p">,)</span> <span class="o">=</span> <span class="n">R</span><span class="o">.</span><span class="n">_first_ngens</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">K</span> <span class="o">=</span> <span class="n">NumberField</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span> <span class="o">-</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">names</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;w&#39;</span><span class="p">,));</span> <span class="p">(</span><span class="n">w</span><span class="p">,)</span> <span class="o">=</span> <span class="n">K</span><span class="o">.</span><span class="n">_first_ngens</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">AK</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">names</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="s1">&#39;y&#39;</span><span class="p">,));</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,)</span> <span class="o">=</span> <span class="n">AK</span><span class="o">.</span><span class="n">_first_ngens</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">AK</span><span class="o">.</span><span class="n">weil_restriction</span><span class="p">()</span>
+<span class="go">Affine Space of dimension 10 over Rational Field</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">R</span> <span class="o">=</span> <span class="n">K</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">];</span> <span class="p">(</span><span class="n">x</span><span class="p">,)</span> <span class="o">=</span> <span class="n">R</span><span class="o">.</span><span class="n">_first_ngens</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">L</span> <span class="o">=</span> <span class="n">K</span><span class="o">.</span><span class="n">extension</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">names</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;v&#39;</span><span class="p">,));</span> <span class="p">(</span><span class="n">v</span><span class="p">,)</span> <span class="o">=</span> <span class="n">L</span><span class="o">.</span><span class="n">_first_ngens</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">AL</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">names</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="s1">&#39;y&#39;</span><span class="p">,));</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,)</span> <span class="o">=</span> <span class="n">AL</span><span class="o">.</span><span class="n">_first_ngens</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">AL</span><span class="o">.</span><span class="n">weil_restriction</span><span class="p">()</span>
+<span class="go">Affine Space of dimension 4 over Number Field in w</span>
+<span class="go"> with defining polynomial x^5 - 2</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="sage.schemes.affine.affine_space.AffineSpace_finite_field">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sage.schemes.affine.affine_space.</span></span><span class="sig-name descname"><span class="pre">AffineSpace_finite_field</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">R</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">names</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ambient_projective_space</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_embedding_index</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/schemes/affine/affine_space.py#L1202"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.schemes.affine.affine_space.AffineSpace_finite_field" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#sage.schemes.affine.affine_space.AffineSpace_field" title="sage.schemes.affine.affine_space.AffineSpace_field"><code class="xref py py-class docutils literal notranslate"><span class="pre">AffineSpace_field</span></code></a></p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="sage.schemes.affine.affine_space.AffineSpace_generic">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sage.schemes.affine.affine_space.</span></span><span class="sig-name descname"><span class="pre">AffineSpace_generic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">R</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">names</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ambient_projective_space</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_embedding_index</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/schemes/affine/affine_space.py#L124"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.schemes.affine.affine_space.AffineSpace_generic" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="../generic/ambient_space.html#sage.schemes.generic.ambient_space.AmbientSpace" title="sage.schemes.generic.ambient_space.AmbientSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">AmbientSpace</span></code></a>, <a class="reference internal" href="../generic/scheme.html#sage.schemes.generic.scheme.AffineScheme" title="sage.schemes.generic.scheme.AffineScheme"><code class="xref py py-class docutils literal notranslate"><span class="pre">AffineScheme</span></code></a></p>
+<p>Affine space of dimension <span class="math notranslate nohighlight">\(n\)</span> over the ring <span class="math notranslate nohighlight">\(R\)</span>.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--10-input--1" name="tab-set--10" type="radio" /><label class="tab-label" for="tab-set--10-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">X</span><span class="o">.&lt;</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">z</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">QQ</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">X</span><span class="o">.</span><span class="n">base_scheme</span><span class="p">()</span>
+<span class="go">Spectrum of Rational Field</span>
+<span class="gp">sage:</span> <span class="n">X</span><span class="o">.</span><span class="n">base_ring</span><span class="p">()</span>
+<span class="go">Rational Field</span>
+<span class="gp">sage:</span> <span class="n">X</span><span class="o">.</span><span class="n">category</span><span class="p">()</span>
+<span class="go">Category of schemes over Rational Field</span>
+<span class="gp">sage:</span> <span class="n">X</span><span class="o">.</span><span class="n">structure_morphism</span><span class="p">()</span>
+<span class="go">Scheme morphism:</span>
+<span class="go">  From: Affine Space of dimension 3 over Rational Field</span>
+<span class="go">  To:   Spectrum of Rational Field</span>
+<span class="go">  Defn: Structure map</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--10-input--2" name="tab-set--10" type="radio" /><label class="tab-label" for="tab-set--10-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">X</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">QQ</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="s1">&#39;y&#39;</span><span class="p">,</span> <span class="s1">&#39;z&#39;</span><span class="p">,));</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,)</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">_first_ngens</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">X</span><span class="o">.</span><span class="n">base_scheme</span><span class="p">()</span>
+<span class="go">Spectrum of Rational Field</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">X</span><span class="o">.</span><span class="n">base_ring</span><span class="p">()</span>
+<span class="go">Rational Field</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">X</span><span class="o">.</span><span class="n">category</span><span class="p">()</span>
+<span class="go">Category of schemes over Rational Field</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">X</span><span class="o">.</span><span class="n">structure_morphism</span><span class="p">()</span>
+<span class="go">Scheme morphism:</span>
+<span class="go">  From: Affine Space of dimension 3 over Rational Field</span>
+<span class="go">  To:   Spectrum of Rational Field</span>
+<span class="go">  Defn: Structure map</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Loading and saving:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--11-input--1" name="tab-set--11" type="radio" /><label class="tab-label" for="tab-set--11-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">loads</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">dumps</span><span class="p">())</span> <span class="o">==</span> <span class="n">X</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--11-input--2" name="tab-set--11" type="radio" /><label class="tab-label" for="tab-set--11-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">loads</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">dumps</span><span class="p">())</span> <span class="o">==</span> <span class="n">X</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">We create several other examples of affine spaces:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--12-input--1" name="tab-set--12" type="radio" /><label class="tab-label" for="tab-set--12-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">PolynomialRing</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="s1">&#39;z&#39;</span><span class="p">),</span> <span class="s1">&#39;Z&#39;</span><span class="p">)</span>
+<span class="go">Affine Space of dimension 5 over Univariate Polynomial Ring in z over Rational Field</span>
+
+<span class="gp">sage:</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">RealField</span><span class="p">(),</span> <span class="mi">3</span><span class="p">,</span> <span class="s1">&#39;Z&#39;</span><span class="p">)</span>                                          <span class="c1"># needs sage.rings.real_mpfr</span>
+<span class="go">Affine Space of dimension 3 over Real Field with 53 bits of precision</span>
+
+<span class="gp">sage:</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">Qp</span><span class="p">(</span><span class="mi">7</span><span class="p">),</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">)</span>                                                <span class="c1"># needs sage.rings.padics</span>
+<span class="go">Affine Space of dimension 2 over 7-adic Field with capped relative precision 20</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--12-input--2" name="tab-set--12" type="radio" /><label class="tab-label" for="tab-set--12-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">PolynomialRing</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="s1">&#39;z&#39;</span><span class="p">),</span> <span class="s1">&#39;Z&#39;</span><span class="p">)</span>
+<span class="go">Affine Space of dimension 5 over Univariate Polynomial Ring in z over Rational Field</span>
+
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">RealField</span><span class="p">(),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="s1">&#39;Z&#39;</span><span class="p">)</span>                                          <span class="c1"># needs sage.rings.real_mpfr</span>
+<span class="go">Affine Space of dimension 3 over Real Field with 53 bits of precision</span>
+
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">Qp</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">7</span><span class="p">)),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="s1">&#39;x&#39;</span><span class="p">)</span>                                                <span class="c1"># needs sage.rings.padics</span>
+<span class="go">Affine Space of dimension 2 over 7-adic Field with capped relative precision 20</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Even 0-dimensional affine spaces are supported:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--13-input--1" name="tab-set--13" type="radio" /><label class="tab-label" for="tab-set--13-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="go">Affine Space of dimension 0 over Integer Ring</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--13-input--2" name="tab-set--13" type="radio" /><label class="tab-label" for="tab-set--13-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+<span class="go">Affine Space of dimension 0 over Integer Ring</span>
+</pre></div>
+</div>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.schemes.affine.affine_space.AffineSpace_generic.change_ring">
+<span class="sig-name descname"><span class="pre">change_ring</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">R</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/schemes/affine/affine_space.py#L593"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.schemes.affine.affine_space.AffineSpace_generic.change_ring" title="Link to this definition">¶</a></dt>
+<dd><p>Return an affine space over ring <code class="docutils literal notranslate"><span class="pre">R</span></code> and otherwise the same as this space.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">R</span></code> – commutative ring or morphism</p></li>
+</ul>
+<p>OUTPUT: an affine space over <code class="docutils literal notranslate"><span class="pre">R</span></code></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>There is no need to have any relation between <code class="docutils literal notranslate"><span class="pre">R</span></code> and the base ring
+of  this space, if you want to have such a relation, use
+<code class="docutils literal notranslate"><span class="pre">self.base_extend(R)</span></code> instead.</p>
+</div>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--14-input--1" name="tab-set--14" type="radio" /><label class="tab-label" for="tab-set--14-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">A</span><span class="o">.&lt;</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">z</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">ZZ</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">AQ</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">change_ring</span><span class="p">(</span><span class="n">QQ</span><span class="p">);</span> <span class="n">AQ</span>
+<span class="go">Affine Space of dimension 3 over Rational Field</span>
+<span class="gp">sage:</span> <span class="n">AQ</span><span class="o">.</span><span class="n">change_ring</span><span class="p">(</span><span class="n">GF</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<span class="go">Affine Space of dimension 3 over Finite Field of size 5</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--14-input--2" name="tab-set--14" type="radio" /><label class="tab-label" for="tab-set--14-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">ZZ</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="s1">&#39;y&#39;</span><span class="p">,</span> <span class="s1">&#39;z&#39;</span><span class="p">,));</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,)</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">_first_ngens</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">AQ</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">change_ring</span><span class="p">(</span><span class="n">QQ</span><span class="p">);</span> <span class="n">AQ</span>
+<span class="go">Affine Space of dimension 3 over Rational Field</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">AQ</span><span class="o">.</span><span class="n">change_ring</span><span class="p">(</span><span class="n">GF</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">)))</span>
+<span class="go">Affine Space of dimension 3 over Finite Field of size 5</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab"></p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--15-input--1" name="tab-set--15" type="radio" /><label class="tab-label" for="tab-set--15-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">K</span><span class="o">.&lt;</span><span class="n">w</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">QuadraticField</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>                                             <span class="c1"># needs sage.rings.number_field</span>
+<span class="gp">sage:</span> <span class="n">A</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">&#39;t&#39;</span><span class="p">)</span>                                            <span class="c1"># needs sage.rings.number_field</span>
+<span class="gp">sage:</span> <span class="n">A</span><span class="o">.</span><span class="n">change_ring</span><span class="p">(</span><span class="n">K</span><span class="o">.</span><span class="n">embeddings</span><span class="p">(</span><span class="n">CC</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span>                                    <span class="c1"># needs sage.rings.number_field</span>
+<span class="go">Affine Space of dimension 2 over Complex Field with 53 bits of precision</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--15-input--2" name="tab-set--15" type="radio" /><label class="tab-label" for="tab-set--15-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">K</span> <span class="o">=</span> <span class="n">QuadraticField</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">names</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;w&#39;</span><span class="p">,));</span> <span class="p">(</span><span class="n">w</span><span class="p">,)</span> <span class="o">=</span> <span class="n">K</span><span class="o">.</span><span class="n">_first_ngens</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="c1"># needs sage.rings.number_field</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="s1">&#39;t&#39;</span><span class="p">)</span>                                            <span class="c1"># needs sage.rings.number_field</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span><span class="o">.</span><span class="n">change_ring</span><span class="p">(</span><span class="n">K</span><span class="o">.</span><span class="n">embeddings</span><span class="p">(</span><span class="n">CC</span><span class="p">)[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)])</span>                                    <span class="c1"># needs sage.rings.number_field</span>
+<span class="go">Affine Space of dimension 2 over Complex Field with 53 bits of precision</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.schemes.affine.affine_space.AffineSpace_generic.chebyshev_polynomial">
+<span class="sig-name descname"><span class="pre">chebyshev_polynomial</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'first'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">monic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/schemes/affine/affine_space.py#L834"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.schemes.affine.affine_space.AffineSpace_generic.chebyshev_polynomial" title="Link to this definition">¶</a></dt>
+<dd><p>Generate an endomorphism of this affine line by a Chebyshev polynomial.</p>
+<p>Chebyshev polynomials are a sequence of recursively defined orthogonal
+polynomials. Chebyshev of the first kind are defined as <span class="math notranslate nohighlight">\(T_0(x) = 1\)</span>,
+<span class="math notranslate nohighlight">\(T_1(x) = x\)</span>, and <span class="math notranslate nohighlight">\(T_{n+1}(x) = 2xT_n(x) - T_{n-1}(x)\)</span>. Chebyshev of
+the second kind are defined as <span class="math notranslate nohighlight">\(U_0(x) = 1\)</span>,
+<span class="math notranslate nohighlight">\(U_1(x) = 2x\)</span>, and <span class="math notranslate nohighlight">\(U_{n+1}(x) = 2xU_n(x) - U_{n-1}(x)\)</span>.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">n</span></code> – nonnegative integer</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">kind</span></code> – <code class="docutils literal notranslate"><span class="pre">'first'</span></code> (default) or <code class="docutils literal notranslate"><span class="pre">'second'</span></code> specifying which
+kind of Chebyshev the user would like to generate</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">monic</span></code> – boolean (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>) specifying if the
+polynomial defining the system should be monic or not</p></li>
+</ul>
+<p>OUTPUT: <a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/dynamics/sage/dynamics/arithmetic_dynamics/affine_ds.html#sage.dynamics.arithmetic_dynamics.affine_ds.DynamicalSystem_affine" title="(in Discrete dynamics v10.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DynamicalSystem_affine</span></code></a></p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--16-input--1" name="tab-set--16" type="radio" /><label class="tab-label" for="tab-set--16-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">A</span><span class="o">.&lt;</span><span class="n">x</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">A</span><span class="o">.</span><span class="n">chebyshev_polynomial</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="s1">&#39;first&#39;</span><span class="p">)</span>                                    <span class="c1"># needs sage.schemes</span>
+<span class="go">Dynamical System of Affine Space of dimension 1 over Rational Field</span>
+<span class="go">  Defn: Defined on coordinates by sending (x) to (16*x^5 - 20*x^3 + 5*x)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--16-input--2" name="tab-set--16" type="radio" /><label class="tab-label" for="tab-set--16-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">names</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,));</span> <span class="p">(</span><span class="n">x</span><span class="p">,)</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">_first_ngens</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span><span class="o">.</span><span class="n">chebyshev_polynomial</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="s1">&#39;first&#39;</span><span class="p">)</span>                                    <span class="c1"># needs sage.schemes</span>
+<span class="go">Dynamical System of Affine Space of dimension 1 over Rational Field</span>
+<span class="go">  Defn: Defined on coordinates by sending (x) to (16*x^5 - 20*x^3 + 5*x)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab"></p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--17-input--1" name="tab-set--17" type="radio" /><label class="tab-label" for="tab-set--17-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">A</span><span class="o">.&lt;</span><span class="n">x</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">A</span><span class="o">.</span><span class="n">chebyshev_polynomial</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="s1">&#39;second&#39;</span><span class="p">)</span>                                   <span class="c1"># needs sage.schemes</span>
+<span class="go">Dynamical System of Affine Space of dimension 1 over Rational Field</span>
+<span class="go">  Defn: Defined on coordinates by sending (x) to (8*x^3 - 4*x)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--17-input--2" name="tab-set--17" type="radio" /><label class="tab-label" for="tab-set--17-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">names</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,));</span> <span class="p">(</span><span class="n">x</span><span class="p">,)</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">_first_ngens</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span><span class="o">.</span><span class="n">chebyshev_polynomial</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="s1">&#39;second&#39;</span><span class="p">)</span>                                   <span class="c1"># needs sage.schemes</span>
+<span class="go">Dynamical System of Affine Space of dimension 1 over Rational Field</span>
+<span class="go">  Defn: Defined on coordinates by sending (x) to (8*x^3 - 4*x)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab"></p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--18-input--1" name="tab-set--18" type="radio" /><label class="tab-label" for="tab-set--18-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">A</span><span class="o">.&lt;</span><span class="n">x</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">A</span><span class="o">.</span><span class="n">chebyshev_polynomial</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>                                          <span class="c1"># needs sage.schemes</span>
+<span class="go">Traceback (most recent call last):</span>
+<span class="gp">...</span>
+<span class="go">ValueError: keyword &#39;kind&#39; must have a value of either &#39;first&#39; or &#39;second&#39;</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--18-input--2" name="tab-set--18" type="radio" /><label class="tab-label" for="tab-set--18-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">names</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,));</span> <span class="p">(</span><span class="n">x</span><span class="p">,)</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">_first_ngens</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span><span class="o">.</span><span class="n">chebyshev_polynomial</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>                                          <span class="c1"># needs sage.schemes</span>
+<span class="go">Traceback (most recent call last):</span>
+<span class="gp">...</span>
+<span class="go">ValueError: keyword &#39;kind&#39; must have a value of either &#39;first&#39; or &#39;second&#39;</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab"></p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--19-input--1" name="tab-set--19" type="radio" /><label class="tab-label" for="tab-set--19-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">A</span><span class="o">.&lt;</span><span class="n">x</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">A</span><span class="o">.</span><span class="n">chebyshev_polynomial</span><span class="p">(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="s1">&#39;second&#39;</span><span class="p">)</span>
+<span class="go">Traceback (most recent call last):</span>
+<span class="gp">...</span>
+<span class="go">ValueError: first parameter &#39;n&#39; must be a nonnegative integer</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--19-input--2" name="tab-set--19" type="radio" /><label class="tab-label" for="tab-set--19-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">names</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,));</span> <span class="p">(</span><span class="n">x</span><span class="p">,)</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">_first_ngens</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span><span class="o">.</span><span class="n">chebyshev_polynomial</span><span class="p">(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="s1">&#39;second&#39;</span><span class="p">)</span>
+<span class="go">Traceback (most recent call last):</span>
+<span class="gp">...</span>
+<span class="go">ValueError: first parameter &#39;n&#39; must be a nonnegative integer</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab"></p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--20-input--1" name="tab-set--20" type="radio" /><label class="tab-label" for="tab-set--20-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">A</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">A</span><span class="o">.</span><span class="n">chebyshev_polynomial</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">Traceback (most recent call last):</span>
+<span class="gp">...</span>
+<span class="go">TypeError: affine space must be of dimension 1</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--20-input--2" name="tab-set--20" type="radio" /><label class="tab-label" for="tab-set--20-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="s1">&#39;x&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span><span class="o">.</span><span class="n">chebyshev_polynomial</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">Traceback (most recent call last):</span>
+<span class="gp">...</span>
+<span class="go">TypeError: affine space must be of dimension 1</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab"></p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--21-input--1" name="tab-set--21" type="radio" /><label class="tab-label" for="tab-set--21-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">A</span><span class="o">.&lt;</span><span class="n">x</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">A</span><span class="o">.</span><span class="n">chebyshev_polynomial</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="n">monic</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>                                 <span class="c1"># needs sage.schemes</span>
+<span class="go">Dynamical System of Affine Space of dimension 1 over Rational Field</span>
+<span class="go">  Defn: Defined on coordinates by sending (x) to (x^7 - 7*x^5 + 14*x^3 - 7*x)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--21-input--2" name="tab-set--21" type="radio" /><label class="tab-label" for="tab-set--21-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">names</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,));</span> <span class="p">(</span><span class="n">x</span><span class="p">,)</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">_first_ngens</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span><span class="o">.</span><span class="n">chebyshev_polynomial</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">7</span><span class="p">),</span> <span class="n">monic</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>                                 <span class="c1"># needs sage.schemes</span>
+<span class="go">Dynamical System of Affine Space of dimension 1 over Rational Field</span>
+<span class="go">  Defn: Defined on coordinates by sending (x) to (x^7 - 7*x^5 + 14*x^3 - 7*x)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab"></p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--22-input--1" name="tab-set--22" type="radio" /><label class="tab-label" for="tab-set--22-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">F</span><span class="o">.&lt;</span><span class="n">t</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">FunctionField</span><span class="p">(</span><span class="n">QQ</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">A</span><span class="o">.&lt;</span><span class="n">x</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">A</span><span class="o">.</span><span class="n">chebyshev_polynomial</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">monic</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>                                 <span class="c1"># needs sage.schemes</span>
+<span class="go">Dynamical System of Affine Space of dimension 1</span>
+<span class="go">over Rational function field in t over Rational Field</span>
+<span class="go">  Defn: Defined on coordinates by sending (x) to (x^4 + (-4)*x^2 + 2)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--22-input--2" name="tab-set--22" type="radio" /><label class="tab-label" for="tab-set--22-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">F</span> <span class="o">=</span> <span class="n">FunctionField</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;t&#39;</span><span class="p">,));</span> <span class="p">(</span><span class="n">t</span><span class="p">,)</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">_first_ngens</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">names</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,));</span> <span class="p">(</span><span class="n">x</span><span class="p">,)</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">_first_ngens</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span><span class="o">.</span><span class="n">chebyshev_polynomial</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="n">monic</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>                                 <span class="c1"># needs sage.schemes</span>
+<span class="go">Dynamical System of Affine Space of dimension 1</span>
+<span class="go">over Rational function field in t over Rational Field</span>
+<span class="go">  Defn: Defined on coordinates by sending (x) to (x^4 + (-4)*x^2 + 2)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.schemes.affine.affine_space.AffineSpace_generic.coordinate_ring">
+<span class="sig-name descname"><span class="pre">coordinate_ring</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/schemes/affine/affine_space.py#L628"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.schemes.affine.affine_space.AffineSpace_generic.coordinate_ring" title="Link to this definition">¶</a></dt>
+<dd><p>Return the coordinate ring of this scheme, if defined.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--23-input--1" name="tab-set--23" type="radio" /><label class="tab-label" for="tab-set--23-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">R</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">GF</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span><span class="s1">&#39;alpha&#39;</span><span class="p">),</span> <span class="s1">&#39;z&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">coordinate_ring</span><span class="p">();</span> <span class="n">R</span>           <span class="c1"># needs sage.rings.finite_rings</span>
+<span class="go">Multivariate Polynomial Ring in z0, z1 over Finite Field in alpha of size 3^2</span>
+<span class="gp">sage:</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">R</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">coordinate_ring</span><span class="p">()</span>                              <span class="c1"># needs sage.rings.finite_rings</span>
+<span class="go">Multivariate Polynomial Ring in x0, x1, x2 over Multivariate Polynomial Ring</span>
+<span class="go">in z0, z1 over Finite Field in alpha of size 3^2</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--23-input--2" name="tab-set--23" type="radio" /><label class="tab-label" for="tab-set--23-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">R</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">GF</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">9</span><span class="p">),</span><span class="s1">&#39;alpha&#39;</span><span class="p">),</span> <span class="s1">&#39;z&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">coordinate_ring</span><span class="p">();</span> <span class="n">R</span>           <span class="c1"># needs sage.rings.finite_rings</span>
+<span class="go">Multivariate Polynomial Ring in z0, z1 over Finite Field in alpha of size 3^2</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">R</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">coordinate_ring</span><span class="p">()</span>                              <span class="c1"># needs sage.rings.finite_rings</span>
+<span class="go">Multivariate Polynomial Ring in x0, x1, x2 over Multivariate Polynomial Ring</span>
+<span class="go">in z0, z1 over Finite Field in alpha of size 3^2</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.schemes.affine.affine_space.AffineSpace_generic.ngens">
+<span class="sig-name descname"><span class="pre">ngens</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/schemes/affine/affine_space.py#L211"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.schemes.affine.affine_space.AffineSpace_generic.ngens" title="Link to this definition">¶</a></dt>
+<dd><p>Return the number of generators of <code class="docutils literal notranslate"><span class="pre">self</span></code>, i.e. the number of
+variables in the coordinate ring of <code class="docutils literal notranslate"><span class="pre">self</span></code>.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--24-input--1" name="tab-set--24" type="radio" /><label class="tab-label" for="tab-set--24-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">QQ</span><span class="p">)</span><span class="o">.</span><span class="n">ngens</span><span class="p">()</span>
+<span class="go">3</span>
+<span class="gp">sage:</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="n">ZZ</span><span class="p">)</span><span class="o">.</span><span class="n">ngens</span><span class="p">()</span>
+<span class="go">7</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--24-input--2" name="tab-set--24" type="radio" /><label class="tab-label" for="tab-set--24-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">QQ</span><span class="p">)</span><span class="o">.</span><span class="n">ngens</span><span class="p">()</span>
+<span class="go">3</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">7</span><span class="p">),</span> <span class="n">ZZ</span><span class="p">)</span><span class="o">.</span><span class="n">ngens</span><span class="p">()</span>
+<span class="go">7</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.schemes.affine.affine_space.AffineSpace_generic.origin">
+<span class="sig-name descname"><span class="pre">origin</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/schemes/affine/affine_space.py#L938"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.schemes.affine.affine_space.AffineSpace_generic.origin" title="Link to this definition">¶</a></dt>
+<dd><p>Return the rational point at the origin of this affine space.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--25-input--1" name="tab-set--25" type="radio" /><label class="tab-label" for="tab-set--25-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">A</span><span class="o">.&lt;</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">z</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">A</span><span class="o">.</span><span class="n">origin</span><span class="p">()</span>
+<span class="go">(0, 0, 0)</span>
+<span class="gp">sage:</span> <span class="n">_</span> <span class="o">==</span> <span class="n">A</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--25-input--2" name="tab-set--25" type="radio" /><label class="tab-label" for="tab-set--25-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">names</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="s1">&#39;y&#39;</span><span class="p">,</span> <span class="s1">&#39;z&#39;</span><span class="p">,));</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,)</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">_first_ngens</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span><span class="o">.</span><span class="n">origin</span><span class="p">()</span>
+<span class="go">(0, 0, 0)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">_</span> <span class="o">==</span> <span class="n">A</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.schemes.affine.affine_space.AffineSpace_generic.projective_embedding">
+<span class="sig-name descname"><span class="pre">projective_embedding</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">i</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">PP</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/schemes/affine/affine_space.py#L671"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.schemes.affine.affine_space.AffineSpace_generic.projective_embedding" title="Link to this definition">¶</a></dt>
+<dd><p>Return a morphism from this space into an ambient projective space
+of the same dimension.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">i</span></code> – integer (default: dimension of self = last coordinate)
+determines which projective embedding to compute. The embedding is
+that which has a 1 in the <span class="math notranslate nohighlight">\(i\)</span>-th coordinate, numbered from 0.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PP</span></code> – (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>) ambient projective space, i.e.,
+codomain of morphism; this is constructed if it is not given.</p></li>
+</ul>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--26-input--1" name="tab-set--26" type="radio" /><label class="tab-label" for="tab-set--26-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">AA</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">QQ</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">pi</span> <span class="o">=</span> <span class="n">AA</span><span class="o">.</span><span class="n">projective_embedding</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span> <span class="n">pi</span>
+<span class="go">Scheme morphism:</span>
+<span class="go">  From: Affine Space of dimension 2 over Rational Field</span>
+<span class="go">  To:   Projective Space of dimension 2 over Rational Field</span>
+<span class="go">  Defn: Defined on coordinates by sending (x0, x1) to (1 : x0 : x1)</span>
+<span class="gp">sage:</span> <span class="n">z</span> <span class="o">=</span> <span class="n">AA</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">pi</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>
+<span class="go">(1/4 : 3/4 : 1)</span>
+<span class="gp">sage:</span> <span class="n">pi</span><span class="p">(</span><span class="n">AA</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">(1/2 : 0 : 1)</span>
+<span class="gp">sage:</span> <span class="n">pi</span> <span class="o">=</span> <span class="n">AA</span><span class="o">.</span><span class="n">projective_embedding</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span> <span class="n">pi</span>
+<span class="go">Scheme morphism:</span>
+<span class="go">  From: Affine Space of dimension 2 over Rational Field</span>
+<span class="go">  To:   Projective Space of dimension 2 over Rational Field</span>
+<span class="go">  Defn: Defined on coordinates by sending (x0, x1) to (x0 : 1 : x1)</span>
+<span class="gp">sage:</span> <span class="n">pi</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>
+<span class="go">(3/4 : 1/4 : 1)</span>
+<span class="gp">sage:</span> <span class="n">pi</span> <span class="o">=</span> <span class="n">AA</span><span class="o">.</span><span class="n">projective_embedding</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">pi</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>
+<span class="go">(3 : 4 : 1)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--26-input--2" name="tab-set--26" type="radio" /><label class="tab-label" for="tab-set--26-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">AA</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">QQ</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">pi</span> <span class="o">=</span> <span class="n">AA</span><span class="o">.</span><span class="n">projective_embedding</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">));</span> <span class="n">pi</span>
+<span class="go">Scheme morphism:</span>
+<span class="go">  From: Affine Space of dimension 2 over Rational Field</span>
+<span class="go">  To:   Projective Space of dimension 2 over Rational Field</span>
+<span class="go">  Defn: Defined on coordinates by sending (x0, x1) to (1 : x0 : x1)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">z</span> <span class="o">=</span> <span class="n">AA</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">pi</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>
+<span class="go">(1/4 : 3/4 : 1)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">pi</span><span class="p">(</span><span class="n">AA</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)))</span>
+<span class="go">(1/2 : 0 : 1)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">pi</span> <span class="o">=</span> <span class="n">AA</span><span class="o">.</span><span class="n">projective_embedding</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">));</span> <span class="n">pi</span>
+<span class="go">Scheme morphism:</span>
+<span class="go">  From: Affine Space of dimension 2 over Rational Field</span>
+<span class="go">  To:   Projective Space of dimension 2 over Rational Field</span>
+<span class="go">  Defn: Defined on coordinates by sending (x0, x1) to (x0 : 1 : x1)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">pi</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>
+<span class="go">(3/4 : 1/4 : 1)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">pi</span> <span class="o">=</span> <span class="n">AA</span><span class="o">.</span><span class="n">projective_embedding</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">pi</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>
+<span class="go">(3 : 4 : 1)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab"></p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--27-input--1" name="tab-set--27" type="radio" /><label class="tab-label" for="tab-set--27-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">A</span><span class="o">.&lt;</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">A</span><span class="o">.</span><span class="n">projective_embedding</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">codomain</span><span class="p">()</span><span class="o">.</span><span class="n">affine_patch</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="n">A</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--27-input--2" name="tab-set--27" type="radio" /><label class="tab-label" for="tab-set--27-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">names</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="s1">&#39;y&#39;</span><span class="p">,));</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,)</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">_first_ngens</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span><span class="o">.</span><span class="n">projective_embedding</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span><span class="o">.</span><span class="n">codomain</span><span class="p">()</span><span class="o">.</span><span class="n">affine_patch</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span> <span class="o">==</span> <span class="n">A</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.schemes.affine.affine_space.AffineSpace_generic.rational_points">
+<span class="sig-name descname"><span class="pre">rational_points</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">F</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/schemes/affine/affine_space.py#L225"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.schemes.affine.affine_space.AffineSpace_generic.rational_points" title="Link to this definition">¶</a></dt>
+<dd><p>Return the list of <code class="docutils literal notranslate"><span class="pre">F</span></code>-rational points on the affine space <code class="docutils literal notranslate"><span class="pre">self</span></code>,
+where <code class="docutils literal notranslate"><span class="pre">F</span></code> is a given finite field, or the base ring of <code class="docutils literal notranslate"><span class="pre">self</span></code>.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--28-input--1" name="tab-set--28" type="radio" /><label class="tab-label" for="tab-set--28-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">A</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">GF</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="gp">sage:</span> <span class="n">A</span><span class="o">.</span><span class="n">rational_points</span><span class="p">()</span>
+<span class="go">[(0), (1), (2)]</span>
+<span class="gp">sage:</span> <span class="n">A</span><span class="o">.</span><span class="n">rational_points</span><span class="p">(</span><span class="n">GF</span><span class="p">(</span><span class="mi">3</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span> <span class="s1">&#39;b&#39;</span><span class="p">))</span>                                       <span class="c1"># needs sage.rings.finite_rings</span>
+<span class="go">[(0), (b), (b + 1), (2*b + 1), (2), (2*b), (2*b + 2), (b + 2), (1)]</span>
+
+<span class="gp">sage:</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">ZZ</span><span class="p">)</span><span class="o">.</span><span class="n">rational_points</span><span class="p">(</span><span class="n">GF</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">[(0, 0), (0, 1), (1, 0), (1, 1)]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--28-input--2" name="tab-set--28" type="radio" /><label class="tab-label" for="tab-set--28-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">GF</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span><span class="o">.</span><span class="n">rational_points</span><span class="p">()</span>
+<span class="go">[(0), (1), (2)]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span><span class="o">.</span><span class="n">rational_points</span><span class="p">(</span><span class="n">GF</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="s1">&#39;b&#39;</span><span class="p">))</span>                                       <span class="c1"># needs sage.rings.finite_rings</span>
+<span class="go">[(0), (b), (b + 1), (2*b + 1), (2), (2*b), (2*b + 2), (b + 2), (1)]</span>
+
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">ZZ</span><span class="p">)</span><span class="o">.</span><span class="n">rational_points</span><span class="p">(</span><span class="n">GF</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)))</span>
+<span class="go">[(0, 0), (0, 1), (1, 0), (1, 1)]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.schemes.affine.affine_space.AffineSpace_generic.subscheme">
+<span class="sig-name descname"><span class="pre">subscheme</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwds</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/schemes/affine/affine_space.py#L766"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.schemes.affine.affine_space.AffineSpace_generic.subscheme" title="Link to this definition">¶</a></dt>
+<dd><p>Return the closed subscheme defined by <code class="docutils literal notranslate"><span class="pre">X</span></code>.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">X</span></code> – list or tuple of equations</p></li>
+</ul>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--29-input--1" name="tab-set--29" type="radio" /><label class="tab-label" for="tab-set--29-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">A</span><span class="o">.&lt;</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">X</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">subscheme</span><span class="p">([</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span> <span class="n">x</span><span class="o">*</span><span class="n">y</span><span class="o">^</span><span class="mi">2</span><span class="p">]);</span> <span class="n">X</span>
+<span class="go">Closed subscheme of Affine Space of dimension 2 over Rational Field defined by:</span>
+<span class="go">  x,</span>
+<span class="go">  y^2,</span>
+<span class="go">  x*y^2</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--29-input--2" name="tab-set--29" type="radio" /><label class="tab-label" for="tab-set--29-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span> <span class="o">=</span> <span class="n">AffineSpace</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">names</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="s1">&#39;y&#39;</span><span class="p">,));</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,)</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">_first_ngens</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">X</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">subscheme</span><span class="p">([</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">x</span><span class="o">*</span><span class="n">y</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)]);</span> <span class="n">X</span>
+<span class="go">Closed subscheme of Affine Space of dimension 2 over Rational Field defined by:</span>
+<span class="go">  x,</span>
+<span class="go">  y^2,</span>
+<span class="go">  x*y^2</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab"></p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--30-input--1" name="tab-set--30" type="radio" /><label class="tab-label" for="tab-set--30-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="c1"># needs sage.libs.singular</span>
+<span class="gp">sage:</span> <span class="n">X</span><span class="o">.</span><span class="n">defining_polynomials</span> <span class="p">()</span>
+<span class="go">(x, y^2, x*y^2)</span>
+<span class="gp">sage:</span> <span class="n">I</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">defining_ideal</span><span class="p">();</span> <span class="n">I</span>
+<span class="go">Ideal (x, y^2, x*y^2) of Multivariate Polynomial Ring in x, y over Rational Field</span>
+<span class="gp">sage:</span> <span class="n">I</span><span class="o">.</span><span class="n">groebner_basis</span><span class="p">()</span>
+<span class="go">[y^2, x]</span>
+<span class="gp">sage:</span> <span class="n">X</span><span class="o">.</span><span class="n">dimension</span><span class="p">()</span>
+<span class="go">0</span>
+<span class="gp">sage:</span> <span class="n">X</span><span class="o">.</span><span class="n">base_ring</span><span class="p">()</span>
+<span class="go">Rational Field</span>
+<span class="gp">sage:</span> <span class="n">X</span><span class="o">.</span><span class="n">base_scheme</span><span class="p">()</span>
+<span class="go">Spectrum of Rational Field</span>
+<span class="gp">sage:</span> <span class="n">X</span><span class="o">.</span><span class="n">structure_morphism</span><span class="p">()</span>
+<span class="go">Scheme morphism:</span>
+<span class="go">  From: Closed subscheme of Affine Space of dimension 2 over Rational Field</span>
+<span class="go">        defined by: x, y^2, x*y^2</span>
+<span class="go">  To:   Spectrum of Rational Field</span>
+<span class="go">  Defn: Structure map</span>
+<span class="gp">sage:</span> <span class="n">X</span><span class="o">.</span><span class="n">dimension</span><span class="p">()</span>
+<span class="go">0</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--30-input--2" name="tab-set--30" type="radio" /><label class="tab-label" for="tab-set--30-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="c1"># needs sage.libs.singular</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">X</span><span class="o">.</span><span class="n">defining_polynomials</span> <span class="p">()</span>
+<span class="go">(x, y^2, x*y^2)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">I</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">defining_ideal</span><span class="p">();</span> <span class="n">I</span>
+<span class="go">Ideal (x, y^2, x*y^2) of Multivariate Polynomial Ring in x, y over Rational Field</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">I</span><span class="o">.</span><span class="n">groebner_basis</span><span class="p">()</span>
+<span class="go">[y^2, x]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">X</span><span class="o">.</span><span class="n">dimension</span><span class="p">()</span>
+<span class="go">0</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">X</span><span class="o">.</span><span class="n">base_ring</span><span class="p">()</span>
+<span class="go">Rational Field</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">X</span><span class="o">.</span><span class="n">base_scheme</span><span class="p">()</span>
+<span class="go">Spectrum of Rational Field</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">X</span><span class="o">.</span><span class="n">structure_morphism</span><span class="p">()</span>
+<span class="go">Scheme morphism:</span>
+<span class="go">  From: Closed subscheme of Affine Space of dimension 2 over Rational Field</span>
+<span class="go">        defined by: x, y^2, x*y^2</span>
+<span class="go">  To:   Spectrum of Rational Field</span>
+<span class="go">  Defn: Structure map</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">X</span><span class="o">.</span><span class="n">dimension</span><span class="p">()</span>
+<span class="go">0</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="affine_morphism.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Morphisms on affine schemes</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="../generic/divisor_group.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Divisor groups</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2005--2026, The Sage Development Team
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Affine <span class="math notranslate nohighlight">\(n\)</span> space over a ring</a><ul>
+<li><a class="reference internal" href="#sage.schemes.affine.affine_space.AffineSpace"><code class="docutils literal notranslate"><span class="pre">AffineSpace()</span></code></a></li>
+<li><a class="reference internal" href="#sage.schemes.affine.affine_space.AffineSpace_field"><code class="docutils literal notranslate"><span class="pre">AffineSpace_field</span></code></a><ul>
+<li><a class="reference internal" href="#sage.schemes.affine.affine_space.AffineSpace_field.curve"><code class="docutils literal notranslate"><span class="pre">curve()</span></code></a></li>
+<li><a class="reference internal" href="#sage.schemes.affine.affine_space.AffineSpace_field.line_through"><code class="docutils literal notranslate"><span class="pre">line_through()</span></code></a></li>
+<li><a class="reference internal" href="#sage.schemes.affine.affine_space.AffineSpace_field.points_of_bounded_height"><code class="docutils literal notranslate"><span class="pre">points_of_bounded_height()</span></code></a></li>
+<li><a class="reference internal" href="#sage.schemes.affine.affine_space.AffineSpace_field.translation"><code class="docutils literal notranslate"><span class="pre">translation()</span></code></a></li>
+<li><a class="reference internal" href="#sage.schemes.affine.affine_space.AffineSpace_field.weil_restriction"><code class="docutils literal notranslate"><span class="pre">weil_restriction()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#sage.schemes.affine.affine_space.AffineSpace_finite_field"><code class="docutils literal notranslate"><span class="pre">AffineSpace_finite_field</span></code></a></li>
+<li><a class="reference internal" href="#sage.schemes.affine.affine_space.AffineSpace_generic"><code class="docutils literal notranslate"><span class="pre">AffineSpace_generic</span></code></a><ul>
+<li><a class="reference internal" href="#sage.schemes.affine.affine_space.AffineSpace_generic.change_ring"><code class="docutils literal notranslate"><span class="pre">change_ring()</span></code></a></li>
+<li><a class="reference internal" href="#sage.schemes.affine.affine_space.AffineSpace_generic.chebyshev_polynomial"><code class="docutils literal notranslate"><span class="pre">chebyshev_polynomial()</span></code></a></li>
+<li><a class="reference internal" href="#sage.schemes.affine.affine_space.AffineSpace_generic.coordinate_ring"><code class="docutils literal notranslate"><span class="pre">coordinate_ring()</span></code></a></li>
+<li><a class="reference internal" href="#sage.schemes.affine.affine_space.AffineSpace_generic.ngens"><code class="docutils literal notranslate"><span class="pre">ngens()</span></code></a></li>
+<li><a class="reference internal" href="#sage.schemes.affine.affine_space.AffineSpace_generic.origin"><code class="docutils literal notranslate"><span class="pre">origin()</span></code></a></li>
+<li><a class="reference internal" href="#sage.schemes.affine.affine_space.AffineSpace_generic.projective_embedding"><code class="docutils literal notranslate"><span class="pre">projective_embedding()</span></code></a></li>
+<li><a class="reference internal" href="#sage.schemes.affine.affine_space.AffineSpace_generic.rational_points"><code class="docutils literal notranslate"><span class="pre">rational_points()</span></code></a></li>
+<li><a class="reference internal" href="#sage.schemes.affine.affine_space.AffineSpace_generic.subscheme"><code class="docutils literal notranslate"><span class="pre">subscheme()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../../_static/documentation_options.js"></script>
+    <script src="../../../_static/doctools.js"></script>
+    <script src="../../../_static/sphinx_highlight.js"></script>
+    <script src="../../../_static/scripts/furo.js"></script>
+    <script src="../../../_static/clipboard.min.js"></script>
+    <script src="../../../_static/copybutton.js"></script>
+    <script src="../../../_static/tabs.js"></script>
+    <script src="../../../_static/thebelab-helper.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script>window.MathJax = {"tex": {"macros": {"ZZ": "\\Bold{Z}", "NN": "\\Bold{N}", "RR": "\\Bold{R}", "CC": "\\Bold{C}", "QQ": "\\Bold{Q}", "QQbar": "\\overline{\\QQ}", "GF": ["\\Bold{F}_{#1}", 1], "Zp": ["\\Bold{Z}_{#1}", 1], "Qp": ["\\Bold{Q}_{#1}", 1], "Zmod": ["\\ZZ/#1\\ZZ", 1], "CDF": "\\Bold{C}", "CIF": "\\Bold{C}", "CLF": "\\Bold{C}", "RDF": "\\Bold{R}", "RIF": "\\Bold{I} \\Bold{R}", "RLF": "\\Bold{R}", "SL": "\\mathrm{SL}", "PSL": "\\mathrm{PSL}", "lcm": "\\mathop{\\operatorname{lcm}}", "dist": "\\mathrm{dist}", "Bold": ["\\mathbf{#1}", 1]}, "inlineMath": [["$", "$"], ["\\(", "\\)"]], "maxBuffer": 51200, "autoload": {"color": [], "colorv2": ["color"]}}}</script>
+    <script defer="defer" src="../../../../../../_static/mathjax/tex-chtml.js"></script>
+    <script src="../../../_static/jupyter-sphinx-furo.js"></script>
+    </body>
+</html>

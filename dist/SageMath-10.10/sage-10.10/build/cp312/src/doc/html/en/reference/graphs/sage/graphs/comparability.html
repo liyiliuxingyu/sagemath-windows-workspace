@@ -1,0 +1,1062 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../..%5Cgenindex.html"><link rel="search" title="Search" href="../../..%5Csearch.html"><link rel="next" title="Isoperimetric inequalities" href="isoperimetric_inequalities.html"><link rel="prev" title="Cographs" href="cographs.html">
+        <link rel="prefetch" href="../../_static/logo_sagemath_black.svg" as="image">
+        <link rel="prefetch" href="../../_static/logo_sagemath_white.svg" as="image">
+
+    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>Comparability and permutation graphs - Graph Theory</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=9e535fb7" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css?v=7f9a90b1" />
+    <link rel="stylesheet" type="text/css" href="../../_static/jupyter-sphinx.css?v=572af1d6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/thebelab.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom-furo.css?v=d2ecc25a" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom-jupyter-sphinx.css?v=75860c6b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom-codemirror-monokai.css?v=b5588f12" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom-tabs.css?v=8a724d73" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #eeffcc;
+  --color-code-foreground: black;
+  --color-brand-primary: #0f0fff;
+  --color-brand-content: #0f0fff;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">Graph Theory</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><div class="sidebar-scroll"><a class="sidebar-brand" href="..\..\..\index.html">
+  
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../../_static/logo_sagemath_black.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../../_static/logo_sagemath_white.svg" alt="Dark Logo"/>
+  </div>
+  
+      <span class="sidebar-brand-text">Version 10.10 Reference Manual</span>
+  
+</a><div class="select-wrapper">
+  <select id="versions-menu" onchange="changeVersion()">
+    <option value="" selected>other version</option>
+    <option value="https://doc-develop--sagemath.netlify.app">develop</option>
+  </select>
+</div><form class="sidebar-search-container" method="get" action="../../..%5Csearch.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-home">
+  <div class="sidebar-tree">
+    <ul><li class="toctree-l1">
+      <a class="reference internal" href="../../index.html">Home - Graph Theory</a>
+    </li></ul>
+  </div>
+</div><div class="sidebar-tree">
+  <ul>
+<li class="toctree-l1"><a class="reference internal" href="generic_graph.html">Generic graphs (common to directed/undirected)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="graph.html">Undirected graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="digraph.html">Directed graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bipartite_graph.html">Bipartite graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matching_covered_graph.html">Matching covered graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="views.html">View classes</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="graph_generators.html">Common graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="digraph_generators.html">Common digraphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="graph_generators_pyx.html">Common graphs and digraphs generators (Cython)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="graph_database.html">Graph database</a></li>
+<li class="toctree-l1"><a class="reference internal" href="strongly_regular_db.html">Database of strongly regular graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generators/luw_graphs.html">Graphs defined by systems of equations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generators/basic.html">Basic graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generators/chessboard.html">Chessboard graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generators/classical_geometries.html">Families of graphs derived from classical geometries over finite fields</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generators/degree_sequence.html">Graphs with a given degree sequence</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generators/distance_regular.html">Database of distance regular graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generators/families.html">Various families of graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generators/intersection.html">Intersection graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generators/platonic_solids.html">1-skeletons of Platonic solids</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generators/random.html">Random graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generators/smallgraphs.html">Various small graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generators/trees.html">Generation of trees</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generators/world_map.html">Graphs from the World Map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="isgci.html">ISGCI: Information System on Graph Classes and their Inclusions</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="base/overview.html">Overview of (di)graph data structures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="base/c_graph.html">Fast compiled graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="base/sparse_graph.html">Fast sparse graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="base/dense_graph.html">Fast dense graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="base/static_dense_graph.html">Static dense graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="base/static_sparse_graph.html">Static sparse graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="base/static_sparse_backend.html">Static sparse graph backend</a></li>
+<li class="toctree-l1"><a class="reference internal" href="base/graph_backends.html">Backends for Sage (di)graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="base/boost_graph.html">Interface to run Boost algorithms</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="hypergraph_generators.html">Hypergraph generators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../combinat/designs/incidence_structures.html">Incidence structures (i.e. hypergraphs, i.e. set systems)</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="graph_coloring.html">Graph coloring</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cliquer.html">Interface with Cliquer (clique-related problems)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="centrality.html">Centrality</a></li>
+<li class="toctree-l1"><a class="reference internal" href="asteroidal_triples.html">Asteroidal triples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="independent_sets.html">Independent sets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chrompoly.html">Chromatic polynomial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cographs.html">Cographs</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Comparability and permutation graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="isoperimetric_inequalities.html">Isoperimetric inequalities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="line_graph.html">Line graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spanning_tree.html">Spanning trees</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pq_trees.html">PQ-Trees</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matching.html">Matching</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matchpoly.html">Matching polynomial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="morphisms.html">Morphisms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="genus.html">Graph genus algorithms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lovasz_theta.html">Lovász theta-function of graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="schnyder.html">Schnyder’s algorithm for straight-line planar embeddings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="planarity.html">Wrapper for Boyer’s (C) planarity algorithm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="traversals.html">Graph traversals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="graph_plot.html">Graph plotting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="graph_plot_js.html">Graph plotting in Javascript with d3.js</a></li>
+<li class="toctree-l1"><a class="reference internal" href="graph_decompositions/tree_decomposition.html">Tree decompositions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="graph_decompositions/vertex_separation.html">Vertex separation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="graph_decompositions/rankwidth.html">UNABLE TO IMPORT MODULE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="graph_decompositions/bandwidth.html">Bandwidth of undirected graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="graph_decompositions/cutwidth.html">Cutwidth</a></li>
+<li class="toctree-l1"><a class="reference internal" href="graph_decompositions/fast_digraph.html">Compact structure for fast operations on less than 32 vertices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="graph_decompositions/graph_products.html">Products of graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="graph_decompositions/slice_decomposition.html">Slice decomposition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="graph_decompositions/modular_decomposition.html">UNABLE TO IMPORT MODULE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="graph_decompositions/clique_separators.html">Decomposition by clique minimal separators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="convexity_properties.html">Convexity properties of graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="weakly_chordal.html">Weakly chordal graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="distances_all_pairs.html">Distances/shortest paths between all pairs of vertices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="graph_latex.html">LaTeX options for graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="graph_editor.html">Graph editor widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="graph_list.html">Lists of graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="graph_input.html">Functions for reading/building graphs/digraphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hyperbolicity.html">Hyperbolicity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutte_polynomial.html">Tutte polynomial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="partial_cube.html">Partial cubes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="path_enumeration.html">Path enumeration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generic_graph_pyx.html">GenericGraph Cython functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="orientations.html">Orientations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="connectivity.html">Connectivity related functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="edge_connectivity.html">Edge connectivity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="domination.html">Domination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cycle_enumeration.html">Cycle enumeration</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/sagemath/sage/blob/develop/src\sage/graphs/comparability.pyx" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/sagemath/sage/edit/develop/src\sage/graphs/comparability.pyx" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="comparability-and-permutation-graphs">
+<span id="sage-graphs-comparability"></span><h1>Comparability and permutation graphs<a class="headerlink" href="#comparability-and-permutation-graphs" title="Link to this heading">¶</a></h1>
+<p id="module-sage.graphs.comparability">This module implements method related to <a class="extlink-wikipedia reference external" href="https://en.wikipedia.org/wiki/Comparability_graph">Wikipedia article Comparability_graph</a> and
+<a class="extlink-wikipedia reference external" href="https://en.wikipedia.org/wiki/Permutation_graph">Wikipedia article Permutation_graph</a>, that is, for the moment, only recognition
+algorithms.</p>
+<p>Most of the information found here can also be found in <a class="reference internal" href="../../..%5Cvaluations%5C..%5Creferences%5Cindex.html#st1994" id="id1"><span>[ST1994]</span></a> or <a class="reference internal" href="../../..%5Cvaluations%5C..%5Creferences%5Cindex.html#sha1997" id="id2"><span>[Sha1997]</span></a>.</p>
+<p>The following methods are implemented in this module</p>
+<div class="table-wrapper colwidths-given contentstable docutils container">
+<table class="contentstable docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#sage.graphs.comparability.is_comparability_MILP" title="sage.graphs.comparability.is_comparability_MILP"><code class="xref py py-meth docutils literal notranslate"><span class="pre">is_comparability_MILP()</span></code></a></p></td>
+<td><p>Check whether the graph is a comparability graph (MILP)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#sage.graphs.comparability.greedy_is_comparability" title="sage.graphs.comparability.greedy_is_comparability"><code class="xref py py-meth docutils literal notranslate"><span class="pre">greedy_is_comparability()</span></code></a></p></td>
+<td><p>Check whether the graph is a comparability graph (greedy algorithm)</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#sage.graphs.comparability.greedy_is_comparability_with_certificate" title="sage.graphs.comparability.greedy_is_comparability_with_certificate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">greedy_is_comparability_with_certificate()</span></code></a></p></td>
+<td><p>Check whether the graph is a comparability graph and returns certificates (greedy algorithm)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#sage.graphs.comparability.is_comparability" title="sage.graphs.comparability.is_comparability"><code class="xref py py-meth docutils literal notranslate"><span class="pre">is_comparability()</span></code></a></p></td>
+<td><p>Check whether the graph is a comparability graph</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#sage.graphs.comparability.is_permutation" title="sage.graphs.comparability.is_permutation"><code class="xref py py-meth docutils literal notranslate"><span class="pre">is_permutation()</span></code></a></p></td>
+<td><p>Check whether the graph is a permutation graph.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#sage.graphs.comparability.is_transitive" title="sage.graphs.comparability.is_transitive"><code class="xref py py-meth docutils literal notranslate"><span class="pre">is_transitive()</span></code></a></p></td>
+<td><p>Check whether the digraph is transitive.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Author:</p>
+<ul class="simple">
+<li><p>Nathann Cohen 2012-04</p></li>
+</ul>
+<section id="graph-classes">
+<h2>Graph classes<a class="headerlink" href="#graph-classes" title="Link to this heading">¶</a></h2>
+<p><strong>Comparability graphs</strong></p>
+<p>A graph is a comparability graph if it can be obtained from a poset by adding an
+edge between any two elements that are comparable. Co-comparability graph are
+complements of such graphs, i.e. graphs built from a poset by adding an edge
+between any two incomparable elements.</p>
+<p>For more information on comparability graphs, see the
+<a class="extlink-wikipedia reference external" href="https://en.wikipedia.org/wiki/Comparability_graph">Wikipedia article Comparability_graph</a>.</p>
+<p><strong>Permutation graphs</strong></p>
+<p>Definitions:</p>
+<ul class="simple">
+<li><p>A permutation <span class="math notranslate nohighlight">\(\pi = \pi_1\pi_2\dots\pi_n\)</span> defines a graph on <span class="math notranslate nohighlight">\(n\)</span> vertices
+such that <span class="math notranslate nohighlight">\(i\sim j\)</span> when <span class="math notranslate nohighlight">\(\pi\)</span> reverses <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(j\)</span> (i.e. when <span class="math notranslate nohighlight">\(i&lt;j\)</span> and
+<span class="math notranslate nohighlight">\(\pi_j &lt; \pi_i\)</span>. A graph is a permutation graph whenever it can be built
+through this construction.</p></li>
+<li><p>A graph is a permutation graph if it can be build from two parallel lines are
+the intersection graph of segments intersecting both lines.</p></li>
+<li><p>A graph is a permutation graph if it is both a comparability graph and a
+co-comparability graph.</p></li>
+</ul>
+<p>For more information on permutation graphs, see the
+<a class="extlink-wikipedia reference external" href="https://en.wikipedia.org/wiki/Permutation_graph">Wikipedia article Permutation_graph</a>.</p>
+</section>
+<section id="recognition-algorithm-for-comparability-graphs">
+<h2>Recognition algorithm for comparability graphs<a class="headerlink" href="#recognition-algorithm-for-comparability-graphs" title="Link to this heading">¶</a></h2>
+<p><strong>Greedy algorithm</strong></p>
+<p>This algorithm attempts to build a transitive orientation of a given graph <span class="math notranslate nohighlight">\(G\)</span>,
+that is an orientation <span class="math notranslate nohighlight">\(D\)</span> such that for any directed <span class="math notranslate nohighlight">\(uv\)</span>-path of <span class="math notranslate nohighlight">\(D\)</span> there
+exists in <span class="math notranslate nohighlight">\(D\)</span> an edge <span class="math notranslate nohighlight">\(uv\)</span>. This already determines a notion of equivalence
+between some edges of <span class="math notranslate nohighlight">\(G\)</span> :</p>
+<blockquote>
+<div><p>In <span class="math notranslate nohighlight">\(G\)</span>, two edges <span class="math notranslate nohighlight">\(uv\)</span> and <span class="math notranslate nohighlight">\(uv'\)</span> (incident to a common vertex <span class="math notranslate nohighlight">\(u\)</span>) such that
+<span class="math notranslate nohighlight">\(vv'\not\in G\)</span> need necessarily be oriented <em>the same way</em> (that is that they
+should either both <em>leave</em> or both <em>enter</em> <span class="math notranslate nohighlight">\(u\)</span>). Indeed, if one enters <span class="math notranslate nohighlight">\(G\)</span>
+while the other leaves it, these two edges form a path of length two, which is
+not possible in any transitive orientation of <span class="math notranslate nohighlight">\(G\)</span> as <span class="math notranslate nohighlight">\(vv'\not\in G\)</span>.</p>
+</div></blockquote>
+<p>Hence, we can say that in this case a <em>directed edge</em> <span class="math notranslate nohighlight">\(uv\)</span> is equivalent to a
+<em>directed edge</em> <span class="math notranslate nohighlight">\(uv'\)</span> (to mean that if one belongs to the transitive
+orientation, the other one must be present too) in the same way that <span class="math notranslate nohighlight">\(vu\)</span> is
+equivalent to <span class="math notranslate nohighlight">\(v'u\)</span>. We can thus define equivalence classes on oriented edges,
+to represent set of edges that imply each other. We can thus define <span class="math notranslate nohighlight">\(C^G_{uv}\)</span>
+to be the equivalence class in <span class="math notranslate nohighlight">\(G\)</span> of the oriented edge <span class="math notranslate nohighlight">\(uv\)</span>.</p>
+<p>Of course, if there exists a transitive orientation of a graph <span class="math notranslate nohighlight">\(G\)</span>, then no edge
+<span class="math notranslate nohighlight">\(uv\)</span> implies its contrary <span class="math notranslate nohighlight">\(vu\)</span>, i.e. it is necessary to ensure that <span class="math notranslate nohighlight">\(\forall
+uv\in G, vu\not\in C^G_{uv}\)</span>. The key result on which the greedy algorithm is
+built is the following (see <a class="reference internal" href="../../..%5Cvaluations%5C..%5Creferences%5Cindex.html#st1994" id="id3"><span>[ST1994]</span></a>):</p>
+<blockquote>
+<div><p><strong>Theorem</strong> – The following statements are equivalent :</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(G\)</span> is a comparability graph</p></li>
+<li><p><span class="math notranslate nohighlight">\(\forall uv\in G, vu\not\in C^G_{uv}\)</span></p></li>
+<li><p>The edges of <span class="math notranslate nohighlight">\(G\)</span> can be partitioned into <span class="math notranslate nohighlight">\(B_1,...,B_k\)</span> where <span class="math notranslate nohighlight">\(B_i\)</span> is the
+equivalence class of some oriented edge in <span class="math notranslate nohighlight">\(G-B_1-\dots-B_{i-1}\)</span></p></li>
+</ul>
+</div></blockquote>
+<p>Hence, ensuring that a graph is a comparability graph can be done by checking
+that no equivalence class is contradictory. Building the orientation, however,
+requires to build equivalence classes step by step until an orientation has been
+found for all of them.</p>
+<p><strong>Mixed Integer Linear Program</strong></p>
+<p>A MILP formulation is available to check the other methods for correction. It is
+easily built :</p>
+<blockquote>
+<div><p>To each edge are associated two binary variables (one for each possible
+direction).  We then ensure that each triangle is transitively oriented, and
+that each pair of incident edges <span class="math notranslate nohighlight">\(uv, uv'\)</span> such that <span class="math notranslate nohighlight">\(vv'\not\in G\)</span> do not
+create a 2-path.</p>
+</div></blockquote>
+<p>Here is the formulation:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}\mbox{Maximize : }&amp;\mbox{Nothing}\\
+\mbox{Such that : }&amp;\\
+&amp;\forall uv\in G\\
+&amp;\cdot o_{uv}+o_{vu} = 1\\
+&amp;\forall u\in G, \forall v,v'\in N(v)\text{ such that }vv'\not\in G\\
+&amp;\cdot o_{uv} + o_{v'u} - o_{v'v} \leq 1\\
+&amp;\cdot o_{uv'} + o_{vu} - o_{vv'} \leq 1\\
+&amp;\forall u\in G, \forall v,v'\in N(v)\text{ such that }vv'\in G\\
+&amp;\cdot o_{uv} + o_{v'u} \leq  1\\
+&amp;\cdot o_{uv'} + o_{vu} \leq  1\\
+&amp;o_{uv}\text{ is a binary variable}\\\end{split}\]</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The MILP formulation is usually much slower than the greedy algorithm. This
+MILP has been implemented to check the results of the greedy algorithm that
+has been implemented to check the results of a faster algorithm which has not
+been implemented yet.</p>
+</div>
+</section>
+<section id="certificates">
+<h2>Certificates<a class="headerlink" href="#certificates" title="Link to this heading">¶</a></h2>
+<p><strong>Comparability graphs</strong></p>
+<p>The <em>yes</em>-certificates that a graph is a comparability graphs are transitive
+orientations of it. The <em>no</em>-certificates, on the other hand, are odd cycles of
+such graph. These odd cycles have the property that around each vertex <span class="math notranslate nohighlight">\(v\)</span> of
+the cycle its two incident edges must have the same orientation (toward <span class="math notranslate nohighlight">\(v\)</span>, or
+outward <span class="math notranslate nohighlight">\(v\)</span>) in any transitive orientation of the graph. This is impossible
+whenever the cycle has odd length. Explanations are given in the “Greedy
+algorithm” part of the previous section.</p>
+<p><strong>Permutation graphs</strong></p>
+<p>Permutation graphs are precisely the intersection of comparability graphs and
+co-comparability graphs. Hence, negative certificates are precisely negative
+certificates of comparability or co-comparability. Positive certificates are a
+pair of permutations that can be used through
+<a class="reference internal" href="graph_generators.html#sage.graphs.graph_generators.GraphGenerators.PermutationGraph" title="sage.graphs.graph_generators.GraphGenerators.PermutationGraph"><code class="xref py py-meth docutils literal notranslate"><span class="pre">PermutationGraph()</span></code></a> (whose
+documentation says more about what these permutations represent).</p>
+</section>
+<section id="implementation-details">
+<h2>Implementation details<a class="headerlink" href="#implementation-details" title="Link to this heading">¶</a></h2>
+<p><strong>Test that the equivalence classes are not self-contradictory</strong></p>
+<p>This is done by a call to
+<a class="reference internal" href="generic_graph.html#sage.graphs.generic_graph.GenericGraph.is_bipartite" title="sage.graphs.generic_graph.GenericGraph.is_bipartite"><code class="xref py py-meth docutils literal notranslate"><span class="pre">is_bipartite()</span></code></a>, and here is how :</p>
+<blockquote>
+<div><p>Around a vertex <span class="math notranslate nohighlight">\(u\)</span>, any two edges <span class="math notranslate nohighlight">\(uv, uv'\)</span> such that <span class="math notranslate nohighlight">\(vv'\not\in G\)</span> are
+equivalent. Hence, the equivalence class of edges around a vertex are
+precisely the connected components of the complement of the graph induced by
+the neighbors of <span class="math notranslate nohighlight">\(u\)</span>.</p>
+<p>In each equivalence class (around a given vertex <span class="math notranslate nohighlight">\(u\)</span>), the edges should all
+have the same orientation, i.e. all should go toward <span class="math notranslate nohighlight">\(u\)</span> at the same time, or
+leave it at the same time. To represent this, we create a graph with vertices
+for all equivalent classes around all vertices of <span class="math notranslate nohighlight">\(G\)</span>, and link <span class="math notranslate nohighlight">\((v, C)\)</span> to
+<span class="math notranslate nohighlight">\((u, C')\)</span> if <span class="math notranslate nohighlight">\(u\in C\)</span> and <span class="math notranslate nohighlight">\(v\in C'\)</span>.</p>
+<p>A bipartite coloring of this graph with colors 0 and 1 tells us that the
+edges of an equivalence class <span class="math notranslate nohighlight">\(C\)</span> around <span class="math notranslate nohighlight">\(u\)</span> should be directed toward <span class="math notranslate nohighlight">\(u\)</span> if
+<span class="math notranslate nohighlight">\((u, C)\)</span> is colored with <span class="math notranslate nohighlight">\(0\)</span>, and outward if <span class="math notranslate nohighlight">\((u, C)\)</span> is colored with <span class="math notranslate nohighlight">\(1\)</span>.</p>
+<p>If the graph is not bipartite, this is the proof that some equivalence class
+is self-contradictory !</p>
+</div></blockquote>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The greedy algorithm implemented here is just there to check the correction
+of more complicated ones, and it is reaaaaaaaaaaaalllly bad whenever you
+look at it with performance in mind.</p>
+</div>
+</section>
+<section id="methods">
+<h2>Methods<a class="headerlink" href="#methods" title="Link to this heading">¶</a></h2>
+</section>
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.graphs.comparability.greedy_is_comparability">
+<span class="sig-prename descclassname"><span class="pre">sage.graphs.comparability.</span></span><span class="sig-name descname"><span class="pre">greedy_is_comparability</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">g</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">no_certificate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">equivalence_class</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/graphs/comparability.pyx#L221"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.graphs.comparability.greedy_is_comparability" title="Link to this definition">¶</a></dt>
+<dd><p>Check whether the graph is a comparability graph (greedy algorithm).</p>
+<p>This method only returns no-certificates.</p>
+<p>To understand how this method works, please consult the documentation of the
+<a class="reference internal" href="#module-sage.graphs.comparability" title="sage.graphs.comparability"><code class="xref py py-mod docutils literal notranslate"><span class="pre">comparability</span> <span class="pre">module</span></code></a>.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">g</span></code> – a graph</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">no_certificate</span></code> – whether to return a <em>no</em>-certificate when the graph
+is not a comparability graph. This certificate is an odd cycle of edges,
+each of which implies the next. It is set to <code class="docutils literal notranslate"><span class="pre">False</span></code> by default.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">equivalence_class</span></code> – whether to return an equivalence class
+if the graph is a comparability graph</p></li>
+</ul>
+<p>OUTPUT:</p>
+<ul class="simple">
+<li><p>If the graph is a comparability graph and <code class="docutils literal notranslate"><span class="pre">no_certificate</span> <span class="pre">=</span> <span class="pre">False</span></code>, this
+method returns <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">(True,</span> <span class="pre">an_equivalence_class)</span></code> according to
+the value of <code class="docutils literal notranslate"><span class="pre">equivalence_class</span></code>.</p></li>
+<li><p>If the graph is <em>not</em> a comparability graph, this method returns <code class="docutils literal notranslate"><span class="pre">False</span></code>
+or <code class="docutils literal notranslate"><span class="pre">(False,</span> <span class="pre">odd_cycle)</span></code> according to the value of <code class="docutils literal notranslate"><span class="pre">no_certificate</span></code>.</p></li>
+</ul>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">The Petersen Graph is not transitively orientable:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--0-input--1" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.graphs.comparability</span><span class="w"> </span><span class="kn">import</span> <span class="n">greedy_is_comparability</span> <span class="k">as</span> <span class="n">is_comparability</span>
+<span class="gp">sage:</span> <span class="n">g</span> <span class="o">=</span> <span class="n">graphs</span><span class="o">.</span><span class="n">PetersenGraph</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">is_comparability</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+<span class="go">False</span>
+<span class="gp">sage:</span> <span class="n">is_comparability</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">no_certificate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="go">(False, [2, 1, 0, 4, 3, 2])</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--0-input--2" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.graphs.comparability</span><span class="w"> </span><span class="kn">import</span> <span class="n">greedy_is_comparability</span> <span class="k">as</span> <span class="n">is_comparability</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">g</span> <span class="o">=</span> <span class="n">graphs</span><span class="o">.</span><span class="n">PetersenGraph</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">is_comparability</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+<span class="go">False</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">is_comparability</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">no_certificate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="go">(False, [2, 1, 0, 4, 3, 2])</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">But the Bull graph is:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--1-input--1" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">g</span> <span class="o">=</span> <span class="n">graphs</span><span class="o">.</span><span class="n">BullGraph</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">is_comparability</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--1-input--2" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">g</span> <span class="o">=</span> <span class="n">graphs</span><span class="o">.</span><span class="n">BullGraph</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">is_comparability</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.graphs.comparability.greedy_is_comparability_with_certificate">
+<span class="sig-prename descclassname"><span class="pre">sage.graphs.comparability.</span></span><span class="sig-name descname"><span class="pre">greedy_is_comparability_with_certificate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">g</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">certificate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/graphs/comparability.pyx#L344"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.graphs.comparability.greedy_is_comparability_with_certificate" title="Link to this definition">¶</a></dt>
+<dd><p>Check whether the graph is a comparability graph and returns
+certificates (greedy algorithm).</p>
+<p>This method can return certificates of both <em>yes</em> and <em>no</em> answers.</p>
+<p>To understand how this method works, please consult the documentation of the
+<a class="reference internal" href="#module-sage.graphs.comparability" title="sage.graphs.comparability"><code class="xref py py-mod docutils literal notranslate"><span class="pre">comparability</span> <span class="pre">module</span></code></a>.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">g</span></code> – a graph</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">certificate</span></code> – boolean; whether to return a
+certificate. <em>Yes</em>-answers the certificate is a transitive orientation of
+<span class="math notranslate nohighlight">\(G\)</span>, and a <em>no</em> certificates is an odd cycle of sequentially forcing
+edges.</p></li>
+</ul>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">The 5-cycle or the Petersen Graph are not transitively orientable:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--2-input--1" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.graphs.comparability</span><span class="w"> </span><span class="kn">import</span> <span class="n">greedy_is_comparability_with_certificate</span> <span class="k">as</span> <span class="n">is_comparability</span>
+<span class="gp">sage:</span> <span class="n">is_comparability</span><span class="p">(</span><span class="n">graphs</span><span class="o">.</span><span class="n">CycleGraph</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">certificate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="go">(False, [2, 1, 0, 4, 3, 2])</span>
+<span class="gp">sage:</span> <span class="n">g</span> <span class="o">=</span> <span class="n">graphs</span><span class="o">.</span><span class="n">PetersenGraph</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">is_comparability</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+<span class="go">False</span>
+<span class="gp">sage:</span> <span class="n">is_comparability</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">certificate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="go">(False, [2, 1, 0, 4, 3, 2])</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--2-input--2" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.graphs.comparability</span><span class="w"> </span><span class="kn">import</span> <span class="n">greedy_is_comparability_with_certificate</span> <span class="k">as</span> <span class="n">is_comparability</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">is_comparability</span><span class="p">(</span><span class="n">graphs</span><span class="o">.</span><span class="n">CycleGraph</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">)),</span> <span class="n">certificate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="go">(False, [2, 1, 0, 4, 3, 2])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">g</span> <span class="o">=</span> <span class="n">graphs</span><span class="o">.</span><span class="n">PetersenGraph</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">is_comparability</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+<span class="go">False</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">is_comparability</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">certificate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="go">(False, [2, 1, 0, 4, 3, 2])</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">But the Bull graph is:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--3-input--1" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">g</span> <span class="o">=</span> <span class="n">graphs</span><span class="o">.</span><span class="n">BullGraph</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">is_comparability</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+<span class="go">True</span>
+<span class="gp">sage:</span> <span class="n">is_comparability</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">certificate</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
+<span class="go">(True, Digraph on 5 vertices)</span>
+<span class="gp">sage:</span> <span class="n">is_comparability</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">certificate</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">is_transitive</span><span class="p">()</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--3-input--2" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">g</span> <span class="o">=</span> <span class="n">graphs</span><span class="o">.</span><span class="n">BullGraph</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">is_comparability</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">is_comparability</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">certificate</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
+<span class="go">(True, Digraph on 5 vertices)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">is_comparability</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">certificate</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span><span class="o">.</span><span class="n">is_transitive</span><span class="p">()</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.graphs.comparability.is_comparability">
+<span class="sig-prename descclassname"><span class="pre">sage.graphs.comparability.</span></span><span class="sig-name descname"><span class="pre">is_comparability</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">g</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">algorithm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'greedy'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">certificate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">check</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">solver</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/graphs/comparability.pyx#L529"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.graphs.comparability.is_comparability" title="Link to this definition">¶</a></dt>
+<dd><p>Check whether the graph is a comparability graph.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">g</span></code> – a graph</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">algorithm</span></code> – string (default: <code class="docutils literal notranslate"><span class="pre">'greedy'</span></code>); choose the implementation
+used to do the test</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">'greedy'</span></code> – a greedy algorithm (see the documentation of the
+<a class="reference internal" href="#module-sage.graphs.comparability" title="sage.graphs.comparability"><code class="xref py py-mod docutils literal notranslate"><span class="pre">comparability</span> <span class="pre">module</span></code></a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'MILP'</span></code> – a Mixed Integer Linear Program formulation of the
+problem. Beware, for this implementation is unable to return negative
+certificates ! When <code class="docutils literal notranslate"><span class="pre">certificate</span> <span class="pre">=</span> <span class="pre">True</span></code>, negative certificates are
+always equal to <code class="docutils literal notranslate"><span class="pre">None</span></code>. <code class="docutils literal notranslate"><span class="pre">True</span></code> certificates are valid, though.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">certificate</span></code> – boolean (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>); whether to return a
+certificate. <em>Yes</em>-answers the certificate is a transitive orientation of
+<span class="math notranslate nohighlight">\(G\)</span>, and a <em>no</em> certificates is an odd cycle of sequentially forcing
+edges.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">check</span></code> – boolean (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>); whether to check that the
+yes-certificates are indeed transitive. As it is very quick
+compared to the rest of the operation, it is enabled by default.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">solver</span></code> – string (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>); specifies a Mixed Integer Linear
+Programming (MILP) solver to be used. If set to <code class="docutils literal notranslate"><span class="pre">None</span></code>, the default one
+is used. For more information on MILP solvers and which default solver is
+used, see the method <a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/numerical/sage/numerical/mip.html#sage.numerical.mip.MixedIntegerLinearProgram.solve" title="(in Numerical Optimization v10.10)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">solve</span></code></a> of the class
+<a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/numerical/sage/numerical/mip.html#sage.numerical.mip.MixedIntegerLinearProgram" title="(in Numerical Optimization v10.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">MixedIntegerLinearProgram</span></code></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verbose</span></code> – integer (default: 0); sets the level of verbosity. Set
+to 0 by default, which means quiet.</p></li>
+</ul>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--4-input--1" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.graphs.comparability</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_comparability</span>
+<span class="gp">sage:</span> <span class="n">g</span> <span class="o">=</span> <span class="n">graphs</span><span class="o">.</span><span class="n">PetersenGraph</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">is_comparability</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+<span class="go">False</span>
+<span class="gp">sage:</span> <span class="n">is_comparability</span><span class="p">(</span><span class="n">graphs</span><span class="o">.</span><span class="n">CompleteGraph</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">certificate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="go">(True, Digraph on 5 vertices)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--4-input--2" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.graphs.comparability</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_comparability</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">g</span> <span class="o">=</span> <span class="n">graphs</span><span class="o">.</span><span class="n">PetersenGraph</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">is_comparability</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+<span class="go">False</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">is_comparability</span><span class="p">(</span><span class="n">graphs</span><span class="o">.</span><span class="n">CompleteGraph</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">)),</span> <span class="n">certificate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="go">(True, Digraph on 5 vertices)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.graphs.comparability.is_comparability_MILP">
+<span class="sig-prename descclassname"><span class="pre">sage.graphs.comparability.</span></span><span class="sig-name descname"><span class="pre">is_comparability_MILP</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">g</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">certificate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">solver</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/graphs/comparability.pyx#L432"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.graphs.comparability.is_comparability_MILP" title="Link to this definition">¶</a></dt>
+<dd><p>Check whether the graph is a comparability graph (MILP).</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">g</span></code> – a graph</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">certificate</span></code> – boolean (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>); whether to return a
+certificate for yes instances. This method cannot return negative
+certificates.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">solver</span></code> – string (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>); specifies a Mixed Integer Linear
+Programming (MILP) solver to be used. If set to <code class="docutils literal notranslate"><span class="pre">None</span></code>, the default one
+is used. For more information on MILP solvers and which default solver is
+used, see the method <a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/numerical/sage/numerical/mip.html#sage.numerical.mip.MixedIntegerLinearProgram.solve" title="(in Numerical Optimization v10.10)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">solve</span></code></a> of the class
+<a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/numerical/sage/numerical/mip.html#sage.numerical.mip.MixedIntegerLinearProgram" title="(in Numerical Optimization v10.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">MixedIntegerLinearProgram</span></code></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verbose</span></code> – integer (default: 0); sets the level of verbosity. Set
+to 0 by default, which means quiet.</p></li>
+</ul>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">The 5-cycle or the Petersen Graph are not transitively orientable:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--5-input--1" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.graphs.comparability</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_comparability_MILP</span> <span class="k">as</span> <span class="n">is_comparability</span>
+<span class="gp">sage:</span> <span class="n">is_comparability</span><span class="p">(</span><span class="n">graphs</span><span class="o">.</span><span class="n">CycleGraph</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">certificate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>                  <span class="c1"># needs sage.numerical.mip</span>
+<span class="go">(False, None)</span>
+<span class="gp">sage:</span> <span class="n">g</span> <span class="o">=</span> <span class="n">graphs</span><span class="o">.</span><span class="n">PetersenGraph</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">is_comparability</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">certificate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>                                     <span class="c1"># needs sage.numerical.mip</span>
+<span class="go">(False, None)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--5-input--2" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.graphs.comparability</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_comparability_MILP</span> <span class="k">as</span> <span class="n">is_comparability</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">is_comparability</span><span class="p">(</span><span class="n">graphs</span><span class="o">.</span><span class="n">CycleGraph</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">)),</span> <span class="n">certificate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>                  <span class="c1"># needs sage.numerical.mip</span>
+<span class="go">(False, None)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">g</span> <span class="o">=</span> <span class="n">graphs</span><span class="o">.</span><span class="n">PetersenGraph</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">is_comparability</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">certificate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>                                     <span class="c1"># needs sage.numerical.mip</span>
+<span class="go">(False, None)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">But the Bull graph is:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--6-input--1" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">g</span> <span class="o">=</span> <span class="n">graphs</span><span class="o">.</span><span class="n">BullGraph</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">is_comparability</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>                                                       <span class="c1"># needs sage.numerical.mip</span>
+<span class="go">True</span>
+<span class="gp">sage:</span> <span class="n">is_comparability</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">certificate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>                                     <span class="c1"># needs sage.numerical.mip</span>
+<span class="go">(True, Digraph on 5 vertices)</span>
+<span class="gp">sage:</span> <span class="n">is_comparability</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">certificate</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">is_transitive</span><span class="p">()</span>                  <span class="c1"># needs sage.numerical.mip</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--6-input--2" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">g</span> <span class="o">=</span> <span class="n">graphs</span><span class="o">.</span><span class="n">BullGraph</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">is_comparability</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>                                                       <span class="c1"># needs sage.numerical.mip</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">is_comparability</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">certificate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>                                     <span class="c1"># needs sage.numerical.mip</span>
+<span class="go">(True, Digraph on 5 vertices)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">is_comparability</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">certificate</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span><span class="o">.</span><span class="n">is_transitive</span><span class="p">()</span>                  <span class="c1"># needs sage.numerical.mip</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.graphs.comparability.is_permutation">
+<span class="sig-prename descclassname"><span class="pre">sage.graphs.comparability.</span></span><span class="sig-name descname"><span class="pre">is_permutation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">g</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">algorithm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'greedy'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">certificate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">check</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">solver</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/graphs/comparability.pyx#L617"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.graphs.comparability.is_permutation" title="Link to this definition">¶</a></dt>
+<dd><p>Check whether the graph is a permutation graph.</p>
+<p>For more information on permutation graphs, refer to the documentation of
+the <a class="reference internal" href="#module-sage.graphs.comparability" title="sage.graphs.comparability"><code class="xref py py-mod docutils literal notranslate"><span class="pre">comparability</span> <span class="pre">module</span></code></a>.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">g</span></code> – a graph</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">algorithm</span></code> – string (default: <code class="docutils literal notranslate"><span class="pre">'greedy'</span></code>); choose the implementation
+used for the subcalls to <a class="reference internal" href="#sage.graphs.comparability.is_comparability" title="sage.graphs.comparability.is_comparability"><code class="xref py py-meth docutils literal notranslate"><span class="pre">is_comparability()</span></code></a></p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">'greedy'</span></code> – a greedy algorithm (see the documentation of the
+<a class="reference internal" href="#module-sage.graphs.comparability" title="sage.graphs.comparability"><code class="xref py py-mod docutils literal notranslate"><span class="pre">comparability</span> <span class="pre">module</span></code></a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'MILP'</span></code> – a Mixed Integer Linear Program formulation of the
+problem. Beware, for this implementation is unable to return negative
+certificates ! When <code class="docutils literal notranslate"><span class="pre">certificate</span> <span class="pre">=</span> <span class="pre">True</span></code>, negative certificates are
+always equal to <code class="docutils literal notranslate"><span class="pre">None</span></code>. <code class="docutils literal notranslate"><span class="pre">True</span></code> certificates are valid, though.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">certificate</span></code> – boolean (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>); whether to return a
+certificate for the answer given. For <code class="docutils literal notranslate"><span class="pre">True</span></code> answers the certificate is
+a permutation, for <code class="docutils literal notranslate"><span class="pre">False</span></code> answers it is a no-certificate for the test
+of comparability or co-comparability.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">check</span></code> – boolean (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>); whether to check that the
+permutations returned indeed create the expected Permutation graph. Pretty
+cheap compared to the rest, hence a good investment. It is enabled by
+default.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">solver</span></code> – string (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>); specifies a Mixed Integer Linear
+Programming (MILP) solver to be used. If set to <code class="docutils literal notranslate"><span class="pre">None</span></code>, the default one
+is used. For more information on MILP solvers and which default solver is
+used, see the method <a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/numerical/sage/numerical/mip.html#sage.numerical.mip.MixedIntegerLinearProgram.solve" title="(in Numerical Optimization v10.10)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">solve</span></code></a> of the class
+<a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/numerical/sage/numerical/mip.html#sage.numerical.mip.MixedIntegerLinearProgram" title="(in Numerical Optimization v10.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">MixedIntegerLinearProgram</span></code></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verbose</span></code> – integer (default: 0); sets the level of verbosity. Set
+to 0 by default, which means quiet.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>As the <code class="docutils literal notranslate"><span class="pre">True</span></code> certificate is a <a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/combinat/sage/combinat/permutation.html#sage.combinat.permutation.Permutation" title="(in Combinatorics v10.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Permutation</span></code></a> object, the
+segment intersection model of the permutation graph can be visualized
+through a call to <a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/combinat/sage/combinat/permutation.html#sage.combinat.permutation.Permutation.show" title="(in Combinatorics v10.10)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Permutation.show</span></code></a>.</p>
+</div>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">A permutation realizing the bull graph:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--7-input--1" name="tab-set--7" type="radio" /><label class="tab-label" for="tab-set--7-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.graphs.comparability</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_permutation</span>
+<span class="gp">sage:</span> <span class="n">g</span> <span class="o">=</span> <span class="n">graphs</span><span class="o">.</span><span class="n">BullGraph</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">_</span> <span class="p">,</span> <span class="n">certif</span> <span class="o">=</span> <span class="n">is_permutation</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">certificate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">h</span> <span class="o">=</span> <span class="n">graphs</span><span class="o">.</span><span class="n">PermutationGraph</span><span class="p">(</span><span class="o">*</span><span class="n">certif</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">h</span><span class="o">.</span><span class="n">is_isomorphic</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--7-input--2" name="tab-set--7" type="radio" /><label class="tab-label" for="tab-set--7-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.graphs.comparability</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_permutation</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">g</span> <span class="o">=</span> <span class="n">graphs</span><span class="o">.</span><span class="n">BullGraph</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">_</span> <span class="p">,</span> <span class="n">certif</span> <span class="o">=</span> <span class="n">is_permutation</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">certificate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">h</span> <span class="o">=</span> <span class="n">graphs</span><span class="o">.</span><span class="n">PermutationGraph</span><span class="p">(</span><span class="o">*</span><span class="n">certif</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">h</span><span class="o">.</span><span class="n">is_isomorphic</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Plotting the realization as an intersection graph of segments:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--8-input--1" name="tab-set--8" type="radio" /><label class="tab-label" for="tab-set--8-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">true</span><span class="p">,</span> <span class="n">perm</span> <span class="o">=</span> <span class="n">is_permutation</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">certificate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">p1</span> <span class="o">=</span> <span class="n">Permutation</span><span class="p">([</span><span class="n">nn</span><span class="o">+</span><span class="mi">1</span> <span class="k">for</span> <span class="n">nn</span> <span class="ow">in</span> <span class="n">perm</span><span class="p">[</span><span class="mi">0</span><span class="p">]])</span>
+<span class="gp">sage:</span> <span class="n">p2</span> <span class="o">=</span> <span class="n">Permutation</span><span class="p">([</span><span class="n">nn</span><span class="o">+</span><span class="mi">1</span> <span class="k">for</span> <span class="n">nn</span> <span class="ow">in</span> <span class="n">perm</span><span class="p">[</span><span class="mi">1</span><span class="p">]])</span>
+<span class="gp">sage:</span> <span class="n">p</span> <span class="o">=</span> <span class="n">p2</span> <span class="o">*</span> <span class="n">p1</span><span class="o">.</span><span class="n">inverse</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">p</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">representation</span><span class="o">=</span><span class="s1">&#39;braid&#39;</span><span class="p">)</span>                                            <span class="c1"># needs sage.plot</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--8-input--2" name="tab-set--8" type="radio" /><label class="tab-label" for="tab-set--8-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">true</span><span class="p">,</span> <span class="n">perm</span> <span class="o">=</span> <span class="n">is_permutation</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">certificate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">p1</span> <span class="o">=</span> <span class="n">Permutation</span><span class="p">([</span><span class="n">nn</span><span class="o">+</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">nn</span> <span class="ow">in</span> <span class="n">perm</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">p2</span> <span class="o">=</span> <span class="n">Permutation</span><span class="p">([</span><span class="n">nn</span><span class="o">+</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">nn</span> <span class="ow">in</span> <span class="n">perm</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)]])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">p</span> <span class="o">=</span> <span class="n">p2</span> <span class="o">*</span> <span class="n">p1</span><span class="o">.</span><span class="n">inverse</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">p</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">representation</span><span class="o">=</span><span class="s1">&#39;braid&#39;</span><span class="p">)</span>                                            <span class="c1"># needs sage.plot</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.graphs.comparability.is_transitive">
+<span class="sig-prename descclassname"><span class="pre">sage.graphs.comparability.</span></span><span class="sig-name descname"><span class="pre">is_transitive</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">g</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">certificate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/graphs/comparability.pyx#L758"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.graphs.comparability.is_transitive" title="Link to this definition">¶</a></dt>
+<dd><p>Check whether the digraph is transitive.</p>
+<p>A digraph is transitive if for any pair of vertices <span class="math notranslate nohighlight">\(u,v\in G\)</span> linked by a
+<span class="math notranslate nohighlight">\(uv\)</span>-path the edge <span class="math notranslate nohighlight">\(uv\)</span> belongs to <span class="math notranslate nohighlight">\(G\)</span>.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">g</span></code> – a digraph</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">certificate</span></code> – boolean (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>); whether to return a
+certificate for negative answers</p>
+<ul>
+<li><p>If <code class="docutils literal notranslate"><span class="pre">certificate</span> <span class="pre">=</span> <span class="pre">False</span></code> (default), this method returns <code class="docutils literal notranslate"><span class="pre">True</span></code> or
+<code class="docutils literal notranslate"><span class="pre">False</span></code> according to the graph.</p></li>
+<li><p>If <code class="docutils literal notranslate"><span class="pre">certificate</span> <span class="pre">=</span> <span class="pre">True</span></code>, this method either returns <code class="docutils literal notranslate"><span class="pre">True</span></code> answers
+or yield a pair of vertices <span class="math notranslate nohighlight">\(uv\)</span> such that there exists a <span class="math notranslate nohighlight">\(uv\)</span>-path in
+<span class="math notranslate nohighlight">\(G\)</span> but <span class="math notranslate nohighlight">\(uv\not\in G\)</span>.</p></li>
+</ul>
+</li>
+</ul>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--9-input--1" name="tab-set--9" type="radio" /><label class="tab-label" for="tab-set--9-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">digraphs</span><span class="o">.</span><span class="n">Circuit</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">is_transitive</span><span class="p">()</span>
+<span class="go">False</span>
+<span class="gp">sage:</span> <span class="n">digraphs</span><span class="o">.</span><span class="n">Circuit</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">is_transitive</span><span class="p">(</span><span class="n">certificate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="go">(0, 2)</span>
+<span class="gp">sage:</span> <span class="n">digraphs</span><span class="o">.</span><span class="n">RandomDirectedGNP</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span><span class="mf">.2</span><span class="p">)</span><span class="o">.</span><span class="n">is_transitive</span><span class="p">()</span>
+<span class="go">False</span>
+<span class="gp">sage:</span> <span class="n">D</span> <span class="o">=</span> <span class="n">digraphs</span><span class="o">.</span><span class="n">DeBruijn</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>                                               <span class="c1"># needs sage.combinat</span>
+<span class="gp">sage:</span> <span class="n">D</span><span class="o">.</span><span class="n">is_transitive</span><span class="p">()</span>                                                         <span class="c1"># needs sage.combinat</span>
+<span class="go">False</span>
+<span class="gp">sage:</span> <span class="n">cert</span> <span class="o">=</span> <span class="n">D</span><span class="o">.</span><span class="n">is_transitive</span><span class="p">(</span><span class="n">certificate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>                                  <span class="c1"># needs sage.combinat</span>
+<span class="gp">sage:</span> <span class="n">D</span><span class="o">.</span><span class="n">has_edge</span><span class="p">(</span><span class="o">*</span><span class="n">cert</span><span class="p">)</span>                                                         <span class="c1"># needs sage.combinat</span>
+<span class="go">False</span>
+<span class="gp">sage:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">D</span><span class="o">.</span><span class="n">shortest_path</span><span class="p">(</span><span class="o">*</span><span class="n">cert</span><span class="p">))</span>                                              <span class="c1"># needs sage.combinat</span>
+<span class="go">True</span>
+<span class="gp">sage:</span> <span class="n">digraphs</span><span class="o">.</span><span class="n">RandomDirectedGNP</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span><span class="mf">.2</span><span class="p">)</span><span class="o">.</span><span class="n">transitive_closure</span><span class="p">()</span><span class="o">.</span><span class="n">is_transitive</span><span class="p">()</span>    <span class="c1"># needs networkx</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--9-input--2" name="tab-set--9" type="radio" /><label class="tab-label" for="tab-set--9-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">digraphs</span><span class="o">.</span><span class="n">Circuit</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span><span class="o">.</span><span class="n">is_transitive</span><span class="p">()</span>
+<span class="go">False</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">digraphs</span><span class="o">.</span><span class="n">Circuit</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span><span class="o">.</span><span class="n">is_transitive</span><span class="p">(</span><span class="n">certificate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="go">(0, 2)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">digraphs</span><span class="o">.</span><span class="n">RandomDirectedGNP</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">30</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.2&#39;</span><span class="p">))</span><span class="o">.</span><span class="n">is_transitive</span><span class="p">()</span>
+<span class="go">False</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">D</span> <span class="o">=</span> <span class="n">digraphs</span><span class="o">.</span><span class="n">DeBruijn</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>                                               <span class="c1"># needs sage.combinat</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">D</span><span class="o">.</span><span class="n">is_transitive</span><span class="p">()</span>                                                         <span class="c1"># needs sage.combinat</span>
+<span class="go">False</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">cert</span> <span class="o">=</span> <span class="n">D</span><span class="o">.</span><span class="n">is_transitive</span><span class="p">(</span><span class="n">certificate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>                                  <span class="c1"># needs sage.combinat</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">D</span><span class="o">.</span><span class="n">has_edge</span><span class="p">(</span><span class="o">*</span><span class="n">cert</span><span class="p">)</span>                                                         <span class="c1"># needs sage.combinat</span>
+<span class="go">False</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">bool</span><span class="p">(</span><span class="n">D</span><span class="o">.</span><span class="n">shortest_path</span><span class="p">(</span><span class="o">*</span><span class="n">cert</span><span class="p">))</span>                                              <span class="c1"># needs sage.combinat</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">digraphs</span><span class="o">.</span><span class="n">RandomDirectedGNP</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">20</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.2&#39;</span><span class="p">))</span><span class="o">.</span><span class="n">transitive_closure</span><span class="p">()</span><span class="o">.</span><span class="n">is_transitive</span><span class="p">()</span>    <span class="c1"># needs networkx</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="isoperimetric_inequalities.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Isoperimetric inequalities</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="cographs.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Cographs</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2005--2026, The Sage Development Team
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Comparability and permutation graphs</a><ul>
+<li><a class="reference internal" href="#graph-classes">Graph classes</a></li>
+<li><a class="reference internal" href="#recognition-algorithm-for-comparability-graphs">Recognition algorithm for comparability graphs</a></li>
+<li><a class="reference internal" href="#certificates">Certificates</a></li>
+<li><a class="reference internal" href="#implementation-details">Implementation details</a></li>
+<li><a class="reference internal" href="#methods">Methods</a></li>
+<li><a class="reference internal" href="#sage.graphs.comparability.greedy_is_comparability"><code class="docutils literal notranslate"><span class="pre">greedy_is_comparability()</span></code></a></li>
+<li><a class="reference internal" href="#sage.graphs.comparability.greedy_is_comparability_with_certificate"><code class="docutils literal notranslate"><span class="pre">greedy_is_comparability_with_certificate()</span></code></a></li>
+<li><a class="reference internal" href="#sage.graphs.comparability.is_comparability"><code class="docutils literal notranslate"><span class="pre">is_comparability()</span></code></a></li>
+<li><a class="reference internal" href="#sage.graphs.comparability.is_comparability_MILP"><code class="docutils literal notranslate"><span class="pre">is_comparability_MILP()</span></code></a></li>
+<li><a class="reference internal" href="#sage.graphs.comparability.is_permutation"><code class="docutils literal notranslate"><span class="pre">is_permutation()</span></code></a></li>
+<li><a class="reference internal" href="#sage.graphs.comparability.is_transitive"><code class="docutils literal notranslate"><span class="pre">is_transitive()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../_static/documentation_options.js?v=ba7d6326"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=a929ab5d"></script>
+    <script src="../../_static/tabs.js?v=3ee01567"></script>
+    <script src="../../_static/thebelab-helper.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script>window.MathJax = {"tex": {"macros": {"ZZ": "\\Bold{Z}", "NN": "\\Bold{N}", "RR": "\\Bold{R}", "CC": "\\Bold{C}", "QQ": "\\Bold{Q}", "QQbar": "\\overline{\\QQ}", "GF": ["\\Bold{F}_{#1}", 1], "Zp": ["\\Bold{Z}_{#1}", 1], "Qp": ["\\Bold{Q}_{#1}", 1], "Zmod": ["\\ZZ/#1\\ZZ", 1], "CDF": "\\Bold{C}", "CIF": "\\Bold{C}", "CLF": "\\Bold{C}", "RDF": "\\Bold{R}", "RIF": "\\Bold{I} \\Bold{R}", "RLF": "\\Bold{R}", "SL": "\\mathrm{SL}", "PSL": "\\mathrm{PSL}", "lcm": "\\mathop{\\operatorname{lcm}}", "dist": "\\mathrm{dist}", "Bold": ["\\mathbf{#1}", 1]}, "inlineMath": [["$", "$"], ["\\(", "\\)"]], "maxBuffer": 51200, "autoload": {"color": [], "colorv2": ["color"]}}}</script>
+    <script defer="defer" src="../../../../../_static/mathjax/tex-chtml.js"></script>
+    <script src="../../_static/jupyter-sphinx-furo.js?v=24b7fe9d"></script>
+    </body>
+</html>

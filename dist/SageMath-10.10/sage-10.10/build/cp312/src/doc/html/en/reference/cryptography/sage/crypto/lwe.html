@@ -1,0 +1,1387 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../..%5Cgenindex.html"><link rel="search" title="Search" href="../../..%5Csearch.html"><link rel="next" title="Simplified DES" href="block_cipher/sdes.html"><link rel="prev" title="Hard Lattice Generator" href="lattice.html">
+        <link rel="prefetch" href="../../_static/logo_sagemath_black.svg" as="image">
+        <link rel="prefetch" href="../../_static/logo_sagemath_white.svg" as="image">
+
+    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>(Ring-)LWE oracle generators - Cryptography</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=9e535fb7" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tabs.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css?v=7f9a90b1" />
+    <link rel="stylesheet" type="text/css" href="../../_static/jupyter-sphinx.css?v=572af1d6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/thebelab.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom-furo.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom-jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom-codemirror-monokai.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom-tabs.css" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #eeffcc;
+  --color-code-foreground: black;
+  --color-brand-primary: #0f0fff;
+  --color-brand-content: #0f0fff;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">Cryptography</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><div class="sidebar-scroll"><a class="sidebar-brand" href="..\..\..\index.html">
+  
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../../_static/logo_sagemath_black.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../../_static/logo_sagemath_white.svg" alt="Dark Logo"/>
+  </div>
+  
+      <span class="sidebar-brand-text">Version 10.10 Reference Manual</span>
+  
+</a><div class="select-wrapper">
+  <select id="versions-menu" onchange="changeVersion()">
+    <option value="" selected>other version</option>
+    <option value="https://doc-develop--sagemath.netlify.app">develop</option>
+  </select>
+</div><form class="sidebar-search-container" method="get" action="../../..%5Csearch.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-home">
+  <div class="sidebar-tree">
+    <ul><li class="toctree-l1">
+      <a class="reference internal" href="../../index.html">Home - Cryptography</a>
+    </li></ul>
+  </div>
+</div><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="cryptosystem.html">This module contains base classes for symmetric key cryptosystems.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cipher.html">Ciphers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="classical.html">Classical Cryptosystems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="classical_cipher.html">Classical Ciphers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stream.html">Stream Cryptosystems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stream_cipher.html">Stream Ciphers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lfsr.html">Linear feedback shift register (LFSR) sequence commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="util.html">Utility Functions for Cryptography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="boolean_function.html">Boolean functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sbox.html">S-Boxes and Their Algebraic Representations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sboxes.html">S-Boxes used in cryptographic schemes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mq/mpolynomialsystemgenerator.html">Abstract base class for generators of polynomial systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mq/sr.html">Small Scale Variants of the AES (SR) Polynomial System Generator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mq/rijndael_gf.html">Rijndael-GF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lattice.html">Hard Lattice Generator</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">(Ring-)LWE oracle generators</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="block_cipher/sdes.html">Simplified DES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="block_cipher/miniaes.html">Mini-AES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="block_cipher/des.html">DES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="block_cipher/present.html">PRESENT</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="public_key/key_exchange/key_exchange_base.html">Base Classes for Key Exchange Schemes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="public_key/key_exchange/finite_field_diffie_hellman.html">Finite Field Diffie-Hellman</a></li>
+<li class="toctree-l1"><a class="reference internal" href="public_key/key_exchange/sidh.html">Supersingular Isogeny Diffie-Hellman</a></li>
+<li class="toctree-l1"><a class="reference internal" href="public_key/blum_goldwasser.html">Blum-Goldwasser Probabilistic Encryption</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/sagemath/sage/blob/develop/src\sage/crypto/lwe.py" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/sagemath/sage/edit/develop/src\sage/crypto/lwe.py" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="ring-lwe-oracle-generators">
+<span id="sage-crypto-lwe"></span><h1>(Ring-)LWE oracle generators<a class="headerlink" href="#ring-lwe-oracle-generators" title="Link to this heading">¶</a></h1>
+<p id="module-sage.crypto.lwe">The Learning with Errors problem (LWE) is solving linear systems of equations
+where the right hand side has been disturbed ‘slightly’ where ‘slightly’ is made
+precise by a noise distribution - typically a discrete Gaussian
+distribution. See <a class="reference internal" href="../../..%5Creferences%5Cindex.html#reg09" id="id1"><span>[Reg09]</span></a> for details.</p>
+<p>The Ring Learning with Errors problem (LWE) is solving a set of univariate
+polynomial equations - typically in a cyclotomic field - where the right hand
+side was disturbed ‘slightly’. See <a class="reference internal" href="../../..%5Creferences%5Cindex.html#lpr2010" id="id2"><span>[LPR2010]</span></a> for details.</p>
+<p>This module implements generators of LWE samples where parameters are chosen
+following proposals in the cryptographic literature.</p>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">We get 30 samples from an LWE oracle parameterised by security parameter
+<code class="docutils literal notranslate"><span class="pre">n=20</span></code> and where the modulus and the standard deviation of the noise are
+chosen as in <a class="reference internal" href="../../..%5Creferences%5Cindex.html#reg09" id="id3"><span>[Reg09]</span></a>:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--0-input--1" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">samples</span>
+<span class="gp">sage:</span> <span class="n">S</span> <span class="o">=</span> <span class="n">samples</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="s1">&#39;Regev&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="nb">len</span><span class="p">(</span><span class="n">S</span><span class="p">)</span>
+<span class="go">30</span>
+<span class="gp">sage:</span> <span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">parent</span><span class="p">(),</span> <span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">parent</span><span class="p">()</span>
+<span class="go">(Vector space of dimension 20 over Ring of integers modulo 401,</span>
+<span class="go"> Ring of integers modulo 401)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--0-input--2" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">samples</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">S</span> <span class="o">=</span> <span class="n">samples</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">30</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">20</span><span class="p">),</span> <span class="s1">&#39;Regev&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">S</span><span class="p">)</span>
+<span class="go">30</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">S</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)][</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]</span><span class="o">.</span><span class="n">parent</span><span class="p">(),</span> <span class="n">S</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)][</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span><span class="o">.</span><span class="n">parent</span><span class="p">()</span>
+<span class="go">(Vector space of dimension 20 over Ring of integers modulo 401,</span>
+<span class="go"> Ring of integers modulo 401)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">We may also pass classes to the samples function, which is useful for users
+implementing their own oracles:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--1-input--1" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">samples</span><span class="p">,</span> <span class="n">LindnerPeikert</span>
+<span class="gp">sage:</span> <span class="n">S</span> <span class="o">=</span> <span class="n">samples</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">LindnerPeikert</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="nb">len</span><span class="p">(</span><span class="n">S</span><span class="p">)</span>
+<span class="go">30</span>
+<span class="gp">sage:</span> <span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">parent</span><span class="p">(),</span> <span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">parent</span><span class="p">()</span>
+<span class="go">(Vector space of dimension 20 over Ring of integers modulo 2053,</span>
+<span class="go"> Ring of integers modulo 2053)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--1-input--2" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">samples</span><span class="p">,</span> <span class="n">LindnerPeikert</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">S</span> <span class="o">=</span> <span class="n">samples</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">30</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">20</span><span class="p">),</span> <span class="n">LindnerPeikert</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">S</span><span class="p">)</span>
+<span class="go">30</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">S</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)][</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]</span><span class="o">.</span><span class="n">parent</span><span class="p">(),</span> <span class="n">S</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)][</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span><span class="o">.</span><span class="n">parent</span><span class="p">()</span>
+<span class="go">(Vector space of dimension 20 over Ring of integers modulo 2053,</span>
+<span class="go"> Ring of integers modulo 2053)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Finally, <a class="reference internal" href="#sage.crypto.lwe.samples" title="sage.crypto.lwe.samples"><code class="xref py py-func docutils literal notranslate"><span class="pre">samples()</span></code></a> also accepts instances of classes:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--2-input--1" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">LindnerPeikert</span>
+<span class="gp">sage:</span> <span class="n">lwe</span> <span class="o">=</span> <span class="n">LindnerPeikert</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">S</span> <span class="o">=</span> <span class="n">samples</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">lwe</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="nb">len</span><span class="p">(</span><span class="n">S</span><span class="p">)</span>
+<span class="go">30</span>
+<span class="gp">sage:</span> <span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">parent</span><span class="p">(),</span> <span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">parent</span><span class="p">()</span>
+<span class="go">(Vector space of dimension 20 over Ring of integers modulo 2053,</span>
+<span class="go"> Ring of integers modulo 2053)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--2-input--2" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">LindnerPeikert</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">lwe</span> <span class="o">=</span> <span class="n">LindnerPeikert</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">20</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">S</span> <span class="o">=</span> <span class="n">samples</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">30</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">20</span><span class="p">),</span> <span class="n">lwe</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">S</span><span class="p">)</span>
+<span class="go">30</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">S</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)][</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]</span><span class="o">.</span><span class="n">parent</span><span class="p">(),</span> <span class="n">S</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)][</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span><span class="o">.</span><span class="n">parent</span><span class="p">()</span>
+<span class="go">(Vector space of dimension 20 over Ring of integers modulo 2053,</span>
+<span class="go"> Ring of integers modulo 2053)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Note that Ring-LWE samples are returned as vectors:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--3-input--1" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="c1"># needs sage.libs.pari</span>
+<span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">RingLWE</span>
+<span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.stats.distributions.discrete_gaussian_polynomial</span><span class="w"> </span><span class="kn">import</span> <span class="n">DiscreteGaussianDistributionPolynomialSampler</span>
+<span class="gp">sage:</span> <span class="n">D</span> <span class="o">=</span> <span class="n">DiscreteGaussianDistributionPolynomialSampler</span><span class="p">(</span><span class="n">ZZ</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">],</span> <span class="n">euler_phi</span><span class="p">(</span><span class="mi">16</span><span class="p">),</span> <span class="mi">5</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">ringlwe</span> <span class="o">=</span> <span class="n">RingLWE</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">257</span><span class="p">,</span> <span class="n">D</span><span class="p">,</span> <span class="n">secret_dist</span><span class="o">=</span><span class="s1">&#39;uniform&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">p</span> <span class="o">=</span> <span class="n">samples</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="n">euler_phi</span><span class="p">(</span><span class="mi">16</span><span class="p">),</span> <span class="n">ringlwe</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">parent</span><span class="p">();</span> <span class="n">p</span>
+<span class="go">Vector space of dimension 8 over Ring of integers modulo 257</span>
+<span class="gp">sage:</span> <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">parent</span><span class="p">()</span> <span class="ow">is</span> <span class="n">p</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">samples</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="n">euler_phi</span><span class="p">(</span><span class="mi">16</span><span class="p">),</span> <span class="n">ringlwe</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">b</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--3-input--2" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="c1"># needs sage.libs.pari</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">RingLWE</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.stats.distributions.discrete_gaussian_polynomial</span><span class="w"> </span><span class="kn">import</span> <span class="n">DiscreteGaussianDistributionPolynomialSampler</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">D</span> <span class="o">=</span> <span class="n">DiscreteGaussianDistributionPolynomialSampler</span><span class="p">(</span><span class="n">ZZ</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">],</span> <span class="n">euler_phi</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">16</span><span class="p">)),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">ringlwe</span> <span class="o">=</span> <span class="n">RingLWE</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">16</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">257</span><span class="p">),</span> <span class="n">D</span><span class="p">,</span> <span class="n">secret_dist</span><span class="o">=</span><span class="s1">&#39;uniform&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">p</span> <span class="o">=</span> <span class="n">samples</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">30</span><span class="p">),</span> <span class="n">euler_phi</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">16</span><span class="p">)),</span> <span class="n">ringlwe</span><span class="p">)[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)][</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]</span><span class="o">.</span><span class="n">parent</span><span class="p">();</span> <span class="n">p</span>
+<span class="go">Vector space of dimension 8 over Ring of integers modulo 257</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">parent</span><span class="p">()</span> <span class="ow">is</span> <span class="n">p</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">samples</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">30</span><span class="p">),</span> <span class="n">euler_phi</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">16</span><span class="p">)),</span> <span class="n">ringlwe</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">b</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">One technical issue when working with these generators is that by default they
+return vectors and scalars over/in rings modulo some <span class="math notranslate nohighlight">\(q\)</span>. These are represented
+as elements in <span class="math notranslate nohighlight">\((0,q-1)\)</span> by Sage. However, it usually is more natural to think
+of these entries as integers in <span class="math notranslate nohighlight">\((-q//2,q//2)\)</span>. To allow for this, this module
+provides the option to balance the representation. In this case vectors and
+scalars over/in the integers are returned:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--4-input--1" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">samples</span>
+<span class="gp">sage:</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">samples</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="s1">&#39;Regev&#39;</span><span class="p">,</span> <span class="n">balanced</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<span class="gp">....:</span>     <span class="n">s1</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">+</span> <span class="p">[</span><span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span>
+<span class="gp">....:</span>     <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="o">-</span><span class="mi">401</span><span class="o">//</span><span class="mi">2</span> <span class="o">&lt;=</span> <span class="n">b</span> <span class="o">&lt;=</span> <span class="mi">401</span><span class="o">//</span><span class="mi">2</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">s1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--4-input--2" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">samples</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">samples</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">30</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">20</span><span class="p">),</span> <span class="s1">&#39;Regev&#39;</span><span class="p">,</span> <span class="n">balanced</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<span class="gp">...</span>     <span class="n">s1</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)])</span> <span class="o">+</span> <span class="p">[</span><span class="n">s</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)]]</span>
+<span class="gp">...</span>     <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">401</span><span class="p">)</span><span class="o">//</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">b</span> <span class="o">&lt;=</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">401</span><span class="p">)</span><span class="o">//</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">s1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>AUTHORS:</p>
+<ul class="simple">
+<li><p>Martin Albrecht</p></li>
+<li><p>Robert Fitzpatrick</p></li>
+<li><p>Daniel Cabracas</p></li>
+<li><p>Florian Göpfert</p></li>
+<li><p>Michael Schneider</p></li>
+</ul>
+<p>REFERENCES:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../../..%5Creferences%5Cindex.html#reg09" id="id4"><span>[Reg09]</span></a></p></li>
+<li><p><a class="reference internal" href="../../..%5Creferences%5Cindex.html#lp2011" id="id5"><span>[LP2011]</span></a></p></li>
+<li><p><a class="reference internal" href="../../..%5Creferences%5Cindex.html#lpr2010" id="id6"><span>[LPR2010]</span></a></p></li>
+<li><p><a class="reference internal" href="../../..%5Creferences%5Cindex.html#cgw2013" id="id7"><span>[CGW2013]</span></a></p></li>
+</ul>
+<dl class="py class">
+<dt class="sig sig-object py" id="sage.crypto.lwe.LWE">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sage.crypto.lwe.</span></span><span class="sig-name descname"><span class="pre">LWE</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">D</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">secret_dist</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'uniform'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/lwe.py#L242"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.lwe.LWE" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/structure/sage/structure/sage_object.html#sage.structure.sage_object.SageObject" title="(in Parents and Elements v10.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SageObject</span></code></a></p>
+<p>Learning with Errors (LWE) oracle.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.crypto.lwe.LWE.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">D</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">secret_dist</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'uniform'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/lwe.py#L249"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.lwe.LWE.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Construct an LWE oracle in dimension <code class="docutils literal notranslate"><span class="pre">n</span></code> over a ring of order
+<code class="docutils literal notranslate"><span class="pre">q</span></code> with noise distribution <code class="docutils literal notranslate"><span class="pre">D</span></code>.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">n</span></code> – dimension (integer &gt; 0)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">q</span></code> – modulus typically &gt; n (integer &gt; 0)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">D</span></code> – an error distribution such as an instance of
+<a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/stats/sage/stats/distributions/discrete_gaussian_integer.html#sage.stats.distributions.discrete_gaussian_integer.DiscreteGaussianDistributionIntegerSampler" title="(in Statistics v10.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DiscreteGaussianDistributionIntegerSampler</span></code></a> or <a class="reference internal" href="#sage.crypto.lwe.UniformSampler" title="sage.crypto.lwe.UniformSampler"><code class="xref py py-class docutils literal notranslate"><span class="pre">UniformSampler</span></code></a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">secret_dist</span></code> – distribution of the secret (default: <code class="docutils literal notranslate"><span class="pre">'uniform'</span></code>); one of</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">'uniform'</span></code> – secret follows the uniform distribution in <span class="math notranslate nohighlight">\(\Zmod{q}\)</span></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'noise'</span></code> – secret follows the noise distribution</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">(lb,</span> <span class="pre">ub)</span></code> – the secret is chosen uniformly from <code class="docutils literal notranslate"><span class="pre">[lb,...,ub]</span></code>
+including both endpoints</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">m</span></code> – number of allowed samples or <code class="docutils literal notranslate"><span class="pre">None</span></code> if no such limit exists
+(default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</p></li>
+</ul>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">First, we construct a noise distribution with standard deviation 3.0:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--5-input--1" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.stats.distributions.discrete_gaussian_integer</span><span class="w"> </span><span class="kn">import</span> <span class="n">DiscreteGaussianDistributionIntegerSampler</span>
+<span class="gp">sage:</span> <span class="n">D</span> <span class="o">=</span> <span class="n">DiscreteGaussianDistributionIntegerSampler</span><span class="p">(</span><span class="mf">3.0</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--5-input--2" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.stats.distributions.discrete_gaussian_integer</span><span class="w"> </span><span class="kn">import</span> <span class="n">DiscreteGaussianDistributionIntegerSampler</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">D</span> <span class="o">=</span> <span class="n">DiscreteGaussianDistributionIntegerSampler</span><span class="p">(</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;3.0&#39;</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Next, we construct our oracle:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--6-input--1" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">LWE</span>
+<span class="gp">sage:</span> <span class="n">lwe</span> <span class="o">=</span> <span class="n">LWE</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">q</span><span class="o">=</span><span class="n">next_prime</span><span class="p">(</span><span class="mi">400</span><span class="p">),</span> <span class="n">D</span><span class="o">=</span><span class="n">D</span><span class="p">);</span> <span class="n">lwe</span>
+<span class="go">LWE(20, 401, Discrete Gaussian sampler over the Integers with sigma = 3.000000 and c = 0.000000, &#39;uniform&#39;, None)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--6-input--2" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">LWE</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">lwe</span> <span class="o">=</span> <span class="n">LWE</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">20</span><span class="p">),</span> <span class="n">q</span><span class="o">=</span><span class="n">next_prime</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">400</span><span class="p">)),</span> <span class="n">D</span><span class="o">=</span><span class="n">D</span><span class="p">);</span> <span class="n">lwe</span>
+<span class="go">LWE(20, 401, Discrete Gaussian sampler over the Integers with sigma = 3.000000 and c = 0.000000, &#39;uniform&#39;, None)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">and sample 1000 samples:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--7-input--1" name="tab-set--7" type="radio" /><label class="tab-label" for="tab-set--7-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">L</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="gp">sage:</span> <span class="k">def</span><span class="w"> </span><span class="nf">add_samples</span><span class="p">():</span>
+<span class="gp">....:</span>     <span class="k">global</span> <span class="n">L</span>
+<span class="gp">....:</span>     <span class="n">L</span> <span class="o">+=</span> <span class="p">[</span><span class="n">lwe</span><span class="p">()</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">)]</span>
+<span class="gp">sage:</span> <span class="n">add_samples</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--7-input--2" name="tab-set--7" type="radio" /><label class="tab-label" for="tab-set--7-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">L</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="k">def</span><span class="w"> </span><span class="nf">add_samples</span><span class="p">():</span>
+<span class="gp">...</span>     <span class="k">global</span> <span class="n">L</span>
+<span class="gp">...</span>     <span class="n">L</span> <span class="o">+=</span> <span class="p">[</span><span class="n">lwe</span><span class="p">()</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">100</span><span class="p">))]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">add_samples</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">To test the oracle, we use the internal secret to evaluate the samples
+in the secret:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--8-input--1" name="tab-set--8" type="radio" /><label class="tab-label" for="tab-set--8-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">S</span> <span class="o">=</span> <span class="k">lambda</span> <span class="p">:</span> <span class="p">[</span><span class="n">ZZ</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">dot_product</span><span class="p">(</span><span class="n">lwe</span><span class="o">.</span><span class="n">_LWE__s</span><span class="p">)</span> <span class="o">-</span> <span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">c</span><span class="p">)</span> <span class="ow">in</span> <span class="n">L</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--8-input--2" name="tab-set--8" type="radio" /><label class="tab-label" for="tab-set--8-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">S</span> <span class="o">=</span> <span class="k">lambda</span> <span class="p">:</span> <span class="p">[</span><span class="n">ZZ</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">dot_product</span><span class="p">(</span><span class="n">lwe</span><span class="o">.</span><span class="n">_LWE__s</span><span class="p">)</span> <span class="o">-</span> <span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">c</span><span class="p">)</span> <span class="ow">in</span> <span class="n">L</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">However, while Sage represents finite field elements between 0 and q-1
+we rely on a balanced representation of those elements here. Hence, we
+fix the representation and recover the correct standard deviation of the
+noise:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--9-input--1" name="tab-set--9" type="radio" /><label class="tab-label" for="tab-set--9-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">std</span>                                                             <span class="c1"># needs numpy</span>
+<span class="gp">sage:</span> <span class="k">while</span> <span class="nb">abs</span><span class="p">(</span><span class="n">std</span><span class="p">([</span><span class="n">e</span> <span class="k">if</span> <span class="n">e</span> <span class="o">&lt;=</span> <span class="mi">200</span> <span class="k">else</span> <span class="n">e</span><span class="o">-</span><span class="mi">401</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">S</span><span class="p">()])</span> <span class="o">-</span> <span class="mf">3.0</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">0.01</span><span class="p">:</span>             <span class="c1"># needs numpy</span>
+<span class="gp">....:</span>     <span class="n">L</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># reset L to avoid quadratic behaviour</span>
+<span class="gp">....:</span>     <span class="n">add_samples</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--9-input--2" name="tab-set--9" type="radio" /><label class="tab-label" for="tab-set--9-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">std</span>                                                             <span class="c1"># needs numpy</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="k">while</span> <span class="nb">abs</span><span class="p">(</span><span class="n">std</span><span class="p">([</span><span class="n">e</span> <span class="k">if</span> <span class="n">e</span> <span class="o">&lt;=</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">200</span><span class="p">)</span> <span class="k">else</span> <span class="n">e</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">401</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">S</span><span class="p">()])</span> <span class="o">-</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;3.0&#39;</span><span class="p">))</span> <span class="o">&gt;</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.01&#39;</span><span class="p">):</span>             <span class="c1"># needs numpy</span>
+<span class="gp">...</span>     <span class="n">L</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># reset L to avoid quadratic behaviour</span>
+<span class="gp">...</span>     <span class="n">add_samples</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">If <code class="docutils literal notranslate"><span class="pre">m</span></code> is not <code class="docutils literal notranslate"><span class="pre">None</span></code> the number of available samples is restricted:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--10-input--1" name="tab-set--10" type="radio" /><label class="tab-label" for="tab-set--10-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">LWE</span>
+<span class="gp">sage:</span> <span class="n">lwe</span> <span class="o">=</span> <span class="n">LWE</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">q</span><span class="o">=</span><span class="n">next_prime</span><span class="p">(</span><span class="mi">400</span><span class="p">),</span> <span class="n">D</span><span class="o">=</span><span class="n">D</span><span class="p">,</span> <span class="n">m</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">_</span> <span class="o">=</span> <span class="p">[</span><span class="n">lwe</span><span class="p">()</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">30</span><span class="p">)]</span>
+<span class="gp">sage:</span> <span class="n">lwe</span><span class="p">()</span>  <span class="c1"># 31</span>
+<span class="go">Traceback (most recent call last):</span>
+<span class="gp">...</span>
+<span class="go">IndexError: Number of available samples exhausted.</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--10-input--2" name="tab-set--10" type="radio" /><label class="tab-label" for="tab-set--10-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">LWE</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">lwe</span> <span class="o">=</span> <span class="n">LWE</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">20</span><span class="p">),</span> <span class="n">q</span><span class="o">=</span><span class="n">next_prime</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">400</span><span class="p">)),</span> <span class="n">D</span><span class="o">=</span><span class="n">D</span><span class="p">,</span> <span class="n">m</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">30</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">_</span> <span class="o">=</span> <span class="p">[</span><span class="n">lwe</span><span class="p">()</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">30</span><span class="p">))]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">lwe</span><span class="p">()</span>  <span class="c1"># 31</span>
+<span class="go">Traceback (most recent call last):</span>
+<span class="gp">...</span>
+<span class="go">IndexError: Number of available samples exhausted.</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.crypto.lwe.LWE.__call__">
+<span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/lwe.py#L352"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.lwe.LWE.__call__" title="Link to this definition">¶</a></dt>
+<dd><p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--11-input--1" name="tab-set--11" type="radio" /><label class="tab-label" for="tab-set--11-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">DiscreteGaussianDistributionIntegerSampler</span><span class="p">,</span> <span class="n">LWE</span>
+<span class="gp">sage:</span> <span class="n">LWE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">401</span><span class="p">,</span> <span class="n">DiscreteGaussianDistributionIntegerSampler</span><span class="p">(</span><span class="mi">3</span><span class="p">))()[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">parent</span><span class="p">()</span>
+<span class="go">Vector space of dimension 10 over Ring of integers modulo 401</span>
+<span class="gp">sage:</span> <span class="n">LWE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">401</span><span class="p">,</span> <span class="n">DiscreteGaussianDistributionIntegerSampler</span><span class="p">(</span><span class="mi">3</span><span class="p">))()[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">parent</span><span class="p">()</span>
+<span class="go">Ring of integers modulo 401</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--11-input--2" name="tab-set--11" type="radio" /><label class="tab-label" for="tab-set--11-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">DiscreteGaussianDistributionIntegerSampler</span><span class="p">,</span> <span class="n">LWE</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">LWE</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">401</span><span class="p">),</span> <span class="n">DiscreteGaussianDistributionIntegerSampler</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)))()[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]</span><span class="o">.</span><span class="n">parent</span><span class="p">()</span>
+<span class="go">Vector space of dimension 10 over Ring of integers modulo 401</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">LWE</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">401</span><span class="p">),</span> <span class="n">DiscreteGaussianDistributionIntegerSampler</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)))()[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span><span class="o">.</span><span class="n">parent</span><span class="p">()</span>
+<span class="go">Ring of integers modulo 401</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="sage.crypto.lwe.LindnerPeikert">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sage.crypto.lwe.</span></span><span class="sig-name descname"><span class="pre">LindnerPeikert</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/lwe.py#L402"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.lwe.LindnerPeikert" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#sage.crypto.lwe.LWE" title="sage.crypto.lwe.LWE"><code class="xref py py-class docutils literal notranslate"><span class="pre">LWE</span></code></a></p>
+<p>LWE oracle with parameters as in <a class="reference internal" href="../../..%5Creferences%5Cindex.html#lp2011" id="id8"><span>[LP2011]</span></a>.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.crypto.lwe.LindnerPeikert.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/lwe.py#L408"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.lwe.LindnerPeikert.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Construct LWE instance parameterised by security parameter <code class="docutils literal notranslate"><span class="pre">n</span></code> where
+the modulus <code class="docutils literal notranslate"><span class="pre">q</span></code> and the <code class="docutils literal notranslate"><span class="pre">stddev</span></code> of the noise is chosen as in
+<a class="reference internal" href="../../..%5Creferences%5Cindex.html#lp2011" id="id9"><span>[LP2011]</span></a>.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">n</span></code> – security parameter (integer &gt; 0)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">delta</span></code> – error probability per symbol (default: 0.01)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">m</span></code> – number of allowed samples or <code class="docutils literal notranslate"><span class="pre">None</span></code> in which case <code class="docutils literal notranslate"><span class="pre">m=2*n</span> <span class="pre">+</span>
+<span class="pre">128</span></code> as in <a class="reference internal" href="../../..%5Creferences%5Cindex.html#lp2011" id="id10"><span>[LP2011]</span></a> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</p></li>
+</ul>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--12-input--1" name="tab-set--12" type="radio" /><label class="tab-label" for="tab-set--12-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">LindnerPeikert</span>
+<span class="gp">sage:</span> <span class="n">LindnerPeikert</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<span class="go">LWE(20, 2053, Discrete Gaussian sampler over the Integers with sigma = 3.600954 and c = 0.000000, &#39;noise&#39;, 168)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--12-input--2" name="tab-set--12" type="radio" /><label class="tab-label" for="tab-set--12-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">LindnerPeikert</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">LindnerPeikert</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">20</span><span class="p">))</span>
+<span class="go">LWE(20, 2053, Discrete Gaussian sampler over the Integers with sigma = 3.600954 and c = 0.000000, &#39;noise&#39;, 168)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="sage.crypto.lwe.Regev">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sage.crypto.lwe.</span></span><span class="sig-name descname"><span class="pre">Regev</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">secret_dist</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'uniform'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/lwe.py#L370"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.lwe.Regev" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#sage.crypto.lwe.LWE" title="sage.crypto.lwe.LWE"><code class="xref py py-class docutils literal notranslate"><span class="pre">LWE</span></code></a></p>
+<p>LWE oracle with parameters as in <a class="reference internal" href="../../..%5Creferences%5Cindex.html#reg09" id="id11"><span>[Reg09]</span></a>.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.crypto.lwe.Regev.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">secret_dist</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'uniform'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/lwe.py#L376"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.lwe.Regev.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Construct LWE instance parameterised by security parameter <code class="docutils literal notranslate"><span class="pre">n</span></code> where
+the modulus <code class="docutils literal notranslate"><span class="pre">q</span></code> and the <code class="docutils literal notranslate"><span class="pre">stddev</span></code> of the noise are chosen as in
+<a class="reference internal" href="../../..%5Creferences%5Cindex.html#reg09" id="id12"><span>[Reg09]</span></a>.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">n</span></code> – security parameter (integer &gt; 0)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">secret_dist</span></code> – distribution of the secret. See documentation of <a class="reference internal" href="#sage.crypto.lwe.LWE" title="sage.crypto.lwe.LWE"><code class="xref py py-class docutils literal notranslate"><span class="pre">LWE</span></code></a>
+for details (default=’uniform’)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">m</span></code> – number of allowed samples or <code class="docutils literal notranslate"><span class="pre">None</span></code> if no such limit exists
+(default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</p></li>
+</ul>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--13-input--1" name="tab-set--13" type="radio" /><label class="tab-label" for="tab-set--13-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">Regev</span>
+<span class="gp">sage:</span> <span class="n">Regev</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<span class="go">LWE(20, 401, Discrete Gaussian sampler over the Integers with sigma = 1.915069 and c = 401.000000, &#39;uniform&#39;, None)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--13-input--2" name="tab-set--13" type="radio" /><label class="tab-label" for="tab-set--13-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">Regev</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">Regev</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">20</span><span class="p">))</span>
+<span class="go">LWE(20, 401, Discrete Gaussian sampler over the Integers with sigma = 1.915069 and c = 401.000000, &#39;uniform&#39;, None)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="sage.crypto.lwe.RingLWE">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sage.crypto.lwe.</span></span><span class="sig-name descname"><span class="pre">RingLWE</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">N</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">D</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">poly</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">secret_dist</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'uniform'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/lwe.py#L516"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.lwe.RingLWE" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/structure/sage/structure/sage_object.html#sage.structure.sage_object.SageObject" title="(in Parents and Elements v10.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SageObject</span></code></a></p>
+<p>Ring Learning with Errors oracle.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.crypto.lwe.RingLWE.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">N</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">D</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">poly</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">secret_dist</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'uniform'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/lwe.py#L523"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.lwe.RingLWE.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Construct a Ring-LWE oracle in dimension <code class="docutils literal notranslate"><span class="pre">n=phi(N)</span></code> over a ring of order
+<code class="docutils literal notranslate"><span class="pre">q</span></code> with noise distribution <code class="docutils literal notranslate"><span class="pre">D</span></code>.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">N</span></code> – index of cyclotomic polynomial (integer &gt; 0, must be power of 2)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">q</span></code> – modulus typically &gt; N (integer &gt; 0)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">D</span></code> – an error distribution such as an instance of
+<a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/stats/sage/stats/distributions/discrete_gaussian_polynomial.html#sage.stats.distributions.discrete_gaussian_polynomial.DiscreteGaussianDistributionPolynomialSampler" title="(in Statistics v10.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DiscreteGaussianDistributionPolynomialSampler</span></code></a> or <a class="reference internal" href="#sage.crypto.lwe.UniformSampler" title="sage.crypto.lwe.UniformSampler"><code class="xref py py-class docutils literal notranslate"><span class="pre">UniformSampler</span></code></a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">poly</span></code> – a polynomial of degree <code class="docutils literal notranslate"><span class="pre">phi(N)</span></code>. If <code class="docutils literal notranslate"><span class="pre">None</span></code> the
+cyclotomic polynomial used (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">secret_dist</span></code> – distribution of the secret. See documentation of
+<a class="reference internal" href="#sage.crypto.lwe.LWE" title="sage.crypto.lwe.LWE"><code class="xref py py-class docutils literal notranslate"><span class="pre">LWE</span></code></a> for details (default=’uniform’)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">m</span></code> – number of allowed samples or <code class="docutils literal notranslate"><span class="pre">None</span></code> if no such limit exists
+(default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</p></li>
+</ul>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--14-input--1" name="tab-set--14" type="radio" /><label class="tab-label" for="tab-set--14-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">RingLWE</span>
+<span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.stats.distributions.discrete_gaussian_polynomial</span><span class="w"> </span><span class="kn">import</span> <span class="n">DiscreteGaussianDistributionPolynomialSampler</span>
+<span class="gp">sage:</span> <span class="n">D</span> <span class="o">=</span> <span class="n">DiscreteGaussianDistributionPolynomialSampler</span><span class="p">(</span><span class="n">ZZ</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">],</span> <span class="n">n</span><span class="o">=</span><span class="n">euler_phi</span><span class="p">(</span><span class="mi">20</span><span class="p">),</span> <span class="n">sigma</span><span class="o">=</span><span class="mf">3.0</span><span class="p">)</span>                <span class="c1"># needs sage.libs.pari</span>
+<span class="gp">sage:</span> <span class="n">RingLWE</span><span class="p">(</span><span class="n">N</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">q</span><span class="o">=</span><span class="n">next_prime</span><span class="p">(</span><span class="mi">800</span><span class="p">),</span> <span class="n">D</span><span class="o">=</span><span class="n">D</span><span class="p">)</span>                                 <span class="c1"># needs sage.libs.pari</span>
+<span class="go">RingLWE(20, 809, Discrete Gaussian sampler for polynomials of degree &lt; 8 with σ=3.000000 in each component, x^8 - x^6 + x^4 - x^2 + 1, &#39;uniform&#39;, None)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--14-input--2" name="tab-set--14" type="radio" /><label class="tab-label" for="tab-set--14-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">RingLWE</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.stats.distributions.discrete_gaussian_polynomial</span><span class="w"> </span><span class="kn">import</span> <span class="n">DiscreteGaussianDistributionPolynomialSampler</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">D</span> <span class="o">=</span> <span class="n">DiscreteGaussianDistributionPolynomialSampler</span><span class="p">(</span><span class="n">ZZ</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">],</span> <span class="n">n</span><span class="o">=</span><span class="n">euler_phi</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">20</span><span class="p">)),</span> <span class="n">sigma</span><span class="o">=</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;3.0&#39;</span><span class="p">))</span>                <span class="c1"># needs sage.libs.pari</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">RingLWE</span><span class="p">(</span><span class="n">N</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">20</span><span class="p">),</span> <span class="n">q</span><span class="o">=</span><span class="n">next_prime</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">800</span><span class="p">)),</span> <span class="n">D</span><span class="o">=</span><span class="n">D</span><span class="p">)</span>                                 <span class="c1"># needs sage.libs.pari</span>
+<span class="go">RingLWE(20, 809, Discrete Gaussian sampler for polynomials of degree &lt; 8 with σ=3.000000 in each component, x^8 - x^6 + x^4 - x^2 + 1, &#39;uniform&#39;, None)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.crypto.lwe.RingLWE.__call__">
+<span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/lwe.py#L588"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.lwe.RingLWE.__call__" title="Link to this definition">¶</a></dt>
+<dd><p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--15-input--1" name="tab-set--15" type="radio" /><label class="tab-label" for="tab-set--15-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="c1"># needs sage.libs.pari</span>
+<span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">DiscreteGaussianDistributionPolynomialSampler</span><span class="p">,</span> <span class="n">RingLWE</span>
+<span class="gp">sage:</span> <span class="n">N</span> <span class="o">=</span> <span class="mi">16</span>
+<span class="gp">sage:</span> <span class="n">n</span> <span class="o">=</span> <span class="n">euler_phi</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">D</span> <span class="o">=</span> <span class="n">DiscreteGaussianDistributionPolynomialSampler</span><span class="p">(</span><span class="n">ZZ</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">],</span> <span class="n">n</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">ringlwe</span> <span class="o">=</span> <span class="n">RingLWE</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="mi">257</span><span class="p">,</span> <span class="n">D</span><span class="p">,</span> <span class="n">secret_dist</span><span class="o">=</span><span class="s1">&#39;uniform&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">ringlwe</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">parent</span><span class="p">()</span>
+<span class="go">Vector space of dimension 8 over Ring of integers modulo 257</span>
+<span class="gp">sage:</span> <span class="n">ringlwe</span><span class="p">()[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">parent</span><span class="p">()</span>
+<span class="go">Vector space of dimension 8 over Ring of integers modulo 257</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--15-input--2" name="tab-set--15" type="radio" /><label class="tab-label" for="tab-set--15-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="c1"># needs sage.libs.pari</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">DiscreteGaussianDistributionPolynomialSampler</span><span class="p">,</span> <span class="n">RingLWE</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">N</span> <span class="o">=</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">16</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">n</span> <span class="o">=</span> <span class="n">euler_phi</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">D</span> <span class="o">=</span> <span class="n">DiscreteGaussianDistributionPolynomialSampler</span><span class="p">(</span><span class="n">ZZ</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">],</span> <span class="n">n</span><span class="p">,</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">ringlwe</span> <span class="o">=</span> <span class="n">RingLWE</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">257</span><span class="p">),</span> <span class="n">D</span><span class="p">,</span> <span class="n">secret_dist</span><span class="o">=</span><span class="s1">&#39;uniform&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">ringlwe</span><span class="p">()[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]</span><span class="o">.</span><span class="n">parent</span><span class="p">()</span>
+<span class="go">Vector space of dimension 8 over Ring of integers modulo 257</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">ringlwe</span><span class="p">()[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span><span class="o">.</span><span class="n">parent</span><span class="p">()</span>
+<span class="go">Vector space of dimension 8 over Ring of integers modulo 257</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="sage.crypto.lwe.RingLWEConverter">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sage.crypto.lwe.</span></span><span class="sig-name descname"><span class="pre">RingLWEConverter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ringlwe</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/lwe.py#L655"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.lwe.RingLWEConverter" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/structure/sage/structure/sage_object.html#sage.structure.sage_object.SageObject" title="(in Parents and Elements v10.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SageObject</span></code></a></p>
+<p>Wrapper callable to convert Ring-LWE oracles into LWE oracles by
+disregarding the additional structure.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.crypto.lwe.RingLWEConverter.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ringlwe</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/lwe.py#L663"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.lwe.RingLWEConverter.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ringlwe</span></code> – an instance of a <a class="reference internal" href="#sage.crypto.lwe.RingLWE" title="sage.crypto.lwe.RingLWE"><code class="xref py py-class docutils literal notranslate"><span class="pre">RingLWE</span></code></a></p></li>
+</ul>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--16-input--1" name="tab-set--16" type="radio" /><label class="tab-label" for="tab-set--16-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">DiscreteGaussianDistributionPolynomialSampler</span><span class="p">,</span> <span class="n">RingLWE</span><span class="p">,</span> <span class="n">RingLWEConverter</span>
+<span class="gp">sage:</span> <span class="n">D</span> <span class="o">=</span> <span class="n">DiscreteGaussianDistributionPolynomialSampler</span><span class="p">(</span><span class="n">ZZ</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">],</span> <span class="n">euler_phi</span><span class="p">(</span><span class="mi">16</span><span class="p">),</span> <span class="mi">5</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">lwe</span> <span class="o">=</span> <span class="n">RingLWEConverter</span><span class="p">(</span><span class="n">RingLWE</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">257</span><span class="p">,</span> <span class="n">D</span><span class="p">,</span> <span class="n">secret_dist</span><span class="o">=</span><span class="s1">&#39;uniform&#39;</span><span class="p">))</span>
+<span class="gp">sage:</span> <span class="n">set_random_seed</span><span class="p">(</span><span class="mi">1337</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">lwe</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<span class="go">(86, 136, 117, 249, 7, 110, 64, 222)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--16-input--2" name="tab-set--16" type="radio" /><label class="tab-label" for="tab-set--16-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">DiscreteGaussianDistributionPolynomialSampler</span><span class="p">,</span> <span class="n">RingLWE</span><span class="p">,</span> <span class="n">RingLWEConverter</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">D</span> <span class="o">=</span> <span class="n">DiscreteGaussianDistributionPolynomialSampler</span><span class="p">(</span><span class="n">ZZ</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">],</span> <span class="n">euler_phi</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">16</span><span class="p">)),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">lwe</span> <span class="o">=</span> <span class="n">RingLWEConverter</span><span class="p">(</span><span class="n">RingLWE</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">16</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">257</span><span class="p">),</span> <span class="n">D</span><span class="p">,</span> <span class="n">secret_dist</span><span class="o">=</span><span class="s1">&#39;uniform&#39;</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">set_random_seed</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1337</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">lwe</span><span class="p">()[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]</span>
+<span class="go">(86, 136, 117, 249, 7, 110, 64, 222)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.crypto.lwe.RingLWEConverter.__call__">
+<span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/lwe.py#L684"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.lwe.RingLWEConverter.__call__" title="Link to this definition">¶</a></dt>
+<dd><p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--17-input--1" name="tab-set--17" type="radio" /><label class="tab-label" for="tab-set--17-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">DiscreteGaussianDistributionPolynomialSampler</span><span class="p">,</span> <span class="n">RingLWE</span><span class="p">,</span> <span class="n">RingLWEConverter</span>
+<span class="gp">sage:</span> <span class="n">D</span> <span class="o">=</span> <span class="n">DiscreteGaussianDistributionPolynomialSampler</span><span class="p">(</span><span class="n">ZZ</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">],</span> <span class="n">euler_phi</span><span class="p">(</span><span class="mi">16</span><span class="p">),</span> <span class="mi">5</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">lwe</span> <span class="o">=</span> <span class="n">RingLWEConverter</span><span class="p">(</span><span class="n">RingLWE</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">257</span><span class="p">,</span> <span class="n">D</span><span class="p">,</span> <span class="n">secret_dist</span><span class="o">=</span><span class="s1">&#39;uniform&#39;</span><span class="p">))</span>
+<span class="gp">sage:</span> <span class="n">set_random_seed</span><span class="p">(</span><span class="mi">1337</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">lwe</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<span class="go">(86, 136, 117, 249, 7, 110, 64, 222)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--17-input--2" name="tab-set--17" type="radio" /><label class="tab-label" for="tab-set--17-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">DiscreteGaussianDistributionPolynomialSampler</span><span class="p">,</span> <span class="n">RingLWE</span><span class="p">,</span> <span class="n">RingLWEConverter</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">D</span> <span class="o">=</span> <span class="n">DiscreteGaussianDistributionPolynomialSampler</span><span class="p">(</span><span class="n">ZZ</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">],</span> <span class="n">euler_phi</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">16</span><span class="p">)),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">lwe</span> <span class="o">=</span> <span class="n">RingLWEConverter</span><span class="p">(</span><span class="n">RingLWE</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">16</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">257</span><span class="p">),</span> <span class="n">D</span><span class="p">,</span> <span class="n">secret_dist</span><span class="o">=</span><span class="s1">&#39;uniform&#39;</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">set_random_seed</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1337</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">lwe</span><span class="p">()[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]</span>
+<span class="go">(86, 136, 117, 249, 7, 110, 64, 222)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="sage.crypto.lwe.RingLindnerPeikert">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sage.crypto.lwe.</span></span><span class="sig-name descname"><span class="pre">RingLindnerPeikert</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">N</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/lwe.py#L611"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.lwe.RingLindnerPeikert" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#sage.crypto.lwe.RingLWE" title="sage.crypto.lwe.RingLWE"><code class="xref py py-class docutils literal notranslate"><span class="pre">RingLWE</span></code></a></p>
+<p>Ring-LWE oracle with parameters as in <a class="reference internal" href="../../..%5Creferences%5Cindex.html#lp2011" id="id13"><span>[LP2011]</span></a>.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.crypto.lwe.RingLindnerPeikert.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">N</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/lwe.py#L617"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.lwe.RingLindnerPeikert.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Construct a Ring-LWE oracle in dimension <code class="docutils literal notranslate"><span class="pre">n=phi(N)</span></code> where
+the modulus <code class="docutils literal notranslate"><span class="pre">q</span></code> and the <code class="docutils literal notranslate"><span class="pre">stddev</span></code> of the noise is chosen as in
+<a class="reference internal" href="../../..%5Creferences%5Cindex.html#lp2011" id="id14"><span>[LP2011]</span></a>.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">N</span></code> – index of cyclotomic polynomial (integer &gt; 0, must be power of 2)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">delta</span></code> – error probability per symbol (default: 0.01)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">m</span></code> – number of allowed samples or <code class="docutils literal notranslate"><span class="pre">None</span></code> in which case <code class="docutils literal notranslate"><span class="pre">3*n</span></code> is
+used (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</p></li>
+</ul>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--18-input--1" name="tab-set--18" type="radio" /><label class="tab-label" for="tab-set--18-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">RingLindnerPeikert</span>
+<span class="gp">sage:</span> <span class="n">RingLindnerPeikert</span><span class="p">(</span><span class="n">N</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span>
+<span class="go">RingLWE(16, 1031, Discrete Gaussian sampler for polynomials of degree &lt; 8 with σ=2.803372 in each component, x^8 + 1, &#39;noise&#39;, 24)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--18-input--2" name="tab-set--18" type="radio" /><label class="tab-label" for="tab-set--18-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">RingLindnerPeikert</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">RingLindnerPeikert</span><span class="p">(</span><span class="n">N</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">16</span><span class="p">))</span>
+<span class="go">RingLWE(16, 1031, Discrete Gaussian sampler for polynomials of degree &lt; 8 with σ=2.803372 in each component, x^8 + 1, &#39;noise&#39;, 24)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="sage.crypto.lwe.UniformNoiseLWE">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sage.crypto.lwe.</span></span><span class="sig-name descname"><span class="pre">UniformNoiseLWE</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">instance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'key'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/lwe.py#L451"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.lwe.UniformNoiseLWE" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#sage.crypto.lwe.LWE" title="sage.crypto.lwe.LWE"><code class="xref py py-class docutils literal notranslate"><span class="pre">LWE</span></code></a></p>
+<p>LWE oracle with uniform secret with parameters as in <a class="reference internal" href="../../..%5Creferences%5Cindex.html#cgw2013" id="id15"><span>[CGW2013]</span></a>.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.crypto.lwe.UniformNoiseLWE.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">instance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'key'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/lwe.py#L457"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.lwe.UniformNoiseLWE.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Construct LWE instance parameterised by security parameter <code class="docutils literal notranslate"><span class="pre">n</span></code> where
+all other parameters are chosen as in <a class="reference internal" href="../../..%5Creferences%5Cindex.html#cgw2013" id="id16"><span>[CGW2013]</span></a>.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">n</span></code> – security parameter (integer &gt;= 89)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">instance</span></code> – one of</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">'key'</span></code> – the LWE-instance that hides the secret key is generated</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'encrypt'</span></code> – the LWE-instance that hides the message is generated
+(default: <code class="docutils literal notranslate"><span class="pre">'key'</span></code>)</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">m</span></code> – number of allowed samples or <code class="docutils literal notranslate"><span class="pre">None</span></code> in which case <code class="docutils literal notranslate"><span class="pre">m</span></code> is
+chosen as in <a class="reference internal" href="../../..%5Creferences%5Cindex.html#cgw2013" id="id17"><span>[CGW2013]</span></a>.  (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</p></li>
+</ul>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--19-input--1" name="tab-set--19" type="radio" /><label class="tab-label" for="tab-set--19-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">UniformNoiseLWE</span>
+<span class="gp">sage:</span> <span class="n">UniformNoiseLWE</span><span class="p">(</span><span class="mi">89</span><span class="p">)</span>
+<span class="go">LWE(89, 64311834871, UniformSampler(0, 6577), &#39;noise&#39;, 131)</span>
+
+<span class="gp">sage:</span> <span class="n">UniformNoiseLWE</span><span class="p">(</span><span class="mi">89</span><span class="p">,</span> <span class="n">instance</span><span class="o">=</span><span class="s1">&#39;encrypt&#39;</span><span class="p">)</span>
+<span class="go">LWE(131, 64311834871, UniformSampler(0, 11109), &#39;noise&#39;, 181)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--19-input--2" name="tab-set--19" type="radio" /><label class="tab-label" for="tab-set--19-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">UniformNoiseLWE</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">UniformNoiseLWE</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">89</span><span class="p">))</span>
+<span class="go">LWE(89, 64311834871, UniformSampler(0, 6577), &#39;noise&#39;, 131)</span>
+
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">UniformNoiseLWE</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">89</span><span class="p">),</span> <span class="n">instance</span><span class="o">=</span><span class="s1">&#39;encrypt&#39;</span><span class="p">)</span>
+<span class="go">LWE(131, 64311834871, UniformSampler(0, 11109), &#39;noise&#39;, 181)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="sage.crypto.lwe.UniformPolynomialSampler">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sage.crypto.lwe.</span></span><span class="sig-name descname"><span class="pre">UniformPolynomialSampler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">P</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lower_bound</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">upper_bound</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/lwe.py#L176"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.lwe.UniformPolynomialSampler" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/structure/sage/structure/sage_object.html#sage.structure.sage_object.SageObject" title="(in Parents and Elements v10.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SageObject</span></code></a></p>
+<p>Uniform sampler for polynomials.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--20-input--1" name="tab-set--20" type="radio" /><label class="tab-label" for="tab-set--20-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">UniformPolynomialSampler</span>
+<span class="gp">sage:</span> <span class="n">UniformPolynomialSampler</span><span class="p">(</span><span class="n">ZZ</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">],</span> <span class="mi">8</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)()</span><span class="o">.</span><span class="n">parent</span><span class="p">()</span>
+<span class="go">Univariate Polynomial Ring in x over Integer Ring</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--20-input--2" name="tab-set--20" type="radio" /><label class="tab-label" for="tab-set--20-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">UniformPolynomialSampler</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">UniformPolynomialSampler</span><span class="p">(</span><span class="n">ZZ</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">],</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">8</span><span class="p">),</span> <span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))()</span><span class="o">.</span><span class="n">parent</span><span class="p">()</span>
+<span class="go">Univariate Polynomial Ring in x over Integer Ring</span>
+</pre></div>
+</div>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.crypto.lwe.UniformPolynomialSampler.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">P</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lower_bound</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">upper_bound</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/lwe.py#L189"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.lwe.UniformPolynomialSampler.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Construct a sampler for univariate polynomials of degree <code class="docutils literal notranslate"><span class="pre">n-1</span></code> where
+coefficients are drawn uniformly at random between <code class="docutils literal notranslate"><span class="pre">lower_bound</span></code> and
+<code class="docutils literal notranslate"><span class="pre">upper_bound</span></code> (both endpoints inclusive).</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">P</span></code> – a univariate polynomial ring over the Integers</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">n</span></code> – number of coefficients to be sampled</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lower_bound</span></code> – integer</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">upper_bound</span></code> – integer</p></li>
+</ul>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--21-input--1" name="tab-set--21" type="radio" /><label class="tab-label" for="tab-set--21-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">UniformPolynomialSampler</span>
+<span class="gp">sage:</span> <span class="n">UniformPolynomialSampler</span><span class="p">(</span><span class="n">ZZ</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">],</span> <span class="mi">10</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="go">UniformPolynomialSampler(10, -10, 10)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--21-input--2" name="tab-set--21" type="radio" /><label class="tab-label" for="tab-set--21-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">UniformPolynomialSampler</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">UniformPolynomialSampler</span><span class="p">(</span><span class="n">ZZ</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">],</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>
+<span class="go">UniformPolynomialSampler(10, -10, 10)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.crypto.lwe.UniformPolynomialSampler.__call__">
+<span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/lwe.py#L216"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.lwe.UniformPolynomialSampler.__call__" title="Link to this definition">¶</a></dt>
+<dd><p>Return a new sample.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--22-input--1" name="tab-set--22" type="radio" /><label class="tab-label" for="tab-set--22-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">UniformPolynomialSampler</span>
+<span class="gp">sage:</span> <span class="n">sampler</span> <span class="o">=</span> <span class="n">UniformPolynomialSampler</span><span class="p">(</span><span class="n">ZZ</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">],</span> <span class="mi">8</span><span class="p">,</span> <span class="o">-</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">sampler</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span><span class="p">()</span>
+<span class="go">Univariate Polynomial Ring in x over Integer Ring</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--22-input--2" name="tab-set--22" type="radio" /><label class="tab-label" for="tab-set--22-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">UniformPolynomialSampler</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sampler</span> <span class="o">=</span> <span class="n">UniformPolynomialSampler</span><span class="p">(</span><span class="n">ZZ</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">],</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">8</span><span class="p">),</span> <span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">12</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">12</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sampler</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span><span class="p">()</span>
+<span class="go">Univariate Polynomial Ring in x over Integer Ring</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="sage.crypto.lwe.UniformSampler">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sage.crypto.lwe.</span></span><span class="sig-name descname"><span class="pre">UniformSampler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lower_bound</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">upper_bound</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/lwe.py#L116"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.lwe.UniformSampler" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/structure/sage/structure/sage_object.html#sage.structure.sage_object.SageObject" title="(in Parents and Elements v10.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SageObject</span></code></a></p>
+<p>Uniform sampling in a range of integers.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--23-input--1" name="tab-set--23" type="radio" /><label class="tab-label" for="tab-set--23-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">UniformSampler</span>
+<span class="gp">sage:</span> <span class="n">sampler</span> <span class="o">=</span> <span class="n">UniformSampler</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">);</span> <span class="n">sampler</span>
+<span class="go">UniformSampler(-2, 2)</span>
+<span class="gp">sage:</span> <span class="n">sampler</span><span class="p">()</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--23-input--2" name="tab-set--23" type="radio" /><label class="tab-label" for="tab-set--23-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">UniformSampler</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sampler</span> <span class="o">=</span> <span class="n">UniformSampler</span><span class="p">(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">));</span> <span class="n">sampler</span>
+<span class="go">UniformSampler(-2, 2)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sampler</span><span class="p">()</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.crypto.lwe.UniformSampler.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lower_bound</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">upper_bound</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/lwe.py#L131"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.lwe.UniformSampler.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Construct a uniform sampler with bounds <code class="docutils literal notranslate"><span class="pre">lower_bound</span></code> and
+<code class="docutils literal notranslate"><span class="pre">upper_bound</span></code> (both endpoints inclusive).</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">lower_bound</span></code> – integer</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">upper_bound</span></code> – integer</p></li>
+</ul>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--24-input--1" name="tab-set--24" type="radio" /><label class="tab-label" for="tab-set--24-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">UniformSampler</span>
+<span class="gp">sage:</span> <span class="n">UniformSampler</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="go">UniformSampler(-2, 2)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--24-input--2" name="tab-set--24" type="radio" /><label class="tab-label" for="tab-set--24-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">UniformSampler</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">UniformSampler</span><span class="p">(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">UniformSampler(-2, 2)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.crypto.lwe.UniformSampler.__call__">
+<span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/lwe.py#L152"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.lwe.UniformSampler.__call__" title="Link to this definition">¶</a></dt>
+<dd><p>Return a new sample.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--25-input--1" name="tab-set--25" type="radio" /><label class="tab-label" for="tab-set--25-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">UniformSampler</span>
+<span class="gp">sage:</span> <span class="n">sampler</span> <span class="o">=</span> <span class="n">UniformSampler</span><span class="p">(</span><span class="o">-</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">sampler</span><span class="p">()</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="mi">12</span><span class="p">,</span> <span class="mi">13</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--25-input--2" name="tab-set--25" type="radio" /><label class="tab-label" for="tab-set--25-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">UniformSampler</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sampler</span> <span class="o">=</span> <span class="n">UniformSampler</span><span class="p">(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">12</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">12</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sampler</span><span class="p">()</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">12</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">13</span><span class="p">))</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.crypto.lwe.balance_sample">
+<span class="sig-prename descclassname"><span class="pre">sage.crypto.lwe.</span></span><span class="sig-name descname"><span class="pre">balance_sample</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">s</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/lwe.py#L775"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.lwe.balance_sample" title="Link to this definition">¶</a></dt>
+<dd><p>Given <code class="docutils literal notranslate"><span class="pre">(a,c)</span> <span class="pre">=</span> <span class="pre">s</span></code> return a tuple <code class="docutils literal notranslate"><span class="pre">(a',c')</span></code> where <code class="docutils literal notranslate"><span class="pre">a'</span></code> is an integer
+vector with entries between -q//2 and q//2 and <code class="docutils literal notranslate"><span class="pre">c</span></code> is also within these
+bounds.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">q</span></code> is given <code class="docutils literal notranslate"><span class="pre">(a,c)</span> <span class="pre">=</span> <span class="pre">s</span></code> may live in the integers. If <code class="docutils literal notranslate"><span class="pre">q</span></code> is not
+given, then <code class="docutils literal notranslate"><span class="pre">(a,c)</span></code> are assumed to live in <span class="math notranslate nohighlight">\(\Zmod{q}\)</span>.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">s</span></code> – sample of the form (a,c) where a is a vector and c is a scalar</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">q</span></code> – modulus (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</p></li>
+</ul>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--26-input--1" name="tab-set--26" type="radio" /><label class="tab-label" for="tab-set--26-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">balance_sample</span><span class="p">,</span> <span class="n">samples</span><span class="p">,</span> <span class="n">Regev</span>
+<span class="gp">sage:</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">samples</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">Regev</span><span class="p">):</span>
+<span class="gp">....:</span>     <span class="n">b</span> <span class="o">=</span> <span class="n">balance_sample</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="gp">....:</span>     <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="o">-</span><span class="mi">29</span><span class="o">//</span><span class="mi">2</span> <span class="o">&lt;=</span> <span class="n">c</span> <span class="o">&lt;=</span> <span class="mi">29</span><span class="o">//</span><span class="mi">2</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">b</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="gp">....:</span>     <span class="k">assert</span> <span class="o">-</span><span class="mi">29</span><span class="o">//</span><span class="mi">2</span> <span class="o">&lt;=</span> <span class="n">b</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">29</span><span class="o">//</span><span class="mi">2</span>
+<span class="gp">....:</span>     <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">==</span> <span class="n">b</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">%</span> <span class="mi">29</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<span class="gp">....:</span>     <span class="k">assert</span> <span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">b</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">%</span> <span class="mi">29</span>
+
+
+<span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">balance_sample</span><span class="p">,</span> <span class="n">DiscreteGaussianDistributionPolynomialSampler</span><span class="p">,</span> <span class="n">RingLWE</span><span class="p">,</span> <span class="n">samples</span>
+<span class="gp">sage:</span> <span class="n">D</span> <span class="o">=</span> <span class="n">DiscreteGaussianDistributionPolynomialSampler</span><span class="p">(</span><span class="n">ZZ</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">],</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">rlwe</span> <span class="o">=</span> <span class="n">RingLWE</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">257</span><span class="p">,</span> <span class="n">D</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">samples</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">rlwe</span><span class="p">):</span>
+<span class="gp">....:</span>     <span class="n">b</span> <span class="o">=</span> <span class="n">balance_sample</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="gp">....:</span>     <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="o">-</span><span class="mi">257</span><span class="o">//</span><span class="mi">2</span> <span class="o">&lt;=</span> <span class="n">c</span> <span class="o">&lt;=</span> <span class="mi">257</span><span class="o">//</span><span class="mi">2</span> <span class="k">for</span> <span class="n">bi</span> <span class="ow">in</span> <span class="n">b</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">bi</span><span class="p">)</span>
+<span class="gp">....:</span>     <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">==</span> <span class="n">b</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">%</span> <span class="mi">257</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">8</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--26-input--2" name="tab-set--26" type="radio" /><label class="tab-label" for="tab-set--26-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">balance_sample</span><span class="p">,</span> <span class="n">samples</span><span class="p">,</span> <span class="n">Regev</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">samples</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">Regev</span><span class="p">):</span>
+<span class="gp">...</span>     <span class="n">b</span> <span class="o">=</span> <span class="n">balance_sample</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="gp">...</span>     <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">29</span><span class="p">)</span><span class="o">//</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">c</span> <span class="o">&lt;=</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">29</span><span class="p">)</span><span class="o">//</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">b</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)])</span>
+<span class="gp">...</span>     <span class="k">assert</span> <span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">29</span><span class="p">)</span><span class="o">//</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">b</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span> <span class="o">&lt;=</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">29</span><span class="p">)</span><span class="o">//</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">...</span>     <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)][</span><span class="n">j</span><span class="p">]</span> <span class="o">==</span> <span class="n">b</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)][</span><span class="n">j</span><span class="p">]</span> <span class="o">%</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">29</span><span class="p">)</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">)))</span>
+<span class="gp">...</span>     <span class="k">assert</span> <span class="n">s</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span> <span class="o">==</span> <span class="n">b</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span> <span class="o">%</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">29</span><span class="p">)</span>
+
+
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">balance_sample</span><span class="p">,</span> <span class="n">DiscreteGaussianDistributionPolynomialSampler</span><span class="p">,</span> <span class="n">RingLWE</span><span class="p">,</span> <span class="n">samples</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">D</span> <span class="o">=</span> <span class="n">DiscreteGaussianDistributionPolynomialSampler</span><span class="p">(</span><span class="n">ZZ</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">],</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">8</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">rlwe</span> <span class="o">=</span> <span class="n">RingLWE</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">20</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">257</span><span class="p">),</span> <span class="n">D</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">samples</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">8</span><span class="p">),</span> <span class="n">rlwe</span><span class="p">):</span>
+<span class="gp">...</span>     <span class="n">b</span> <span class="o">=</span> <span class="n">balance_sample</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="gp">...</span>     <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">257</span><span class="p">)</span><span class="o">//</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">c</span> <span class="o">&lt;=</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">257</span><span class="p">)</span><span class="o">//</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">bi</span> <span class="ow">in</span> <span class="n">b</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">bi</span><span class="p">)</span>
+<span class="gp">...</span>     <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">==</span> <span class="n">b</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">%</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">257</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">8</span><span class="p">)))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This function is useful to convert between Sage’s standard
+representation of elements in <span class="math notranslate nohighlight">\(\Zmod{q}\)</span> as integers between 0 and q-1
+and the usual representation of such elements in lattice cryptography as
+integers between -q//2 and q//2.</p>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.crypto.lwe.samples">
+<span class="sig-prename descclassname"><span class="pre">sage.crypto.lwe.</span></span><span class="sig-name descname"><span class="pre">samples</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lwe</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">balanced</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwds</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/lwe.py#L719"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.lwe.samples" title="Link to this definition">¶</a></dt>
+<dd><p>Return <code class="docutils literal notranslate"><span class="pre">m</span></code> LWE samples.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">m</span></code> – the number of samples (integer &gt; 0)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">n</span></code> – the security parameter (integer &gt; 0)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lwe</span></code> – either</p>
+<ul>
+<li><p>a subclass of <a class="reference internal" href="#sage.crypto.lwe.LWE" title="sage.crypto.lwe.LWE"><code class="xref py py-class docutils literal notranslate"><span class="pre">LWE</span></code></a> such as <a class="reference internal" href="#sage.crypto.lwe.Regev" title="sage.crypto.lwe.Regev"><code class="xref py py-class docutils literal notranslate"><span class="pre">Regev</span></code></a> or <a class="reference internal" href="#sage.crypto.lwe.LindnerPeikert" title="sage.crypto.lwe.LindnerPeikert"><code class="xref py py-class docutils literal notranslate"><span class="pre">LindnerPeikert</span></code></a></p></li>
+<li><p>an instance of <a class="reference internal" href="#sage.crypto.lwe.LWE" title="sage.crypto.lwe.LWE"><code class="xref py py-class docutils literal notranslate"><span class="pre">LWE</span></code></a> or any subclass</p></li>
+<li><p>the name of any such class (e.g., “Regev”, “LindnerPeikert”)</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">seed</span></code> – seed to be used for generation or <code class="docutils literal notranslate"><span class="pre">None</span></code> if no specific seed
+shall be set (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">balanced</span></code> – use function <a class="reference internal" href="#sage.crypto.lwe.balance_sample" title="sage.crypto.lwe.balance_sample"><code class="xref py py-func docutils literal notranslate"><span class="pre">balance_sample()</span></code></a> to return balanced
+representations of finite field elements (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">**kwds</span></code> – passed through to LWE constructor</p></li>
+</ul>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--27-input--1" name="tab-set--27" type="radio" /><label class="tab-label" for="tab-set--27-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">samples</span><span class="p">,</span> <span class="n">Regev</span>
+<span class="gp">sage:</span> <span class="n">samples</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">Regev</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1337</span><span class="p">)</span>
+<span class="go">[((249, 207, 156, 188, 114, 74, 173, 68, 308, 302, 177, 225, 132, 96, 281, 248, 266, 299, 373, 285), 323),</span>
+<span class="go"> ((358, 314, 180, 66, 243, 279, 38, 70, 157, 289, 118, 271, 87, 97, 311, 368, 92, 386, 220, 238), 141)]</span>
+
+<span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">samples</span><span class="p">,</span> <span class="n">Regev</span>
+<span class="gp">sage:</span> <span class="n">samples</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">Regev</span><span class="p">,</span> <span class="n">balanced</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1337</span><span class="p">)</span>
+<span class="go">[((-152, -194, 156, 188, 114, 74, 173, 68, -93, -99, 177, -176, 132, 96, -120, -153, -135, -102, -28, -116), -78),</span>
+<span class="go"> ((-43, -87, 180, 66, -158, -122, 38, 70, 157, -112, 118, -130, 87, 97, -90, -33, 92, -15, -181, -163), 141)]</span>
+
+<span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">samples</span>
+<span class="gp">sage:</span> <span class="n">samples</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="s1">&#39;LindnerPeikert&#39;</span><span class="p">)</span>
+<span class="go">[((1792, 938, 1941, 1492, 1164, 790, 1258, 684, 1394, 1116, 1666, 1434, 825, 672, 622, 1140, 1469, 151, 271, 1281), 213),</span>
+<span class="go"> ((1677, 1743, 941, 1135, 953, 1554, 1826, 128, 327, 363, 601, 1504, 112, 659, 1861, 1127, 171, 1622, 182, 653), 1401)]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--27-input--2" name="tab-set--27" type="radio" /><label class="tab-label" for="tab-set--27-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">samples</span><span class="p">,</span> <span class="n">Regev</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">samples</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">20</span><span class="p">),</span> <span class="n">Regev</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1337</span><span class="p">))</span>
+<span class="go">[((249, 207, 156, 188, 114, 74, 173, 68, 308, 302, 177, 225, 132, 96, 281, 248, 266, 299, 373, 285), 323),</span>
+<span class="go"> ((358, 314, 180, 66, 243, 279, 38, 70, 157, 289, 118, 271, 87, 97, 311, 368, 92, 386, 220, 238), 141)]</span>
+
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">samples</span><span class="p">,</span> <span class="n">Regev</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">samples</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">20</span><span class="p">),</span> <span class="n">Regev</span><span class="p">,</span> <span class="n">balanced</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1337</span><span class="p">))</span>
+<span class="go">[((-152, -194, 156, 188, 114, 74, 173, 68, -93, -99, 177, -176, 132, 96, -120, -153, -135, -102, -28, -116), -78),</span>
+<span class="go"> ((-43, -87, 180, 66, -158, -122, 38, 70, 157, -112, 118, -130, 87, 97, -90, -33, 92, -15, -181, -163), 141)]</span>
+
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.lwe</span><span class="w"> </span><span class="kn">import</span> <span class="n">samples</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">samples</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">20</span><span class="p">),</span> <span class="s1">&#39;LindnerPeikert&#39;</span><span class="p">)</span>
+<span class="go">[((1792, 938, 1941, 1492, 1164, 790, 1258, 684, 1394, 1116, 1666, 1434, 825, 672, 622, 1140, 1469, 151, 271, 1281), 213),</span>
+<span class="go"> ((1677, 1743, 941, 1135, 953, 1554, 1826, 128, 327, 363, 601, 1504, 112, 659, 1861, 1127, 171, 1622, 182, 653), 1401)]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="block_cipher/sdes.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Simplified DES</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="lattice.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Hard Lattice Generator</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2005--2026, The Sage Development Team
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">(Ring-)LWE oracle generators</a><ul>
+<li><a class="reference internal" href="#sage.crypto.lwe.LWE"><code class="docutils literal notranslate"><span class="pre">LWE</span></code></a><ul>
+<li><a class="reference internal" href="#sage.crypto.lwe.LWE.__init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li><a class="reference internal" href="#sage.crypto.lwe.LWE.__call__"><code class="docutils literal notranslate"><span class="pre">__call__()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#sage.crypto.lwe.LindnerPeikert"><code class="docutils literal notranslate"><span class="pre">LindnerPeikert</span></code></a><ul>
+<li><a class="reference internal" href="#sage.crypto.lwe.LindnerPeikert.__init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#sage.crypto.lwe.Regev"><code class="docutils literal notranslate"><span class="pre">Regev</span></code></a><ul>
+<li><a class="reference internal" href="#sage.crypto.lwe.Regev.__init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#sage.crypto.lwe.RingLWE"><code class="docutils literal notranslate"><span class="pre">RingLWE</span></code></a><ul>
+<li><a class="reference internal" href="#sage.crypto.lwe.RingLWE.__init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li><a class="reference internal" href="#sage.crypto.lwe.RingLWE.__call__"><code class="docutils literal notranslate"><span class="pre">__call__()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#sage.crypto.lwe.RingLWEConverter"><code class="docutils literal notranslate"><span class="pre">RingLWEConverter</span></code></a><ul>
+<li><a class="reference internal" href="#sage.crypto.lwe.RingLWEConverter.__init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li><a class="reference internal" href="#sage.crypto.lwe.RingLWEConverter.__call__"><code class="docutils literal notranslate"><span class="pre">__call__()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#sage.crypto.lwe.RingLindnerPeikert"><code class="docutils literal notranslate"><span class="pre">RingLindnerPeikert</span></code></a><ul>
+<li><a class="reference internal" href="#sage.crypto.lwe.RingLindnerPeikert.__init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#sage.crypto.lwe.UniformNoiseLWE"><code class="docutils literal notranslate"><span class="pre">UniformNoiseLWE</span></code></a><ul>
+<li><a class="reference internal" href="#sage.crypto.lwe.UniformNoiseLWE.__init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#sage.crypto.lwe.UniformPolynomialSampler"><code class="docutils literal notranslate"><span class="pre">UniformPolynomialSampler</span></code></a><ul>
+<li><a class="reference internal" href="#sage.crypto.lwe.UniformPolynomialSampler.__init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li><a class="reference internal" href="#sage.crypto.lwe.UniformPolynomialSampler.__call__"><code class="docutils literal notranslate"><span class="pre">__call__()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#sage.crypto.lwe.UniformSampler"><code class="docutils literal notranslate"><span class="pre">UniformSampler</span></code></a><ul>
+<li><a class="reference internal" href="#sage.crypto.lwe.UniformSampler.__init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li><a class="reference internal" href="#sage.crypto.lwe.UniformSampler.__call__"><code class="docutils literal notranslate"><span class="pre">__call__()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#sage.crypto.lwe.balance_sample"><code class="docutils literal notranslate"><span class="pre">balance_sample()</span></code></a></li>
+<li><a class="reference internal" href="#sage.crypto.lwe.samples"><code class="docutils literal notranslate"><span class="pre">samples()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../_static/documentation_options.js"></script>
+    <script src="../../_static/doctools.js"></script>
+    <script src="../../_static/sphinx_highlight.js"></script>
+    <script src="../../_static/scripts/furo.js"></script>
+    <script src="../../_static/clipboard.min.js"></script>
+    <script src="../../_static/copybutton.js"></script>
+    <script src="../../_static/tabs.js"></script>
+    <script src="../../_static/thebelab-helper.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script>window.MathJax = {"tex": {"macros": {"ZZ": "\\Bold{Z}", "NN": "\\Bold{N}", "RR": "\\Bold{R}", "CC": "\\Bold{C}", "QQ": "\\Bold{Q}", "QQbar": "\\overline{\\QQ}", "GF": ["\\Bold{F}_{#1}", 1], "Zp": ["\\Bold{Z}_{#1}", 1], "Qp": ["\\Bold{Q}_{#1}", 1], "Zmod": ["\\ZZ/#1\\ZZ", 1], "CDF": "\\Bold{C}", "CIF": "\\Bold{C}", "CLF": "\\Bold{C}", "RDF": "\\Bold{R}", "RIF": "\\Bold{I} \\Bold{R}", "RLF": "\\Bold{R}", "SL": "\\mathrm{SL}", "PSL": "\\mathrm{PSL}", "lcm": "\\mathop{\\operatorname{lcm}}", "dist": "\\mathrm{dist}", "Bold": ["\\mathbf{#1}", 1]}, "inlineMath": [["$", "$"], ["\\(", "\\)"]], "maxBuffer": 51200, "autoload": {"color": [], "colorv2": ["color"]}}}</script>
+    <script defer="defer" src="../../../../../_static/mathjax/tex-chtml.js"></script>
+    <script src="../../_static/jupyter-sphinx-furo.js"></script>
+    </body>
+</html>

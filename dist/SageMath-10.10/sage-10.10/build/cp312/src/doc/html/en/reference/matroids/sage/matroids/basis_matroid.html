@@ -1,0 +1,871 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../..%5Cgenindex.html"><link rel="search" title="Search" href="../../..%5Csearch.html"><link rel="next" title="Circuit closures matroids" href="circuit_closures_matroid.html"><link rel="prev" title="Database of matroids" href="database_matroids.html">
+        <link rel="prefetch" href="../../_static/logo_sagemath_black.svg" as="image">
+        <link rel="prefetch" href="../../_static/logo_sagemath_white.svg" as="image">
+
+    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>Basis matroids - Matroid Theory</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=9e535fb7" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tabs.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css?v=7f9a90b1" />
+    <link rel="stylesheet" type="text/css" href="../../_static/jupyter-sphinx.css?v=572af1d6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/thebelab.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom-furo.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom-jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom-codemirror-monokai.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom-tabs.css" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #eeffcc;
+  --color-code-foreground: black;
+  --color-brand-primary: #0f0fff;
+  --color-brand-content: #0f0fff;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">Matroid Theory</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><div class="sidebar-scroll"><a class="sidebar-brand" href="..\..\..\index.html">
+  
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../../_static/logo_sagemath_black.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../../_static/logo_sagemath_white.svg" alt="Dark Logo"/>
+  </div>
+  
+      <span class="sidebar-brand-text">Version 10.10 Reference Manual</span>
+  
+</a><div class="select-wrapper">
+  <select id="versions-menu" onchange="changeVersion()">
+    <option value="" selected>other version</option>
+    <option value="https://doc-develop--sagemath.netlify.app">develop</option>
+  </select>
+</div><form class="sidebar-search-container" method="get" action="../../..%5Csearch.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-home">
+  <div class="sidebar-tree">
+    <ul><li class="toctree-l1">
+      <a class="reference internal" href="../../index.html">Home - Matroid Theory</a>
+    </li></ul>
+  </div>
+</div><div class="sidebar-tree">
+  <ul>
+<li class="toctree-l1"><a class="reference internal" href="constructor.html">Matroid construction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matroid.html">The abstract Matroid class</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="matroids_catalog.html">Catalog of matroids</a></li>
+<li class="toctree-l1"><a class="reference internal" href="database_collections.html">Collections of matroids</a></li>
+<li class="toctree-l1"><a class="reference internal" href="database_matroids.html">Database of matroids</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Basis matroids</a></li>
+<li class="toctree-l1"><a class="reference internal" href="circuit_closures_matroid.html">Circuit closures matroids</a></li>
+<li class="toctree-l1"><a class="reference internal" href="circuits_matroid.html">Circuits matroids</a></li>
+<li class="toctree-l1"><a class="reference internal" href="flats_matroid.html">Flats matroids</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gammoid.html">Gammoids</a></li>
+<li class="toctree-l1"><a class="reference internal" href="graphic_matroid.html">Graphic matroids</a></li>
+<li class="toctree-l1"><a class="reference internal" href="linear_matroid.html">Linear matroids</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rank_matroid.html">Rank function matroids</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transversal_matroid.html">Transversal matroids</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="chow_ring_ideal.html">Chow ring ideals of matroids</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chow_ring.html">Chow rings of matroids</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="basis_exchange_matroid.html">Basis exchange matroids</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dual_matroid.html">Dual matroids</a></li>
+<li class="toctree-l1"><a class="reference internal" href="minor_matroid.html">Minors of matroids</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="advanced.html">Advanced matroid functionality</a></li>
+<li class="toctree-l1"><a class="reference internal" href="extension.html">Iterators for linear subclasses</a></li>
+<li class="toctree-l1"><a class="reference internal" href="utilities.html">Some useful functions for the matroid class.</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="lean_matrix.html">Lean matrices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matroids_plot_helpers.html">Helper functions for plotting the geometric representation of matroids</a></li>
+<li class="toctree-l1"><a class="reference internal" href="set_system.html">Set systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="union_matroid.html">Union of matroids</a></li>
+<li class="toctree-l1"><a class="reference internal" href="unpickling.html">Unpickling methods</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/sagemath/sage/blob/develop/src\sage/matroids/basis_matroid.pyx" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/sagemath/sage/edit/develop/src\sage/matroids/basis_matroid.pyx" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="basis-matroids">
+<span id="sage-matroids-basis-matroid"></span><h1>Basis matroids<a class="headerlink" href="#basis-matroids" title="Link to this heading">¶</a></h1>
+<p id="module-sage.matroids.basis_matroid">In a matroid, a basis is an inclusionwise maximal independent set.
+The common cardinality of all bases is the rank of the matroid.
+Matroids are uniquely determined by their set of bases.</p>
+<p>This module defines the class
+<a class="reference internal" href="#sage.matroids.basis_matroid.BasisMatroid" title="sage.matroids.basis_matroid.BasisMatroid"><code class="xref py py-class docutils literal notranslate"><span class="pre">BasisMatroid</span></code></a>, which
+internally represents a matroid as a set of bases. It is a subclass of
+<a class="reference internal" href="basis_exchange_matroid.html#module-sage.matroids.basis_exchange_matroid" title="sage.matroids.basis_exchange_matroid"><code class="xref py py-mod docutils literal notranslate"><span class="pre">BasisExchangeMatroid</span></code></a>, and as
+such it inherits all method from that class and from the class
+<a class="reference internal" href="matroid.html#module-sage.matroids.matroid" title="sage.matroids.matroid"><code class="xref py py-mod docutils literal notranslate"><span class="pre">Matroid</span></code></a>. Additionally, it provides the
+following methods:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><a class="reference internal" href="#sage.matroids.basis_matroid.BasisMatroid.is_distinguished" title="sage.matroids.basis_matroid.BasisMatroid.is_distinguished"><code class="xref py py-meth docutils literal notranslate"><span class="pre">is_distinguished()</span></code></a></p></li>
+<li><p><a class="reference internal" href="#sage.matroids.basis_matroid.BasisMatroid.relabel" title="sage.matroids.basis_matroid.BasisMatroid.relabel"><code class="xref py py-meth docutils literal notranslate"><span class="pre">relabel()</span></code></a></p></li>
+</ul>
+</div></blockquote>
+<section id="construction">
+<h2>Construction<a class="headerlink" href="#construction" title="Link to this heading">¶</a></h2>
+<p class="with-sage-tab with-python-tab">A <code class="docutils literal notranslate"><span class="pre">BasisMatroid</span></code> can be created from another matroid, from a list of bases,
+or from a list of nonbases. For a full description of allowed inputs, see
+<a class="reference internal" href="#sage.matroids.basis_matroid.BasisMatroid" title="sage.matroids.basis_matroid.BasisMatroid"><code class="xref py py-class docutils literal notranslate"><span class="pre">below</span></code></a>. It is recommended
+to use the <a class="reference internal" href="constructor.html#sage.matroids.constructor.Matroid" title="sage.matroids.constructor.Matroid"><code class="xref py py-func docutils literal notranslate"><span class="pre">Matroid()</span></code></a> function for
+easy construction of a <code class="docutils literal notranslate"><span class="pre">BasisMatroid</span></code>. For direct access to the
+<code class="docutils literal notranslate"><span class="pre">BasisMatroid</span></code> constructor, run:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--0-input--1" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matroids.advanced</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--0-input--2" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matroids.advanced</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>See also <a class="reference internal" href="advanced.html#module-sage.matroids.advanced" title="sage.matroids.advanced"><code class="xref py py-mod docutils literal notranslate"><span class="pre">sage.matroids.advanced</span></code></a>.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--1-input--1" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matroids.advanced</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">sage:</span> <span class="n">M1</span> <span class="o">=</span> <span class="n">BasisMatroid</span><span class="p">(</span><span class="n">groundset</span><span class="o">=</span><span class="s1">&#39;abcd&#39;</span><span class="p">,</span> <span class="n">bases</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;ab&#39;</span><span class="p">,</span> <span class="s1">&#39;ac&#39;</span><span class="p">,</span> <span class="s1">&#39;ad&#39;</span><span class="p">,</span> <span class="s1">&#39;bc&#39;</span><span class="p">,</span> <span class="s1">&#39;bd&#39;</span><span class="p">,</span> <span class="s1">&#39;cd&#39;</span><span class="p">])</span>
+<span class="gp">sage:</span> <span class="n">M2</span> <span class="o">=</span> <span class="n">Matroid</span><span class="p">([</span><span class="s1">&#39;ab&#39;</span><span class="p">,</span> <span class="s1">&#39;ac&#39;</span><span class="p">,</span> <span class="s1">&#39;ad&#39;</span><span class="p">,</span> <span class="s1">&#39;bc&#39;</span><span class="p">,</span> <span class="s1">&#39;bd&#39;</span><span class="p">,</span> <span class="s1">&#39;cd&#39;</span><span class="p">])</span>
+<span class="gp">sage:</span> <span class="n">M1</span> <span class="o">==</span> <span class="n">M2</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--1-input--2" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matroids.advanced</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M1</span> <span class="o">=</span> <span class="n">BasisMatroid</span><span class="p">(</span><span class="n">groundset</span><span class="o">=</span><span class="s1">&#39;abcd&#39;</span><span class="p">,</span> <span class="n">bases</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;ab&#39;</span><span class="p">,</span> <span class="s1">&#39;ac&#39;</span><span class="p">,</span> <span class="s1">&#39;ad&#39;</span><span class="p">,</span> <span class="s1">&#39;bc&#39;</span><span class="p">,</span> <span class="s1">&#39;bd&#39;</span><span class="p">,</span> <span class="s1">&#39;cd&#39;</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M2</span> <span class="o">=</span> <span class="n">Matroid</span><span class="p">([</span><span class="s1">&#39;ab&#39;</span><span class="p">,</span> <span class="s1">&#39;ac&#39;</span><span class="p">,</span> <span class="s1">&#39;ad&#39;</span><span class="p">,</span> <span class="s1">&#39;bc&#39;</span><span class="p">,</span> <span class="s1">&#39;bd&#39;</span><span class="p">,</span> <span class="s1">&#39;cd&#39;</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M1</span> <span class="o">==</span> <span class="n">M2</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="implementation">
+<h2>Implementation<a class="headerlink" href="#implementation" title="Link to this heading">¶</a></h2>
+<p>The set of bases is compactly stored in a bitset which takes
+<span class="math notranslate nohighlight">\(O(binomial(N, R))\)</span> bits of space, where <span class="math notranslate nohighlight">\(N\)</span> is the cardinality of the
+groundset and <span class="math notranslate nohighlight">\(R\)</span> is the rank. <code class="docutils literal notranslate"><span class="pre">BasisMatroid</span></code> inherits the matroid oracle
+from its parent class <code class="docutils literal notranslate"><span class="pre">BasisExchangeMatroid</span></code>, by providing the elementary
+functions for exploring the base exchange graph. In addition, <code class="docutils literal notranslate"><span class="pre">BasisMatroid</span></code>
+has methods for constructing minors, duals, single-element extensions, for
+testing matroid isomorphism and minor inclusion.</p>
+<p>AUTHORS:</p>
+<ul class="simple">
+<li><p>Rudi Pendavingh, Stefan van Zwam (2013-04-01): initial version</p></li>
+</ul>
+</section>
+<dl class="py class">
+<dt class="sig sig-object py" id="sage.matroids.basis_matroid.BasisMatroid">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sage.matroids.basis_matroid.</span></span><span class="sig-name descname"><span class="pre">BasisMatroid</span></span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/matroids/basis_matroid.pyx#L79"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.matroids.basis_matroid.BasisMatroid" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="basis_exchange_matroid.html#sage.matroids.basis_exchange_matroid.BasisExchangeMatroid" title="sage.matroids.basis_exchange_matroid.BasisExchangeMatroid"><code class="xref py py-class docutils literal notranslate"><span class="pre">BasisExchangeMatroid</span></code></a></p>
+<p>Create general matroid, stored as a set of bases.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">M</span></code> – matroid (optional)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">groundset</span></code> – any iterable set (optional)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bases</span></code> – set of subsets of the <code class="docutils literal notranslate"><span class="pre">groundset</span></code> (optional)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nonbases</span></code> – set of subsets of the <code class="docutils literal notranslate"><span class="pre">groundset</span></code> (optional)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rank</span></code> – natural number (optional)</p></li>
+</ul>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">The empty matroid:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--2-input--1" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matroids.advanced</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">sage:</span> <span class="n">M</span> <span class="o">=</span> <span class="n">BasisMatroid</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">M</span><span class="o">.</span><span class="n">groundset</span><span class="p">()</span>
+<span class="go">frozenset()</span>
+<span class="gp">sage:</span> <span class="n">M</span><span class="o">.</span><span class="n">full_rank</span><span class="p">()</span>
+<span class="go">0</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--2-input--2" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matroids.advanced</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M</span> <span class="o">=</span> <span class="n">BasisMatroid</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M</span><span class="o">.</span><span class="n">groundset</span><span class="p">()</span>
+<span class="go">frozenset()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M</span><span class="o">.</span><span class="n">full_rank</span><span class="p">()</span>
+<span class="go">0</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Create a BasisMatroid instance out of any other matroid:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--3-input--1" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matroids.advanced</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">sage:</span> <span class="n">F</span> <span class="o">=</span> <span class="n">matroids</span><span class="o">.</span><span class="n">catalog</span><span class="o">.</span><span class="n">Fano</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">M</span> <span class="o">=</span> <span class="n">BasisMatroid</span><span class="p">(</span><span class="n">F</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">F</span><span class="o">.</span><span class="n">groundset</span><span class="p">()</span> <span class="o">==</span> <span class="n">M</span><span class="o">.</span><span class="n">groundset</span><span class="p">()</span>
+<span class="go">True</span>
+<span class="gp">sage:</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">bases</span><span class="p">())</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">bases</span><span class="p">()))</span>
+<span class="go">0</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--3-input--2" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matroids.advanced</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">F</span> <span class="o">=</span> <span class="n">matroids</span><span class="o">.</span><span class="n">catalog</span><span class="o">.</span><span class="n">Fano</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M</span> <span class="o">=</span> <span class="n">BasisMatroid</span><span class="p">(</span><span class="n">F</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">F</span><span class="o">.</span><span class="n">groundset</span><span class="p">()</span> <span class="o">==</span> <span class="n">M</span><span class="o">.</span><span class="n">groundset</span><span class="p">()</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">bases</span><span class="p">())</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">bases</span><span class="p">()))</span>
+<span class="go">0</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">It is possible to provide either bases or nonbases:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--4-input--1" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matroids.advanced</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">sage:</span> <span class="n">M1</span> <span class="o">=</span> <span class="n">BasisMatroid</span><span class="p">(</span><span class="n">groundset</span><span class="o">=</span><span class="s1">&#39;abc&#39;</span><span class="p">,</span> <span class="n">bases</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;ab&#39;</span><span class="p">,</span> <span class="s1">&#39;ac&#39;</span><span class="p">]</span> <span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">M2</span> <span class="o">=</span> <span class="n">BasisMatroid</span><span class="p">(</span><span class="n">groundset</span><span class="o">=</span><span class="s1">&#39;abc&#39;</span><span class="p">,</span> <span class="n">nonbases</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;bc&#39;</span><span class="p">])</span>
+<span class="gp">sage:</span> <span class="n">M1</span> <span class="o">==</span> <span class="n">M2</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--4-input--2" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matroids.advanced</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M1</span> <span class="o">=</span> <span class="n">BasisMatroid</span><span class="p">(</span><span class="n">groundset</span><span class="o">=</span><span class="s1">&#39;abc&#39;</span><span class="p">,</span> <span class="n">bases</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;ab&#39;</span><span class="p">,</span> <span class="s1">&#39;ac&#39;</span><span class="p">]</span> <span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M2</span> <span class="o">=</span> <span class="n">BasisMatroid</span><span class="p">(</span><span class="n">groundset</span><span class="o">=</span><span class="s1">&#39;abc&#39;</span><span class="p">,</span> <span class="n">nonbases</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;bc&#39;</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M1</span> <span class="o">==</span> <span class="n">M2</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Providing only groundset and rank creates a uniform matroid:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--5-input--1" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matroids.advanced</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">sage:</span> <span class="n">M1</span> <span class="o">=</span> <span class="n">BasisMatroid</span><span class="p">(</span><span class="n">matroids</span><span class="o">.</span><span class="n">Uniform</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="gp">sage:</span> <span class="n">M2</span> <span class="o">=</span> <span class="n">BasisMatroid</span><span class="p">(</span><span class="n">groundset</span><span class="o">=</span><span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">rank</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">M1</span> <span class="o">==</span> <span class="n">M2</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--5-input--2" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matroids.advanced</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M1</span> <span class="o">=</span> <span class="n">BasisMatroid</span><span class="p">(</span><span class="n">matroids</span><span class="o">.</span><span class="n">Uniform</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">)))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M2</span> <span class="o">=</span> <span class="n">BasisMatroid</span><span class="p">(</span><span class="n">groundset</span><span class="o">=</span><span class="nb">range</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">)),</span> <span class="n">rank</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M1</span> <span class="o">==</span> <span class="n">M2</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">We do not check if the provided input forms an actual matroid:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--6-input--1" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matroids.advanced</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">sage:</span> <span class="n">M1</span> <span class="o">=</span> <span class="n">BasisMatroid</span><span class="p">(</span><span class="n">groundset</span><span class="o">=</span><span class="s1">&#39;abcd&#39;</span><span class="p">,</span> <span class="n">bases</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;ab&#39;</span><span class="p">,</span> <span class="s1">&#39;cd&#39;</span><span class="p">])</span>
+<span class="gp">sage:</span> <span class="n">M1</span><span class="o">.</span><span class="n">full_rank</span><span class="p">()</span>
+<span class="go">2</span>
+<span class="gp">sage:</span> <span class="n">M1</span><span class="o">.</span><span class="n">is_valid</span><span class="p">()</span>
+<span class="go">False</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--6-input--2" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matroids.advanced</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M1</span> <span class="o">=</span> <span class="n">BasisMatroid</span><span class="p">(</span><span class="n">groundset</span><span class="o">=</span><span class="s1">&#39;abcd&#39;</span><span class="p">,</span> <span class="n">bases</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;ab&#39;</span><span class="p">,</span> <span class="s1">&#39;cd&#39;</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M1</span><span class="o">.</span><span class="n">full_rank</span><span class="p">()</span>
+<span class="go">2</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M1</span><span class="o">.</span><span class="n">is_valid</span><span class="p">()</span>
+<span class="go">False</span>
+</pre></div>
+</div>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.matroids.basis_matroid.BasisMatroid.bases">
+<span class="sig-name descname"><span class="pre">bases</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/matroids/basis_matroid.pyx#L569"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.matroids.basis_matroid.BasisMatroid.bases" title="Link to this definition">¶</a></dt>
+<dd><p>Return the bases of the matroid.</p>
+<p>A <em>basis</em> is a maximal independent set.</p>
+<p>OUTPUT: iterable containing all bases of the matroid</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--7-input--1" name="tab-set--7" type="radio" /><label class="tab-label" for="tab-set--7-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">M</span> <span class="o">=</span> <span class="n">Matroid</span><span class="p">(</span><span class="n">bases</span><span class="o">=</span><span class="n">matroids</span><span class="o">.</span><span class="n">catalog</span><span class="o">.</span><span class="n">Fano</span><span class="p">()</span><span class="o">.</span><span class="n">bases</span><span class="p">())</span>
+<span class="gp">sage:</span> <span class="n">M</span>
+<span class="go">Matroid of rank 3 on 7 elements with 28 bases</span>
+<span class="gp">sage:</span> <span class="nb">len</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">bases</span><span class="p">())</span>
+<span class="go">28</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--7-input--2" name="tab-set--7" type="radio" /><label class="tab-label" for="tab-set--7-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M</span> <span class="o">=</span> <span class="n">Matroid</span><span class="p">(</span><span class="n">bases</span><span class="o">=</span><span class="n">matroids</span><span class="o">.</span><span class="n">catalog</span><span class="o">.</span><span class="n">Fano</span><span class="p">()</span><span class="o">.</span><span class="n">bases</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M</span>
+<span class="go">Matroid of rank 3 on 7 elements with 28 bases</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">bases</span><span class="p">())</span>
+<span class="go">28</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.matroids.basis_matroid.BasisMatroid.bases_count">
+<span class="sig-name descname"><span class="pre">bases_count</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/matroids/basis_matroid.pyx#L551"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.matroids.basis_matroid.BasisMatroid.bases_count" title="Link to this definition">¶</a></dt>
+<dd><p>Return the number of bases of the matroid.</p>
+<p>OUTPUT: integer</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--8-input--1" name="tab-set--8" type="radio" /><label class="tab-label" for="tab-set--8-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">M</span> <span class="o">=</span> <span class="n">Matroid</span><span class="p">(</span><span class="n">bases</span><span class="o">=</span><span class="n">matroids</span><span class="o">.</span><span class="n">catalog</span><span class="o">.</span><span class="n">Fano</span><span class="p">()</span><span class="o">.</span><span class="n">bases</span><span class="p">())</span>
+<span class="gp">sage:</span> <span class="n">M</span>
+<span class="go">Matroid of rank 3 on 7 elements with 28 bases</span>
+<span class="gp">sage:</span> <span class="n">M</span><span class="o">.</span><span class="n">bases_count</span><span class="p">()</span>
+<span class="go">28</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--8-input--2" name="tab-set--8" type="radio" /><label class="tab-label" for="tab-set--8-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M</span> <span class="o">=</span> <span class="n">Matroid</span><span class="p">(</span><span class="n">bases</span><span class="o">=</span><span class="n">matroids</span><span class="o">.</span><span class="n">catalog</span><span class="o">.</span><span class="n">Fano</span><span class="p">()</span><span class="o">.</span><span class="n">bases</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M</span>
+<span class="go">Matroid of rank 3 on 7 elements with 28 bases</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M</span><span class="o">.</span><span class="n">bases_count</span><span class="p">()</span>
+<span class="go">28</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.matroids.basis_matroid.BasisMatroid.dual">
+<span class="sig-name descname"><span class="pre">dual</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/matroids/basis_matroid.pyx#L333"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.matroids.basis_matroid.BasisMatroid.dual" title="Link to this definition">¶</a></dt>
+<dd><p>Return the dual of the matroid.</p>
+<p>Let <span class="math notranslate nohighlight">\(M\)</span> be a matroid with groundset <span class="math notranslate nohighlight">\(E\)</span>. If <span class="math notranslate nohighlight">\(B\)</span> is the set of bases
+of <span class="math notranslate nohighlight">\(M\)</span>, then the set <span class="math notranslate nohighlight">\(\{E - b : b \in B\}\)</span> is the set of bases of
+another matroid, the <em>dual</em> of <span class="math notranslate nohighlight">\(M\)</span>.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--9-input--1" name="tab-set--9" type="radio" /><label class="tab-label" for="tab-set--9-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">M</span> <span class="o">=</span> <span class="n">Matroid</span><span class="p">(</span><span class="n">bases</span><span class="o">=</span><span class="n">matroids</span><span class="o">.</span><span class="n">catalog</span><span class="o">.</span><span class="n">Pappus</span><span class="p">()</span><span class="o">.</span><span class="n">bases</span><span class="p">())</span>
+<span class="gp">sage:</span> <span class="n">M</span><span class="o">.</span><span class="n">dual</span><span class="p">()</span>
+<span class="go">Matroid of rank 6 on 9 elements with 75 bases</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--9-input--2" name="tab-set--9" type="radio" /><label class="tab-label" for="tab-set--9-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M</span> <span class="o">=</span> <span class="n">Matroid</span><span class="p">(</span><span class="n">bases</span><span class="o">=</span><span class="n">matroids</span><span class="o">.</span><span class="n">catalog</span><span class="o">.</span><span class="n">Pappus</span><span class="p">()</span><span class="o">.</span><span class="n">bases</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M</span><span class="o">.</span><span class="n">dual</span><span class="p">()</span>
+<span class="go">Matroid of rank 6 on 9 elements with 75 bases</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>ALGORITHM:</p>
+<p>A BasisMatroid on <span class="math notranslate nohighlight">\(n\)</span> elements and of rank <span class="math notranslate nohighlight">\(r\)</span> is stored as a
+bitvector of length <span class="math notranslate nohighlight">\(\binom{n}{r}\)</span>. The <span class="math notranslate nohighlight">\(i\)</span>-th bit in this vector
+indicates that the <span class="math notranslate nohighlight">\(i\)</span>-th <span class="math notranslate nohighlight">\(r\)</span>-set in the lexicographic enumeration of
+<span class="math notranslate nohighlight">\(r\)</span>-subsets of the groundset is a basis. Reversing this bitvector
+yields a bitvector that indicates whether the complement of an
+<span class="math notranslate nohighlight">\((n - r)\)</span>-set is a basis, i.e. gives the bitvector of the bases of the
+dual.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.matroids.basis_matroid.BasisMatroid.is_distinguished">
+<span class="sig-name descname"><span class="pre">is_distinguished</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">e</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/matroids/basis_matroid.pyx#L791"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.matroids.basis_matroid.BasisMatroid.is_distinguished" title="Link to this definition">¶</a></dt>
+<dd><p>Return whether <code class="docutils literal notranslate"><span class="pre">e</span></code> is a ‘distinguished’ element of the groundset.</p>
+<p>The set of distinguished elements is an isomorphism invariant. Each
+matroid has at least one distinguished element. The typical
+application of this method is the execution of an orderly algorithm
+for generating all matroids up to isomorphism in a minor-closed class,
+by successively enumerating the single-element extensions and
+coextensions of the matroids generated so far.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">e</span></code> – element of the groundset</p></li>
+</ul>
+<p>OUTPUT: boolean</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="matroid.html#sage.matroids.matroid.Matroid.extensions" title="sage.matroids.matroid.Matroid.extensions"><code class="xref py py-meth docutils literal notranslate"><span class="pre">M.extensions()</span></code></a>,
+<a class="reference internal" href="matroid.html#sage.matroids.matroid.Matroid.linear_subclasses" title="sage.matroids.matroid.Matroid.linear_subclasses"><code class="xref py py-meth docutils literal notranslate"><span class="pre">M.linear_subclasses()</span></code></a>,
+<a class="reference internal" href="extension.html#module-sage.matroids.extension" title="sage.matroids.extension"><code class="xref py py-mod docutils literal notranslate"><span class="pre">sage.matroids.extension</span></code></a></p>
+</div>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--10-input--1" name="tab-set--10" type="radio" /><label class="tab-label" for="tab-set--10-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matroids.advanced</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">sage:</span> <span class="n">M</span> <span class="o">=</span> <span class="n">BasisMatroid</span><span class="p">(</span><span class="n">matroids</span><span class="o">.</span><span class="n">catalog</span><span class="o">.</span><span class="n">N1</span><span class="p">())</span>
+<span class="gp">sage:</span> <span class="nb">sorted</span><span class="p">([</span><span class="n">e</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">M</span><span class="o">.</span><span class="n">groundset</span><span class="p">()</span> <span class="k">if</span> <span class="n">M</span><span class="o">.</span><span class="n">is_distinguished</span><span class="p">(</span><span class="n">e</span><span class="p">)])</span>
+<span class="go">[&#39;c&#39;, &#39;g&#39;, &#39;h&#39;, &#39;j&#39;]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--10-input--2" name="tab-set--10" type="radio" /><label class="tab-label" for="tab-set--10-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matroids.advanced</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M</span> <span class="o">=</span> <span class="n">BasisMatroid</span><span class="p">(</span><span class="n">matroids</span><span class="o">.</span><span class="n">catalog</span><span class="o">.</span><span class="n">N1</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">sorted</span><span class="p">([</span><span class="n">e</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">M</span><span class="o">.</span><span class="n">groundset</span><span class="p">()</span> <span class="k">if</span> <span class="n">M</span><span class="o">.</span><span class="n">is_distinguished</span><span class="p">(</span><span class="n">e</span><span class="p">)])</span>
+<span class="go">[&#39;c&#39;, &#39;g&#39;, &#39;h&#39;, &#39;j&#39;]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.matroids.basis_matroid.BasisMatroid.nonbases">
+<span class="sig-name descname"><span class="pre">nonbases</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/matroids/basis_matroid.pyx#L598"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.matroids.basis_matroid.BasisMatroid.nonbases" title="Link to this definition">¶</a></dt>
+<dd><p>Return the nonbases of the matroid.</p>
+<p>A <em>nonbasis</em> is a set with cardinality <code class="docutils literal notranslate"><span class="pre">self.full_rank()</span></code> that is
+not a basis.</p>
+<p>OUTPUT: iterable containing the nonbases of the matroid</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="matroid.html#sage.matroids.matroid.Matroid.basis" title="sage.matroids.matroid.Matroid.basis"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Matroid.basis()</span></code></a></p>
+</div>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--11-input--1" name="tab-set--11" type="radio" /><label class="tab-label" for="tab-set--11-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">M</span> <span class="o">=</span> <span class="n">Matroid</span><span class="p">(</span><span class="n">bases</span><span class="o">=</span><span class="n">matroids</span><span class="o">.</span><span class="n">catalog</span><span class="o">.</span><span class="n">Fano</span><span class="p">()</span><span class="o">.</span><span class="n">bases</span><span class="p">())</span>
+<span class="gp">sage:</span> <span class="n">M</span>
+<span class="go">Matroid of rank 3 on 7 elements with 28 bases</span>
+<span class="gp">sage:</span> <span class="nb">len</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">nonbases</span><span class="p">())</span>
+<span class="go">7</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--11-input--2" name="tab-set--11" type="radio" /><label class="tab-label" for="tab-set--11-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M</span> <span class="o">=</span> <span class="n">Matroid</span><span class="p">(</span><span class="n">bases</span><span class="o">=</span><span class="n">matroids</span><span class="o">.</span><span class="n">catalog</span><span class="o">.</span><span class="n">Fano</span><span class="p">()</span><span class="o">.</span><span class="n">bases</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M</span>
+<span class="go">Matroid of rank 3 on 7 elements with 28 bases</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">nonbases</span><span class="p">())</span>
+<span class="go">7</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.matroids.basis_matroid.BasisMatroid.relabel">
+<span class="sig-name descname"><span class="pre">relabel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mapping</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/matroids/basis_matroid.pyx#L506"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.matroids.basis_matroid.BasisMatroid.relabel" title="Link to this definition">¶</a></dt>
+<dd><p>Return an isomorphic matroid with relabeled groundset.</p>
+<p>The output is obtained by relabeling each element <span class="math notranslate nohighlight">\(e\)</span> by
+<code class="docutils literal notranslate"><span class="pre">mapping[e]</span></code>, where <code class="docutils literal notranslate"><span class="pre">mapping</span></code> is a given injective map. If
+<code class="docutils literal notranslate"><span class="pre">mapping[e]</span></code> is not defined, then the identity map is assumed.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">mapping</span></code> – a Python object such that <code class="docutils literal notranslate"><span class="pre">mapping[e]</span></code> is the new
+label of <span class="math notranslate nohighlight">\(e\)</span></p></li>
+</ul>
+<p>OUTPUT: matroid</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--12-input--1" name="tab-set--12" type="radio" /><label class="tab-label" for="tab-set--12-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matroids.advanced</span><span class="w"> </span><span class="kn">import</span> <span class="n">BasisMatroid</span>
+<span class="gp">sage:</span> <span class="n">M</span> <span class="o">=</span> <span class="n">BasisMatroid</span><span class="p">(</span><span class="n">matroids</span><span class="o">.</span><span class="n">catalog</span><span class="o">.</span><span class="n">Fano</span><span class="p">())</span>
+<span class="gp">sage:</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">groundset</span><span class="p">())</span>
+<span class="go">[&#39;a&#39;, &#39;b&#39;, &#39;c&#39;, &#39;d&#39;, &#39;e&#39;, &#39;f&#39;, &#39;g&#39;]</span>
+<span class="gp">sage:</span> <span class="n">N</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">relabel</span><span class="p">({</span><span class="s1">&#39;a&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;g&#39;</span><span class="p">:</span> <span class="s1">&#39;x&#39;</span><span class="p">})</span>
+<span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matroids.utilities</span><span class="w"> </span><span class="kn">import</span> <span class="n">cmp_elements_key</span>
+<span class="gp">sage:</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">N</span><span class="o">.</span><span class="n">groundset</span><span class="p">(),</span> <span class="n">key</span><span class="o">=</span><span class="n">cmp_elements_key</span><span class="p">)</span>
+<span class="go">[0, &#39;b&#39;, &#39;c&#39;, &#39;d&#39;, &#39;e&#39;, &#39;f&#39;, &#39;x&#39;]</span>
+<span class="gp">sage:</span> <span class="n">N</span><span class="o">.</span><span class="n">is_isomorphic</span><span class="p">(</span><span class="n">M</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--12-input--2" name="tab-set--12" type="radio" /><label class="tab-label" for="tab-set--12-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matroids.advanced</span><span class="w"> </span><span class="kn">import</span> <span class="n">BasisMatroid</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M</span> <span class="o">=</span> <span class="n">BasisMatroid</span><span class="p">(</span><span class="n">matroids</span><span class="o">.</span><span class="n">catalog</span><span class="o">.</span><span class="n">Fano</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">groundset</span><span class="p">())</span>
+<span class="go">[&#39;a&#39;, &#39;b&#39;, &#39;c&#39;, &#39;d&#39;, &#39;e&#39;, &#39;f&#39;, &#39;g&#39;]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">N</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">relabel</span><span class="p">({</span><span class="s1">&#39;a&#39;</span><span class="p">:</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="s1">&#39;g&#39;</span><span class="p">:</span> <span class="s1">&#39;x&#39;</span><span class="p">})</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matroids.utilities</span><span class="w"> </span><span class="kn">import</span> <span class="n">cmp_elements_key</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">N</span><span class="o">.</span><span class="n">groundset</span><span class="p">(),</span> <span class="n">key</span><span class="o">=</span><span class="n">cmp_elements_key</span><span class="p">)</span>
+<span class="go">[0, &#39;b&#39;, &#39;c&#39;, &#39;d&#39;, &#39;e&#39;, &#39;f&#39;, &#39;x&#39;]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">N</span><span class="o">.</span><span class="n">is_isomorphic</span><span class="p">(</span><span class="n">M</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.matroids.basis_matroid.BasisMatroid.truncation">
+<span class="sig-name descname"><span class="pre">truncation</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/matroids/basis_matroid.pyx#L403"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.matroids.basis_matroid.BasisMatroid.truncation" title="Link to this definition">¶</a></dt>
+<dd><p>Return a rank-1 truncation of the matroid.</p>
+<p>Let <span class="math notranslate nohighlight">\(M\)</span> be a matroid of rank <span class="math notranslate nohighlight">\(r\)</span>. The <em>truncation</em> of <span class="math notranslate nohighlight">\(M\)</span> is the
+matroid obtained by declaring all subsets of size <span class="math notranslate nohighlight">\(r\)</span> dependent. It
+can be obtained by adding an element freely to the span of the matroid
+and then contracting that element.</p>
+<p>OUTPUT: matroid</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="matroid.html#sage.matroids.matroid.Matroid.extension" title="sage.matroids.matroid.Matroid.extension"><code class="xref py py-meth docutils literal notranslate"><span class="pre">M.extension()</span></code></a>,
+<a class="reference internal" href="matroid.html#sage.matroids.matroid.Matroid.contract" title="sage.matroids.matroid.Matroid.contract"><code class="xref py py-meth docutils literal notranslate"><span class="pre">M.contract()</span></code></a></p>
+</div>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--13-input--1" name="tab-set--13" type="radio" /><label class="tab-label" for="tab-set--13-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">M</span> <span class="o">=</span> <span class="n">Matroid</span><span class="p">(</span><span class="n">bases</span><span class="o">=</span><span class="n">matroids</span><span class="o">.</span><span class="n">catalog</span><span class="o">.</span><span class="n">N2</span><span class="p">()</span><span class="o">.</span><span class="n">bases</span><span class="p">())</span>
+<span class="gp">sage:</span> <span class="n">M</span><span class="o">.</span><span class="n">truncation</span><span class="p">()</span>
+<span class="go">Matroid of rank 5 on 12 elements with 702 bases</span>
+<span class="gp">sage:</span> <span class="n">M</span><span class="o">.</span><span class="n">whitney_numbers2</span><span class="p">()</span>
+<span class="go">[1, 12, 66, 190, 258, 99, 1]</span>
+<span class="gp">sage:</span> <span class="n">M</span><span class="o">.</span><span class="n">truncation</span><span class="p">()</span><span class="o">.</span><span class="n">whitney_numbers2</span><span class="p">()</span>
+<span class="go">[1, 12, 66, 190, 258, 1]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--13-input--2" name="tab-set--13" type="radio" /><label class="tab-label" for="tab-set--13-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M</span> <span class="o">=</span> <span class="n">Matroid</span><span class="p">(</span><span class="n">bases</span><span class="o">=</span><span class="n">matroids</span><span class="o">.</span><span class="n">catalog</span><span class="o">.</span><span class="n">N2</span><span class="p">()</span><span class="o">.</span><span class="n">bases</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M</span><span class="o">.</span><span class="n">truncation</span><span class="p">()</span>
+<span class="go">Matroid of rank 5 on 12 elements with 702 bases</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M</span><span class="o">.</span><span class="n">whitney_numbers2</span><span class="p">()</span>
+<span class="go">[1, 12, 66, 190, 258, 99, 1]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M</span><span class="o">.</span><span class="n">truncation</span><span class="p">()</span><span class="o">.</span><span class="n">whitney_numbers2</span><span class="p">()</span>
+<span class="go">[1, 12, 66, 190, 258, 1]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="circuit_closures_matroid.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Circuit closures matroids</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="database_matroids.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Database of matroids</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2005--2026, The Sage Development Team
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Basis matroids</a><ul>
+<li><a class="reference internal" href="#construction">Construction</a></li>
+<li><a class="reference internal" href="#implementation">Implementation</a></li>
+<li><a class="reference internal" href="#sage.matroids.basis_matroid.BasisMatroid"><code class="docutils literal notranslate"><span class="pre">BasisMatroid</span></code></a><ul>
+<li><a class="reference internal" href="#sage.matroids.basis_matroid.BasisMatroid.bases"><code class="docutils literal notranslate"><span class="pre">bases()</span></code></a></li>
+<li><a class="reference internal" href="#sage.matroids.basis_matroid.BasisMatroid.bases_count"><code class="docutils literal notranslate"><span class="pre">bases_count()</span></code></a></li>
+<li><a class="reference internal" href="#sage.matroids.basis_matroid.BasisMatroid.dual"><code class="docutils literal notranslate"><span class="pre">dual()</span></code></a></li>
+<li><a class="reference internal" href="#sage.matroids.basis_matroid.BasisMatroid.is_distinguished"><code class="docutils literal notranslate"><span class="pre">is_distinguished()</span></code></a></li>
+<li><a class="reference internal" href="#sage.matroids.basis_matroid.BasisMatroid.nonbases"><code class="docutils literal notranslate"><span class="pre">nonbases()</span></code></a></li>
+<li><a class="reference internal" href="#sage.matroids.basis_matroid.BasisMatroid.relabel"><code class="docutils literal notranslate"><span class="pre">relabel()</span></code></a></li>
+<li><a class="reference internal" href="#sage.matroids.basis_matroid.BasisMatroid.truncation"><code class="docutils literal notranslate"><span class="pre">truncation()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../_static/documentation_options.js"></script>
+    <script src="../../_static/doctools.js"></script>
+    <script src="../../_static/sphinx_highlight.js"></script>
+    <script src="../../_static/scripts/furo.js"></script>
+    <script src="../../_static/clipboard.min.js"></script>
+    <script src="../../_static/copybutton.js"></script>
+    <script src="../../_static/tabs.js"></script>
+    <script src="../../_static/thebelab-helper.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script>window.MathJax = {"tex": {"macros": {"ZZ": "\\Bold{Z}", "NN": "\\Bold{N}", "RR": "\\Bold{R}", "CC": "\\Bold{C}", "QQ": "\\Bold{Q}", "QQbar": "\\overline{\\QQ}", "GF": ["\\Bold{F}_{#1}", 1], "Zp": ["\\Bold{Z}_{#1}", 1], "Qp": ["\\Bold{Q}_{#1}", 1], "Zmod": ["\\ZZ/#1\\ZZ", 1], "CDF": "\\Bold{C}", "CIF": "\\Bold{C}", "CLF": "\\Bold{C}", "RDF": "\\Bold{R}", "RIF": "\\Bold{I} \\Bold{R}", "RLF": "\\Bold{R}", "SL": "\\mathrm{SL}", "PSL": "\\mathrm{PSL}", "lcm": "\\mathop{\\operatorname{lcm}}", "dist": "\\mathrm{dist}", "Bold": ["\\mathbf{#1}", 1]}, "inlineMath": [["$", "$"], ["\\(", "\\)"]], "maxBuffer": 51200, "autoload": {"color": [], "colorv2": ["color"]}}}</script>
+    <script defer="defer" src="../../../../../_static/mathjax/tex-chtml.js"></script>
+    <script src="../../_static/jupyter-sphinx-furo.js"></script>
+    </body>
+</html>

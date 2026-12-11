@@ -1,0 +1,816 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../..%5Cgenindex.html"><link rel="search" title="Search" href="../../..%5Csearch.html"><link rel="next" title="Precision management for non-exact objects" href="nonexact.html"><link rel="prev" title="Base class for parent objects" href="parent.html">
+        <link rel="prefetch" href="../../_static/logo_sagemath_black.svg" as="image">
+        <link rel="prefetch" href="../../_static/logo_sagemath_white.svg" as="image">
+
+    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>Indexed Generators - Parents and Elements</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=9e535fb7" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tabs.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css?v=7f9a90b1" />
+    <link rel="stylesheet" type="text/css" href="../../_static/jupyter-sphinx.css?v=572af1d6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/thebelab.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom-furo.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom-jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom-codemirror-monokai.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom-tabs.css" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #eeffcc;
+  --color-code-foreground: black;
+  --color-brand-primary: #0f0fff;
+  --color-brand-content: #0f0fff;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">Parents and Elements</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><div class="sidebar-scroll"><a class="sidebar-brand" href="..\..\..\index.html">
+  
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../../_static/logo_sagemath_black.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../../_static/logo_sagemath_white.svg" alt="Dark Logo"/>
+  </div>
+  
+      <span class="sidebar-brand-text">Version 10.10 Reference Manual</span>
+  
+</a><div class="select-wrapper">
+  <select id="versions-menu" onchange="changeVersion()">
+    <option value="" selected>other version</option>
+    <option value="https://doc-develop--sagemath.netlify.app">develop</option>
+  </select>
+</div><form class="sidebar-search-container" method="get" action="../../..%5Csearch.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-home">
+  <div class="sidebar-tree">
+    <ul><li class="toctree-l1">
+      <a class="reference internal" href="../../index.html">Home - Parents and Elements</a>
+    </li></ul>
+  </div>
+</div><div class="sidebar-tree">
+  <ul>
+<li class="toctree-l1"><a class="reference internal" href="sage_object.html">Abstract base class for Sage objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="category_object.html">Base class for objects of a category</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="parent.html">Base class for parent objects</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Indexed Generators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="nonexact.html">Precision management for non-exact objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="global_options.html">Global options</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="element.html">Elements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="element_wrapper.html">Element Wrapper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="list_clone.html">Elements, Array and Lists With Clone Protocol</a></li>
+<li class="toctree-l1"><a class="reference internal" href="list_clone_demo.html">Elements, Array and Lists With Clone Protocol, demonstration classes</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="formal_sum.html">Formal sums</a></li>
+<li class="toctree-l1"><a class="reference internal" href="factorization.html">Factorizations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="factorization_integer.html">IntegerFactorization objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sequence.html">Finite Homogeneous Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="set_factories.html">Set factories</a></li>
+<li class="toctree-l1"><a class="reference internal" href="set_factories_example.html">An example of set factory</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="proof/proof.html">Global proof preferences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../misc/proof.html">Whether or not computations are provably correct by default</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="richcmp.html">Cython-like rich comparisons in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="unique_representation.html">Unique Representation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="factory.html">Factory for cached representations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamic_class.html">Dynamic classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mutability.html">Mutability Cython Implementation</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="debug_options.html">Debug options for the <code class="docutils literal notranslate"><span class="pre">sage.structure</span></code> modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="list_clone_timings.html">Performance Test for Clone Protocol</a></li>
+<li class="toctree-l1"><a class="reference internal" href="list_clone_timings_cy.html">Cython Functions for Timing Clone Protocol</a></li>
+<li class="toctree-l1"><a class="reference internal" href="test_factory.html">Test of the <code class="xref py py-mod docutils literal notranslate"><span class="pre">factory</span></code> module</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/sagemath/sage/blob/develop/src\sage/structure/indexed_generators.py" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/sagemath/sage/edit/develop/src\sage/structure/indexed_generators.py" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="indexed-generators">
+<span id="sage-structure-indexed-generators"></span><h1>Indexed Generators<a class="headerlink" href="#indexed-generators" title="Link to this heading">¶</a></h1>
+<dl class="py class" id="module-sage.structure.indexed_generators">
+<dt class="sig sig-object py" id="sage.structure.indexed_generators.IndexedGenerators">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sage.structure.indexed_generators.</span></span><span class="sig-name descname"><span class="pre">IndexedGenerators</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">indices</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'x'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwds</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/structure/indexed_generators.py#L16"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.structure.indexed_generators.IndexedGenerators" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/library/functions.html#object" title="(in Python v3.12)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Abstract base class for parents whose elements consist of generators
+indexed by an arbitrary set.</p>
+<p>Options controlling the printing of elements:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">prefix</span></code> – string, prefix used for printing elements of this
+module (default: <code class="docutils literal notranslate"><span class="pre">'x'</span></code>).  With the default, a monomial
+indexed by ‘a’ would be printed as <code class="docutils literal notranslate"><span class="pre">x['a']</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">latex_prefix</span></code> – string or <code class="docutils literal notranslate"><span class="pre">None</span></code>, prefix used in the <span class="math notranslate nohighlight">\(\LaTeX\)</span>
+representation of elements (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>); if this is
+anything except the empty string, it prints the index as a
+subscript.  If this is <code class="docutils literal notranslate"><span class="pre">None</span></code>, it uses the setting for <code class="docutils literal notranslate"><span class="pre">prefix</span></code>,
+so if <code class="docutils literal notranslate"><span class="pre">prefix</span></code> is set to “B”, then a monomial indexed by ‘a’
+would be printed as <code class="docutils literal notranslate"><span class="pre">B_{a}</span></code>.  If this is the empty string, then
+don’t print monomials as subscripts: the monomial indexed by ‘a’
+would be printed as <code class="docutils literal notranslate"><span class="pre">a</span></code>, or as <code class="docutils literal notranslate"><span class="pre">[a]</span></code> if <code class="docutils literal notranslate"><span class="pre">latex_bracket</span></code> is
+<code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">names</span></code> – dictionary with strings as values or list of strings (optional);
+a mapping from the indices of the generators to strings giving the
+generators explicit names. This is used instead of the print options
+<code class="docutils literal notranslate"><span class="pre">prefix</span></code> and <code class="docutils literal notranslate"><span class="pre">bracket</span></code> when <code class="docutils literal notranslate"><span class="pre">names</span></code> is specified.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">latex_names</span></code> – dictionary with strings as values or list of strings
+(optional); same as <code class="docutils literal notranslate"><span class="pre">names</span></code> except using the <span class="math notranslate nohighlight">\(\LaTeX\)</span> representation</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bracket</span></code> – <code class="docutils literal notranslate"><span class="pre">None</span></code>, boolean, string, or list or tuple of
+strings (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>); if <code class="docutils literal notranslate"><span class="pre">None</span></code>, use the value of the
+attribute <code class="docutils literal notranslate"><span class="pre">self._repr_option_bracket</span></code>, which has default value
+<code class="docutils literal notranslate"><span class="pre">True</span></code>.  (<code class="docutils literal notranslate"><span class="pre">self._repr_option_bracket</span></code> is available for backwards
+compatibility.  Users should set <code class="docutils literal notranslate"><span class="pre">bracket</span></code> instead.  If
+<code class="docutils literal notranslate"><span class="pre">bracket</span></code> is set to anything except <code class="docutils literal notranslate"><span class="pre">None</span></code>, it overrides
+the value of <code class="docutils literal notranslate"><span class="pre">self._repr_option_bracket</span></code>.)  If <code class="docutils literal notranslate"><span class="pre">False</span></code>, do not
+include brackets when printing elements: a monomial indexed by
+‘a’ would be printed as <code class="docutils literal notranslate"><span class="pre">B'a'</span></code>, and a monomial indexed by
+(1,2,3) would be printed as <code class="docutils literal notranslate"><span class="pre">B(1,2,3)</span></code>.  If <code class="docutils literal notranslate"><span class="pre">True</span></code>, use “[” and
+“]” as brackets.  If it is one of “[”, “(”, or “{”, use it and
+its partner as brackets.  If it is any other string, use it as
+both brackets.  If it is a list or tuple of strings, use the
+first entry as the left bracket and the second entry as the
+right bracket.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">latex_bracket</span></code> – boolean, string, or list or tuple of strings
+(default: <code class="docutils literal notranslate"><span class="pre">False</span></code>); if <code class="docutils literal notranslate"><span class="pre">False</span></code>, do not include brackets in
+the LaTeX representation of elements.  This option is only
+relevant if <code class="docutils literal notranslate"><span class="pre">latex_prefix</span></code> is the empty string; otherwise,
+brackets are not used regardless.  If <code class="docutils literal notranslate"><span class="pre">True</span></code>, use “left[” and
+“right]” as brackets.  If this is one of “[”, “(”, “\{”, “|”,
+or “||”, use it and its partner, prepended with “left” and
+“right”, as brackets.  If this is any other string, use it as
+both brackets.  If this is a list or tuple of strings, use the
+first entry as the left bracket and the second entry as the
+right bracket.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scalar_mult</span></code> – string to use for scalar multiplication in
+the print representation (default: <code class="docutils literal notranslate"><span class="pre">'*'</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">latex_scalar_mult</span></code> – string or <code class="docutils literal notranslate"><span class="pre">None</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>);
+string to use for scalar multiplication in the latex
+representation.  If <code class="docutils literal notranslate"><span class="pre">None</span></code>, use the empty string if <code class="docutils literal notranslate"><span class="pre">scalar_mult</span></code>
+is set to “*”, otherwise use the value of <code class="docutils literal notranslate"><span class="pre">scalar_mult</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tensor_symbol</span></code> – string or <code class="docutils literal notranslate"><span class="pre">None</span></code> (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>);
+string to use for tensor product in the print representation. If
+<code class="docutils literal notranslate"><span class="pre">None</span></code>, use  <code class="docutils literal notranslate"><span class="pre">sage.categories.tensor.symbol</span></code> and
+<code class="docutils literal notranslate"><span class="pre">sage.categories.tensor.unicode_symbol</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sorting_key</span></code> – a key function (default: <code class="docutils literal notranslate"><span class="pre">lambda</span> <span class="pre">x:</span> <span class="pre">x</span></code>);
+to use for sorting elements in the output of elements</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sorting_reverse</span></code> – boolean (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>); if <code class="docutils literal notranslate"><span class="pre">True</span></code>
+sort elements in reverse order in the output of elements</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">string_quotes</span></code> – boolean (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>); if <code class="docutils literal notranslate"><span class="pre">True</span></code> then
+display string indices with quotes</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">iterate_key</span></code> – boolean (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>); iterate through
+the elements of the key and print the result as comma separated
+objects for string output</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>These print options may also be accessed and modified using the
+<a class="reference internal" href="#sage.structure.indexed_generators.IndexedGenerators.print_options" title="sage.structure.indexed_generators.IndexedGenerators.print_options"><code class="xref py py-meth docutils literal notranslate"><span class="pre">print_options()</span></code></a> method, after the parent has been defined.</p>
+</div>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">We demonstrate a variety of the input options:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--0-input--1" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.structure.indexed_generators</span><span class="w"> </span><span class="kn">import</span> <span class="n">IndexedGenerators</span>
+<span class="gp">sage:</span> <span class="n">I</span> <span class="o">=</span> <span class="n">IndexedGenerators</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s1">&#39;A&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">I</span><span class="o">.</span><span class="n">_repr_generator</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">&#39;A[2]&#39;</span>
+<span class="gp">sage:</span> <span class="n">I</span><span class="o">.</span><span class="n">_latex_generator</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">&#39;A_{2}&#39;</span>
+
+<span class="gp">sage:</span> <span class="n">I</span> <span class="o">=</span> <span class="n">IndexedGenerators</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="n">bracket</span><span class="o">=</span><span class="s1">&#39;(&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">I</span><span class="o">.</span><span class="n">_repr_generator</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">&#39;x(2)&#39;</span>
+<span class="gp">sage:</span> <span class="n">I</span><span class="o">.</span><span class="n">_latex_generator</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">&#39;x_{2}&#39;</span>
+
+<span class="gp">sage:</span> <span class="n">I</span> <span class="o">=</span> <span class="n">IndexedGenerators</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">latex_bracket</span><span class="o">=</span><span class="s1">&#39;(&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">I</span><span class="o">.</span><span class="n">_repr_generator</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">&#39;[2]&#39;</span>
+<span class="gp">sage:</span> <span class="n">I</span><span class="o">.</span><span class="n">_latex_generator</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">\left( 2 \right)</span>
+
+<span class="gp">sage:</span> <span class="n">I</span> <span class="o">=</span> <span class="n">IndexedGenerators</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="n">bracket</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;|&#39;</span><span class="p">,</span> <span class="s1">&#39;&gt;&#39;</span><span class="p">])</span>
+<span class="gp">sage:</span> <span class="n">I</span><span class="o">.</span><span class="n">_repr_generator</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">&#39;x|2&gt;&#39;</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--0-input--2" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.structure.indexed_generators</span><span class="w"> </span><span class="kn">import</span> <span class="n">IndexedGenerators</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">I</span> <span class="o">=</span> <span class="n">IndexedGenerators</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s1">&#39;A&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">I</span><span class="o">.</span><span class="n">_repr_generator</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">&#39;A[2]&#39;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">I</span><span class="o">.</span><span class="n">_latex_generator</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">&#39;A_{2}&#39;</span>
+
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">I</span> <span class="o">=</span> <span class="n">IndexedGenerators</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="n">bracket</span><span class="o">=</span><span class="s1">&#39;(&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">I</span><span class="o">.</span><span class="n">_repr_generator</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">&#39;x(2)&#39;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">I</span><span class="o">.</span><span class="n">_latex_generator</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">&#39;x_{2}&#39;</span>
+
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">I</span> <span class="o">=</span> <span class="n">IndexedGenerators</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">latex_bracket</span><span class="o">=</span><span class="s1">&#39;(&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">I</span><span class="o">.</span><span class="n">_repr_generator</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">&#39;[2]&#39;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">I</span><span class="o">.</span><span class="n">_latex_generator</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">\left( 2 \right)</span>
+
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">I</span> <span class="o">=</span> <span class="n">IndexedGenerators</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="n">bracket</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;|&#39;</span><span class="p">,</span> <span class="s1">&#39;&gt;&#39;</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">I</span><span class="o">.</span><span class="n">_repr_generator</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">&#39;x|2&gt;&#39;</span>
+</pre></div>
+</div>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.structure.indexed_generators.IndexedGenerators.indices">
+<span class="sig-name descname"><span class="pre">indices</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/structure/indexed_generators.py#L170"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.structure.indexed_generators.IndexedGenerators.indices" title="Link to this definition">¶</a></dt>
+<dd><p>Return the indices of <code class="docutils literal notranslate"><span class="pre">self</span></code>.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--1-input--1" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">F</span> <span class="o">=</span> <span class="n">CombinatorialFreeModule</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;a&#39;</span><span class="p">,</span> <span class="s1">&#39;b&#39;</span><span class="p">,</span> <span class="s1">&#39;c&#39;</span><span class="p">])</span>                      <span class="c1"># needs sage.modules</span>
+<span class="gp">sage:</span> <span class="n">F</span><span class="o">.</span><span class="n">indices</span><span class="p">()</span>                                                           <span class="c1"># needs sage.modules</span>
+<span class="go">{&#39;a&#39;, &#39;b&#39;, &#39;c&#39;}</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--1-input--2" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">F</span> <span class="o">=</span> <span class="n">CombinatorialFreeModule</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;a&#39;</span><span class="p">,</span> <span class="s1">&#39;b&#39;</span><span class="p">,</span> <span class="s1">&#39;c&#39;</span><span class="p">])</span>                      <span class="c1"># needs sage.modules</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">F</span><span class="o">.</span><span class="n">indices</span><span class="p">()</span>                                                           <span class="c1"># needs sage.modules</span>
+<span class="go">{&#39;a&#39;, &#39;b&#39;, &#39;c&#39;}</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.structure.indexed_generators.IndexedGenerators.prefix">
+<span class="sig-name descname"><span class="pre">prefix</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/structure/indexed_generators.py#L182"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.structure.indexed_generators.IndexedGenerators.prefix" title="Link to this definition">¶</a></dt>
+<dd><p>Return the prefix used when displaying elements of <code class="docutils literal notranslate"><span class="pre">self</span></code>.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--2-input--1" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">F</span> <span class="o">=</span> <span class="n">CombinatorialFreeModule</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;a&#39;</span><span class="p">,</span> <span class="s1">&#39;b&#39;</span><span class="p">,</span> <span class="s1">&#39;c&#39;</span><span class="p">])</span>                      <span class="c1"># needs sage.modules</span>
+<span class="gp">sage:</span> <span class="n">F</span><span class="o">.</span><span class="n">prefix</span><span class="p">()</span>                                                            <span class="c1"># needs sage.modules</span>
+<span class="go">&#39;B&#39;</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--2-input--2" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">F</span> <span class="o">=</span> <span class="n">CombinatorialFreeModule</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;a&#39;</span><span class="p">,</span> <span class="s1">&#39;b&#39;</span><span class="p">,</span> <span class="s1">&#39;c&#39;</span><span class="p">])</span>                      <span class="c1"># needs sage.modules</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">F</span><span class="o">.</span><span class="n">prefix</span><span class="p">()</span>                                                            <span class="c1"># needs sage.modules</span>
+<span class="go">&#39;B&#39;</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab"></p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--3-input--1" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">X</span> <span class="o">=</span> <span class="n">SchubertPolynomialRing</span><span class="p">(</span><span class="n">QQ</span><span class="p">)</span>                                        <span class="c1"># needs sage.combinat sage.modules</span>
+<span class="gp">sage:</span> <span class="n">X</span><span class="o">.</span><span class="n">prefix</span><span class="p">()</span>                                                            <span class="c1"># needs sage.combinat sage.modules</span>
+<span class="go">&#39;X&#39;</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--3-input--2" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">X</span> <span class="o">=</span> <span class="n">SchubertPolynomialRing</span><span class="p">(</span><span class="n">QQ</span><span class="p">)</span>                                        <span class="c1"># needs sage.combinat sage.modules</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">X</span><span class="o">.</span><span class="n">prefix</span><span class="p">()</span>                                                            <span class="c1"># needs sage.combinat sage.modules</span>
+<span class="go">&#39;X&#39;</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.structure.indexed_generators.IndexedGenerators.print_options">
+<span class="sig-name descname"><span class="pre">print_options</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwds</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/structure/indexed_generators.py#L200"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.structure.indexed_generators.IndexedGenerators.print_options" title="Link to this definition">¶</a></dt>
+<dd><p>Return the current print options, or set an option.</p>
+<p>INPUT:</p>
+<p>All of the input is optional; if present, it should be
+in the form of keyword pairs, such as
+<code class="docutils literal notranslate"><span class="pre">latex_bracket='('</span></code>.  The allowable keywords are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">prefix</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">latex_prefix</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">names</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">latex_names</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bracket</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">latex_bracket</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scalar_mult</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">latex_scalar_mult</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tensor_symbol</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">string_quotes</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sorting_key</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sorting_reverse</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">iterate_key</span></code></p></li>
+</ul>
+<p>See the documentation for <a class="reference internal" href="#sage.structure.indexed_generators.IndexedGenerators" title="sage.structure.indexed_generators.IndexedGenerators"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndexedGenerators</span></code></a> for
+descriptions of the effects of setting each of these options.</p>
+<p>OUTPUT: if the user provides any input, set the appropriate
+option(s) and return nothing.  Otherwise, return the
+dictionary of settings for print and LaTeX representations.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--4-input--1" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="c1"># needs sage.modules</span>
+<span class="gp">sage:</span> <span class="n">F</span> <span class="o">=</span> <span class="n">CombinatorialFreeModule</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],</span> <span class="n">prefix</span><span class="o">=</span><span class="s1">&#39;x&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">F</span><span class="o">.</span><span class="n">print_options</span><span class="p">()</span>
+<span class="go">{...&#39;prefix&#39;: &#39;x&#39;...}</span>
+<span class="gp">sage:</span> <span class="n">F</span><span class="o">.</span><span class="n">print_options</span><span class="p">(</span><span class="n">bracket</span><span class="o">=</span><span class="s1">&#39;(&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">F</span><span class="o">.</span><span class="n">print_options</span><span class="p">()</span>
+<span class="go">{...&#39;bracket&#39;: &#39;(&#39;...}</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--4-input--2" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="c1"># needs sage.modules</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">F</span> <span class="o">=</span> <span class="n">CombinatorialFreeModule</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)],</span> <span class="n">prefix</span><span class="o">=</span><span class="s1">&#39;x&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">F</span><span class="o">.</span><span class="n">print_options</span><span class="p">()</span>
+<span class="go">{...&#39;prefix&#39;: &#39;x&#39;...}</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">F</span><span class="o">.</span><span class="n">print_options</span><span class="p">(</span><span class="n">bracket</span><span class="o">=</span><span class="s1">&#39;(&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">F</span><span class="o">.</span><span class="n">print_options</span><span class="p">()</span>
+<span class="go">{...&#39;bracket&#39;: &#39;(&#39;...}</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.structure.indexed_generators.parse_indices_names">
+<span class="sig-prename descclassname"><span class="pre">sage.structure.indexed_generators.</span></span><span class="sig-name descname"><span class="pre">parse_indices_names</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">names</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index_set</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefix</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kwds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/structure/indexed_generators.py#L688"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.structure.indexed_generators.parse_indices_names" title="Link to this definition">¶</a></dt>
+<dd><p>Parse the names, index set, and prefix input, along with setting
+default values for keyword arguments <code class="docutils literal notranslate"><span class="pre">kwds</span></code>.</p>
+<p>OUTPUT:</p>
+<p>The triple <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">I,</span> <span class="pre">p)</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">N</span></code> is the tuple of variable names,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">I</span></code> is the index set, and</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">p</span></code> is the prefix.</p></li>
+</ul>
+<p>This modifies the dictionary <code class="docutils literal notranslate"><span class="pre">kwds</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When the indices, names, or prefix have not been given, it
+should be passed to this function as <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For handling default prefixes, if the result will be <code class="docutils literal notranslate"><span class="pre">None</span></code> if
+it is not processed in this function.</p>
+</div>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--5-input--1" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.structure.indexed_generators</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_indices_names</span>
+<span class="gp">sage:</span> <span class="n">d</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="gp">sage:</span> <span class="n">parse_indices_names</span><span class="p">(</span><span class="s1">&#39;x,y,z&#39;</span><span class="p">,</span> <span class="n">ZZ</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
+<span class="go">((&#39;x&#39;, &#39;y&#39;, &#39;z&#39;), Integer Ring, None)</span>
+<span class="gp">sage:</span> <span class="n">d</span>
+<span class="go">{}</span>
+<span class="gp">sage:</span> <span class="n">d</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="gp">sage:</span> <span class="n">parse_indices_names</span><span class="p">(</span><span class="s1">&#39;x,y,z&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
+<span class="go">((&#39;x&#39;, &#39;y&#39;, &#39;z&#39;), {&#39;x&#39;, &#39;y&#39;, &#39;z&#39;}, &#39;&#39;)</span>
+<span class="gp">sage:</span> <span class="n">d</span>
+<span class="go">{&#39;string_quotes&#39;: False}</span>
+<span class="gp">sage:</span> <span class="n">d</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="gp">sage:</span> <span class="n">parse_indices_names</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">ZZ</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
+<span class="go">(None, Integer Ring, None)</span>
+<span class="gp">sage:</span> <span class="n">d</span>
+<span class="go">{}</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--5-input--2" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.structure.indexed_generators</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_indices_names</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">d</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">parse_indices_names</span><span class="p">(</span><span class="s1">&#39;x,y,z&#39;</span><span class="p">,</span> <span class="n">ZZ</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
+<span class="go">((&#39;x&#39;, &#39;y&#39;, &#39;z&#39;), Integer Ring, None)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">d</span>
+<span class="go">{}</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">d</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">parse_indices_names</span><span class="p">(</span><span class="s1">&#39;x,y,z&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
+<span class="go">((&#39;x&#39;, &#39;y&#39;, &#39;z&#39;), {&#39;x&#39;, &#39;y&#39;, &#39;z&#39;}, &#39;&#39;)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">d</span>
+<span class="go">{&#39;string_quotes&#39;: False}</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">d</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">parse_indices_names</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">ZZ</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
+<span class="go">(None, Integer Ring, None)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">d</span>
+<span class="go">{}</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab"></p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--6-input--1" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">d</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;string_quotes&#39;</span><span class="p">:</span><span class="kc">True</span><span class="p">,</span> <span class="s1">&#39;bracket&#39;</span><span class="p">:</span><span class="s1">&#39;[&#39;</span><span class="p">}</span>
+<span class="gp">sage:</span> <span class="n">parse_indices_names</span><span class="p">([</span><span class="s1">&#39;a&#39;</span><span class="p">,</span><span class="s1">&#39;b&#39;</span><span class="p">,</span><span class="s1">&#39;c&#39;</span><span class="p">],</span> <span class="n">ZZ</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
+<span class="go">((&#39;a&#39;, &#39;b&#39;, &#39;c&#39;), Integer Ring, &#39;x&#39;)</span>
+<span class="gp">sage:</span> <span class="n">d</span>
+<span class="go">{&#39;bracket&#39;: &#39;[&#39;, &#39;string_quotes&#39;: True}</span>
+<span class="gp">sage:</span> <span class="n">parse_indices_names</span><span class="p">(</span><span class="s1">&#39;x,y,z&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;A&#39;</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
+<span class="go">((&#39;x&#39;, &#39;y&#39;, &#39;z&#39;), {&#39;x&#39;, &#39;y&#39;, &#39;z&#39;}, &#39;A&#39;)</span>
+<span class="gp">sage:</span> <span class="n">d</span>
+<span class="go">{&#39;bracket&#39;: &#39;[&#39;, &#39;string_quotes&#39;: True}</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--6-input--2" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">d</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;string_quotes&#39;</span><span class="p">:</span><span class="kc">True</span><span class="p">,</span> <span class="s1">&#39;bracket&#39;</span><span class="p">:</span><span class="s1">&#39;[&#39;</span><span class="p">}</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">parse_indices_names</span><span class="p">([</span><span class="s1">&#39;a&#39;</span><span class="p">,</span><span class="s1">&#39;b&#39;</span><span class="p">,</span><span class="s1">&#39;c&#39;</span><span class="p">],</span> <span class="n">ZZ</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
+<span class="go">((&#39;a&#39;, &#39;b&#39;, &#39;c&#39;), Integer Ring, &#39;x&#39;)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">d</span>
+<span class="go">{&#39;bracket&#39;: &#39;[&#39;, &#39;string_quotes&#39;: True}</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">parse_indices_names</span><span class="p">(</span><span class="s1">&#39;x,y,z&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;A&#39;</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
+<span class="go">((&#39;x&#39;, &#39;y&#39;, &#39;z&#39;), {&#39;x&#39;, &#39;y&#39;, &#39;z&#39;}, &#39;A&#39;)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">d</span>
+<span class="go">{&#39;bracket&#39;: &#39;[&#39;, &#39;string_quotes&#39;: True}</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.structure.indexed_generators.split_index_keywords">
+<span class="sig-prename descclassname"><span class="pre">sage.structure.indexed_generators.</span></span><span class="sig-name descname"><span class="pre">split_index_keywords</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kwds</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/structure/indexed_generators.py#L653"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.structure.indexed_generators.split_index_keywords" title="Link to this definition">¶</a></dt>
+<dd><p>Split the dictionary <code class="docutils literal notranslate"><span class="pre">kwds</span></code> into two dictionaries, one containing
+keywords for <a class="reference internal" href="#sage.structure.indexed_generators.IndexedGenerators" title="sage.structure.indexed_generators.IndexedGenerators"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndexedGenerators</span></code></a>, and the other is everything else.</p>
+<p>OUTPUT:</p>
+<p>The dictionary containing only they keywords
+for <a class="reference internal" href="#sage.structure.indexed_generators.IndexedGenerators" title="sage.structure.indexed_generators.IndexedGenerators"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndexedGenerators</span></code></a>. This modifies the dictionary <code class="docutils literal notranslate"><span class="pre">kwds</span></code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This modifies the input dictionary <code class="docutils literal notranslate"><span class="pre">kwds</span></code>.</p>
+</div>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--7-input--1" name="tab-set--7" type="radio" /><label class="tab-label" for="tab-set--7-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.structure.indexed_generators</span><span class="w"> </span><span class="kn">import</span> <span class="n">split_index_keywords</span>
+<span class="gp">sage:</span> <span class="n">d</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;string_quotes&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s1">&#39;bracket&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;base&#39;</span><span class="p">:</span> <span class="n">QQ</span><span class="p">}</span>
+<span class="gp">sage:</span> <span class="n">split_index_keywords</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+<span class="go">{&#39;bracket&#39;: None, &#39;string_quotes&#39;: False}</span>
+<span class="gp">sage:</span> <span class="n">d</span>
+<span class="go">{&#39;base&#39;: Rational Field}</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--7-input--2" name="tab-set--7" type="radio" /><label class="tab-label" for="tab-set--7-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.structure.indexed_generators</span><span class="w"> </span><span class="kn">import</span> <span class="n">split_index_keywords</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">d</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;string_quotes&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s1">&#39;bracket&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;base&#39;</span><span class="p">:</span> <span class="n">QQ</span><span class="p">}</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">split_index_keywords</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+<span class="go">{&#39;bracket&#39;: None, &#39;string_quotes&#39;: False}</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">d</span>
+<span class="go">{&#39;base&#39;: Rational Field}</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.structure.indexed_generators.standardize_names_index_set">
+<span class="sig-prename descclassname"><span class="pre">sage.structure.indexed_generators.</span></span><span class="sig-name descname"><span class="pre">standardize_names_index_set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index_set</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ngens</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/structure/indexed_generators.py#L759"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.structure.indexed_generators.standardize_names_index_set" title="Link to this definition">¶</a></dt>
+<dd><p>Standardize the <code class="docutils literal notranslate"><span class="pre">names</span></code> and <code class="docutils literal notranslate"><span class="pre">index_set</span></code> inputs.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">names</span></code> – (optional) the variable names</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">index_set</span></code> – (optional) the index set</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ngens</span></code> – (optional) the number of generators</p></li>
+</ul>
+<p>If <code class="docutils literal notranslate"><span class="pre">ngens</span></code> is a negative number, then this does not check that
+the number of variable names matches the size of the index set.</p>
+<p>OUTPUT:</p>
+<p>A pair <code class="docutils literal notranslate"><span class="pre">(names_std,</span> <span class="pre">index_set_std)</span></code>, where <code class="docutils literal notranslate"><span class="pre">names_std</span></code> is either
+<code class="docutils literal notranslate"><span class="pre">None</span></code> or a tuple of strings, and where <code class="docutils literal notranslate"><span class="pre">index_set_std</span></code> is a finite
+enumerated set.
+The purpose of <code class="docutils literal notranslate"><span class="pre">index_set_std</span></code> is to index the generators of some object
+(e.g., the basis of a module); the strings in <code class="docutils literal notranslate"><span class="pre">names_std</span></code>, when they
+exist, are used for printing these indices. The <code class="docutils literal notranslate"><span class="pre">ngens</span></code></p>
+<p>If <code class="docutils literal notranslate"><span class="pre">names</span></code> contains exactly one name <code class="docutils literal notranslate"><span class="pre">X</span></code> and <code class="docutils literal notranslate"><span class="pre">ngens</span></code> is greater than
+1, then <code class="docutils literal notranslate"><span class="pre">names_std</span></code> are <code class="docutils literal notranslate"><span class="pre">Xi</span></code> for <code class="docutils literal notranslate"><span class="pre">i</span></code> in <code class="docutils literal notranslate"><span class="pre">range(ngens)</span></code>.</p>
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="nonexact.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Precision management for non-exact objects</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="parent.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Base class for parent objects</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2005--2026, The Sage Development Team
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Indexed Generators</a><ul>
+<li><a class="reference internal" href="#sage.structure.indexed_generators.IndexedGenerators"><code class="docutils literal notranslate"><span class="pre">IndexedGenerators</span></code></a><ul>
+<li><a class="reference internal" href="#sage.structure.indexed_generators.IndexedGenerators.indices"><code class="docutils literal notranslate"><span class="pre">indices()</span></code></a></li>
+<li><a class="reference internal" href="#sage.structure.indexed_generators.IndexedGenerators.prefix"><code class="docutils literal notranslate"><span class="pre">prefix()</span></code></a></li>
+<li><a class="reference internal" href="#sage.structure.indexed_generators.IndexedGenerators.print_options"><code class="docutils literal notranslate"><span class="pre">print_options()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#sage.structure.indexed_generators.parse_indices_names"><code class="docutils literal notranslate"><span class="pre">parse_indices_names()</span></code></a></li>
+<li><a class="reference internal" href="#sage.structure.indexed_generators.split_index_keywords"><code class="docutils literal notranslate"><span class="pre">split_index_keywords()</span></code></a></li>
+<li><a class="reference internal" href="#sage.structure.indexed_generators.standardize_names_index_set"><code class="docutils literal notranslate"><span class="pre">standardize_names_index_set()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../_static/documentation_options.js"></script>
+    <script src="../../_static/doctools.js"></script>
+    <script src="../../_static/sphinx_highlight.js"></script>
+    <script src="../../_static/scripts/furo.js"></script>
+    <script src="../../_static/clipboard.min.js"></script>
+    <script src="../../_static/copybutton.js"></script>
+    <script src="../../_static/tabs.js"></script>
+    <script src="../../_static/thebelab-helper.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script>window.MathJax = {"tex": {"macros": {"ZZ": "\\Bold{Z}", "NN": "\\Bold{N}", "RR": "\\Bold{R}", "CC": "\\Bold{C}", "QQ": "\\Bold{Q}", "QQbar": "\\overline{\\QQ}", "GF": ["\\Bold{F}_{#1}", 1], "Zp": ["\\Bold{Z}_{#1}", 1], "Qp": ["\\Bold{Q}_{#1}", 1], "Zmod": ["\\ZZ/#1\\ZZ", 1], "CDF": "\\Bold{C}", "CIF": "\\Bold{C}", "CLF": "\\Bold{C}", "RDF": "\\Bold{R}", "RIF": "\\Bold{I} \\Bold{R}", "RLF": "\\Bold{R}", "SL": "\\mathrm{SL}", "PSL": "\\mathrm{PSL}", "lcm": "\\mathop{\\operatorname{lcm}}", "dist": "\\mathrm{dist}", "Bold": ["\\mathbf{#1}", 1]}, "inlineMath": [["$", "$"], ["\\(", "\\)"]], "maxBuffer": 51200, "autoload": {"color": [], "colorv2": ["color"]}}}</script>
+    <script defer="defer" src="../../../../../_static/mathjax/tex-chtml.js"></script>
+    <script src="../../_static/jupyter-sphinx-furo.js"></script>
+    </body>
+</html>

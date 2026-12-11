@@ -1,0 +1,1173 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Stichwortverzeichnis" href="genindex.html"><link rel="search" title="Suche" href="search.html"><link rel="next" title="Packaging Third-Party Code for Sage" href="packaging.html"><link rel="prev" title="Coding in Cython" href="coding_in_cython.html">
+        <link rel="prefetch" href="_static/logo_sagemath_black.svg" as="image">
+        <link rel="prefetch" href="_static/logo_sagemath_white.svg" as="image">
+
+    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>Using External Libraries and Interfaces - Developer Guide</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="_static/thebelab.css" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/custom-furo.css?v=d2ecc25a" />
+    <link rel="stylesheet" type="text/css" href="_static/custom-jupyter-sphinx.css?v=75860c6b" />
+    <link rel="stylesheet" type="text/css" href="_static/custom-codemirror-monokai.css?v=b5588f12" />
+    <link rel="stylesheet" type="text/css" href="_static/custom-tabs.css?v=8a724d73" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #eeffcc;
+  --color-code-foreground: black;
+  --color-brand-primary: #0f0fff;
+  --color-brand-content: #0f0fff;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">Developer Guide</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><div class="sidebar-scroll"><a class="sidebar-brand" href="..\index.html">
+  
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="_static/logo_sagemath_black.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="_static/logo_sagemath_white.svg" alt="Dark Logo"/>
+  </div>
+  
+      <span class="sidebar-brand-text">Version 10.10 Documentation</span>
+  
+</a><div class="select-wrapper">
+  <select id="versions-menu" onchange="changeVersion()">
+    <option value="" selected>other version</option>
+    <option value="https://doc-develop--sagemath.netlify.app">develop</option>
+  </select>
+</div><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Suche" name="q" aria-label="Suche">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-home">
+  <div class="sidebar-tree">
+    <ul><li class="toctree-l1">
+      <a class="reference internal" href="index.html">Home - Developer Guide</a>
+    </li></ul>
+  </div>
+</div><div class="sidebar-tree">
+  <ul>
+<li class="toctree-l1"><a class="reference internal" href="walkthrough.html">Development Walk-through</a></li>
+<li class="toctree-l1"><a class="reference internal" href="git_setup.html">Setting Up Git</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="github.html">The Sage Repository on GitHub</a></li>
+<li class="toctree-l1"><a class="reference internal" href="workflows.html">Using Git with GitHub</a></li>
+<li class="toctree-l1"><a class="reference internal" href="review.html">Reviewing Code</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="git_basic.html">Git Basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="git_advanced.html">Advanced Git</a></li>
+<li class="toctree-l1"><a class="reference internal" href="git_background.html">Git Tips and References</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="workspace.html">Setting up Your Workspace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="coding_basics.html">General Conventions</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="doctesting.html">Running Sage’s Doctests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="portability_testing.html">Testing on Multiple Platforms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tools.html">Development and Testing Tools</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="sage_manuals.html">The Sage Manuals</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="coding_in_python.html">Coding in Python for Sage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="coding_in_cython.html">Coding in Cython</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Using External Libraries and Interfaces</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="packaging.html">Packaging Third-Party Code for Sage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downstream.html">Packaging SageMath Downstream</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/sagemath/sage/blob/develop/src/doc/en/developer\coding_in_other.rst" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/sagemath/sage/edit/develop/src/doc/en/developer\coding_in_other.rst" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="using-external-libraries-and-interfaces">
+<span id="chapter-other"></span><h1>Using External Libraries and Interfaces<a class="headerlink" href="#using-external-libraries-and-interfaces" title="Link to this heading">¶</a></h1>
+<p>When writing code for Sage, use Python for the basic structure and
+interface. For speed, efficiency, or convenience, you can implement
+parts of the code using any of the following languages: <a class="reference internal" href="coding_in_cython.html#chapter-cython"><span class="std std-ref">Cython</span></a>, C/C++, Fortran 95, GAP, Common Lisp, Singular, and
+PARI/GP. You can also use all C/C++ libraries included with Sage,
+see <a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/spkg/index.html#spkg" title="(in Packages and Features v10.10)"><span>Packages and Features</span></a>. And if you are okay with your code depending on
+external programs, you can use Octave, or even Magma,
+Mathematica, or Maple.</p>
+<p>In this chapter, we discuss interfaces between Sage and <a class="reference internal" href="#section-pari-library"><span class="std std-ref">PARI</span></a>, <a class="reference internal" href="#section-gap"><span class="std std-ref">GAP</span></a> and
+<a class="reference internal" href="#section-singular"><span class="std std-ref">Singular</span></a>.</p>
+<section id="the-pari-c-library-interface">
+<span id="section-pari-library"></span><h2>The PARI C library interface<a class="headerlink" href="#the-pari-c-library-interface" title="Link to this heading">¶</a></h2>
+<p>Here is a step-by-step guide to adding new PARI functions to Sage. We
+use the Frobenius form of a matrix as an example. Some heavy lifting
+for matrices over integers is implemented using the PARI library. To
+compute the Frobenius form in PARI, the <code class="docutils literal notranslate"><span class="pre">matfrobenius</span></code> function is
+used.</p>
+<p>There are two ways to interact with the PARI library from Sage. The
+gp interface uses the gp interpreter. The PARI interface uses
+direct calls to the PARI C functions—this is the preferred way
+as it is much faster. Thus this section focuses on using PARI.</p>
+<p>We will add a new method to the <code class="docutils literal notranslate"><span class="pre">gen</span></code> class. This is the abstract
+representation of all PARI library objects. That means that once we
+add a method to this class, every PARI object, whether it is a number,
+polynomial or matrix, will have our new method. So you can do
+<code class="docutils literal notranslate"><span class="pre">pari(1).matfrobenius()</span></code>, but since PARI wants to apply
+<code class="docutils literal notranslate"><span class="pre">matfrobenius</span></code> to matrices, not numbers, you will receive a
+<code class="docutils literal notranslate"><span class="pre">PariError</span></code> in this case.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">gen</span></code> class is defined in
+<a class="extlink-sage_root reference external" href="https://github.com/sagemath/sage/tree/develop/src/sage/libs/cypari2/gen.pyx">SAGE_ROOT/src/sage/libs/cypari2/gen.pyx</a>, and this is where we
+add the method <code class="docutils literal notranslate"><span class="pre">matfrobenius</span></code>:</p>
+<div class="highlight-cython notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">matfrobenius</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">flag</span><span class="o">=</span><span class="mf">0</span><span class="p">):</span>
+    <span class="s">r&quot;&quot;&quot;</span>
+<span class="s">    M.matfrobenius(flag=0): Return the Frobenius form of the square</span>
+<span class="s">    matrix M. If flag is 1, return only the elementary divisors (a list</span>
+<span class="s">    of polynomials). If flag is 2, return a two-components vector [F,B]</span>
+<span class="s">    where F is the Frobenius form and B is the basis change so that</span>
+<span class="s">    `M=B^{-1} F B`.</span>
+
+<span class="s">    EXAMPLES::</span>
+
+<span class="s">        sage: a = pari(&#39;[1,2;3,4]&#39;)</span>
+<span class="s">        sage: a.matfrobenius()</span>
+<span class="s">        [0, 2; 1, 5]</span>
+<span class="s">        sage: a.matfrobenius(flag=1)</span>
+<span class="s">        [x^2 - 5*x - 2]</span>
+<span class="s">        sage: a.matfrobenius(2)</span>
+<span class="s">        [[0, 2; 1, 5], [1, -1/3; 0, 1/3]]</span>
+<span class="s">    &quot;&quot;&quot;</span>
+    <span class="n">sig_on</span><span class="p">()</span>
+    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">new_gen</span><span class="p">(</span><span class="n">matfrobenius</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="p">,</span> <span class="n">flag</span><span class="p">,</span> <span class="mf">0</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Note the use of the
+<a class="reference external" href="http://cysignals.readthedocs.org/en/latest/#using-sig-on-and-sig-off">sig_on() statement</a>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">matfrobenius</span></code> call is just a call to the PARI C library
+function <code class="docutils literal notranslate"><span class="pre">matfrobenius</span></code> with the appropriate parameters.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">self.new_gen(GEN</span> <span class="pre">x)</span></code> call constructs a new Sage <code class="docutils literal notranslate"><span class="pre">gen</span></code> object
+from a given PARI <code class="docutils literal notranslate"><span class="pre">GEN</span></code> where the PARI <code class="docutils literal notranslate"><span class="pre">GEN</span></code> is stored as the
+<code class="docutils literal notranslate"><span class="pre">.g</span></code> attribute.  Apart from this, <code class="docutils literal notranslate"><span class="pre">self.new_gen()</span></code> calls a closing
+<code class="docutils literal notranslate"><span class="pre">sig_off()</span></code> macro and also clears the PARI stack so it is very
+convenient to use in a <code class="docutils literal notranslate"><span class="pre">return</span></code> statement as illustrated above.  So
+after <code class="docutils literal notranslate"><span class="pre">self.new_gen()</span></code>, all PARI <code class="docutils literal notranslate"><span class="pre">GEN</span></code>’s which are not converted
+to Sage <code class="docutils literal notranslate"><span class="pre">gen</span></code>’s are gone.  There is also <code class="docutils literal notranslate"><span class="pre">self.new_gen_noclear(GEN</span>
+<span class="pre">x)</span></code> which does the same as <code class="docutils literal notranslate"><span class="pre">self.new_gen(GEN</span> <span class="pre">x)</span></code> except that it
+does <em>not</em> call <code class="docutils literal notranslate"><span class="pre">sig_off()</span></code> nor clear the PARI stack.</p>
+<p>The information about which function to call and how to call it can be
+retrieved from the PARI user’s manual (note: Sage includes the
+development version of PARI, so check that version of the user’s
+manual). Looking for <code class="docutils literal notranslate"><span class="pre">matfrobenius</span></code> you can find:</p>
+<blockquote>
+<div><p>The library syntax is <code class="docutils literal notranslate"><span class="pre">GEN</span> <span class="pre">matfrobenius(GEN</span> <span class="pre">M,</span> <span class="pre">long</span> <span class="pre">flag,</span> <span class="pre">long</span> <span class="pre">v</span>
+<span class="pre">=</span> <span class="pre">-1)</span></code>, where <code class="docutils literal notranslate"><span class="pre">v</span></code> is a variable number.</p>
+</div></blockquote>
+<p>In case you are familiar with gp, please note that the PARI C function
+may have a name that is different from the corresponding gp function
+(for example, see <code class="docutils literal notranslate"><span class="pre">mathnf</span></code>), so always check the manual.</p>
+<p>We can also add a <code class="docutils literal notranslate"><span class="pre">frobenius_form(flag)</span></code> method to the <code class="docutils literal notranslate"><span class="pre">matrix_integer</span></code>
+class where we call the <code class="docutils literal notranslate"><span class="pre">matfrobenius()</span></code> method on the PARI object
+associated to the matrix after doing some sanity checking. Then we
+convert output from PARI to Sage objects:</p>
+<div class="highlight-cython notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">frobenius_form</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">flag</span><span class="o">=</span><span class="mf">0</span><span class="p">,</span> <span class="n">var</span><span class="o">=</span><span class="s">&#39;x&#39;</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Return the Frobenius form (rational canonical form) of this matrix.</span>
+
+<span class="sd">    INPUT:</span>
+
+<span class="sd">    -  ``flag`` -- 0 (default), 1 or 2 as follows:</span>
+
+<span class="sd">        -  ``0`` -- (default) return the Frobenius form of this</span>
+<span class="sd">           matrix.</span>
+
+<span class="sd">        -  ``1`` -- return only the elementary divisor</span>
+<span class="sd">           polynomials, as polynomials in var.</span>
+
+<span class="sd">        -  ``2`` -- return a two-components vector [F,B] where F</span>
+<span class="sd">           is the Frobenius form and B is the basis change so that</span>
+<span class="sd">           `M=B^{-1}FB`.</span>
+
+<span class="sd">    -  ``var`` -- a string (default: &#39;x&#39;)</span>
+
+<span class="sd">    ALGORITHM: uses PARI&#39;s :pari:`matfrobenius`</span>
+
+<span class="sd">    EXAMPLES::</span>
+
+<span class="sd">        sage: A = MatrixSpace(ZZ, 3)(range(9))</span>
+<span class="sd">        sage: A.frobenius_form(0)</span>
+<span class="sd">        [ 0  0  0]</span>
+<span class="sd">        [ 1  0 18]</span>
+<span class="sd">        [ 0  1 12]</span>
+<span class="sd">        sage: A.frobenius_form(1)</span>
+<span class="sd">        [x^3 - 12*x^2 - 18*x]</span>
+<span class="sd">        sage: A.frobenius_form(1, var=&#39;y&#39;)</span>
+<span class="sd">        [y^3 - 12*y^2 - 18*y]</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_square</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ArithmeticError</span><span class="p">(</span><span class="s">&quot;frobenius matrix of non-square matrix not defined.&quot;</span><span class="p">)</span>
+
+    <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__pari__</span><span class="p">()</span><span class="o">.</span><span class="n">matfrobenius</span><span class="p">(</span><span class="n">flag</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">flag</span> <span class="o">==</span> <span class="mf">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">matrix_space</span><span class="p">()(</span><span class="n">v</span><span class="o">.</span><span class="n">python</span><span class="p">())</span>
+    <span class="k">elif</span> <span class="n">flag</span> <span class="o">==</span> <span class="mf">1</span><span class="p">:</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="n">PolynomialRing</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">base_ring</span><span class="p">(),</span> <span class="n">names</span><span class="o">=</span><span class="n">var</span><span class="p">)</span>
+        <span class="n">retr</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">v</span><span class="p">:</span>
+            <span class="n">retr</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">eval</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">f</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s">&quot;^&quot;</span><span class="p">,</span><span class="s">&quot;**&quot;</span><span class="p">),</span> <span class="p">{</span><span class="s">&#39;x&#39;</span><span class="p">:</span><span class="n">r</span><span class="o">.</span><span class="n">gen</span><span class="p">()},</span> <span class="n">r</span><span class="o">.</span><span class="n">gens_dict</span><span class="p">()))</span>
+        <span class="k">return</span> <span class="n">retr</span>
+    <span class="k">elif</span> <span class="n">flag</span> <span class="o">==</span> <span class="mf">2</span><span class="p">:</span>
+        <span class="n">F</span> <span class="o">=</span> <span class="n">matrix_space</span><span class="o">.</span><span class="n">MatrixSpace</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nrows</span><span class="p">())(</span><span class="n">v</span><span class="p">[</span><span class="mf">0</span><span class="p">]</span><span class="o">.</span><span class="n">python</span><span class="p">())</span>
+        <span class="n">B</span> <span class="o">=</span> <span class="n">matrix_space</span><span class="o">.</span><span class="n">MatrixSpace</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nrows</span><span class="p">())(</span><span class="n">v</span><span class="p">[</span><span class="mf">1</span><span class="p">]</span><span class="o">.</span><span class="n">python</span><span class="p">())</span>
+        <span class="k">return</span> <span class="n">F</span><span class="p">,</span> <span class="n">B</span>
+</pre></div>
+</div>
+</section>
+<section id="gap">
+<span id="section-gap"></span><h2>GAP<a class="headerlink" href="#gap" title="Link to this heading">¶</a></h2>
+<p>Wrapping a GAP function in Sage can be done in two different ways. The
+first one uses the <code class="docutils literal notranslate"><span class="pre">pexpect</span></code> interface to pipe various commands to
+GAP and read back the input into Sage. The second way is to access GAP
+through its library interface <code class="docutils literal notranslate"><span class="pre">libgap</span></code>. We recommend the second one
+for the sake of efficiency.</p>
+<p>For example, suppose we want to make a wrapper for the computation of
+the Cartan matrix of a simple Lie algebra. The Cartan matrix of <span class="math notranslate nohighlight">\(G_2\)</span>
+is available in GAP using the commands:</p>
+<div class="highlight-gap notranslate"><div class="highlight"><pre><span></span><span class="nv">gap</span><span class="o">&gt;</span> <span class="nv">L</span><span class="o">:=</span> <span class="nv">SimpleLieAlgebra</span><span class="p">(</span> <span class="s">&quot;G&quot;</span><span class="o">,</span> <span class="nv">2</span><span class="o">,</span> <span class="nv">Rationals</span> <span class="p">)</span><span class="o">;</span>
+<span class="o">&lt;</span><span class="nv">Lie</span> <span class="nv">algebra</span> <span class="nv">of</span> <span class="nv">dimension</span> <span class="nv">14</span> <span class="nv">over</span> <span class="nv">Rationals</span><span class="o">&gt;</span>
+<span class="nv">gap</span><span class="o">&gt;</span> <span class="nv">R</span><span class="o">:=</span> <span class="nv">RootSystem</span><span class="p">(</span> <span class="nv">L</span> <span class="p">)</span><span class="o">;</span>
+<span class="o">&lt;</span><span class="nv">root</span> <span class="nv">system</span> <span class="nv">of</span> <span class="nv">rank</span> <span class="nv">2</span><span class="o">&gt;</span>
+<span class="nv">gap</span><span class="o">&gt;</span> <span class="nv">CartanMatrix</span><span class="p">(</span> <span class="nv">R</span> <span class="p">)</span><span class="o">;</span>
+</pre></div>
+</div>
+<p class="with-sage-tab with-python-tab">In Sage, one can access these commands by typing:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--0-input--1" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">L</span> <span class="o">=</span> <span class="n">libgap</span><span class="o">.</span><span class="n">SimpleLieAlgebra</span><span class="p">(</span><span class="s2">&quot;G&quot;</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">QQ</span><span class="p">);</span> <span class="n">L</span>
+<span class="go">&lt;Lie algebra of dimension 14 over Rationals&gt;</span>
+<span class="gp">sage:</span> <span class="n">R</span> <span class="o">=</span> <span class="n">L</span><span class="o">.</span><span class="n">RootSystem</span><span class="p">();</span> <span class="n">R</span>
+<span class="go">&lt;root system of rank 2&gt;</span>
+<span class="gp">sage:</span> <span class="n">R</span><span class="o">.</span><span class="n">CartanMatrix</span><span class="p">()</span>
+<span class="go">[ [ 2, -1 ], [ -3, 2 ] ]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--0-input--2" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">L</span> <span class="o">=</span> <span class="n">libgap</span><span class="o">.</span><span class="n">SimpleLieAlgebra</span><span class="p">(</span><span class="s2">&quot;G&quot;</span><span class="p">,</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">QQ</span><span class="p">);</span> <span class="n">L</span>
+<span class="go">&lt;Lie algebra of dimension 14 over Rationals&gt;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">R</span> <span class="o">=</span> <span class="n">L</span><span class="o">.</span><span class="n">RootSystem</span><span class="p">();</span> <span class="n">R</span>
+<span class="go">&lt;root system of rank 2&gt;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">R</span><span class="o">.</span><span class="n">CartanMatrix</span><span class="p">()</span>
+<span class="go">[ [ 2, -1 ], [ -3, 2 ] ]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The purpose of this section is to use this example to show how one
+might write a Python/Sage program whose input is, say, <code class="docutils literal notranslate"><span class="pre">('G',2)</span></code> and
+whose output is the matrix above (but as a Sage Matrix—see the code
+in the directory <a class="extlink-sage_root reference external" href="https://github.com/sagemath/sage/tree/develop/src/sage/matrix/">SAGE_ROOT/src/sage/matrix/</a> and the
+corresponding parts of the Sage reference manual).</p>
+<p>First, the input must be converted into a libgap object, either by
+applying <code class="docutils literal notranslate"><span class="pre">libgap.eval</span></code> on a string, or by using a GAP command
+<code class="docutils literal notranslate"><span class="pre">CMD</span></code> as a <code class="docutils literal notranslate"><span class="pre">libgap.CMD</span></code> method. Then one can work with these
+object using other GAP commands as <code class="docutils literal notranslate"><span class="pre">libgap</span></code> methods. At the end, one
+can convert back to sage using the method <code class="docutils literal notranslate"><span class="pre">sage</span></code> if it works.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">cartan_matrix</span><span class="p">(</span><span class="n">typ</span><span class="p">,</span> <span class="n">rank</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Return the Cartan matrix of given Chevalley type and rank.</span>
+
+<span class="sd">    INPUT:</span>
+
+<span class="sd">    - type -- a Chevalley letter name, as a string, for</span>
+<span class="sd">      a family type of simple Lie algebras</span>
+<span class="sd">    - rank -- an integer (legal for that type)</span>
+
+<span class="sd">    EXAMPLES::</span>
+
+<span class="sd">        sage: cartan_matrix(&quot;A&quot;,5)</span>
+<span class="sd">        [ 2 -1  0  0  0]</span>
+<span class="sd">        [-1  2 -1  0  0]</span>
+<span class="sd">        [ 0 -1  2 -1  0]</span>
+<span class="sd">        [ 0  0 -1  2 -1]</span>
+<span class="sd">        [ 0  0  0 -1  2]</span>
+<span class="sd">        sage: cartan_matrix(&quot;G&quot;,2)</span>
+<span class="sd">        [ 2 -1]</span>
+<span class="sd">        [-3  2]</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">L</span> <span class="o">=</span> <span class="n">libgap</span><span class="o">.</span><span class="n">SimpleLieAlgebra</span><span class="p">(</span><span class="n">typ</span><span class="p">,</span> <span class="n">rank</span><span class="p">,</span> <span class="n">libgap</span><span class="o">.</span><span class="n">Rationals</span><span class="p">)</span>
+    <span class="n">R</span> <span class="o">=</span> <span class="n">L</span><span class="o">.</span><span class="n">RootSystem</span><span class="p">()</span>
+    <span class="n">sM</span> <span class="o">=</span> <span class="n">R</span><span class="o">.</span><span class="n">CartanMatrix</span><span class="p">()</span>
+    <span class="n">ans</span> <span class="o">=</span> <span class="n">sM</span><span class="o">.</span><span class="n">sage</span><span class="p">()</span>
+    <span class="n">MS</span> <span class="o">=</span> <span class="n">MatrixSpace</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="n">rank</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">MS</span><span class="p">(</span><span class="n">ans</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The output <code class="docutils literal notranslate"><span class="pre">ans</span></code> is a Python list. The last two lines convert that
+list to an instance of the Sage class <code class="docutils literal notranslate"><span class="pre">Matrix</span></code>.</p>
+<p>Defining “easy” and “hard” is subjective, but here is one definition.
+Wrapping a GAP function is “easy” if there is already a corresponding
+class in Python or Sage for the output data type of the GAP function
+you are trying to wrap. For example, wrapping any GUAVA (GAP’s
+error-correcting codes package) function is “easy” since
+error-correcting codes are vector spaces over finite fields and GUAVA
+functions return one of the following data types:</p>
+<ul class="simple">
+<li><p>vectors over finite fields,</p></li>
+<li><p>polynomials over finite fields,</p></li>
+<li><p>matrices over finite fields,</p></li>
+<li><p>permutation groups or their elements,</p></li>
+<li><p>integers.</p></li>
+</ul>
+<p>Sage already has classes for each of these.</p>
+<p>A “hard” example is left as an exercise! Here are a few ideas.</p>
+<ul class="simple">
+<li><p>Write a wrapper for GAP’s <code class="docutils literal notranslate"><span class="pre">FreeLieAlgebra</span></code> function (or, more
+generally, all the finitely presented Lie algebra functions in
+GAP). This would require creating new Python objects.</p></li>
+<li><p>Write a wrapper for GAP’s <code class="docutils literal notranslate"><span class="pre">FreeGroup</span></code> function (or, more
+generally, all the finitely presented groups functions in GAP). This
+would require writing some new Python objects.</p></li>
+<li><p>Write a wrapper for GAP’s character tables. Though this could be
+done without creating new Python objects, to make the most use of
+these tables, it probably would be best to have new Python objects
+for this.</p></li>
+</ul>
+</section>
+<section id="libgap">
+<span id="section-libgap"></span><h2>LibGAP<a class="headerlink" href="#libgap" title="Link to this heading">¶</a></h2>
+<p class="with-sage-tab with-python-tab">The disadvantage of using other programs through interfaces is that
+there is a certain unavoidable latency (of the order of 10ms) involved
+in sending input and receiving the result. If you have to call
+functions in a tight loop this can be unacceptably slow. Calling into
+a shared library has much lower latency and furthermore avoids having
+to convert everything into a string in-between. This is why Sage
+includes a shared library version of the GAP kernel, available as
+<span class="math notranslate nohighlight">\(libgap\)</span> in Sage. The libgap analogue of the first example in
+<a class="reference internal" href="#section-gap"><span class="std std-ref">GAP</span></a> is:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--1-input--1" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">SimpleLieAlgebra</span> <span class="o">=</span> <span class="n">libgap</span><span class="o">.</span><span class="n">function_factory</span><span class="p">(</span><span class="s1">&#39;SimpleLieAlgebra&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">L</span> <span class="o">=</span> <span class="n">SimpleLieAlgebra</span><span class="p">(</span><span class="s1">&#39;G&#39;</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">QQ</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">R</span> <span class="o">=</span> <span class="n">L</span><span class="o">.</span><span class="n">RootSystem</span><span class="p">();</span>  <span class="n">R</span>
+<span class="go">&lt;root system of rank 2&gt;</span>
+<span class="gp">sage:</span> <span class="n">R</span><span class="o">.</span><span class="n">CartanMatrix</span><span class="p">()</span>    <span class="c1"># output is a GAP matrix</span>
+<span class="go">[ [ 2, -1 ], [ -3, 2 ] ]</span>
+<span class="gp">sage:</span> <span class="n">matrix</span><span class="p">(</span><span class="n">R</span><span class="o">.</span><span class="n">CartanMatrix</span><span class="p">())</span>   <span class="c1"># convert to Sage matrix</span>
+<span class="go">[ 2 -1]</span>
+<span class="go">[-3  2]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--1-input--2" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">SimpleLieAlgebra</span> <span class="o">=</span> <span class="n">libgap</span><span class="o">.</span><span class="n">function_factory</span><span class="p">(</span><span class="s1">&#39;SimpleLieAlgebra&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">L</span> <span class="o">=</span> <span class="n">SimpleLieAlgebra</span><span class="p">(</span><span class="s1">&#39;G&#39;</span><span class="p">,</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">QQ</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">R</span> <span class="o">=</span> <span class="n">L</span><span class="o">.</span><span class="n">RootSystem</span><span class="p">();</span>  <span class="n">R</span>
+<span class="go">&lt;root system of rank 2&gt;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">R</span><span class="o">.</span><span class="n">CartanMatrix</span><span class="p">()</span>    <span class="c1"># output is a GAP matrix</span>
+<span class="go">[ [ 2, -1 ], [ -3, 2 ] ]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">matrix</span><span class="p">(</span><span class="n">R</span><span class="o">.</span><span class="n">CartanMatrix</span><span class="p">())</span>   <span class="c1"># convert to Sage matrix</span>
+<span class="go">[ 2 -1]</span>
+<span class="go">[-3  2]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="singular">
+<span id="section-singular"></span><h2>Singular<a class="headerlink" href="#singular" title="Link to this heading">¶</a></h2>
+<p>Using Singular functions from Sage is not much different conceptually
+from using GAP functions from Sage. As with GAP, this can range from
+easy to hard, depending on how much of the data structure of the
+output of the Singular function is already present in Sage.</p>
+<p>First, some terminology. For us, a <em>curve</em> <span class="math notranslate nohighlight">\(X\)</span> over a finite field <span class="math notranslate nohighlight">\(F\)</span>
+is an equation of the form <span class="math notranslate nohighlight">\(f(x,y) = 0\)</span>, where <span class="math notranslate nohighlight">\(f \in F[x,y]\)</span> is a
+polynomial. It may or may not be singular. A <em>place of degree</em> <span class="math notranslate nohighlight">\(d\)</span> is
+a Galois orbit of <span class="math notranslate nohighlight">\(d\)</span> points in <span class="math notranslate nohighlight">\(X(E)\)</span>, where <span class="math notranslate nohighlight">\(E/F\)</span> is of degree
+<span class="math notranslate nohighlight">\(d\)</span>. For example, a place of degree <span class="math notranslate nohighlight">\(1\)</span> is also a place of degree <span class="math notranslate nohighlight">\(3\)</span>,
+but a place of degree <span class="math notranslate nohighlight">\(2\)</span> is not since no degree <span class="math notranslate nohighlight">\(3\)</span> extension of <span class="math notranslate nohighlight">\(F\)</span>
+contains a degree <span class="math notranslate nohighlight">\(2\)</span> extension. Places of degree <span class="math notranslate nohighlight">\(1\)</span> are also called
+<span class="math notranslate nohighlight">\(F\)</span>-rational points.</p>
+<p>As an example of the Sage/Singular interface, we will explain how to
+wrap Singular’s <code class="docutils literal notranslate"><span class="pre">NSplaces</span></code>, which computes places on a curve over a
+finite field. (The command <code class="docutils literal notranslate"><span class="pre">closed_points</span></code> also does this in some
+cases.) This is “easy” since no new Python classes are needed in Sage
+to carry this out.</p>
+<p>Here is an example on how to use this command in Singular:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span> A Computer Algebra System for Polynomial Computations   /   version 3-0-0
+                                                       0&lt;
+     by: G.-M. Greuel, G. Pfister, H. Schoenemann        \   May 2005
+FB Mathematik der Universitaet, D-67653 Kaiserslautern    \
+&gt; LIB &quot;brnoeth.lib&quot;;
+[...]
+&gt; ring s=5,(x,y),lp;
+&gt; poly f=y^2-x^9-x;
+&gt; list X1=Adj_div(f);
+Computing affine singular points ...
+Computing all points at infinity ...
+Computing affine singular places ...
+Computing singular places at infinity ...
+Computing non-singular places at infinity ...
+Adjunction divisor computed successfully
+
+The genus of the curve is 4
+&gt; list X2=NSplaces(1,X1);
+Computing non-singular affine places of degree 1 ...
+&gt; list X3=extcurve(1,X2);
+
+Total number of rational places : 6
+
+&gt; def R=X3[1][5];
+&gt; setring R;
+&gt; POINTS;
+[1]:
+   [1]:
+      0
+   [2]:
+      1
+   [3]:
+      0
+[2]:
+   [1]:
+      -2
+   [2]:
+      1
+   [3]:
+      1
+[3]:
+   [1]:
+      -2
+   [2]:
+      1
+   [3]:
+      1
+[4]:
+   [1]:
+      -2
+   [2]:
+      -1
+   [3]:
+      1
+[5]:
+   [1]:
+      2
+   [2]:
+      -2
+   [3]:
+      1
+[6]:
+   [1]:
+      0
+   [2]:
+      0
+   [3]:
+      1
+</pre></div>
+</div>
+<p class="with-sage-tab with-python-tab">Here is another way of doing this same calculation in the Sage
+interface to Singular:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--2-input--1" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">singular</span><span class="o">.</span><span class="n">LIB</span><span class="p">(</span><span class="s2">&quot;brnoeth.lib&quot;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">singular</span><span class="o">.</span><span class="n">ring</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="s1">&#39;(x,y)&#39;</span><span class="p">,</span><span class="s1">&#39;lp&#39;</span><span class="p">)</span>
+<span class="go">    polynomial ring, over a field, global ordering</span>
+<span class="go">    // coefficients: ZZ/5...</span>
+<span class="go">    // number of vars : 2</span>
+<span class="go">    //        block   1 : ordering lp</span>
+<span class="go">    //                  : names    x y</span>
+<span class="go">    //        block   2 : ordering C</span>
+<span class="gp">sage:</span> <span class="n">f</span> <span class="o">=</span> <span class="n">singular</span><span class="p">(</span><span class="s1">&#39;y^2-x^9-x&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="nb">print</span><span class="p">(</span><span class="n">singular</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="s2">&quot;list X1=Adj_div(</span><span class="si">%s</span><span class="s2">);&quot;</span><span class="o">%</span><span class="k">f</span>.name()))
+<span class="go">Computing affine singular points ...</span>
+<span class="go">Computing all points at infinity ...</span>
+<span class="go">Computing affine singular places ...</span>
+<span class="go">Computing singular places at infinity ...</span>
+<span class="go">Computing non-singular places at infinity ...</span>
+<span class="go">Adjunction divisor computed successfully</span>
+
+<span class="go">The genus of the curve is 4</span>
+<span class="gp">sage:</span> <span class="nb">print</span><span class="p">(</span><span class="n">singular</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="s2">&quot;list X2=NSplaces(1,X1);&quot;</span><span class="p">))</span>
+<span class="go">Computing non-singular affine places of degree 1 ...</span>
+<span class="gp">sage:</span> <span class="nb">print</span><span class="p">(</span><span class="n">singular</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="s2">&quot;list X3=extcurve(1,X2);&quot;</span><span class="p">))</span>
+
+<span class="go">Total number of rational places : 6</span>
+
+<span class="gp">sage:</span> <span class="n">singular</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="s2">&quot;def R=X3[1][5];&quot;</span><span class="p">)</span>
+<span class="go">&#39;&#39;</span>
+<span class="gp">sage:</span> <span class="n">singular</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="s2">&quot;setring R;&quot;</span><span class="p">)</span>
+<span class="go">&#39;&#39;</span>
+<span class="gp">sage:</span> <span class="n">L</span> <span class="o">=</span> <span class="n">singular</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="s2">&quot;POINTS;&quot;</span><span class="p">)</span>
+
+<span class="gp">sage:</span> <span class="nb">print</span><span class="p">(</span><span class="n">L</span><span class="p">)</span> <span class="c1"># random</span>
+<span class="go">[1]:</span>
+<span class="go">   [1]:</span>
+<span class="go">      0</span>
+<span class="go">   [2]:</span>
+<span class="go">      1</span>
+<span class="go">   [3]:</span>
+<span class="go">      0</span>
+<span class="gp">...</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--2-input--2" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">singular</span><span class="o">.</span><span class="n">LIB</span><span class="p">(</span><span class="s2">&quot;brnoeth.lib&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">singular</span><span class="o">.</span><span class="n">ring</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span><span class="s1">&#39;(x,y)&#39;</span><span class="p">,</span><span class="s1">&#39;lp&#39;</span><span class="p">)</span>
+<span class="go">    polynomial ring, over a field, global ordering</span>
+<span class="go">    // coefficients: ZZ/5...</span>
+<span class="go">    // number of vars : 2</span>
+<span class="go">    //        block   1 : ordering lp</span>
+<span class="go">    //                  : names    x y</span>
+<span class="go">    //        block   2 : ordering C</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">f</span> <span class="o">=</span> <span class="n">singular</span><span class="p">(</span><span class="s1">&#39;y^2-x^9-x&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">print</span><span class="p">(</span><span class="n">singular</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="s2">&quot;list X1=Adj_div(</span><span class="si">%s</span><span class="s2">);&quot;</span><span class="o">%</span><span class="k">f</span>.name()))
+<span class="go">Computing affine singular points ...</span>
+<span class="go">Computing all points at infinity ...</span>
+<span class="go">Computing affine singular places ...</span>
+<span class="go">Computing singular places at infinity ...</span>
+<span class="go">Computing non-singular places at infinity ...</span>
+<span class="go">Adjunction divisor computed successfully</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">The genus of the curve is 4</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">print</span><span class="p">(</span><span class="n">singular</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="s2">&quot;list X2=NSplaces(1,X1);&quot;</span><span class="p">))</span>
+<span class="go">Computing non-singular affine places of degree 1 ...</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">print</span><span class="p">(</span><span class="n">singular</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="s2">&quot;list X3=extcurve(1,X2);&quot;</span><span class="p">))</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">Total number of rational places : 6</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">singular</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="s2">&quot;def R=X3[1][5];&quot;</span><span class="p">)</span>
+<span class="go">&#39;&#39;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">singular</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="s2">&quot;setring R;&quot;</span><span class="p">)</span>
+<span class="go">&#39;&#39;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">L</span> <span class="o">=</span> <span class="n">singular</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="s2">&quot;POINTS;&quot;</span><span class="p">)</span>
+
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">print</span><span class="p">(</span><span class="n">L</span><span class="p">)</span> <span class="c1"># random</span>
+<span class="go">[1]:</span>
+<span class="go">   [1]:</span>
+<span class="go">      0</span>
+<span class="go">   [2]:</span>
+<span class="go">      1</span>
+<span class="go">   [3]:</span>
+<span class="go">      0</span>
+<span class="gp">...</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>From looking at the output, notice that our wrapper function will need
+to parse the string represented by <span class="math notranslate nohighlight">\(L\)</span> above, so let us write a
+separate function to do just that. This requires figuring out how to
+determine where the coordinates of the points are placed in the string
+<span class="math notranslate nohighlight">\(L\)</span>. Python has some very useful string manipulation commands to do
+just that.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">points_parser</span><span class="p">(</span><span class="n">string_points</span><span class="p">,</span> <span class="n">F</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    This function will parse a string of points</span>
+<span class="sd">    of X over a finite field F returned by Singular&#39;s NSplaces</span>
+<span class="sd">    command into a Python list of points with entries from F.</span>
+
+<span class="sd">    EXAMPLES::</span>
+
+<span class="sd">        sage: F = GF(5)</span>
+<span class="sd">        sage: points_parser(L,F)</span>
+<span class="sd">        ((0, 1, 0), (3, 4, 1), (0, 0, 1), (2, 3, 1), (3, 1, 1), (2, 2, 1))</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">Pts</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">L</span><span class="p">)</span>
+    <span class="c1"># start block to compute a pt</span>
+    <span class="n">L1</span> <span class="o">=</span> <span class="n">L</span>
+    <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">L1</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">32</span><span class="p">:</span>
+        <span class="n">idx</span> <span class="o">=</span><span class="n">L1</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">&quot;     &quot;</span><span class="p">)</span>
+        <span class="n">pt</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="c1"># start block1 for compute pt</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="n">L1</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">&quot;     &quot;</span><span class="p">)</span>
+        <span class="n">idx2</span> <span class="o">=</span> <span class="n">L1</span><span class="p">[</span><span class="n">idx</span><span class="p">:]</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">L2</span> <span class="o">=</span> <span class="n">L1</span><span class="p">[</span><span class="n">idx</span><span class="p">:</span><span class="n">idx</span><span class="o">+</span><span class="n">idx2</span><span class="p">]</span>
+        <span class="n">pt</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="nb">eval</span><span class="p">(</span><span class="n">L2</span><span class="p">)))</span>
+        <span class="c1"># end block1 to compute pt</span>
+        <span class="n">L1</span> <span class="o">=</span> <span class="n">L1</span><span class="p">[</span><span class="n">idx</span><span class="o">+</span><span class="mi">8</span><span class="p">:]</span> <span class="c1"># repeat block 2 more times</span>
+        <span class="c1"># start block2 for compute pt</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="n">L1</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">&quot;     &quot;</span><span class="p">)</span>
+        <span class="n">idx2</span> <span class="o">=</span> <span class="n">L1</span><span class="p">[</span><span class="n">idx</span><span class="p">:]</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">L2</span> <span class="o">=</span> <span class="n">L1</span><span class="p">[</span><span class="n">idx</span><span class="p">:</span><span class="n">idx</span><span class="o">+</span><span class="n">idx2</span><span class="p">]</span>
+        <span class="n">pt</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="nb">eval</span><span class="p">(</span><span class="n">L2</span><span class="p">)))</span>
+        <span class="c1"># end block2 to compute pt</span>
+        <span class="n">L1</span><span class="o">=</span><span class="n">L1</span><span class="p">[</span><span class="n">idx</span><span class="o">+</span><span class="mi">8</span><span class="p">:]</span> <span class="c1"># repeat block 1 more time</span>
+        <span class="c1"># start block3 for compute pt</span>
+        <span class="n">idx</span><span class="o">=</span><span class="n">L1</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">&quot;     &quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="ow">in</span> <span class="n">L1</span><span class="p">[</span><span class="n">idx</span><span class="p">:]:</span>
+            <span class="n">idx2</span> <span class="o">=</span> <span class="n">L1</span><span class="p">[</span><span class="n">idx</span><span class="p">:]</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">idx2</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">L1</span><span class="p">[</span><span class="n">idx</span><span class="p">:])</span>
+        <span class="n">L2</span> <span class="o">=</span> <span class="n">L1</span><span class="p">[</span><span class="n">idx</span><span class="p">:</span><span class="n">idx</span><span class="o">+</span><span class="n">idx2</span><span class="p">]</span>
+        <span class="n">pt</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="nb">eval</span><span class="p">(</span><span class="n">L2</span><span class="p">)))</span>
+        <span class="c1"># end block3 to compute pt</span>
+        <span class="c1"># end block to compute a pt</span>
+        <span class="n">Pts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">pt</span><span class="p">))</span>  <span class="c1"># repeat until no more pts</span>
+        <span class="n">L1</span> <span class="o">=</span> <span class="n">L1</span><span class="p">[</span><span class="n">idx</span><span class="o">+</span><span class="mi">8</span><span class="p">:]</span> <span class="c1"># repeat block 2 more times</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">Pts</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Now it is an easy matter to put these ingredients together into a Sage
+function which takes as input a triple <span class="math notranslate nohighlight">\((f,F,d)\)</span>: a polynomial <span class="math notranslate nohighlight">\(f\)</span> in
+<span class="math notranslate nohighlight">\(F[x,y]\)</span> defining <span class="math notranslate nohighlight">\(X:\  f(x,y)=0\)</span> (note that the variables <span class="math notranslate nohighlight">\(x,y\)</span> must
+be used), a finite field <span class="math notranslate nohighlight">\(F\)</span> <em>of prime order</em>, and the degree <span class="math notranslate nohighlight">\(d\)</span>. The
+output is the number of places in <span class="math notranslate nohighlight">\(X\)</span> of degree <span class="math notranslate nohighlight">\(d=1\)</span> over <span class="math notranslate nohighlight">\(F\)</span>. At the
+moment, there is no “translation” between elements of <span class="math notranslate nohighlight">\(GF(p^d)\)</span> in
+Singular and Sage unless <span class="math notranslate nohighlight">\(d=1\)</span>. So, for this reason, we restrict
+ourselves to points of degree one.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">places_on_curve</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">F</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    INPUT:</span>
+
+<span class="sd">    - f -- element of F[x,y], defining X: f(x,y)=0</span>
+<span class="sd">    - F -- a finite field of *prime order*</span>
+
+<span class="sd">    OUTPUT:</span>
+
+<span class="sd">    integer -- the number of places in X of degree d=1 over F</span>
+
+<span class="sd">    EXAMPLES::</span>
+
+<span class="sd">        sage: F = GF(5)</span>
+<span class="sd">        sage: R = PolynomialRing(F,2,names=[&quot;x&quot;,&quot;y&quot;])</span>
+<span class="sd">        sage: x,y = R.gens()</span>
+<span class="sd">        sage: f = y^2-x^9-x</span>
+<span class="sd">        sage: places_on_curve(f,F)</span>
+<span class="sd">        ((0, 1, 0), (3, 4, 1), (0, 0, 1), (2, 3, 1), (3, 1, 1), (2, 2, 1))</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">characteristic</span><span class="p">()</span>
+    <span class="n">singular</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="s1">&#39;LIB &quot;brnoeth.lib&quot;;&#39;</span><span class="p">)</span>
+    <span class="n">singular</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="s2">&quot;ring s=&quot;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="o">+</span><span class="s2">&quot;,(x,y),lp;&quot;</span><span class="p">)</span>
+    <span class="n">singular</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="s2">&quot;poly f=&quot;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">f</span><span class="p">))</span>
+    <span class="n">singular</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="s2">&quot;list X1=Adj_div(f);&quot;</span><span class="p">)</span>
+    <span class="n">singular</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="s2">&quot;list X2=NSplaces(&quot;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">d</span><span class="p">)</span><span class="o">+</span><span class="s2">&quot;,X1);&quot;</span><span class="p">)</span>
+    <span class="n">singular</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="s2">&quot;list X3=extcurve(&quot;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">d</span><span class="p">)</span><span class="o">+</span><span class="s2">&quot;,X2);&quot;</span><span class="p">)</span>
+    <span class="n">singular</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="s2">&quot;def R=X3[1][5];&quot;</span><span class="p">)</span>
+    <span class="n">singular</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="s2">&quot;setring R;&quot;</span><span class="p">)</span>
+    <span class="n">L</span> <span class="o">=</span> <span class="n">singular</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="s2">&quot;POINTS;&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">points_parser</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="n">F</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Note that the ordering returned by this Sage function is exactly the
+same as the ordering in the Singular variable <code class="docutils literal notranslate"><span class="pre">POINTS</span></code>.</p>
+<p>One more example (in addition to the one in the docstring):</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--3-input--1" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">F</span> <span class="o">=</span> <span class="n">GF</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">R</span> <span class="o">=</span> <span class="n">MPolynomialRing</span><span class="p">(</span><span class="n">F</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;x&quot;</span><span class="p">,</span><span class="s2">&quot;y&quot;</span><span class="p">])</span>
+<span class="gp">sage:</span> <span class="n">x</span><span class="p">,</span><span class="n">y</span> <span class="o">=</span> <span class="n">R</span><span class="o">.</span><span class="n">gens</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">f</span> <span class="o">=</span> <span class="n">x</span><span class="o">^</span><span class="mi">3</span><span class="o">*</span><span class="n">y</span><span class="o">+</span><span class="n">y</span><span class="o">^</span><span class="mi">3</span><span class="o">+</span><span class="n">x</span>
+<span class="gp">sage:</span> <span class="n">places_on_curve</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="n">F</span><span class="p">)</span>
+<span class="go">((0, 1, 0), (1, 0, 0), (0, 0, 1))</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--3-input--2" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">F</span> <span class="o">=</span> <span class="n">GF</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">R</span> <span class="o">=</span> <span class="n">MPolynomialRing</span><span class="p">(</span><span class="n">F</span><span class="p">,</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;x&quot;</span><span class="p">,</span><span class="s2">&quot;y&quot;</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">x</span><span class="p">,</span><span class="n">y</span> <span class="o">=</span> <span class="n">R</span><span class="o">.</span><span class="n">gens</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">f</span> <span class="o">=</span> <span class="n">x</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">*</span><span class="n">y</span><span class="o">+</span><span class="n">y</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">+</span><span class="n">x</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">places_on_curve</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="n">F</span><span class="p">)</span>
+<span class="go">((0, 1, 0), (1, 0, 0), (0, 0, 1))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="singular-another-approach">
+<h2>Singular: another approach<a class="headerlink" href="#singular-another-approach" title="Link to this heading">¶</a></h2>
+<p class="with-sage-tab with-python-tab">There is also a more Python-like interface to Singular. Using this,
+the code is much simpler, as illustrated below. First, we demonstrate
+computing the places on a curve in a particular case:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--4-input--1" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">singular</span><span class="o">.</span><span class="n">lib</span><span class="p">(</span><span class="s1">&#39;brnoeth.lib&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">R</span> <span class="o">=</span> <span class="n">singular</span><span class="o">.</span><span class="n">ring</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="s1">&#39;(x,y)&#39;</span><span class="p">,</span> <span class="s1">&#39;lp&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">f</span> <span class="o">=</span> <span class="n">singular</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="s1">&#39;y^2 - x^9 - x&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">X1</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">Adj_div</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">X2</span> <span class="o">=</span> <span class="n">singular</span><span class="o">.</span><span class="n">NSplaces</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">X1</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">X3</span> <span class="o">=</span> <span class="n">singular</span><span class="o">.</span><span class="n">extcurve</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">X2</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">R</span> <span class="o">=</span> <span class="n">X3</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">5</span><span class="p">]</span>
+<span class="gp">sage:</span> <span class="n">singular</span><span class="o">.</span><span class="n">set_ring</span><span class="p">(</span><span class="n">R</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">L</span> <span class="o">=</span> <span class="n">singular</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="s1">&#39;POINTS&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--4-input--2" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">singular</span><span class="o">.</span><span class="n">lib</span><span class="p">(</span><span class="s1">&#39;brnoeth.lib&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">R</span> <span class="o">=</span> <span class="n">singular</span><span class="o">.</span><span class="n">ring</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="s1">&#39;(x,y)&#39;</span><span class="p">,</span> <span class="s1">&#39;lp&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">f</span> <span class="o">=</span> <span class="n">singular</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="s1">&#39;y^2 - x^9 - x&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">X1</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">Adj_div</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">X2</span> <span class="o">=</span> <span class="n">singular</span><span class="o">.</span><span class="n">NSplaces</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">X1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">X3</span> <span class="o">=</span> <span class="n">singular</span><span class="o">.</span><span class="n">extcurve</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">X2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">R</span> <span class="o">=</span> <span class="n">X3</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)][</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">singular</span><span class="o">.</span><span class="n">set_ring</span><span class="p">(</span><span class="n">R</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">L</span> <span class="o">=</span> <span class="n">singular</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="s1">&#39;POINTS&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Note that these elements of L are defined modulo 5 in Singular, and
+they compare differently than you would expect from their print
+representation:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--5-input--1" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="nb">sorted</span><span class="p">([(</span><span class="n">L</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">1</span><span class="p">],</span> <span class="n">L</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">2</span><span class="p">],</span> <span class="n">L</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">3</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">7</span><span class="p">)])</span>
+<span class="go">[(0, 0, 1), (0, 1, 0), (2, 2, 1), (2, -2, 1), (-2, 1, 1), (-2, -1, 1)]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--5-input--2" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">sorted</span><span class="p">([(</span><span class="n">L</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)],</span> <span class="n">L</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)],</span> <span class="n">L</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)])</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">7</span><span class="p">))])</span>
+<span class="go">[(0, 0, 1), (0, 1, 0), (2, 2, 1), (2, -2, 1), (-2, 1, 1), (-2, -1, 1)]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Next, we implement the general function (for brevity we omit the
+docstring, which is the same as above). Note that the <code class="docutils literal notranslate"><span class="pre">point_parser</span></code>
+function is not required:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">places_on_curve</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">F</span><span class="p">):</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">characteristic</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">F</span><span class="o">.</span><span class="n">degree</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+    <span class="n">singular</span><span class="o">.</span><span class="n">lib</span><span class="p">(</span><span class="s1">&#39;brnoeth.lib&#39;</span><span class="p">)</span>
+    <span class="n">R</span> <span class="o">=</span> <span class="n">singular</span><span class="o">.</span><span class="n">ring</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="s1">&#39;(x,y)&#39;</span><span class="p">,</span> <span class="s1">&#39;lp&#39;</span><span class="p">)</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="n">singular</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="s1">&#39;y^2 - x^9 - x&#39;</span><span class="p">)</span>
+    <span class="n">X1</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">Adj_div</span><span class="p">()</span>
+    <span class="n">X2</span> <span class="o">=</span> <span class="n">singular</span><span class="o">.</span><span class="n">NSplaces</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">X1</span><span class="p">)</span>
+    <span class="n">X3</span> <span class="o">=</span> <span class="n">singular</span><span class="o">.</span><span class="n">extcurve</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">X2</span><span class="p">)</span>
+    <span class="n">R</span> <span class="o">=</span> <span class="n">X3</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">5</span><span class="p">]</span>
+    <span class="n">singular</span><span class="o">.</span><span class="n">setring</span><span class="p">(</span><span class="n">R</span><span class="p">)</span>
+    <span class="n">L</span> <span class="o">=</span> <span class="n">singular</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="s1">&#39;POINTS&#39;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">[(</span><span class="nb">int</span><span class="p">(</span><span class="n">L</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">1</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">L</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">2</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">L</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">3</span><span class="p">]))</span> \
+             <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="nb">int</span><span class="p">(</span><span class="n">L</span><span class="o">.</span><span class="n">size</span><span class="p">())</span><span class="o">+</span><span class="mi">1</span><span class="p">)]</span>
+</pre></div>
+</div>
+<p>This code is much shorter, nice, and more readable. However, it
+depends on certain functions, e.g. <code class="docutils literal notranslate"><span class="pre">singular.setring</span></code> having been
+implemented in the Sage/Singular interface, whereas the code in the
+previous section used only the barest minimum of that interface.</p>
+</section>
+<section id="creating-a-new-pseudo-tty-interface">
+<h2>Creating a new pseudo-TTY interface<a class="headerlink" href="#creating-a-new-pseudo-tty-interface" title="Link to this heading">¶</a></h2>
+<p>You can create Sage pseudo-tty interfaces that allow Sage to work with
+almost any command line program, and which do not require any
+modification or extensions to that program. They are also surprisingly
+fast and flexible (given how they work!), because all I/O is buffered,
+and because interaction between Sage and the command line program can
+be non-blocking (asynchronous). A pseudo-tty Sage interface is
+asynchronous because it derives from the Sage class <code class="docutils literal notranslate"><span class="pre">Expect</span></code>, which
+handles the communication between Sage and the external process.</p>
+<p>For example, here is part of the file
+<a class="extlink-sage_root reference external" href="https://github.com/sagemath/sage/tree/develop/src/sage/interfaces/octave.py">SAGE_ROOT/src/sage/interfaces/octave.py</a>, which
+defines an interface between Sage and Octave, an open source program
+for doing numerical computations, among other things:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">expect</span><span class="w"> </span><span class="kn">import</span> <span class="n">Expect</span><span class="p">,</span> <span class="n">ExpectElement</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Octave</span><span class="p">(</span><span class="n">Expect</span><span class="p">):</span>
+    <span class="o">...</span>
+</pre></div>
+</div>
+<p>The first two lines import the library <code class="docutils literal notranslate"><span class="pre">os</span></code>, which contains
+operating system routines, and also the class <code class="docutils literal notranslate"><span class="pre">Expect</span></code>, which is the
+basic class for interfaces. The third line defines the class
+<code class="docutils literal notranslate"><span class="pre">Octave</span></code>; it derives from <code class="docutils literal notranslate"><span class="pre">Expect</span></code> as well. After this comes a
+docstring, which we omit here (see the file for details). Next comes:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">script_subdirectory</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">logfile</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+             <span class="n">server</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">server_tmpdir</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="n">Expect</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                    <span class="n">name</span> <span class="o">=</span> <span class="s1">&#39;octave&#39;</span><span class="p">,</span>
+                    <span class="n">prompt</span> <span class="o">=</span> <span class="s1">&#39;&gt;&#39;</span><span class="p">,</span>
+                    <span class="n">command</span> <span class="o">=</span> <span class="s2">&quot;octave --no-line-editing --silent&quot;</span><span class="p">,</span>
+                    <span class="n">server</span> <span class="o">=</span> <span class="n">server</span><span class="p">,</span>
+                    <span class="n">server_tmpdir</span> <span class="o">=</span> <span class="n">server_tmpdir</span><span class="p">,</span>
+                    <span class="n">script_subdirectory</span> <span class="o">=</span> <span class="n">script_subdirectory</span><span class="p">,</span>
+                    <span class="n">restart_on_ctrlc</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+                    <span class="n">verbose_start</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+                    <span class="n">logfile</span> <span class="o">=</span> <span class="n">logfile</span><span class="p">,</span>
+                    <span class="n">eval_using_file_cutoff</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This uses the class <code class="docutils literal notranslate"><span class="pre">Expect</span></code> to set up the Octave interface:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">set</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Set the variable var to the given value.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">cmd</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">%s</span><span class="s1">=</span><span class="si">%s</span><span class="s1">;&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="n">var</span><span class="p">,</span><span class="n">value</span><span class="p">)</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="n">cmd</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">out</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">&quot;error&quot;</span><span class="p">)</span> <span class="o">!=</span> <span class="o">-</span><span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;Error executing code in Octave</span><span class="se">\n</span><span class="s2">CODE:</span><span class="se">\n\t</span><span class="si">%s</span><span class="se">\n</span><span class="s2">Octave ERROR:</span><span class="se">\n\t</span><span class="si">%s</span><span class="s2">&quot;</span><span class="o">%</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">out</span><span class="p">))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Get the value of the variable var.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="s1">&#39;</span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">var</span><span class="p">)</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s1">&#39;=&#39;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">s</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">:]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">console</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="n">octave_console</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>These let users type <code class="docutils literal notranslate"><span class="pre">octave.set('x',</span> <span class="pre">3)</span></code>, after which
+<code class="docutils literal notranslate"><span class="pre">octave.get('x')</span></code> returns <code class="docutils literal notranslate"><span class="pre">'</span> <span class="pre">3'</span></code>. Running <code class="docutils literal notranslate"><span class="pre">octave.console()</span></code>
+dumps the user into an Octave interactive shell:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">solve_linear_system</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Use octave to compute a solution x to A*x = b, as a list.</span>
+
+<span class="sd">    INPUT:</span>
+
+<span class="sd">    - A -- mxn matrix A with entries in QQ or RR</span>
+<span class="sd">    - b -- m-vector b entries in QQ or RR (resp)</span>
+
+<span class="sd">    OUTPUT:</span>
+
+<span class="sd">    A list x (if it exists) which solves M*x = b</span>
+
+<span class="sd">    EXAMPLES::</span>
+
+<span class="sd">        sage: M33 = MatrixSpace(QQ,3,3)</span>
+<span class="sd">        sage: A   = M33([1,2,3,4,5,6,7,8,0])</span>
+<span class="sd">        sage: V3  = VectorSpace(QQ,3)</span>
+<span class="sd">        sage: b   = V3([1,2,3])</span>
+<span class="sd">        sage: octave.solve_linear_system(A,b)    # optional - octave</span>
+<span class="sd">        [-0.333333, 0.666667, 0]</span>
+
+<span class="sd">    AUTHOR: David Joyner and William Stein</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">nrows</span><span class="p">()</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">ncols</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">m</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;dimensions of A and b must be compatible&quot;</span><span class="p">)</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matrix.all</span><span class="w"> </span><span class="kn">import</span> <span class="n">MatrixSpace</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">sage.rings.all</span><span class="w"> </span><span class="kn">import</span> <span class="n">QQ</span>
+    <span class="n">MS</span> <span class="o">=</span> <span class="n">MatrixSpace</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">b</span>  <span class="o">=</span> <span class="n">MS</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>  <span class="c1"># converted b to a &quot;column vector&quot;</span>
+    <span class="n">sA</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sage2octave_matrix_string</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+    <span class="n">sb</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sage2octave_matrix_string</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="s2">&quot;a = &quot;</span> <span class="o">+</span> <span class="n">sA</span> <span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="s2">&quot;b = &quot;</span> <span class="o">+</span> <span class="n">sb</span> <span class="p">)</span>
+    <span class="n">soln</span> <span class="o">=</span> <span class="n">octave</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="s2">&quot;c = a </span><span class="se">\\</span><span class="s2"> b&quot;</span><span class="p">)</span>
+    <span class="n">soln</span> <span class="o">=</span> <span class="n">soln</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n\n</span><span class="s2"> &quot;</span><span class="p">,</span> <span class="s2">&quot;[&quot;</span><span class="p">)</span>
+    <span class="n">soln</span> <span class="o">=</span> <span class="n">soln</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;]&quot;</span><span class="p">)</span>
+    <span class="n">soln</span> <span class="o">=</span> <span class="n">soln</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;,&quot;</span><span class="p">)</span>
+    <span class="n">sol</span>  <span class="o">=</span> <span class="n">soln</span><span class="p">[</span><span class="mi">3</span><span class="p">:]</span>
+    <span class="k">return</span> <span class="nb">eval</span><span class="p">(</span><span class="n">sol</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This code defines the method <code class="docutils literal notranslate"><span class="pre">solve_linear_system</span></code>, which works as
+documented.</p>
+<p>These are only excerpts from <code class="docutils literal notranslate"><span class="pre">octave.py</span></code>; check that file for more
+definitions and examples. Look at other files in the directory
+<a class="extlink-sage_root reference external" href="https://github.com/sagemath/sage/tree/develop/src/sage/interfaces/">SAGE_ROOT/src/sage/interfaces/</a> for examples of interfaces to other
+software packages.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="packaging.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Packaging Third-Party Code for Sage</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="coding_in_cython.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Coding in Cython</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2005--2026, The Sage Development Team
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Using External Libraries and Interfaces</a><ul>
+<li><a class="reference internal" href="#the-pari-c-library-interface">The PARI C library interface</a></li>
+<li><a class="reference internal" href="#gap">GAP</a></li>
+<li><a class="reference internal" href="#libgap">LibGAP</a></li>
+<li><a class="reference internal" href="#singular">Singular</a></li>
+<li><a class="reference internal" href="#singular-another-approach">Singular: another approach</a></li>
+<li><a class="reference internal" href="#creating-a-new-pseudo-tty-interface">Creating a new pseudo-TTY interface</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=ba7d6326"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=a929ab5d"></script>
+    <script src="_static/tabs.js?v=3ee01567"></script>
+    <script src="_static/thebelab-helper.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script>window.MathJax = {"tex": {"macros": {"ZZ": "\\Bold{Z}", "NN": "\\Bold{N}", "RR": "\\Bold{R}", "CC": "\\Bold{C}", "QQ": "\\Bold{Q}", "QQbar": "\\overline{\\QQ}", "GF": ["\\Bold{F}_{#1}", 1], "Zp": ["\\Bold{Z}_{#1}", 1], "Qp": ["\\Bold{Q}_{#1}", 1], "Zmod": ["\\ZZ/#1\\ZZ", 1], "CDF": "\\Bold{C}", "CIF": "\\Bold{C}", "CLF": "\\Bold{C}", "RDF": "\\Bold{R}", "RIF": "\\Bold{I} \\Bold{R}", "RLF": "\\Bold{R}", "SL": "\\mathrm{SL}", "PSL": "\\mathrm{PSL}", "lcm": "\\mathop{\\operatorname{lcm}}", "dist": "\\mathrm{dist}", "Bold": ["\\mathbf{#1}", 1]}, "inlineMath": [["$", "$"], ["\\(", "\\)"]], "maxBuffer": 51200, "autoload": {"color": [], "colorv2": ["color"]}}}</script>
+    <script defer="defer" src="../../_static/mathjax/tex-chtml.js"></script>
+    <script src="_static/jupyter-sphinx-furo.js?v=24b7fe9d"></script>
+    </body>
+</html>

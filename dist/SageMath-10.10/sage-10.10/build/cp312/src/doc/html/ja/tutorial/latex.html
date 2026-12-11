@@ -1,0 +1,912 @@
+<!doctype html>
+<html class="no-js" lang="ja" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Recherche" href="search.html"><link rel="next" title="プログラミング" href="programming.html"><link rel="prev" title="インターフェイスについて" href="interfaces.html">
+        <link rel="prefetch" href="_static/logo_sagemath_black.svg" as="image">
+        <link rel="prefetch" href="_static/logo_sagemath_white.svg" as="image">
+
+    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>Sage，LaTeXと仲間たち - Sage チュートリアル</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="_static/thebelab.css" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/custom-furo.css?v=d2ecc25a" />
+    <link rel="stylesheet" type="text/css" href="_static/custom-jupyter-sphinx.css?v=75860c6b" />
+    <link rel="stylesheet" type="text/css" href="_static/custom-codemirror-monokai.css?v=b5588f12" />
+    <link rel="stylesheet" type="text/css" href="_static/custom-tabs.css?v=8a724d73" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #eeffcc;
+  --color-code-foreground: black;
+  --color-brand-primary: #0f0fff;
+  --color-brand-content: #0f0fff;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">Sage チュートリアル</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><div class="sidebar-scroll"><a class="sidebar-brand" href="..\..\en\index.html">
+  
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="_static/logo_sagemath_black.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="_static/logo_sagemath_white.svg" alt="Dark Logo"/>
+  </div>
+  
+      <span class="sidebar-brand-text">Version 10.10 Documentation</span>
+  
+</a><div class="select-wrapper">
+  <select id="versions-menu" onchange="changeVersion()">
+    <option value="" selected>other version</option>
+    <option value="https://doc-develop--sagemath.netlify.app">develop</option>
+  </select>
+</div><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Recherche" name="q" aria-label="Recherche">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-home">
+  <div class="sidebar-tree">
+    <ul><li class="toctree-l1">
+      <a class="reference internal" href="index.html">Home - Sage チュートリアル</a>
+    </li></ul>
+  </div>
+</div><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">はじめに</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="tour.html">Sage観光ツアー</a><input aria-label="Toggle navigation of Sage観光ツアー" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="tour_assignment.html">代入，等式と算術演算</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tour_help.html">ヘルプの利用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tour_help.html#section-functions">関数, インデントおよび数え上げ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tour_algebra.html">代数と微積分の基本</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tour_plotting.html">プロットする</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tour_functions.html">関数まわりの注意点</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tour_rings.html">基本的な環</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tour_linalg.html">線形代数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tour_polynomial.html">多項式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tour_coercion.html">ペアレント，型変換および型強制</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tour_groups.html">有限群，アーベル群</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tour_numtheory.html">数論</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tour_advanced.html">より進んだ数学</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="interactive_shell.html">対話型シェル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interfaces.html">インターフェイスについて</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Sage，LaTeXと仲間たち</a></li>
+<li class="toctree-l1"><a class="reference internal" href="programming.html">プログラミング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sagetex.html">SageTeXを使う</a></li>
+<li class="toctree-l1"><a class="reference internal" href="afterword.html">あとがき</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix.html">付録</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bibliography.html">Bibliography</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/sagemath/sage/blob/develop/src/doc/ja/tutorial\latex.rst" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/sagemath/sage/edit/develop/src/doc/ja/tutorial\latex.rst" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="sage-latex">
+<h1>Sage，LaTeXと仲間たち<a class="headerlink" href="#sage-latex" title="Lien vers cette rubrique">¶</a></h1>
+<p>著者: Rob Beezer (2010-05-23)</p>
+<p>SageとTeX派生の組版システムLaTeXは，緊密な相乗的協働関係にある．
+ここでは，最も基本的なものから始めて，かなり特殊かつ難解なものに至るまでの両者の多様な相互関係を概観する．
+(このチュートリアルを初めて読む場合は，この節は飛ばしてかまわない)</p>
+<section id="id1">
+<h2>概観<a class="headerlink" href="#id1" title="Lien vers cette rubrique">¶</a></h2>
+<p>SageはLaTeXを多種多様な形で利用している．
+利用のメカニズムを理解する早道は，まず三種類の代表的な利用法のあらましを把握しておくことだろう．</p>
+<ol class="arabic">
+<li><p>Sageでは全オブジェクトに対してLaTeX形式の印字表現が可能になっている．
+Sageオブジェクト <code class="docutils literal notranslate"><span class="pre">foo</span></code> のLaTeX形式による印字表現を見たければ，SageノートブックまたはSageコマンド入力行で <code class="docutils literal notranslate"><span class="pre">latex(foo)</span></code> と実行する．
+出力された文字列をTeXの数式モード( 例えば一対の <code class="docutils literal notranslate"><span class="pre">$</span></code> で囲まれた領域 )内で処理すると十分に使える <code class="docutils literal notranslate"><span class="pre">foo</span></code> の表現が得られるはずだ．
+これについては以下で実例を見る．</p>
+<p>同じ手順によってSageをLaTeX文書の作成に活用することができる．
+目的のオブジェクトをSage上で作成あるいは計算しておいてから，そのオブジェクトを <code class="docutils literal notranslate"><span class="pre">latex()</span></code> 経由で表示した出力をLaTeX文書にカット/ペーストすればよい．</p>
+</li>
+<li><p>ノートブックインターフェイスは，webブラウザ上で数式を明瞭に表示するため <a class="reference external" href="http://www.mathjax.org">MathJax</a> を使用するよう設定されている．
+MathJaxはJavaScriptで書かれたオープンソースの数式表示エンジンで，現行のブラウザ全てで動作し，TeX形式で表現された数式の全てではないにしても,その大部分を表示することができる．
+その目的はTeXで表わされた短い数式を正確に表示することであって，複雑な表や文書構造の表現と管理を支援するものではない．
+ノートブックにおける見たところ自動的な数式のレンダリング表示は，数式オブジェクトの <code class="docutils literal notranslate"><span class="pre">latex()</span></code> 出力をMathJaxが動作可能なHTML形式に変換して得られたものである．
+MathJaxはそれ自身のスケーラブルフォントを利用しており，方程式などTeX形式で表現されたテキストを静的なインライン画像に変換する方法より優れているといえる．</p></li>
+<li><p>Sageコマンドラインあるいはノートブック上でMathJaxでは処理しきれないほどLaTeXコードが複雑化してしまった場合は，システム上で公開運用されているLaTeXによって処理することもできる．
+Sageには，Sage自体をビルドして使用するために必要な物ほとんど全てが含まれているが，TeXはその例外となっている．
+場合によっては，TeXシステムおよび関連の変換ユーティリティ群を別途インストールしなければ欲しい機能が完全には使えないこともあるかもしれない．</p></li>
+</ol>
+<p class="with-sage-tab with-python-tab">ここで <code class="docutils literal notranslate"><span class="pre">latex()</span></code> 関数の基本的な用法を試してみよう.</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--0-input--1" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">var</span><span class="p">(</span><span class="s1">&#39;z&#39;</span><span class="p">)</span>
+<span class="go">z</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="p">(</span><span class="n">z</span><span class="o">^</span><span class="mi">12</span><span class="p">)</span>
+<span class="go">z^{12}</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="p">(</span><span class="n">integrate</span><span class="p">(</span><span class="n">z</span><span class="o">^</span><span class="mi">4</span><span class="p">,</span> <span class="n">z</span><span class="p">))</span>
+<span class="go">\frac{1}{5} \, z^{5}</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="p">(</span><span class="s1">&#39;a string&#39;</span><span class="p">)</span>
+<span class="go">\text{\texttt{a{ }string}}</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="p">(</span><span class="n">QQ</span><span class="p">)</span>
+<span class="go">\Bold{Q}</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="p">(</span><span class="n">matrix</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="p">[[</span><span class="mi">2</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">6</span><span class="p">],[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">]]))</span>
+<span class="go">\left(\begin{array}{rrr}</span>
+<span class="go">2 &amp; 4 &amp; 6 \\</span>
+<span class="go">-1 &amp; -1 &amp; -1</span>
+<span class="go">\end{array}\right)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--0-input--2" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">var</span><span class="p">(</span><span class="s1">&#39;z&#39;</span><span class="p">)</span>
+<span class="go">z</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="p">(</span><span class="n">z</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">12</span><span class="p">))</span>
+<span class="go">z^{12}</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="p">(</span><span class="n">integrate</span><span class="p">(</span><span class="n">z</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="n">z</span><span class="p">))</span>
+<span class="go">\frac{1}{5} \, z^{5}</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="p">(</span><span class="s1">&#39;a string&#39;</span><span class="p">)</span>
+<span class="go">\text{\texttt{a{ }string}}</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="p">(</span><span class="n">QQ</span><span class="p">)</span>
+<span class="go">\Bold{Q}</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="p">(</span><span class="n">matrix</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="p">[[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">6</span><span class="p">)],[</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)]]))</span>
+<span class="go">\left(\begin{array}{rrr}</span>
+<span class="go">2 &amp; 4 &amp; 6 \\</span>
+<span class="go">-1 &amp; -1 &amp; -1</span>
+<span class="go">\end{array}\right)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">ノートブック上ではMathJaxの基本機能は自動的に動作するが，ここでは <code class="docutils literal notranslate"><span class="pre">MathJax</span></code> クラスを使ってMathJaxの働きを少しばかり観察してみることにしよう．
+<code class="docutils literal notranslate"><span class="pre">MathJax</span></code> クラスの <code class="docutils literal notranslate"><span class="pre">eval</span></code> 関数はSageオブジェクトをLaTeX形式に変換し，さらにCSSの &quot;math&quot;クラスを呼び出すHTMLにラップしてMathJaxを起動する．</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--1-input--1" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.misc.html</span><span class="w"> </span><span class="kn">import</span> <span class="n">MathJax</span>
+<span class="gp">sage:</span> <span class="n">mj</span> <span class="o">=</span> <span class="n">MathJax</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">var</span><span class="p">(</span><span class="s1">&#39;z&#39;</span><span class="p">)</span>
+<span class="go">z</span>
+<span class="gp">sage:</span> <span class="n">mj</span><span class="p">(</span><span class="n">z</span><span class="o">^</span><span class="mi">12</span><span class="p">)</span>
+<span class="go">&lt;html&gt;\[z^{12}\]&lt;/html&gt;</span>
+<span class="gp">sage:</span> <span class="n">mj</span><span class="p">(</span><span class="n">QQ</span><span class="p">)</span>
+<span class="go">&lt;html&gt;\[\newcommand{\Bold}[1]{\mathbf{#1}}\Bold{Q}\]&lt;/html&gt;</span>
+<span class="gp">sage:</span> <span class="n">mj</span><span class="p">(</span><span class="n">ZZ</span><span class="p">[</span><span class="n">x</span><span class="p">])</span>
+<span class="go">&lt;html&gt;\[\newcommand{\Bold}[1]{\mathbf{#1}}\Bold{Z}[x]\]&lt;/html&gt;</span>
+<span class="gp">sage:</span> <span class="n">mj</span><span class="p">(</span><span class="n">integrate</span><span class="p">(</span><span class="n">z</span><span class="o">^</span><span class="mi">4</span><span class="p">,</span> <span class="n">z</span><span class="p">))</span>
+<span class="go">&lt;html&gt;\[\frac{1}{5} \, z^{5}\]&lt;/html&gt;</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--1-input--2" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.misc.html</span><span class="w"> </span><span class="kn">import</span> <span class="n">MathJax</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">mj</span> <span class="o">=</span> <span class="n">MathJax</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">var</span><span class="p">(</span><span class="s1">&#39;z&#39;</span><span class="p">)</span>
+<span class="go">z</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">mj</span><span class="p">(</span><span class="n">z</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">12</span><span class="p">))</span>
+<span class="go">&lt;html&gt;\[z^{12}\]&lt;/html&gt;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">mj</span><span class="p">(</span><span class="n">QQ</span><span class="p">)</span>
+<span class="go">&lt;html&gt;\[\newcommand{\Bold}[1]{\mathbf{#1}}\Bold{Q}\]&lt;/html&gt;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">mj</span><span class="p">(</span><span class="n">ZZ</span><span class="p">[</span><span class="n">x</span><span class="p">])</span>
+<span class="go">&lt;html&gt;\[\newcommand{\Bold}[1]{\mathbf{#1}}\Bold{Z}[x]\]&lt;/html&gt;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">mj</span><span class="p">(</span><span class="n">integrate</span><span class="p">(</span><span class="n">z</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="n">z</span><span class="p">))</span>
+<span class="go">&lt;html&gt;\[\frac{1}{5} \, z^{5}\]&lt;/html&gt;</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id2">
+<h2>基本的な使い方<a class="headerlink" href="#id2" title="Lien vers cette rubrique">¶</a></h2>
+<p>上で概観したように，SageのLaTeX支援機能を利用する最も基本的な方法は <code class="docutils literal notranslate"><span class="pre">latex()</span></code> 関数を使って数学オブジェクトのLaTeX形式による印字表現を生成することである．
+生成されたLaTeX表現は別仕立てのLaTeX文書に貼り付けて利用すればよい．
+この方法はノートブックでもSageコマンドラインでも同じように通用する．</p>
+<p>もう一つの手軽な方法に <code class="docutils literal notranslate"><span class="pre">view()</span></code> コマンドの使用がある．
+Sageコマンドラインで  <code class="docutils literal notranslate"><span class="pre">view(foo)</span></code> を実行すると <code class="docutils literal notranslate"><span class="pre">foo</span></code> のLaTeX表現が得られるから，これをLaTeX文書に取り込んで使っているシステムにインストールされたTeXで処理する．
+TeXの出力を適切なビューワーで表示して出来上がりである．
+使用するTeXのバージョンや，それに応じた出力とビューワーは選択することができる( <a class="reference internal" href="#sec-custom-processing"><span class="std std-ref">LaTeX処理のカスタマイズ</span></a> 節を参照)．</p>
+<p>ノートブック上では, <code class="docutils literal notranslate"><span class="pre">view(foo)</span></code> コマンドはMathJaxがワークシート上でLaTeX表現を正しくレンダリングできるよう適切なHTMLとCSSの組を生成する．
+ユーザーの目に映るのはSageデフォルトのASCII文字出力ではなく，きれいにフォーマットされた数式出力ということになる．
+ただしSageの数学オブジェクト全てがMathJaxで表示可能なLaTeX表現をもつとは限らない．
+表示できない場合にはMathJaxではなくシステム上のTeXを使って処理し，出力をワークシートに表示可能な画像へ変換することができる．
+これに必要な一連の処理をどうやってコントロールするかについては <a class="reference internal" href="#sec-custom-generation"><span class="std std-ref">LaTeXコード生成のカスタマイズ</span></a> 節で解説する．</p>
+<p>ノートブックにはTeXを利用するための機能があと二つある．
+一つはワークシートの最初のセルのすぐ上に並ぶ四つのドロップダウンボックスの右にある &quot;Typeset&quot;ボタンである．
+これをチェックしておくと，以降はセルの評価結果はMathJaxで処理されて印刷品質で表示される．
+ただし，この機能は遡及的に作用するわけではなく，事前に評価済みのセルについては評価し直してやる必要がある．
+つまるところ &quot;Typeset&quot;ボタンにチェックを入れるのは，以降のセル評価出力を <code class="docutils literal notranslate"><span class="pre">view()</span></code> コマンドでラップして表示することを意味することになる．</p>
+<p>ノートブックのTeX支援機能の二つ目は，ワークシートの注釈にTeX形式が利用可能な点である．
+ワークシート上でセルの間にカーソルが移動すると青色のバーが現れるから，そこで <code class="docutils literal notranslate"><span class="pre">&lt;shift-click&gt;</span></code> するとTinyMCEというちょっとしたワードプロセッサが起動する．
+これを使えばテキスト入力を行ない，かつWSIWYGエディタ経由でHTMLとCSSを作成して書式付けすることができる．
+つまりワークシート内で書式付きテキストを作成し注釈として付加することが可能なわけだ．
+一方，ダラー記号(<code class="docutils literal notranslate"><span class="pre">$</span></code>)あるいはダラー記号2つ(<code class="docutils literal notranslate"><span class="pre">$$</span></code>)の間に挟まれた文字列はMathJaxによってインラインあるいはディスプレイ数式として解釈される．</p>
+</section>
+<section id="latex">
+<span id="sec-custom-generation"></span><h2>LaTeXコード生成のカスタマイズ<a class="headerlink" href="#latex" title="Lien vers cette rubrique">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">latex()</span></code> コマンドによるLaTeXコードの生成をカスタマイズする方法は何通りも用意されている．
+ノートブックでもSageコマンドラインでも，すでに <code class="docutils literal notranslate"><span class="pre">latex</span></code> という名前のオブジェクトが定義済みで， <code class="docutils literal notranslate"><span class="pre">latex.</span></code> (ピリオド <code class="docutils literal notranslate"><span class="pre">.</span></code> に 注意)と入力して <code class="docutils literal notranslate"><span class="pre">[Tab]</span></code> キーを押せばメソッドの一覧を表示することができる．</p>
+<p class="with-sage-tab with-python-tab">ここでは <code class="docutils literal notranslate"><span class="pre">latex.matrix_delimiters</span></code> メソッドに注目してみよう．
+このメソッドを使えば，行列を囲む記号を大丸かっこ，角かっこ，中かっこ，縦棒などに変更することができる．
+何か形式上の制限があるわけではないから，好きなように組み合わせてかまわない．
+LaTeXで使われるバックスラッシュには，Pythonの文字列内でエスケープするためもう1個のバックスラッシュを付ける必要があることに注意．</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--2-input--1" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">A</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+<span class="go">\left(\begin{array}{rr}</span>
+<span class="go">0 &amp; 1 \\</span>
+<span class="go">2 &amp; 3</span>
+<span class="go">\end{array}\right)</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="o">.</span><span class="n">matrix_delimiters</span><span class="p">(</span><span class="n">left</span><span class="o">=</span><span class="s1">&#39;[&#39;</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="s1">&#39;]&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+<span class="go">\left[\begin{array}{rr}</span>
+<span class="go">0 &amp; 1 \\</span>
+<span class="go">2 &amp; 3</span>
+<span class="go">\end{array}\right]</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="o">.</span><span class="n">matrix_delimiters</span><span class="p">(</span><span class="n">left</span><span class="o">=</span><span class="s1">&#39;</span><span class="se">\\</span><span class="s1">{&#39;</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="s1">&#39;</span><span class="se">\\</span><span class="s1">}&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+<span class="go">\left\{\begin{array}{rr}</span>
+<span class="go">0 &amp; 1 \\</span>
+<span class="go">2 &amp; 3</span>
+<span class="go">\end{array}\right\}</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--2-input--2" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="nb">range</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">)))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+<span class="go">\left(\begin{array}{rr}</span>
+<span class="go">0 &amp; 1 \\</span>
+<span class="go">2 &amp; 3</span>
+<span class="go">\end{array}\right)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="o">.</span><span class="n">matrix_delimiters</span><span class="p">(</span><span class="n">left</span><span class="o">=</span><span class="s1">&#39;[&#39;</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="s1">&#39;]&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+<span class="go">\left[\begin{array}{rr}</span>
+<span class="go">0 &amp; 1 \\</span>
+<span class="go">2 &amp; 3</span>
+<span class="go">\end{array}\right]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="o">.</span><span class="n">matrix_delimiters</span><span class="p">(</span><span class="n">left</span><span class="o">=</span><span class="s1">&#39;</span><span class="se">\\</span><span class="s1">{&#39;</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="s1">&#39;</span><span class="se">\\</span><span class="s1">}&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+<span class="go">\left\{\begin{array}{rr}</span>
+<span class="go">0 &amp; 1 \\</span>
+<span class="go">2 &amp; 3</span>
+<span class="go">\end{array}\right\}</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">latex.vector_delimiters</span></code> メソッドも同様の機能をもつ．</p>
+<p class="with-sage-tab with-python-tab">(整数，有理数，実数など)標準的な環や体をどんな書体で表示するかは <code class="docutils literal notranslate"><span class="pre">latex.blackboard_bold</span></code> メソッドによって制御することができる．
+デフォルトではボールド体で表示されるが，手書きの場合にやるように黒板ボールド体(重ね打ち体)を使うこともできる．
+それにはSageのビルトインマクロ <code class="docutils literal notranslate"><span class="pre">\Bold{}</span></code> を再定義してやればよい．</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--3-input--1" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">latex</span><span class="p">(</span><span class="n">QQ</span><span class="p">)</span>
+<span class="go">\Bold{Q}</span>
+<span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.misc.html</span><span class="w"> </span><span class="kn">import</span> <span class="n">MathJax</span>
+<span class="gp">sage:</span> <span class="n">mj</span><span class="o">=</span><span class="n">MathJax</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">mj</span><span class="p">(</span><span class="n">QQ</span><span class="p">)</span>
+<span class="go">&lt;html&gt;\[\newcommand{\Bold}[1]{\mathbf{#1}}\Bold{Q}\]&lt;/html&gt;</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="o">.</span><span class="n">blackboard_bold</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">mj</span><span class="p">(</span><span class="n">QQ</span><span class="p">)</span>
+<span class="go">&lt;html&gt;\[\newcommand{\Bold}[1]{\mathbb{#1}}\Bold{Q}\]&lt;/html&gt;</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="o">.</span><span class="n">blackboard_bold</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--3-input--2" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="p">(</span><span class="n">QQ</span><span class="p">)</span>
+<span class="go">\Bold{Q}</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.misc.html</span><span class="w"> </span><span class="kn">import</span> <span class="n">MathJax</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">mj</span><span class="o">=</span><span class="n">MathJax</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">mj</span><span class="p">(</span><span class="n">QQ</span><span class="p">)</span>
+<span class="go">&lt;html&gt;\[\newcommand{\Bold}[1]{\mathbf{#1}}\Bold{Q}\]&lt;/html&gt;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="o">.</span><span class="n">blackboard_bold</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">mj</span><span class="p">(</span><span class="n">QQ</span><span class="p">)</span>
+<span class="go">&lt;html&gt;\[\newcommand{\Bold}[1]{\mathbb{#1}}\Bold{Q}\]&lt;/html&gt;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="o">.</span><span class="n">blackboard_bold</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">新しいマクロやパッケージなどを追加して，TeXの高い拡張性を利用することができる．
+まず，ノートブックでMathJaxが短いTeXコードを解釈する際に使われる，自分用のマクロを追加してみよう．</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--4-input--1" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">latex</span><span class="o">.</span><span class="n">extra_macros</span><span class="p">()</span>
+<span class="go">&#39;&#39;</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="o">.</span><span class="n">add_macro</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\\</span><span class="s2">newcommand{</span><span class="se">\\</span><span class="s2">foo}</span><span class="si">{bar}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="o">.</span><span class="n">extra_macros</span><span class="p">()</span>
+<span class="go">&#39;\\newcommand{\\foo}{bar}&#39;</span>
+<span class="gp">sage:</span> <span class="n">var</span><span class="p">(</span><span class="s1">&#39;x y&#39;</span><span class="p">)</span>
+<span class="go">(x, y)</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="p">(</span><span class="n">x</span><span class="o">+</span><span class="n">y</span><span class="p">)</span>
+<span class="go">x + y</span>
+<span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.misc.html</span><span class="w"> </span><span class="kn">import</span> <span class="n">MathJax</span>
+<span class="gp">sage:</span> <span class="n">mj</span><span class="o">=</span><span class="n">MathJax</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">mj</span><span class="p">(</span><span class="n">x</span><span class="o">+</span><span class="n">y</span><span class="p">)</span>
+<span class="go">&lt;html&gt;\[\newcommand{\foo}{bar}x + y\]&lt;/html&gt;</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--4-input--2" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="o">.</span><span class="n">extra_macros</span><span class="p">()</span>
+<span class="go">&#39;&#39;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="o">.</span><span class="n">add_macro</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\\</span><span class="s2">newcommand{</span><span class="se">\\</span><span class="s2">foo}</span><span class="si">{bar}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="o">.</span><span class="n">extra_macros</span><span class="p">()</span>
+<span class="go">&#39;\\newcommand{\\foo}{bar}&#39;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">var</span><span class="p">(</span><span class="s1">&#39;x y&#39;</span><span class="p">)</span>
+<span class="go">(x, y)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="p">(</span><span class="n">x</span><span class="o">+</span><span class="n">y</span><span class="p">)</span>
+<span class="go">x + y</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.misc.html</span><span class="w"> </span><span class="kn">import</span> <span class="n">MathJax</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">mj</span><span class="o">=</span><span class="n">MathJax</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">mj</span><span class="p">(</span><span class="n">x</span><span class="o">+</span><span class="n">y</span><span class="p">)</span>
+<span class="go">&lt;html&gt;\[\newcommand{\foo}{bar}x + y\]&lt;/html&gt;</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">以上のようなやり方で追加したマクロは，MathJaxでは対応しきれない大規模な処理が発生してシステム上のTeXが呼ばれるような場合にも使われる．
+自立したLaTeX文書のプリアンブルを定義する <code class="docutils literal notranslate"><span class="pre">latex_extra_preamble</span></code> コマンドの使い方は以下で具体例を示す．
+これまで通りPython文字列中ではバックスラッシュが二重になっていることに注意．</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--5-input--1" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">latex</span><span class="o">.</span><span class="n">extra_macros</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="o">.</span><span class="n">extra_preamble</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.misc.latex</span><span class="w"> </span><span class="kn">import</span> <span class="n">latex_extra_preamble</span>
+<span class="gp">sage:</span> <span class="nb">print</span><span class="p">(</span><span class="n">latex_extra_preamble</span><span class="p">())</span>
+<span class="go">\newcommand{\ZZ}{\Bold{Z}}</span>
+<span class="gp">...</span>
+<span class="go">\newcommand{\Bold}[1]{\mathbf{#1}}</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="o">.</span><span class="n">add_macro</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\\</span><span class="s2">newcommand{</span><span class="se">\\</span><span class="s2">foo}</span><span class="si">{bar}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="nb">print</span><span class="p">(</span><span class="n">latex_extra_preamble</span><span class="p">())</span>
+<span class="go">\newcommand{\ZZ}{\Bold{Z}}</span>
+<span class="gp">...</span>
+<span class="go">\newcommand{\Bold}[1]{\mathbf{#1}}</span>
+<span class="go">\newcommand{\foo}{bar}</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--5-input--2" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="o">.</span><span class="n">extra_macros</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="o">.</span><span class="n">extra_preamble</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.misc.latex</span><span class="w"> </span><span class="kn">import</span> <span class="n">latex_extra_preamble</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">print</span><span class="p">(</span><span class="n">latex_extra_preamble</span><span class="p">())</span>
+<span class="go">\newcommand{\ZZ}{\Bold{Z}}</span>
+<span class="gp">...</span>
+<span class="go">\newcommand{\Bold}[1]{\mathbf{#1}}</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="o">.</span><span class="n">add_macro</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\\</span><span class="s2">newcommand{</span><span class="se">\\</span><span class="s2">foo}</span><span class="si">{bar}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">print</span><span class="p">(</span><span class="n">latex_extra_preamble</span><span class="p">())</span>
+<span class="go">\newcommand{\ZZ}{\Bold{Z}}</span>
+<span class="gp">...</span>
+<span class="go">\newcommand{\Bold}[1]{\mathbf{#1}}</span>
+<span class="go">\newcommand{\foo}{bar}</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>長く複雑なLaTeX表現を処理するために，LaTeXファイルのプリアンブルでパッケージ類を付加してやることができる．
+<code class="docutils literal notranslate"><span class="pre">latex.add_to_preamble</span></code> コマンドを使えば好きなものをプリアンブルに取り込めるし， <code class="docutils literal notranslate"><span class="pre">latex.add_package_to_preamble_if_available</span></code> コマンドはプリアンブルへの取り込みを実行する前に，指定したパッケージが利用可能かどうかをチェックしてくれる．</p>
+<p class="with-sage-tab with-python-tab">以下の例ではプリアンブルでgeometryパッケージを取り込み，ページ上でTeXに割り当てる領域(実質的にはマージン)サイズを指定している．
+例によってPython文字列のバックスラッシュは二重になっていることに注意．</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--6-input--1" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.misc.latex</span><span class="w"> </span><span class="kn">import</span> <span class="n">latex_extra_preamble</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="o">.</span><span class="n">extra_macros</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="o">.</span><span class="n">extra_preamble</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="o">.</span><span class="n">add_to_preamble</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\\</span><span class="s1">usepackage</span><span class="si">{geometry}</span><span class="s1">&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="o">.</span><span class="n">add_to_preamble</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\\</span><span class="s1">geometry{letterpaper,total={8in,10in}}&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="o">.</span><span class="n">extra_preamble</span><span class="p">()</span>
+<span class="go">&#39;\\usepackage{geometry}\\geometry{letterpaper,total={8in,10in}}&#39;</span>
+<span class="gp">sage:</span> <span class="nb">print</span><span class="p">(</span><span class="n">latex_extra_preamble</span><span class="p">())</span>
+<span class="go">\usepackage{geometry}\geometry{letterpaper,total={8in,10in}}</span>
+<span class="go">\newcommand{\ZZ}{\Bold{Z}}</span>
+<span class="gp">...</span>
+<span class="go">\newcommand{\Bold}[1]{\mathbf{#1}}</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--6-input--2" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.misc.latex</span><span class="w"> </span><span class="kn">import</span> <span class="n">latex_extra_preamble</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="o">.</span><span class="n">extra_macros</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="o">.</span><span class="n">extra_preamble</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="o">.</span><span class="n">add_to_preamble</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\\</span><span class="s1">usepackage</span><span class="si">{geometry}</span><span class="s1">&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="o">.</span><span class="n">add_to_preamble</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\\</span><span class="s1">geometry{letterpaper,total={8in,10in}}&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="o">.</span><span class="n">extra_preamble</span><span class="p">()</span>
+<span class="go">&#39;\\usepackage{geometry}\\geometry{letterpaper,total={8in,10in}}&#39;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">print</span><span class="p">(</span><span class="n">latex_extra_preamble</span><span class="p">())</span>
+<span class="go">\usepackage{geometry}\geometry{letterpaper,total={8in,10in}}</span>
+<span class="go">\newcommand{\ZZ}{\Bold{Z}}</span>
+<span class="gp">...</span>
+<span class="go">\newcommand{\Bold}[1]{\mathbf{#1}}</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">あるパッケージの存在確認をした上で取り込みを実行することもできる．
+例として，ここでは存在しないはずのパッケージのプリアンブルへの取り込みを試みてみよう．</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--7-input--1" name="tab-set--7" type="radio" /><label class="tab-label" for="tab-set--7-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">latex</span><span class="o">.</span><span class="n">extra_preamble</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="o">.</span><span class="n">extra_preamble</span><span class="p">()</span>
+<span class="go">&#39;&#39;</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="o">.</span><span class="n">add_to_preamble</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\\</span><span class="s1">usepackage{foo-bar-unchecked}&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="o">.</span><span class="n">extra_preamble</span><span class="p">()</span>
+<span class="go">&#39;\\usepackage{foo-bar-unchecked}&#39;</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="o">.</span><span class="n">add_package_to_preamble_if_available</span><span class="p">(</span><span class="s1">&#39;foo-bar-checked&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="o">.</span><span class="n">extra_preamble</span><span class="p">()</span>
+<span class="go">&#39;\\usepackage{foo-bar-unchecked}&#39;</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--7-input--2" name="tab-set--7" type="radio" /><label class="tab-label" for="tab-set--7-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="o">.</span><span class="n">extra_preamble</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="o">.</span><span class="n">extra_preamble</span><span class="p">()</span>
+<span class="go">&#39;&#39;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="o">.</span><span class="n">add_to_preamble</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\\</span><span class="s1">usepackage{foo-bar-unchecked}&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="o">.</span><span class="n">extra_preamble</span><span class="p">()</span>
+<span class="go">&#39;\\usepackage{foo-bar-unchecked}&#39;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="o">.</span><span class="n">add_package_to_preamble_if_available</span><span class="p">(</span><span class="s1">&#39;foo-bar-checked&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="o">.</span><span class="n">extra_preamble</span><span class="p">()</span>
+<span class="go">&#39;\\usepackage{foo-bar-unchecked}&#39;</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-custom-processing">
+<span id="id3"></span><h2>LaTeX処理のカスタマイズ<a class="headerlink" href="#sec-custom-processing" title="Lien vers cette rubrique">¶</a></h2>
+<p>システムで公開運用されているTeXシステムから好みの種類を指定して，出力形式を変更することも可能だ．
+さらに，ノートブックがMathJax(簡易TeX表現用)とTeXシステム(複雑なLaTeX表現用)を使い分ける仕方を制御することができる．</p>
+<p><code class="docutils literal notranslate"><span class="pre">latex.engine()</span></code> コマンドを使えば，複雑なLaTeX表現に遭遇した場合，システム上で運用されているTeXの実行形式  <code class="docutils literal notranslate"><span class="pre">latex</span></code>, <code class="docutils literal notranslate"><span class="pre">pdflatex</span></code> または <code class="docutils literal notranslate"><span class="pre">xelatex</span></code> の内どれを使って処理するかを指定することができる．
+<code class="docutils literal notranslate"><span class="pre">view()</span></code> がsageコマンドラインから発行されると，実行形式 <code class="docutils literal notranslate"><span class="pre">latex</span></code> が選択されるから，出力はdviファイルとなりsageにおける表示にも(xdviのような)dviビューワーが使われる．
+これに対し，TeX実行形式として <code class="docutils literal notranslate"><span class="pre">pdflatex</span></code> が設定された状態でsageコマンドラインから <code class="docutils literal notranslate"><span class="pre">view()</span></code> を呼ぶと，出力はPDFファイルとなってSageが表示に使用するのはシステム上のPDF表示ユーティリティ(acrobat，okular, evinceなど)となる．</p>
+<p class="with-sage-tab with-python-tab">ノートブックでは，簡単なTeX表現だからMathJaxで処理できるのか，あるいは複雑なLaTeX表現のためシステム上のTeXを援用すべきなのか，判断の手掛りを与えてやる必要がある．
+手掛りとするのは文字列リストで，リストに含まれる文字列が処理対象のLaTeX表現に含まれていたらノートブックはMathJaxを飛ばしてlatex(もしくは <code class="docutils literal notranslate"><span class="pre">latex.engine()</span></code> コマンドで指定された実行形式)による処理を開始する．
+このリストは <code class="docutils literal notranslate"><span class="pre">latex.add_to_mathjax_avoid_list</span></code> および <code class="docutils literal notranslate"><span class="pre">latex.mathjax_avoid_list</span></code> コマンドによって指定される．</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--8-input--1" name="tab-set--8" type="radio" /><label class="tab-label" for="tab-set--8-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="c1"># not tested</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="o">.</span><span class="n">mathjax_avoid_list</span><span class="p">([])</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="o">.</span><span class="n">mathjax_avoid_list</span><span class="p">()</span>
+<span class="go">[]</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="o">.</span><span class="n">mathjax_avoid_list</span><span class="p">([</span><span class="s1">&#39;foo&#39;</span><span class="p">,</span> <span class="s1">&#39;bar&#39;</span><span class="p">])</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="o">.</span><span class="n">mathjax_avoid_list</span><span class="p">()</span>
+<span class="go">[&#39;foo&#39;, &#39;bar&#39;]</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="o">.</span><span class="n">add_to_mathjax_avoid_list</span><span class="p">(</span><span class="s1">&#39;tikzpicture&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="o">.</span><span class="n">mathjax_avoid_list</span><span class="p">()</span>
+<span class="go">[&#39;foo&#39;, &#39;bar&#39;, &#39;tikzpicture&#39;]</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="o">.</span><span class="n">mathjax_avoid_list</span><span class="p">([])</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="o">.</span><span class="n">mathjax_avoid_list</span><span class="p">()</span>
+<span class="go">[]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--8-input--2" name="tab-set--8" type="radio" /><label class="tab-label" for="tab-set--8-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="c1"># not tested</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="o">.</span><span class="n">mathjax_avoid_list</span><span class="p">([])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="o">.</span><span class="n">mathjax_avoid_list</span><span class="p">()</span>
+<span class="go">[]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="o">.</span><span class="n">mathjax_avoid_list</span><span class="p">([</span><span class="s1">&#39;foo&#39;</span><span class="p">,</span> <span class="s1">&#39;bar&#39;</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="o">.</span><span class="n">mathjax_avoid_list</span><span class="p">()</span>
+<span class="go">[&#39;foo&#39;, &#39;bar&#39;]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="o">.</span><span class="n">add_to_mathjax_avoid_list</span><span class="p">(</span><span class="s1">&#39;tikzpicture&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="o">.</span><span class="n">mathjax_avoid_list</span><span class="p">()</span>
+<span class="go">[&#39;foo&#39;, &#39;bar&#39;, &#39;tikzpicture&#39;]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="o">.</span><span class="n">mathjax_avoid_list</span><span class="p">([])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="o">.</span><span class="n">mathjax_avoid_list</span><span class="p">()</span>
+<span class="go">[]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>ノートブック上で  <code class="docutils literal notranslate"><span class="pre">view()</span></code> コマンド，あるいは &quot;Typeset&quot;ボタンがチェックされた状態でLaTeX表式が生成されたが， <code class="docutils literal notranslate"><span class="pre">latex.mathjax_avoid_list</span></code> によってシステム上のLaTeXが別途必要とされたとしよう．
+すると，そのLaTeX表式は(<code class="docutils literal notranslate"><span class="pre">latex.engine()</span></code> で設定した)指定のTeX実行形式によって処理される．
+しかし，Sageは(コマンドライン上のように)外部ビューワーを起動して表示する代わりに，結果をセル出力としてきっちりトリミングした1個の画像に変換してからワークシートに挿入する．</p>
+<p>変換が実際にどう実行されるかについては，いくつもの要因が影響している．
+しかし大勢は，TeX実行形式として何が指定されているか，そして利用可能な変換ユーティリティは何かによって決まるようだ．
+<code class="docutils literal notranslate"><span class="pre">dvips</span></code>, <code class="docutils literal notranslate"><span class="pre">ps2pdf</span></code>, <code class="docutils literal notranslate"><span class="pre">dvipng</span></code> そして <code class="docutils literal notranslate"><span class="pre">ImageMagick</span></code> に含まれる <code class="docutils literal notranslate"><span class="pre">convert</span></code> の四種の優秀な変換ユーティリティがあれば，あらゆる状況に対処できるだろう．
+目標はワークシートに挿入して表示可能なPNGファイルを生成することで，LaTeX表式からdvi形式へのLaTeXエンジンによる変換が成功していれば，dvipngが変換を仕上げてくれる．
+LaTeX表式とLaTeXエンジンの生成するdvi形式にdvipngが扱えないspecial命令が入っている場合には，dvipsでポストスクリプトファイルへ変換する．
+ポストスクリプトあるいは <code class="docutils literal notranslate"><span class="pre">pdflatex</span></code> エンジンによって出力されたPDFファイルは  <code class="docutils literal notranslate"><span class="pre">convert</span></code> ユーティリティによってPNG形式へ変換される．
+ここで紹介した二つの変換ユーティリティは <code class="docutils literal notranslate"><span class="pre">have_dvipng()</span></code> と <code class="docutils literal notranslate"><span class="pre">have_convert()</span></code> ルーチンを使って存在を確認することができる．</p>
+<p>必要な変換プログラムがインストールされていれば変換は自動的に行われる．
+ない場合は，何が不足していて，どこからダウンロードすればよいかを告げるエラーメッセージが表示される．</p>
+<p class="with-sage-tab with-python-tab">どうすれば複雑なLaTeX表式を処理できるのか，その具体例として次節(<a class="reference internal" href="#sec-tkz-graph"><span class="std std-ref">具体例：  tkz-graphによる連結グラフの作成</span></a>)ではLaTeXの <code class="docutils literal notranslate"><span class="pre">tkz-graph</span></code> パッケージを使って高品位の連結グラフを作成する方法を解説する．
+他にも例が見たければ，パッケージ化済みのテストケースが用意されている．
+利用するには， 以下で見るように <code class="docutils literal notranslate"><span class="pre">sage.misc.latex.LatexExamples</span></code> クラスのインスタンスである <code class="docutils literal notranslate"><span class="pre">sage.misc.latex.latex_examples</span></code> オブジェクトをインポートしなければならない．
+現在，このクラスには可換図，組合せ論グラフと結び目理論，およびpstricks関連の例題が含まれており，各々がxy, tkz-graph, xypic, pstricksパッケージの使用例になっている．
+インポートを終えたら， <code class="docutils literal notranslate"><span class="pre">latex_examples</span></code> をタブ補完してパッケージに含まれる実例を表示してみよう．
+例題各々で適正な表示に必要なパッケージや手続きが解説されている．
+(プリアンブルやlatexエンジン類が全て上手く設定されていても)実際に例題を表示するには <code class="docutils literal notranslate"><span class="pre">view()</span></code> を使わなくてはならない．</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--9-input--1" name="tab-set--9" type="radio" /><label class="tab-label" for="tab-set--9-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.misc.latex</span><span class="w"> </span><span class="kn">import</span> <span class="n">latex_examples</span>
+<span class="gp">sage:</span> <span class="n">latex_examples</span><span class="o">.</span><span class="n">diagram</span><span class="p">()</span>
+<span class="go">LaTeX example for testing display of a commutative diagram produced</span>
+<span class="go">by xypic.</span>
+
+<span class="go">To use, try to view this object -- it will not work.  Now try</span>
+<span class="go">&#39;latex.add_to_preamble(&quot;\\usepackage[matrix,arrow,curve,cmtip]{xy}&quot;)&#39;,</span>
+<span class="go">and try viewing again. You should get a picture (a part of the diagram arising</span>
+<span class="go">from a filtered chain complex).</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--9-input--2" name="tab-set--9" type="radio" /><label class="tab-label" for="tab-set--9-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.misc.latex</span><span class="w"> </span><span class="kn">import</span> <span class="n">latex_examples</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex_examples</span><span class="o">.</span><span class="n">diagram</span><span class="p">()</span>
+<span class="go">LaTeX example for testing display of a commutative diagram produced</span>
+<span class="go">by xypic.</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">To use, try to view this object -- it will not work.  Now try</span>
+<span class="go">&#39;latex.add_to_preamble(&quot;\\usepackage[matrix,arrow,curve,cmtip]{xy}&quot;)&#39;,</span>
+<span class="go">and try viewing again. You should get a picture (a part of the diagram arising</span>
+<span class="go">from a filtered chain complex).</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="tkz-graph">
+<span id="sec-tkz-graph"></span><h2>具体例：  tkz-graphによる連結グラフの作成<a class="headerlink" href="#tkz-graph" title="Lien vers cette rubrique">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">tkz-graph</span></code> パッケージを使って高品位の連結グラフ(以降はたんに「グラフ」と呼ぶ)を作成することができる．
+このパッケージは <code class="docutils literal notranslate"><span class="pre">pgf</span></code> ライブラリの <code class="docutils literal notranslate"><span class="pre">tikz</span></code> フロントエンド上に構築されている．
+したがってその全構成要素がシステム運用中のTeXで利用可能でなければならないが，TeXシステムによっては必要なパッケージが全て最新になっているとは限らない．
+満足すべき結果を得るには，必要なパッケージの最新版をユーザのtexmf配下にインストールする必要が生ずるかもしれない．
+個人または公開利用のためのTeXのインストールや管理運用についてはこのチュートリアルの範囲を越えるが，必要な情報は簡単に見つかるはずだ．
+必要なファイル類は <a class="reference internal" href="#sec-system-wide-tex"><span class="std std-ref">TeXシステムの完全な運用</span></a> 節に挙げられている．</p>
+<p>まずは土台とするLaTeX文書のプリアンブルで必要なパッケージが付加されることを確認しておこう．
+グラフ画像はdviファイルを経由すると正しく生成されないので，latexエンジンとしては <code class="docutils literal notranslate"><span class="pre">pdflatex</span></code> プログラムを指定するのが一番だ．
+すると，Sageコマンドライン上で <code class="docutils literal notranslate"><span class="pre">view(graphs.CompleteGraph(4))</span></code> の実行が可能になり，完結したグラフ <span class="math notranslate nohighlight">\(K_4\)</span> の適切なPDF画像が生成されるはずだ．</p>
+<p class="with-sage-tab with-python-tab">ノートブックでも同様の動作を再現するには，グラフを表わすLaTeXコードのMathJaxによる処理を <code class="docutils literal notranslate"><span class="pre">mathjax</span> <span class="pre">avoid</span> <span class="pre">list</span></code> を使って抑止する必要がある．
+グラフは <code class="docutils literal notranslate"><span class="pre">tikzpicture</span></code> 環境で取り込まれるから，文字列 <code class="docutils literal notranslate"><span class="pre">tikzpicture</span></code> を <code class="docutils literal notranslate"><span class="pre">mathjax</span> <span class="pre">avoid</span> <span class="pre">list</span></code> に入れておくとよい．
+そうしてからワークシートで <code class="docutils literal notranslate"><span class="pre">view(graphs.CompleteGraph(4))</span></code> を実行するとpdflatexがPDFファイルを生成し，ついで <code class="docutils literal notranslate"><span class="pre">convert</span></code> ユーティリティが抽出したPNG画像がワークシートの出力セルに挿入されることになる．
+ノートブック上でグラフをLaTeXにグラフを処理させるために必要なコマンド操作を以下に示す．</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--10-input--1" name="tab-set--10" type="radio" /><label class="tab-label" for="tab-set--10-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.graphs.graph_latex</span><span class="w"> </span><span class="kn">import</span> <span class="n">setup_latex_preamble</span>
+<span class="gp">sage:</span> <span class="n">setup_latex_preamble</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="o">.</span><span class="n">extra_preamble</span><span class="p">()</span> <span class="c1"># random - システムで運用されているTeXに依存</span>
+<span class="go">&#39;\\usepackage{tikz}\n\\usepackage{tkz-graph}\n\\usepackage{tkz-berge}\n&#39;</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="o">.</span><span class="n">engine</span><span class="p">(</span><span class="s1">&#39;pdflatex&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="o">.</span><span class="n">add_to_mathjax_avoid_list</span><span class="p">(</span><span class="s1">&#39;tikzpicture&#39;</span><span class="p">)</span>  <span class="c1"># not tested</span>
+<span class="gp">sage:</span> <span class="n">latex</span><span class="o">.</span><span class="n">mathjax_avoid_list</span><span class="p">()</span>                      <span class="c1"># not tested</span>
+<span class="go">[&#39;tikz&#39;, &#39;tikzpicture&#39;]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--10-input--2" name="tab-set--10" type="radio" /><label class="tab-label" for="tab-set--10-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.graphs.graph_latex</span><span class="w"> </span><span class="kn">import</span> <span class="n">setup_latex_preamble</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">setup_latex_preamble</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="o">.</span><span class="n">extra_preamble</span><span class="p">()</span> <span class="c1"># random - システムで運用されているTeXに依存</span>
+<span class="go">&#39;\\usepackage{tikz}\n\\usepackage{tkz-graph}\n\\usepackage{tkz-berge}\n&#39;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="o">.</span><span class="n">engine</span><span class="p">(</span><span class="s1">&#39;pdflatex&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="o">.</span><span class="n">add_to_mathjax_avoid_list</span><span class="p">(</span><span class="s1">&#39;tikzpicture&#39;</span><span class="p">)</span>  <span class="c1"># not tested</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">latex</span><span class="o">.</span><span class="n">mathjax_avoid_list</span><span class="p">()</span>                      <span class="c1"># not tested</span>
+<span class="go">[&#39;tikz&#39;, &#39;tikzpicture&#39;]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>ここまで設定してから <code class="docutils literal notranslate"><span class="pre">view(graphs.CompleteGraph(4))</span></code> のようなコマンドを実行すると， <code class="docutils literal notranslate"><span class="pre">tkz-graph</span></code>  で表現されたグラフが  <code class="docutils literal notranslate"><span class="pre">pdflatex</span></code> で処理されてノートブックに挿入される．
+LaTeXに <code class="docutils literal notranslate"><span class="pre">tkz-graph</span></code> 経由でグラフを描画させる際には多くのオプションが影響するが，詳細はこの節の範囲を越えている．
+興味があればレファレンスマニュアル &quot;LaTeX Options for Graphs&quot;の解説を見てほしい．</p>
+</section>
+<section id="tex">
+<span id="sec-system-wide-tex"></span><h2>TeXシステムの完全な運用<a class="headerlink" href="#tex" title="Lien vers cette rubrique">¶</a></h2>
+<p>TeXをSageに統合して運用する際，高度な機能の多くはシステムに独立してインストールされたTeXがないと利用できない．
+Linux系システムではTeXliveを基にした基本TeXパッケージを採用しているディストリビューションが多く，OSXではTeXshop，WindowsではMikTeXなどが使われている．
+<code class="docutils literal notranslate"><span class="pre">convert</span></code> ユーティリティは <a class="reference external" href="http://www.imagemagick.org/">ImageMagick</a> パッケージ(簡単にダウンロード可能)に含まれているし， <code class="docutils literal notranslate"><span class="pre">dvipng</span></code>, <code class="docutils literal notranslate"><span class="pre">ps2pdf</span></code> と <code class="docutils literal notranslate"><span class="pre">dvips</span></code> の三つのプログラムはTeXパッケージに同梱されているはずだ．
+また <code class="docutils literal notranslate"><span class="pre">dvipng</span></code> は <a class="reference external" href="http://sourceforge.net/projects/dvipng/">http://sourceforge.net/projects/dvipng/</a> から， <code class="docutils literal notranslate"><span class="pre">ps2pdf</span></code> は <a class="reference external" href="http://www.ghostscript.com/">Ghostscript</a> の一部として入手することもできる．</p>
+<p>連結グラフの作画には，PGFライブラリの新しいバージョンに加えて <code class="docutils literal notranslate"><span class="pre">tkz-graph.sty</span></code> を <a class="reference external" href="https://www.ctan.org/pkg/tkz-graph">https://www.ctan.org/pkg/tkz-graph</a> から入手する必要があり，
+さらに <code class="docutils literal notranslate"><span class="pre">tkz-arith.sty</span></code>　とおそらく <code class="docutils literal notranslate"><span class="pre">tkz-berge.sty</span></code> も <a class="reference external" href="https://www.ctan.org/pkg/tkz-berge">https://www.ctan.org/pkg/tkz-berge</a> から入手する必要がある.</p>
+</section>
+<section id="id4">
+<h2>外部プログラム<a class="headerlink" href="#id4" title="Lien vers cette rubrique">¶</a></h2>
+<p>TeXとSageのさらなる統合運用に役立つプログラムが三つある．
+その一番目がsagetexで，このTeXマクロ集を使えばLaTeX文書からSage上の多様なオブジェクトに対する演算や組み込みコマンド <code class="docutils literal notranslate"><span class="pre">latex()</span></code> によるフォーマットなどを実行することができる．
+LaTeX文書のコンパイル処理過程で，Sageの演算やLaTeXによるフォーマット支援などの全ての機能も自動的に実行されるのである．
+sagetexを使えば，例えば数学試験作成において，問題の計算そのものをSageに実行させて対応する解答を正確に維持管理することなどが可能になる．
+詳細は <a class="reference internal" href="sagetex.html#sec-sagetex"><span class="std std-ref">SageTeXを使う</span></a> 節を参照してほしい．</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="programming.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">プログラミング</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="interfaces.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">インターフェイスについて</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2005--2026, The Sage Development Team
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Sage，LaTeXと仲間たち</a><ul>
+<li><a class="reference internal" href="#id1">概観</a></li>
+<li><a class="reference internal" href="#id2">基本的な使い方</a></li>
+<li><a class="reference internal" href="#latex">LaTeXコード生成のカスタマイズ</a></li>
+<li><a class="reference internal" href="#sec-custom-processing">LaTeX処理のカスタマイズ</a></li>
+<li><a class="reference internal" href="#tkz-graph">具体例：  tkz-graphによる連結グラフの作成</a></li>
+<li><a class="reference internal" href="#tex">TeXシステムの完全な運用</a></li>
+<li><a class="reference internal" href="#id4">外部プログラム</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=2367d888"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=a929ab5d"></script>
+    <script src="_static/tabs.js?v=3ee01567"></script>
+    <script src="_static/thebelab-helper.js"></script>
+    <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script>window.MathJax = {"tex": {"macros": {"ZZ": "\\Bold{Z}", "NN": "\\Bold{N}", "RR": "\\Bold{R}", "CC": "\\Bold{C}", "QQ": "\\Bold{Q}", "QQbar": "\\overline{\\QQ}", "GF": ["\\Bold{F}_{#1}", 1], "Zp": ["\\Bold{Z}_{#1}", 1], "Qp": ["\\Bold{Q}_{#1}", 1], "Zmod": ["\\ZZ/#1\\ZZ", 1], "CDF": "\\Bold{C}", "CIF": "\\Bold{C}", "CLF": "\\Bold{C}", "RDF": "\\Bold{R}", "RIF": "\\Bold{I} \\Bold{R}", "RLF": "\\Bold{R}", "SL": "\\mathrm{SL}", "PSL": "\\mathrm{PSL}", "lcm": "\\mathop{\\operatorname{lcm}}", "dist": "\\mathrm{dist}", "Bold": ["\\mathbf{#1}", 1]}, "inlineMath": [["$", "$"], ["\\(", "\\)"]], "maxBuffer": 51200, "autoload": {"color": [], "colorv2": ["color"]}}}</script>
+    <script defer="defer" src="../../_static/mathjax/tex-chtml.js"></script>
+    <script src="_static/jupyter-sphinx-furo.js?v=24b7fe9d"></script>
+    </body>
+</html>

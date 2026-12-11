@@ -1,0 +1,515 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Stichwortverzeichnis" href="genindex.html"><link rel="search" title="Suche" href="search.html"><link rel="next" title="Reviewing Code" href="review.html"><link rel="prev" title="The Sage Repository on GitHub" href="github.html">
+        <link rel="prefetch" href="_static/logo_sagemath_black.svg" as="image">
+        <link rel="prefetch" href="_static/logo_sagemath_white.svg" as="image">
+
+    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>Using Git with GitHub - Developer Guide</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="_static/thebelab.css" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/custom-furo.css?v=d2ecc25a" />
+    <link rel="stylesheet" type="text/css" href="_static/custom-jupyter-sphinx.css?v=75860c6b" />
+    <link rel="stylesheet" type="text/css" href="_static/custom-codemirror-monokai.css?v=b5588f12" />
+    <link rel="stylesheet" type="text/css" href="_static/custom-tabs.css?v=8a724d73" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #eeffcc;
+  --color-code-foreground: black;
+  --color-brand-primary: #0f0fff;
+  --color-brand-content: #0f0fff;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">Developer Guide</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><div class="sidebar-scroll"><a class="sidebar-brand" href="..\index.html">
+  
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="_static/logo_sagemath_black.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="_static/logo_sagemath_white.svg" alt="Dark Logo"/>
+  </div>
+  
+      <span class="sidebar-brand-text">Version 10.10 Documentation</span>
+  
+</a><div class="select-wrapper">
+  <select id="versions-menu" onchange="changeVersion()">
+    <option value="" selected>other version</option>
+    <option value="https://doc-develop--sagemath.netlify.app">develop</option>
+  </select>
+</div><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Suche" name="q" aria-label="Suche">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-home">
+  <div class="sidebar-tree">
+    <ul><li class="toctree-l1">
+      <a class="reference internal" href="index.html">Home - Developer Guide</a>
+    </li></ul>
+  </div>
+</div><div class="sidebar-tree">
+  <ul>
+<li class="toctree-l1"><a class="reference internal" href="walkthrough.html">Development Walk-through</a></li>
+<li class="toctree-l1"><a class="reference internal" href="git_setup.html">Setting Up Git</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="github.html">The Sage Repository on GitHub</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Using Git with GitHub</a></li>
+<li class="toctree-l1"><a class="reference internal" href="review.html">Reviewing Code</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="git_basic.html">Git Basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="git_advanced.html">Advanced Git</a></li>
+<li class="toctree-l1"><a class="reference internal" href="git_background.html">Git Tips and References</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="workspace.html">Setting up Your Workspace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="coding_basics.html">General Conventions</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="doctesting.html">Running Sage’s Doctests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="portability_testing.html">Testing on Multiple Platforms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tools.html">Development and Testing Tools</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="sage_manuals.html">The Sage Manuals</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="coding_in_python.html">Coding in Python for Sage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="coding_in_cython.html">Coding in Cython</a></li>
+<li class="toctree-l1"><a class="reference internal" href="coding_in_other.html">Using External Libraries and Interfaces</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="packaging.html">Packaging Third-Party Code for Sage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downstream.html">Packaging SageMath Downstream</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/sagemath/sage/blob/develop/src/doc/en/developer\workflows.rst" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/sagemath/sage/edit/develop/src/doc/en/developer\workflows.rst" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="using-git-with-github">
+<span id="chapter-workflows"></span><h1>Using Git with GitHub<a class="headerlink" href="#using-git-with-github" title="Link to this heading">¶</a></h1>
+<p>We continue our introduction to Sage development from <a class="reference internal" href="walkthrough.html#chapter-walkthrough"><span class="std std-ref">Development Walk-through</span></a>.
+We discuss how to push your local changes to your fork of the GitHub Sage repository
+so that your changes can be reviewed for inclusion in Sage.</p>
+<p>Before proceeding, check that you have <code class="docutils literal notranslate"><span class="pre">origin</span></code> and <code class="docutils literal notranslate"><span class="pre">upstream</span></code> remotes right</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>git<span class="w"> </span>remote<span class="w"> </span>-v
+<span class="go">origin  https://github.com/alice/sage.git (fetch)</span>
+<span class="go">origin  https://github.com/alice/sage.git (push)</span>
+<span class="go">upstream    https://github.com/sagemath/sage.git (fetch)</span>
+<span class="go">upstream    https://github.com/sagemath/sage.git (push)</span>
+</pre></div>
+</div>
+<section id="development-workflow-at-a-glance">
+<h2>Development workflow at a glance<a class="headerlink" href="#development-workflow-at-a-glance" title="Link to this heading">¶</a></h2>
+<img alt="_images/workflow.png" class="align-center" src="_images/workflow.png" />
+<ol class="arabic simple">
+<li><p>Alice creates a <a class="reference internal" href="walkthrough.html#section-walkthrough-branch"><span class="std std-ref">new local branch</span></a> and
+<a class="reference internal" href="walkthrough.html#section-walkthrough-commit"><span class="std std-ref">commits</span></a> changes to the Sage source files.</p></li>
+<li><p>Alice pushes the local branch to the remote <code class="docutils literal notranslate"><span class="pre">origin</span></code>, her fork of the Sage
+repo on GitHub, and with it <a class="reference internal" href="#section-workflows-push"><span class="std std-ref">creates a PR</span></a> to
+the Sage repo. When ready, Alice sets the PR to <code class="docutils literal notranslate"><span class="pre">needs</span> <span class="pre">review</span></code> status.</p></li>
+<li><p>Bob, a developer acting as reviewer, <a class="reference internal" href="#section-workflows-pr-checkout"><span class="std std-ref">examines the PR</span></a>, looks through the changes, leaves comments
+on the PR, and requests fixes (<code class="docutils literal notranslate"><span class="pre">needs</span> <span class="pre">work</span></code>).</p></li>
+<li><p>Alice makes more commits on top of her local branch, and pushes the new
+commits to the remote <code class="docutils literal notranslate"><span class="pre">origin</span></code>. These new commits are reflected in the PR.</p></li>
+<li><p>Bob looks through the changes in the new commits and reviews the changes.</p></li>
+<li><p>After a few of iterations of commenting and fixing, finally the reviewer Bob
+is satisfied, and then he approves the PR and sets it to <code class="docutils literal notranslate"><span class="pre">positive</span> <span class="pre">review</span></code>
+status.</p></li>
+</ol>
+</section>
+<section id="creating-a-new-pr">
+<span id="section-workflows-pr-create"></span><h2>Creating a new PR<a class="headerlink" href="#creating-a-new-pr" title="Link to this heading">¶</a></h2>
+<p>Suppose you have written an algorithm for calculating the last twin prime,
+committed the code to a local branch based upon <code class="docutils literal notranslate"><span class="pre">develop</span></code> branch. Now you
+want to add it to Sage. You would first open a PR for that</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>gh<span class="w"> </span>pr<span class="w"> </span>create
+<span class="go">? Where should we push the &#39;last-twin-prime&#39; branch? user/sage</span>
+
+<span class="go">Creating pull request for user:last-twin-prime into develop in sagemath/sage</span>
+
+<span class="go">? Title Last twin prime</span>
+<span class="go">? Choose a template PULL_REQUEST_TEMPLATE.md</span>
+<span class="go">? Body &lt;Received&gt;</span>
+<span class="go">? What&#39;s next? Submit as draft</span>
+<span class="go">https://github.com/sagemath/sage/pull/12345</span>
+</pre></div>
+</div>
+<p>This will create a new PR titled “Last twin prime” in the Sage repo for the
+branch pushed to your fork <code class="docutils literal notranslate"><span class="pre">alice/sage</span></code> from the local branch on your
+desktop. The title is automatically derived from the last commit title. If you
+don’t like this, then you can use the <code class="docutils literal notranslate"><span class="pre">-t</span></code> switch to specify it explicitly.
+See the manual page of the command <a class="reference external" href="https://cli.github.com/manual/gh_pr_create">gh pr create</a> for details.</p>
+<p>If you did not provide enough details about the PR at the prompts, you may want
+to edit the PR further via the web interface.</p>
+</section>
+<section id="checking-out-an-existing-pr">
+<span id="section-workflows-pr-checkout"></span><h2>Checking out an existing PR<a class="headerlink" href="#checking-out-an-existing-pr" title="Link to this heading">¶</a></h2>
+<p>If you want to base your work on an existing PR or want to review the code of a PR,
+then you would run</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>gh<span class="w"> </span>pr<span class="w"> </span>checkout<span class="w"> </span><span class="m">12345</span>
+<span class="go">remote: Enumerating objects: 7, done.</span>
+<span class="go">remote: Counting objects: 100% (7/7), done.</span>
+<span class="go">remote: Compressing objects: 100% (7/7), done.</span>
+<span class="go">remote: Total 7 (delta 0), reused 0 (delta 0), pack-reused 0</span>
+<span class="go">Unpacking objects: 100% (7/7), 25.50 KiB | 2.83 MiB/s, done.</span>
+<span class="go">From https://github.com/sagemath/sage</span>
+<span class="go"> * [new ref]               refs/pull/12345/head -&gt; last-twin-prime</span>
+<span class="go">Switched to branch &#39;last-twin-prime&#39;</span>
+</pre></div>
+</div>
+<p>The command <code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">pr</span> <span class="pre">checkout</span></code> downloads the branch of the PR. Just
+like the <code class="docutils literal notranslate"><span class="pre">create</span></code> command, you can specify the local branch name explicitly using
+the <code class="docutils literal notranslate"><span class="pre">-b</span></code> switch if you want.</p>
+</section>
+<section id="uploading-more-changes-to-github">
+<span id="section-workflows-push"></span><h2>Uploading more changes to GitHub<a class="headerlink" href="#uploading-more-changes-to-github" title="Link to this heading">¶</a></h2>
+<p>Once you have created a PR, edit the appropriate files and commit your changes
+to your local branch as described in <a class="reference internal" href="walkthrough.html#section-walkthrough-add-edit"><span class="std std-ref">Editing the source code</span></a> and
+<a class="reference internal" href="walkthrough.html#section-walkthrough-commit"><span class="std std-ref">Making commits</span></a>.</p>
+<p>If you are ready to share the changes up to now, upload your new commits to
+your fork by</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>git<span class="w"> </span>push<span class="w"> </span>origin
+<span class="go">Enumerating objects: 13, done.</span>
+<span class="go">Counting objects: 100% (13/13), done.</span>
+<span class="go">Delta compression using up to 12 threads</span>
+<span class="go">Compressing objects: 100% (7/7), done.</span>
+<span class="go">Writing objects: 100% (7/7), 1.98 KiB | 1.98 MiB/s, done.</span>
+<span class="go">Total 7 (delta 6), reused 0 (delta 0), pack-reused 0</span>
+<span class="go">remote: Resolving deltas: 100% (6/6), completed with 6 local objects.</span>
+<span class="go">To https://github.com/alice/sage.git</span>
+<span class="go"> + 352d842907...56ffdab967 last-twin-prime -&gt; last-twin-prime</span>
+</pre></div>
+</div>
+<p>Note that you do not push the branch to the remote <code class="docutils literal notranslate"><span class="pre">upstream</span></code> the Sage repo.
+Instead the new commits pushed to the remote <code class="docutils literal notranslate"><span class="pre">origin</span></code> are shown in the PR at
+the Sage repo.</p>
+</section>
+<section id="finishing-it-up">
+<span id="section-workflows-finish"></span><h2>Finishing it up<a class="headerlink" href="#finishing-it-up" title="Link to this heading">¶</a></h2>
+<p>It is common to go through a few iterations of commits before you
+push the branch, and you will probably also have pushed your branch a few
+times before your branch is ready for review.</p>
+<p>Once you are happy with the changes you pushed, they must be
+reviewed by someone else before they can be included in the next
+release of Sage. To mark your PR as ready for review, you should
+set it to <code class="docutils literal notranslate"><span class="pre">needs</span> <span class="pre">review</span></code> status.</p>
+</section>
+<section id="merging-the-upstream-develop-branch">
+<span id="section-workflows-merge"></span><h2>Merging the upstream develop branch<a class="headerlink" href="#merging-the-upstream-develop-branch" title="Link to this heading">¶</a></h2>
+<p>It commonly happens that <code class="docutils literal notranslate"><span class="pre">develop</span></code> branch at the remote <code class="docutils literal notranslate"><span class="pre">upstream</span></code> was
+updated and you need to merge the upstream changes to your local branch. Then
+you do</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>git<span class="w"> </span>fetch<span class="w"> </span>upstream<span class="w"> </span>develop:develop
+</pre></div>
+</div>
+<p>This fast-forwards your local <code class="docutils literal notranslate"><span class="pre">develop</span></code> branch to the upstream
+<code class="docutils literal notranslate"><span class="pre">develop</span></code> branch.</p>
+<p>Now you go back to your working branch and merge the updated <code class="docutils literal notranslate"><span class="pre">develop</span></code> branch</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>git<span class="w"> </span>merge<span class="w"> </span>develop
+<span class="go">....</span>
+</pre></div>
+</div>
+<p>If there was no upstream change conflicting with the changes you made locally,
+this merge operation will finish cleanly. Otherwise, you are in <em>merge
+conflict</em>. This rarely happens since Git is smart in merging changes. However,
+once merge conflict occurs, you have to manually resolve the conflicts. The
+conflict resolving procedure is explained in <a class="reference internal" href="git_basic.html#section-git-conflict"><span class="std std-ref">Conflict resolution</span></a>.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="review.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Reviewing Code</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="github.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">The Sage Repository on GitHub</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2005--2026, The Sage Development Team
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Using Git with GitHub</a><ul>
+<li><a class="reference internal" href="#development-workflow-at-a-glance">Development workflow at a glance</a></li>
+<li><a class="reference internal" href="#creating-a-new-pr">Creating a new PR</a></li>
+<li><a class="reference internal" href="#checking-out-an-existing-pr">Checking out an existing PR</a></li>
+<li><a class="reference internal" href="#uploading-more-changes-to-github">Uploading more changes to GitHub</a></li>
+<li><a class="reference internal" href="#finishing-it-up">Finishing it up</a></li>
+<li><a class="reference internal" href="#merging-the-upstream-develop-branch">Merging the upstream develop branch</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=ba7d6326"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=a929ab5d"></script>
+    <script src="_static/tabs.js?v=3ee01567"></script>
+    <script src="_static/thebelab-helper.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script src="_static/jupyter-sphinx-furo.js?v=24b7fe9d"></script>
+    </body>
+</html>

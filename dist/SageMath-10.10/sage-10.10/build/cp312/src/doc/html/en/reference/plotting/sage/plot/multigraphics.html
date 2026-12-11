@@ -1,0 +1,1488 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../..%5Cgenindex.html"><link rel="search" title="Search" href="../../..%5Csearch.html"><link rel="next" title="Plotting primitives" href="primitive.html"><link rel="prev" title="Graphics objects" href="graphics.html">
+        <link rel="prefetch" href="../../_static/logo_sagemath_black.svg" as="image">
+        <link rel="prefetch" href="../../_static/logo_sagemath_white.svg" as="image">
+
+    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>Graphics arrays and insets - 2D Graphics</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=9e535fb7" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tabs.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css?v=7f9a90b1" />
+    <link rel="stylesheet" type="text/css" href="../../_static/jupyter-sphinx.css?v=572af1d6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/thebelab.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom-furo.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom-jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom-codemirror-monokai.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom-tabs.css" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #eeffcc;
+  --color-code-foreground: black;
+  --color-brand-primary: #0f0fff;
+  --color-brand-content: #0f0fff;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">2D Graphics</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><div class="sidebar-scroll"><a class="sidebar-brand" href="..\..\..\index.html">
+  
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../../_static/logo_sagemath_black.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../../_static/logo_sagemath_white.svg" alt="Dark Logo"/>
+  </div>
+  
+      <span class="sidebar-brand-text">Version 10.10 Reference Manual</span>
+  
+</a><div class="select-wrapper">
+  <select id="versions-menu" onchange="changeVersion()">
+    <option value="" selected>other version</option>
+    <option value="https://doc-develop--sagemath.netlify.app">develop</option>
+  </select>
+</div><form class="sidebar-search-container" method="get" action="../../..%5Csearch.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-home">
+  <div class="sidebar-tree">
+    <ul><li class="toctree-l1">
+      <a class="reference internal" href="../../index.html">Home - 2D Graphics</a>
+    </li></ul>
+  </div>
+</div><div class="sidebar-tree">
+  <ul>
+<li class="toctree-l1"><a class="reference internal" href="plot.html">2D plotting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="text.html">Text in plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="colors.html">Colors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="animate.html">Animated plots</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="complex_plot.html">Complex plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contour_plot.html">Contour plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="density_plot.html">Density plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_field.html">Plotting fields</a></li>
+<li class="toctree-l1"><a class="reference internal" href="streamline_plot.html">Streamline plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scatter_plot.html">Scatter plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="step.html">Step function plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="histogram.html">Histograms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bar_chart.html">Bar charts</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../graphs/graph_plot.html">Graph plotting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix_plot.html">Matrix plots</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="arc.html">Arcs of circles and ellipses</a></li>
+<li class="toctree-l1"><a class="reference internal" href="arrow.html">Arrows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bezier_path.html">Bezier paths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="circle.html">Circles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="disk.html">Disks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ellipse.html">Ellipses</a></li>
+<li class="toctree-l1"><a class="reference internal" href="line.html">Line plots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="point.html">Points</a></li>
+<li class="toctree-l1"><a class="reference internal" href="polygon.html">Polygons</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hyperbolic_arc.html">Arcs in hyperbolic geometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hyperbolic_polygon.html">Polygons and triangles in hyperbolic geometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hyperbolic_regular_polygon.html">Regular polygons in the upper half model for hyperbolic plane</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="graphics.html">Graphics objects</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Graphics arrays and insets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="primitive.html">Plotting primitives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="misc.html">Plotting utilities</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/sagemath/sage/blob/develop/src\sage/plot/multigraphics.py" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/sagemath/sage/edit/develop/src\sage/plot/multigraphics.py" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="graphics-arrays-and-insets">
+<span id="sage-plot-multigraphics"></span><h1>Graphics arrays and insets<a class="headerlink" href="#graphics-arrays-and-insets" title="Link to this heading">¶</a></h1>
+<p id="module-sage.plot.multigraphics">This module defines the classes <a class="reference internal" href="#sage.plot.multigraphics.MultiGraphics" title="sage.plot.multigraphics.MultiGraphics"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiGraphics</span></code></a> and
+<a class="reference internal" href="#sage.plot.multigraphics.GraphicsArray" title="sage.plot.multigraphics.GraphicsArray"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicsArray</span></code></a>. The class <a class="reference internal" href="#sage.plot.multigraphics.MultiGraphics" title="sage.plot.multigraphics.MultiGraphics"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiGraphics</span></code></a> is the base class
+for 2-dimensional graphical objects that are composed of various
+<a class="reference internal" href="graphics.html#sage.plot.graphics.Graphics" title="sage.plot.graphics.Graphics"><code class="xref py py-class docutils literal notranslate"><span class="pre">Graphics</span></code></a> objects, arranged in a given canvas.
+The subclass <a class="reference internal" href="#sage.plot.multigraphics.GraphicsArray" title="sage.plot.multigraphics.GraphicsArray"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicsArray</span></code></a> is for
+<a class="reference internal" href="graphics.html#sage.plot.graphics.Graphics" title="sage.plot.graphics.Graphics"><code class="xref py py-class docutils literal notranslate"><span class="pre">Graphics</span></code></a> objects arranged in a regular array.</p>
+<p>AUTHORS:</p>
+<ul class="simple">
+<li><p>Eric Gourgoulhon (2019-05-24): initial version, refactoring the class
+<code class="docutils literal notranslate"><span class="pre">GraphicsArray</span></code> that was defined in the module <a class="reference internal" href="graphics.html#module-sage.plot.graphics" title="sage.plot.graphics"><code class="xref py py-mod docutils literal notranslate"><span class="pre">graphics</span></code></a>.</p></li>
+</ul>
+<dl class="py class">
+<dt class="sig sig-object py" id="sage.plot.multigraphics.GraphicsArray">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sage.plot.multigraphics.</span></span><span class="sig-name descname"><span class="pre">GraphicsArray</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">array</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/plot/multigraphics.py#L909"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.plot.multigraphics.GraphicsArray" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#sage.plot.multigraphics.MultiGraphics" title="sage.plot.multigraphics.MultiGraphics"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiGraphics</span></code></a></p>
+<p>This class implements 2-dimensional graphical objects that constitute
+an array of <a class="reference internal" href="graphics.html#sage.plot.graphics.Graphics" title="sage.plot.graphics.Graphics"><code class="xref py py-class docutils literal notranslate"><span class="pre">Graphics</span></code></a> drawn on a single
+canvas.</p>
+<p>The user interface is through the function
+<a class="reference internal" href="plot.html#sage.plot.plot.graphics_array" title="sage.plot.plot.graphics_array"><code class="xref py py-func docutils literal notranslate"><span class="pre">graphics_array()</span></code></a>.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">array</span></code> – either a list of lists of
+<a class="reference internal" href="graphics.html#sage.plot.graphics.Graphics" title="sage.plot.graphics.Graphics"><code class="xref py py-class docutils literal notranslate"><span class="pre">Graphics</span></code></a> elements (generic case) or a
+single list of <a class="reference internal" href="graphics.html#sage.plot.graphics.Graphics" title="sage.plot.graphics.Graphics"><code class="xref py py-class docutils literal notranslate"><span class="pre">Graphics</span></code></a> elements (case of a
+single-row array)</p></li>
+</ul>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">An array made of four graphics objects:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--0-input--1" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">g1</span> <span class="o">=</span> <span class="n">plot</span><span class="p">(</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="o">^</span><span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">axes_labels</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;$x$&#39;</span><span class="p">,</span> <span class="s1">&#39;$y$&#39;</span><span class="p">],</span>
+<span class="gp">....:</span>           <span class="n">axes</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">frame</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">gridlines</span><span class="o">=</span><span class="s1">&#39;minor&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">y</span> <span class="o">=</span> <span class="n">var</span><span class="p">(</span><span class="s1">&#39;y&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">g2</span> <span class="o">=</span> <span class="n">streamline_plot</span><span class="p">((</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">cos</span><span class="p">(</span><span class="n">y</span><span class="p">)),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">),</span>
+<span class="gp">....:</span>                      <span class="n">aspect_ratio</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">g3</span> <span class="o">=</span> <span class="n">graphs</span><span class="o">.</span><span class="n">DodecahedralGraph</span><span class="p">()</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">g4</span> <span class="o">=</span> <span class="n">polar_plot</span><span class="p">(</span><span class="n">sin</span><span class="p">(</span><span class="mi">5</span><span class="o">*</span><span class="n">x</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="o">*</span><span class="n">pi</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;green&#39;</span><span class="p">,</span>
+<span class="gp">....:</span>                 <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span> \
+<span class="gp">....:</span>      <span class="o">+</span> <span class="n">circle</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">),</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">rgbcolor</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
+<span class="gp">....:</span>               <span class="n">legend_label</span><span class="o">=</span><span class="s1">&#39;pink&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">g4</span><span class="o">.</span><span class="n">set_legend_options</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s1">&#39;upper right&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">G</span> <span class="o">=</span> <span class="n">graphics_array</span><span class="p">([[</span><span class="n">g1</span><span class="p">,</span> <span class="n">g2</span><span class="p">],</span> <span class="p">[</span><span class="n">g3</span><span class="p">,</span> <span class="n">g4</span><span class="p">]])</span>
+<span class="gp">sage:</span> <span class="n">G</span>
+<span class="go">Graphics Array of size 2 x 2</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--0-input--2" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">g1</span> <span class="o">=</span> <span class="n">plot</span><span class="p">(</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">6</span><span class="p">)),</span> <span class="n">axes_labels</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;$x$&#39;</span><span class="p">,</span> <span class="s1">&#39;$y$&#39;</span><span class="p">],</span>
+<span class="gp">...</span>           <span class="n">axes</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">frame</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">gridlines</span><span class="o">=</span><span class="s1">&#39;minor&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">y</span> <span class="o">=</span> <span class="n">var</span><span class="p">(</span><span class="s1">&#39;y&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">g2</span> <span class="o">=</span> <span class="n">streamline_plot</span><span class="p">((</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">cos</span><span class="p">(</span><span class="n">y</span><span class="p">)),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)),</span> <span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)),</span>
+<span class="gp">...</span>                      <span class="n">aspect_ratio</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">g3</span> <span class="o">=</span> <span class="n">graphs</span><span class="o">.</span><span class="n">DodecahedralGraph</span><span class="p">()</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">g4</span> <span class="o">=</span> <span class="n">polar_plot</span><span class="p">(</span><span class="n">sin</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="o">*</span><span class="n">x</span><span class="p">)</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">*</span><span class="n">pi</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;green&#39;</span><span class="p">,</span>
+<span class="gp">...</span>                 <span class="n">fontsize</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">8</span><span class="p">))</span>      <span class="o">+</span> <span class="n">circle</span><span class="p">((</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)),</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.5&#39;</span><span class="p">),</span> <span class="n">rgbcolor</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.1&#39;</span><span class="p">),</span>
+<span class="gp">...</span>               <span class="n">legend_label</span><span class="o">=</span><span class="s1">&#39;pink&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">g4</span><span class="o">.</span><span class="n">set_legend_options</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s1">&#39;upper right&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span> <span class="o">=</span> <span class="n">graphics_array</span><span class="p">([[</span><span class="n">g1</span><span class="p">,</span> <span class="n">g2</span><span class="p">],</span> <span class="p">[</span><span class="n">g3</span><span class="p">,</span> <span class="n">g4</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span>
+<span class="go">Graphics Array of size 2 x 2</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">If one constructs the graphics array from a single list of graphics
+objects, one obtains a single-row array:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--1-input--1" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">G</span> <span class="o">=</span> <span class="n">graphics_array</span><span class="p">([</span><span class="n">g1</span><span class="p">,</span> <span class="n">g2</span><span class="p">,</span> <span class="n">g3</span><span class="p">,</span> <span class="n">g4</span><span class="p">])</span>
+<span class="gp">sage:</span> <span class="n">G</span>
+<span class="go">Graphics Array of size 1 x 4</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--1-input--2" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span> <span class="o">=</span> <span class="n">graphics_array</span><span class="p">([</span><span class="n">g1</span><span class="p">,</span> <span class="n">g2</span><span class="p">,</span> <span class="n">g3</span><span class="p">,</span> <span class="n">g4</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span>
+<span class="go">Graphics Array of size 1 x 4</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">We note that the overall aspect ratio of the figure is 4/3 (the default),
+which makes <code class="docutils literal notranslate"><span class="pre">g1</span></code> elongated, while the aspect ratio of <code class="docutils literal notranslate"><span class="pre">g2</span></code>, which has
+been specified with the parameter <code class="docutils literal notranslate"><span class="pre">aspect_ratio=1</span></code> is preserved. To get
+a better aspect ratio for the whole figure, one can use the option
+<code class="docutils literal notranslate"><span class="pre">figsize</span></code> in the method <a class="reference internal" href="#sage.plot.multigraphics.MultiGraphics.show" title="sage.plot.multigraphics.MultiGraphics.show"><code class="xref py py-meth docutils literal notranslate"><span class="pre">show()</span></code></a>:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--2-input--1" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">G</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">[</span><span class="mi">8</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--2-input--2" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">8</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)])</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">We can access individual elements of the graphics array with the
+square-bracket operator:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--3-input--1" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">G</span> <span class="o">=</span> <span class="n">graphics_array</span><span class="p">([[</span><span class="n">g1</span><span class="p">,</span> <span class="n">g2</span><span class="p">],</span> <span class="p">[</span><span class="n">g3</span><span class="p">,</span> <span class="n">g4</span><span class="p">]])</span>  <span class="c1"># back to the 2x2 array</span>
+<span class="gp">sage:</span> <span class="nb">print</span><span class="p">(</span><span class="n">G</span><span class="p">)</span>
+<span class="go">Graphics Array of size 2 x 2</span>
+<span class="gp">sage:</span> <span class="n">G</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="n">g1</span>
+<span class="go">True</span>
+<span class="gp">sage:</span> <span class="n">G</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="ow">is</span> <span class="n">g2</span>
+<span class="go">True</span>
+<span class="gp">sage:</span> <span class="n">G</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="ow">is</span> <span class="n">g3</span>
+<span class="go">True</span>
+<span class="gp">sage:</span> <span class="n">G</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="ow">is</span> <span class="n">g4</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--3-input--2" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span> <span class="o">=</span> <span class="n">graphics_array</span><span class="p">([[</span><span class="n">g1</span><span class="p">,</span> <span class="n">g2</span><span class="p">],</span> <span class="p">[</span><span class="n">g3</span><span class="p">,</span> <span class="n">g4</span><span class="p">]])</span>  <span class="c1"># back to the 2x2 array</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">print</span><span class="p">(</span><span class="n">G</span><span class="p">)</span>
+<span class="go">Graphics Array of size 2 x 2</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]</span> <span class="ow">is</span> <span class="n">g1</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span> <span class="ow">is</span> <span class="n">g2</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)]</span> <span class="ow">is</span> <span class="n">g3</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)]</span> <span class="ow">is</span> <span class="n">g4</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Note that with respect to the square-bracket operator, <code class="docutils literal notranslate"><span class="pre">G</span></code> is considered
+as a flattened list of graphics objects, not as an array. For instance,
+<code class="docutils literal notranslate"><span class="pre">G[0,</span> <span class="pre">1]</span></code> throws an error:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--4-input--1" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">G</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+<span class="go">Traceback (most recent call last):</span>
+<span class="gp">...</span>
+<span class="go">TypeError: list indices must be integers or slices, not tuple</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--4-input--2" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span>
+<span class="go">Traceback (most recent call last):</span>
+<span class="gp">...</span>
+<span class="go">TypeError: list indices must be integers or slices, not tuple</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab"><code class="docutils literal notranslate"><span class="pre">G[:]</span></code> returns the full (flattened) list of graphics objects composing
+<code class="docutils literal notranslate"><span class="pre">G</span></code>:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--5-input--1" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">G</span><span class="p">[:]</span>
+<span class="go">[Graphics object consisting of 1 graphics primitive,</span>
+<span class="go">Graphics object consisting of 1 graphics primitive,</span>
+<span class="go">Graphics object consisting of 51 graphics primitives,</span>
+<span class="go">Graphics object consisting of 2 graphics primitives]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--5-input--2" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span><span class="p">[:]</span>
+<span class="go">[Graphics object consisting of 1 graphics primitive,</span>
+<span class="go">Graphics object consisting of 1 graphics primitive,</span>
+<span class="go">Graphics object consisting of 51 graphics primitives,</span>
+<span class="go">Graphics object consisting of 2 graphics primitives]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">The total number of Graphics objects composing the array is returned
+by the function <code class="docutils literal notranslate"><span class="pre">len</span></code>:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--6-input--1" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="nb">len</span><span class="p">(</span><span class="n">G</span><span class="p">)</span>
+<span class="go">4</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--6-input--2" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">G</span><span class="p">)</span>
+<span class="go">4</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">The square-bracket operator can be used to replace elements in the array:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--7-input--1" name="tab-set--7" type="radio" /><label class="tab-label" for="tab-set--7-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">G</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">g4</span>
+<span class="gp">sage:</span> <span class="n">G</span>
+<span class="go">Graphics Array of size 2 x 2</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--7-input--2" name="tab-set--7" type="radio" /><label class="tab-label" for="tab-set--7-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]</span> <span class="o">=</span> <span class="n">g4</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span>
+<span class="go">Graphics Array of size 2 x 2</span>
+</pre></div>
+</div>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.plot.multigraphics.GraphicsArray.append">
+<span class="sig-name descname"><span class="pre">append</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">g</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/plot/multigraphics.py#L1229"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.plot.multigraphics.GraphicsArray.append" title="Link to this definition">¶</a></dt>
+<dd><p>Append a graphics to the array.</p>
+<p>Currently not implemented.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.plot.multigraphics.GraphicsArray.ncols">
+<span class="sig-name descname"><span class="pre">ncols</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/plot/multigraphics.py#L1213"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.plot.multigraphics.GraphicsArray.ncols" title="Link to this definition">¶</a></dt>
+<dd><p>Number of columns of the graphics array.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--8-input--1" name="tab-set--8" type="radio" /><label class="tab-label" for="tab-set--8-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">R</span> <span class="o">=</span> <span class="n">rainbow</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">L</span> <span class="o">=</span> <span class="p">[</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="o">^</span><span class="n">n</span><span class="p">,</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="n">R</span><span class="p">[</span><span class="n">n</span><span class="p">])</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">)]</span>
+<span class="gp">sage:</span> <span class="n">G</span> <span class="o">=</span> <span class="n">graphics_array</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">G</span><span class="o">.</span><span class="n">ncols</span><span class="p">()</span>
+<span class="go">3</span>
+<span class="gp">sage:</span> <span class="n">graphics_array</span><span class="p">(</span><span class="n">L</span><span class="p">)</span><span class="o">.</span><span class="n">ncols</span><span class="p">()</span>
+<span class="go">6</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--8-input--2" name="tab-set--8" type="radio" /><label class="tab-label" for="tab-set--8-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">R</span> <span class="o">=</span> <span class="n">rainbow</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">L</span> <span class="o">=</span> <span class="p">[</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="n">n</span><span class="p">,</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)),</span> <span class="n">color</span><span class="o">=</span><span class="n">R</span><span class="p">[</span><span class="n">n</span><span class="p">])</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">6</span><span class="p">))]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span> <span class="o">=</span> <span class="n">graphics_array</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span><span class="o">.</span><span class="n">ncols</span><span class="p">()</span>
+<span class="go">3</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">graphics_array</span><span class="p">(</span><span class="n">L</span><span class="p">)</span><span class="o">.</span><span class="n">ncols</span><span class="p">()</span>
+<span class="go">6</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.plot.multigraphics.GraphicsArray.nrows">
+<span class="sig-name descname"><span class="pre">nrows</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/plot/multigraphics.py#L1197"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.plot.multigraphics.GraphicsArray.nrows" title="Link to this definition">¶</a></dt>
+<dd><p>Number of rows of the graphics array.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--9-input--1" name="tab-set--9" type="radio" /><label class="tab-label" for="tab-set--9-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">R</span> <span class="o">=</span> <span class="n">rainbow</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">L</span> <span class="o">=</span> <span class="p">[</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="o">^</span><span class="n">n</span><span class="p">,</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="n">R</span><span class="p">[</span><span class="n">n</span><span class="p">])</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">)]</span>
+<span class="gp">sage:</span> <span class="n">G</span> <span class="o">=</span> <span class="n">graphics_array</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">G</span><span class="o">.</span><span class="n">nrows</span><span class="p">()</span>
+<span class="go">2</span>
+<span class="gp">sage:</span> <span class="n">graphics_array</span><span class="p">(</span><span class="n">L</span><span class="p">)</span><span class="o">.</span><span class="n">nrows</span><span class="p">()</span>
+<span class="go">1</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--9-input--2" name="tab-set--9" type="radio" /><label class="tab-label" for="tab-set--9-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">R</span> <span class="o">=</span> <span class="n">rainbow</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">L</span> <span class="o">=</span> <span class="p">[</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="n">n</span><span class="p">,</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)),</span> <span class="n">color</span><span class="o">=</span><span class="n">R</span><span class="p">[</span><span class="n">n</span><span class="p">])</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">6</span><span class="p">))]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span> <span class="o">=</span> <span class="n">graphics_array</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span><span class="o">.</span><span class="n">nrows</span><span class="p">()</span>
+<span class="go">2</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">graphics_array</span><span class="p">(</span><span class="n">L</span><span class="p">)</span><span class="o">.</span><span class="n">nrows</span><span class="p">()</span>
+<span class="go">1</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.plot.multigraphics.GraphicsArray.position">
+<span class="sig-name descname"><span class="pre">position</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/plot/multigraphics.py#L1250"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.plot.multigraphics.GraphicsArray.position" title="Link to this definition">¶</a></dt>
+<dd><p>Return the position and relative size of an element of <code class="docutils literal notranslate"><span class="pre">self</span></code> on the
+canvas.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">index</span></code> – integer specifying which element of <code class="docutils literal notranslate"><span class="pre">self</span></code></p></li>
+</ul>
+<p>OUTPUT:</p>
+<ul class="simple">
+<li><p>a 4-tuple <code class="docutils literal notranslate"><span class="pre">(left,</span> <span class="pre">bottom,</span> <span class="pre">width,</span> <span class="pre">height)</span></code> giving the location and
+relative size of the element on the canvas, all quantities being
+expressed in fractions of the canvas width and height</p></li>
+</ul>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--10-input--1" name="tab-set--10" type="radio" /><label class="tab-label" for="tab-set--10-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">g1</span> <span class="o">=</span> <span class="n">plot</span><span class="p">(</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">-</span><span class="n">pi</span><span class="p">,</span> <span class="n">pi</span><span class="p">))</span>
+<span class="gp">sage:</span> <span class="n">g2</span> <span class="o">=</span> <span class="n">circle</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span> <span class="mf">1.</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">G</span> <span class="o">=</span> <span class="n">graphics_array</span><span class="p">([</span><span class="n">g1</span><span class="p">,</span> <span class="n">g2</span><span class="p">])</span>
+<span class="gp">sage:</span> <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>  <span class="c1"># to ensure numpy 2.0 compatibility</span>
+<span class="gp">sage:</span> <span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">version</span><span class="o">.</span><span class="n">short_version</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+<span class="gp">....:</span>     <span class="n">_</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">set_printoptions</span><span class="p">(</span><span class="n">legacy</span><span class="o">=</span><span class="s2">&quot;1.25&quot;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">G</span><span class="o">.</span><span class="n">position</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>  <span class="c1"># tol 2.0e-2</span>
+<span class="go">(0.025045451349937315,</span>
+<span class="go"> 0.03415488992713045,</span>
+<span class="go"> 0.4489880779745068,</span>
+<span class="go"> 0.9345951100728696)</span>
+<span class="gp">sage:</span> <span class="n">G</span><span class="o">.</span><span class="n">position</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># tol 5.0e-3</span>
+<span class="go">(0.5170637412999687,</span>
+<span class="go"> 0.20212705964722733,</span>
+<span class="go"> 0.4489880779745068,</span>
+<span class="go"> 0.5986507706326758)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--10-input--2" name="tab-set--10" type="radio" /><label class="tab-label" for="tab-set--10-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">g1</span> <span class="o">=</span> <span class="n">plot</span><span class="p">(</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">-</span><span class="n">pi</span><span class="p">,</span> <span class="n">pi</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">g2</span> <span class="o">=</span> <span class="n">circle</span><span class="p">((</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)),</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;1.&#39;</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span> <span class="o">=</span> <span class="n">graphics_array</span><span class="p">([</span><span class="n">g1</span><span class="p">,</span> <span class="n">g2</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>  <span class="c1"># to ensure numpy 2.0 compatibility</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">version</span><span class="o">.</span><span class="n">short_version</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)])</span> <span class="o">&gt;</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">):</span>
+<span class="gp">...</span>     <span class="n">_</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">set_printoptions</span><span class="p">(</span><span class="n">legacy</span><span class="o">=</span><span class="s2">&quot;1.25&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span><span class="o">.</span><span class="n">position</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>  <span class="c1"># tol 2.0e-2</span>
+<span class="go">(0.025045451349937315,</span>
+<span class="go"> 0.03415488992713045,</span>
+<span class="go"> 0.4489880779745068,</span>
+<span class="go"> 0.9345951100728696)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span><span class="o">.</span><span class="n">position</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>  <span class="c1"># tol 5.0e-3</span>
+<span class="go">(0.5170637412999687,</span>
+<span class="go"> 0.20212705964722733,</span>
+<span class="go"> 0.4489880779745068,</span>
+<span class="go"> 0.5986507706326758)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="sage.plot.multigraphics.MultiGraphics">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sage.plot.multigraphics.</span></span><span class="sig-name descname"><span class="pre">MultiGraphics</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">graphics_list</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/plot/multigraphics.py#L24"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.plot.multigraphics.MultiGraphics" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/misc/sage/misc/fast_methods.html#sage.misc.fast_methods.WithEqualityById" title="(in Utilities v10.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">WithEqualityById</span></code></a>, <a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/structure/sage/structure/sage_object.html#sage.structure.sage_object.SageObject" title="(in Parents and Elements v10.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SageObject</span></code></a></p>
+<p>Base class for objects composed of <a class="reference internal" href="graphics.html#sage.plot.graphics.Graphics" title="sage.plot.graphics.Graphics"><code class="xref py py-class docutils literal notranslate"><span class="pre">Graphics</span></code></a>
+objects.</p>
+<p>Both the display and the output to a file of <code class="docutils literal notranslate"><span class="pre">MultiGraphics</span></code> objects
+are governed by the method <a class="reference internal" href="#sage.plot.multigraphics.MultiGraphics.save" title="sage.plot.multigraphics.MultiGraphics.save"><code class="xref py py-meth docutils literal notranslate"><span class="pre">save()</span></code></a>, which is called by the rich output
+display manager, via
+<a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/repl/sage/repl/rich_output/display_manager.html#sage.repl.rich_output.display_manager.DisplayManager.graphics_from_save" title="(in The Sage Command Line v10.10)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">graphics_from_save()</span></code></a>.</p>
+<p>The user interface is through the functions
+<a class="reference internal" href="plot.html#sage.plot.plot.multi_graphics" title="sage.plot.plot.multi_graphics"><code class="xref py py-func docutils literal notranslate"><span class="pre">multi_graphics()</span></code></a> (generic multi-graphics) and
+<a class="reference internal" href="plot.html#sage.plot.plot.graphics_array" title="sage.plot.plot.graphics_array"><code class="xref py py-func docutils literal notranslate"><span class="pre">graphics_array()</span></code></a> (subclass <a class="reference internal" href="#sage.plot.multigraphics.GraphicsArray" title="sage.plot.multigraphics.GraphicsArray"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicsArray</span></code></a>).</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">graphics_list</span></code> – list of graphics along with their positions on the
+common canvas; each element of <code class="docutils literal notranslate"><span class="pre">graphics_list</span></code> is either</p>
+<ul>
+<li><p>a pair <code class="docutils literal notranslate"><span class="pre">(graphics,</span> <span class="pre">position)</span></code>, where <code class="docutils literal notranslate"><span class="pre">graphics</span></code> is a
+<a class="reference internal" href="graphics.html#sage.plot.graphics.Graphics" title="sage.plot.graphics.Graphics"><code class="xref py py-class docutils literal notranslate"><span class="pre">Graphics</span></code></a> object and <code class="docutils literal notranslate"><span class="pre">position</span></code> is the
+4-tuple <code class="docutils literal notranslate"><span class="pre">(left,</span> <span class="pre">bottom,</span> <span class="pre">width,</span> <span class="pre">height)</span></code> specifying the location and
+size of the graphics on the canvas, all quantities being in fractions
+of the canvas width and height</p></li>
+<li><p>or a single <a class="reference internal" href="graphics.html#sage.plot.graphics.Graphics" title="sage.plot.graphics.Graphics"><code class="xref py py-class docutils literal notranslate"><span class="pre">Graphics</span></code></a> object; its position
+is then assumed to occupy the whole canvas, except for some padding;
+this corresponds to the default position
+<code class="docutils literal notranslate"><span class="pre">(left,</span> <span class="pre">bottom,</span> <span class="pre">width,</span> <span class="pre">height)</span> <span class="pre">=</span> <span class="pre">(0.125,</span> <span class="pre">0.11,</span> <span class="pre">0.775,</span> <span class="pre">0.77)</span></code></p></li>
+</ul>
+</li>
+</ul>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">A multi-graphics made from two graphics objects:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--11-input--1" name="tab-set--11" type="radio" /><label class="tab-label" for="tab-set--11-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">g1</span> <span class="o">=</span> <span class="n">plot</span><span class="p">(</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="o">^</span><span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">-</span><span class="n">pi</span><span class="p">,</span> <span class="n">pi</span><span class="p">))</span>
+<span class="gp">sage:</span> <span class="n">g2</span> <span class="o">=</span> <span class="n">circle</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">),</span> <span class="mi">1</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">G</span> <span class="o">=</span> <span class="n">multi_graphics</span><span class="p">([</span><span class="n">g1</span><span class="p">,</span> <span class="p">(</span><span class="n">g2</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.55</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">))])</span>
+<span class="gp">sage:</span> <span class="n">G</span>
+<span class="go">Multigraphics with 2 elements</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--11-input--2" name="tab-set--11" type="radio" /><label class="tab-label" for="tab-set--11-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">g1</span> <span class="o">=</span> <span class="n">plot</span><span class="p">(</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">-</span><span class="n">pi</span><span class="p">,</span> <span class="n">pi</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">g2</span> <span class="o">=</span> <span class="n">circle</span><span class="p">((</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span> <span class="o">=</span> <span class="n">multi_graphics</span><span class="p">([</span><span class="n">g1</span><span class="p">,</span> <span class="p">(</span><span class="n">g2</span><span class="p">,</span> <span class="p">(</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.2&#39;</span><span class="p">),</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.55&#39;</span><span class="p">),</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.3&#39;</span><span class="p">),</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.3&#39;</span><span class="p">)))])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span>
+<span class="go">Multigraphics with 2 elements</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Since no position was given for <code class="docutils literal notranslate"><span class="pre">g1</span></code>, it occupies the whole canvas.
+Moreover, we note that <code class="docutils literal notranslate"><span class="pre">g2</span></code> has been drawn over <code class="docutils literal notranslate"><span class="pre">g1</span></code> with a white
+background. To have a transparent background instead, one has to construct
+<code class="docutils literal notranslate"><span class="pre">g2</span></code> with the keyword <code class="docutils literal notranslate"><span class="pre">transparent</span></code> set to <code class="docutils literal notranslate"><span class="pre">True</span></code>:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--12-input--1" name="tab-set--12" type="radio" /><label class="tab-label" for="tab-set--12-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">g2</span> <span class="o">=</span> <span class="n">circle</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">),</span> <span class="mi">1</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="n">transparent</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">G</span> <span class="o">=</span> <span class="n">multi_graphics</span><span class="p">([</span><span class="n">g1</span><span class="p">,</span> <span class="p">(</span><span class="n">g2</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.55</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">))])</span>
+<span class="gp">sage:</span> <span class="n">G</span>
+<span class="go">Multigraphics with 2 elements</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--12-input--2" name="tab-set--12" type="radio" /><label class="tab-label" for="tab-set--12-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">g2</span> <span class="o">=</span> <span class="n">circle</span><span class="p">((</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="n">transparent</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span> <span class="o">=</span> <span class="n">multi_graphics</span><span class="p">([</span><span class="n">g1</span><span class="p">,</span> <span class="p">(</span><span class="n">g2</span><span class="p">,</span> <span class="p">(</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.2&#39;</span><span class="p">),</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.55&#39;</span><span class="p">),</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.3&#39;</span><span class="p">),</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.3&#39;</span><span class="p">)))])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span>
+<span class="go">Multigraphics with 2 elements</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">We can add a new graphics object to G via the method <a class="reference internal" href="#sage.plot.multigraphics.MultiGraphics.append" title="sage.plot.multigraphics.MultiGraphics.append"><code class="xref py py-meth docutils literal notranslate"><span class="pre">append()</span></code></a>:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--13-input--1" name="tab-set--13" type="radio" /><label class="tab-label" for="tab-set--13-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">g3</span> <span class="o">=</span> <span class="n">complex_plot</span><span class="p">(</span><span class="n">zeta</span><span class="p">,</span> <span class="p">(</span><span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span>
+<span class="gp">....:</span>                   <span class="n">axes_labels</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;$x$&#39;</span><span class="p">,</span> <span class="s1">&#39;$y$&#39;</span><span class="p">],</span> <span class="n">frame</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">G</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">g3</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="p">(</span><span class="mf">0.63</span><span class="p">,</span> <span class="mf">0.12</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">))</span>
+<span class="gp">sage:</span> <span class="n">G</span>
+<span class="go">Multigraphics with 3 elements</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--13-input--2" name="tab-set--13" type="radio" /><label class="tab-label" for="tab-set--13-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">g3</span> <span class="o">=</span> <span class="n">complex_plot</span><span class="p">(</span><span class="n">zeta</span><span class="p">,</span> <span class="p">(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">20</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">)),</span> <span class="p">(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">20</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">20</span><span class="p">)),</span>
+<span class="gp">...</span>                   <span class="n">axes_labels</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;$x$&#39;</span><span class="p">,</span> <span class="s1">&#39;$y$&#39;</span><span class="p">],</span> <span class="n">frame</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">g3</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="p">(</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.63&#39;</span><span class="p">),</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.12&#39;</span><span class="p">),</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.3&#39;</span><span class="p">),</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.3&#39;</span><span class="p">)))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span>
+<span class="go">Multigraphics with 3 elements</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">We can access the individual elements composing <code class="docutils literal notranslate"><span class="pre">G</span></code> with the
+square-bracket operator:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--14-input--1" name="tab-set--14" type="radio" /><label class="tab-label" for="tab-set--14-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="nb">print</span><span class="p">(</span><span class="n">G</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="go">Graphics object consisting of 1 graphics primitive</span>
+<span class="gp">sage:</span> <span class="n">G</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="n">g1</span>
+<span class="go">True</span>
+<span class="gp">sage:</span> <span class="n">G</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="ow">is</span> <span class="n">g2</span>
+<span class="go">True</span>
+<span class="gp">sage:</span> <span class="n">G</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="ow">is</span> <span class="n">g3</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--14-input--2" name="tab-set--14" type="radio" /><label class="tab-label" for="tab-set--14-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">print</span><span class="p">(</span><span class="n">G</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)])</span>
+<span class="go">Graphics object consisting of 1 graphics primitive</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]</span> <span class="ow">is</span> <span class="n">g1</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span> <span class="ow">is</span> <span class="n">g2</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)]</span> <span class="ow">is</span> <span class="n">g3</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab"><code class="docutils literal notranslate"><span class="pre">G[:]</span></code> returns the full list of graphics objects composing <code class="docutils literal notranslate"><span class="pre">G</span></code>:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--15-input--1" name="tab-set--15" type="radio" /><label class="tab-label" for="tab-set--15-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">G</span><span class="p">[:]</span>
+<span class="go">[Graphics object consisting of 1 graphics primitive,</span>
+<span class="go"> Graphics object consisting of 1 graphics primitive,</span>
+<span class="go"> Graphics object consisting of 1 graphics primitive]</span>
+<span class="gp">sage:</span> <span class="nb">len</span><span class="p">(</span><span class="n">G</span><span class="p">)</span>
+<span class="go">3</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--15-input--2" name="tab-set--15" type="radio" /><label class="tab-label" for="tab-set--15-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span><span class="p">[:]</span>
+<span class="go">[Graphics object consisting of 1 graphics primitive,</span>
+<span class="go"> Graphics object consisting of 1 graphics primitive,</span>
+<span class="go"> Graphics object consisting of 1 graphics primitive]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">G</span><span class="p">)</span>
+<span class="go">3</span>
+</pre></div>
+</div>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.plot.multigraphics.MultiGraphics.append">
+<span class="sig-name descname"><span class="pre">append</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">graphics</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pos</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/plot/multigraphics.py#L806"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.plot.multigraphics.MultiGraphics.append" title="Link to this definition">¶</a></dt>
+<dd><p>Append a graphics object to <code class="docutils literal notranslate"><span class="pre">self</span></code>.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">graphics</span></code> – the graphics object (instance of <a class="reference internal" href="graphics.html#sage.plot.graphics.Graphics" title="sage.plot.graphics.Graphics"><code class="xref py py-class docutils literal notranslate"><span class="pre">Graphics</span></code></a>)
+to be added to <code class="docutils literal notranslate"><span class="pre">self</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pos</span></code> – (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>) 4-tuple
+<code class="docutils literal notranslate"><span class="pre">(left,</span> <span class="pre">bottom,</span> <span class="pre">width,</span> <span class="pre">height)</span></code> specifying the location and size
+of <code class="docutils literal notranslate"><span class="pre">graphics</span></code> on the canvas, all quantities being in fractions of
+the canvas width and height; if <code class="docutils literal notranslate"><span class="pre">None</span></code>, <code class="docutils literal notranslate"><span class="pre">graphics</span></code> is assumed to
+occupy the whole canvas, except for some padding; this corresponds to
+the default position
+<code class="docutils literal notranslate"><span class="pre">(left,</span> <span class="pre">bottom,</span> <span class="pre">width,</span> <span class="pre">height)</span> <span class="pre">=</span> <span class="pre">(0.125,</span> <span class="pre">0.11,</span> <span class="pre">0.775,</span> <span class="pre">0.77)</span></code></p></li>
+</ul>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">Let us consider a multigraphics with 2 elements:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--16-input--1" name="tab-set--16" type="radio" /><label class="tab-label" for="tab-set--16-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">g1</span> <span class="o">=</span> <span class="n">plot</span><span class="p">(</span><span class="n">chebyshev_T</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">x</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">title</span><span class="o">=</span><span class="s1">&#39;n=4&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">g2</span> <span class="o">=</span> <span class="n">plot</span><span class="p">(</span><span class="n">chebyshev_T</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="n">x</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">title</span><span class="o">=</span><span class="s1">&#39;n=8&#39;</span><span class="p">,</span>
+<span class="gp">....:</span>           <span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">G</span> <span class="o">=</span> <span class="n">multi_graphics</span><span class="p">([(</span><span class="n">g1</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.125</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">)),</span>
+<span class="gp">....:</span>                     <span class="p">(</span><span class="n">g2</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.55</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">))])</span>
+<span class="gp">sage:</span> <span class="n">G</span>
+<span class="go">Multigraphics with 2 elements</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--16-input--2" name="tab-set--16" type="radio" /><label class="tab-label" for="tab-set--16-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">g1</span> <span class="o">=</span> <span class="n">plot</span><span class="p">(</span><span class="n">chebyshev_T</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="n">x</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)),</span> <span class="n">title</span><span class="o">=</span><span class="s1">&#39;n=4&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">g2</span> <span class="o">=</span> <span class="n">plot</span><span class="p">(</span><span class="n">chebyshev_T</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">8</span><span class="p">),</span> <span class="n">x</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)),</span> <span class="n">title</span><span class="o">=</span><span class="s1">&#39;n=8&#39;</span><span class="p">,</span>
+<span class="gp">...</span>           <span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span> <span class="o">=</span> <span class="n">multi_graphics</span><span class="p">([(</span><span class="n">g1</span><span class="p">,</span> <span class="p">(</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.125&#39;</span><span class="p">),</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.2&#39;</span><span class="p">),</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.4&#39;</span><span class="p">),</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.4&#39;</span><span class="p">))),</span>
+<span class="gp">...</span>                     <span class="p">(</span><span class="n">g2</span><span class="p">,</span> <span class="p">(</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.55&#39;</span><span class="p">),</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.4&#39;</span><span class="p">),</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.4&#39;</span><span class="p">),</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.4&#39;</span><span class="p">)))])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span>
+<span class="go">Multigraphics with 2 elements</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">We append a third plot to it:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--17-input--1" name="tab-set--17" type="radio" /><label class="tab-label" for="tab-set--17-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">g3</span> <span class="o">=</span> <span class="n">plot</span><span class="p">(</span><span class="n">chebyshev_T</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="n">x</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">title</span><span class="o">=</span><span class="s1">&#39;n=16&#39;</span><span class="p">,</span>
+<span class="gp">....:</span>           <span class="n">color</span><span class="o">=</span><span class="s1">&#39;brown&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">G</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">g3</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="p">(</span><span class="mf">0.55</span><span class="p">,</span> <span class="mf">0.11</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">))</span>
+<span class="gp">sage:</span> <span class="n">G</span>
+<span class="go">Multigraphics with 3 elements</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--17-input--2" name="tab-set--17" type="radio" /><label class="tab-label" for="tab-set--17-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">g3</span> <span class="o">=</span> <span class="n">plot</span><span class="p">(</span><span class="n">chebyshev_T</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">16</span><span class="p">),</span> <span class="n">x</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)),</span> <span class="n">title</span><span class="o">=</span><span class="s1">&#39;n=16&#39;</span><span class="p">,</span>
+<span class="gp">...</span>           <span class="n">color</span><span class="o">=</span><span class="s1">&#39;brown&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">g3</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="p">(</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.55&#39;</span><span class="p">),</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.11&#39;</span><span class="p">),</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.4&#39;</span><span class="p">),</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.15&#39;</span><span class="p">)))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span>
+<span class="go">Multigraphics with 3 elements</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">We may use <code class="docutils literal notranslate"><span class="pre">append</span></code> to add a title:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--18-input--1" name="tab-set--18" type="radio" /><label class="tab-label" for="tab-set--18-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">title</span> <span class="o">=</span> <span class="n">text</span><span class="p">(</span><span class="s2">&quot;Chebyshev polynomials&quot;</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+<span class="gp">....:</span>              <span class="n">axes</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">G</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="p">(</span><span class="mf">0.18</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">))</span>
+<span class="gp">sage:</span> <span class="n">G</span>
+<span class="go">Multigraphics with 4 elements</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--18-input--2" name="tab-set--18" type="radio" /><label class="tab-label" for="tab-set--18-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">title</span> <span class="o">=</span> <span class="n">text</span><span class="p">(</span><span class="s2">&quot;Chebyshev polynomials&quot;</span><span class="p">,</span> <span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)),</span> <span class="n">fontsize</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">16</span><span class="p">),</span>
+<span class="gp">...</span>              <span class="n">axes</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="p">(</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.18&#39;</span><span class="p">),</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.8&#39;</span><span class="p">),</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.7&#39;</span><span class="p">),</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.1&#39;</span><span class="p">)))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span>
+<span class="go">Multigraphics with 4 elements</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#sage.plot.multigraphics.MultiGraphics.inset" title="sage.plot.multigraphics.MultiGraphics.inset"><code class="xref py py-meth docutils literal notranslate"><span class="pre">inset()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.plot.multigraphics.MultiGraphics.inset">
+<span class="sig-name descname"><span class="pre">inset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">graphics</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pos</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fontsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/plot/multigraphics.py#L627"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.plot.multigraphics.MultiGraphics.inset" title="Link to this definition">¶</a></dt>
+<dd><p>Add a graphics object as an inset.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">graphics</span></code> – the graphics object (instance of <a class="reference internal" href="graphics.html#sage.plot.graphics.Graphics" title="sage.plot.graphics.Graphics"><code class="xref py py-class docutils literal notranslate"><span class="pre">Graphics</span></code></a>)
+to be added as an inset</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pos</span></code> – (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>) 4-tuple
+<code class="docutils literal notranslate"><span class="pre">(left,</span> <span class="pre">bottom,</span> <span class="pre">width,</span> <span class="pre">height)</span></code> specifying the location and
+relative size of the inset on the canvas, all quantities being
+expressed in fractions of the canvas width and height; if <code class="docutils literal notranslate"><span class="pre">None</span></code>,
+the value <code class="docutils literal notranslate"><span class="pre">(0.7,</span> <span class="pre">0.7,</span> <span class="pre">0.2,</span> <span class="pre">0.2)</span></code> is used</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fontsize</span></code> – (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)  integer, font size (in points)
+for the inset; if <code class="docutils literal notranslate"><span class="pre">None</span></code>, the value of 6 points is used, unless
+<code class="docutils literal notranslate"><span class="pre">fontsize</span></code> has been explicitly set in the construction of
+<code class="docutils literal notranslate"><span class="pre">graphics</span></code> (in this case, it is not overwritten here)</p></li>
+</ul>
+<p>OUTPUT: instance of <a class="reference internal" href="#sage.plot.multigraphics.MultiGraphics" title="sage.plot.multigraphics.MultiGraphics"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiGraphics</span></code></a></p>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">Let us consider a graphics array of 2 elements:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--19-input--1" name="tab-set--19" type="radio" /><label class="tab-label" for="tab-set--19-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">G</span> <span class="o">=</span> <span class="n">graphics_array</span><span class="p">([</span><span class="n">plot</span><span class="p">(</span><span class="n">sin</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="o">*</span><span class="n">pi</span><span class="p">)),</span>
+<span class="gp">....:</span>                     <span class="n">plot</span><span class="p">(</span><span class="n">cos</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="o">*</span><span class="n">pi</span><span class="p">))])</span>
+<span class="gp">sage:</span> <span class="n">G</span>
+<span class="go">Graphics Array of size 1 x 2</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--19-input--2" name="tab-set--19" type="radio" /><label class="tab-label" for="tab-set--19-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span> <span class="o">=</span> <span class="n">graphics_array</span><span class="p">([</span><span class="n">plot</span><span class="p">(</span><span class="n">sin</span><span class="p">,</span> <span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">*</span><span class="n">pi</span><span class="p">)),</span>
+<span class="gp">...</span>                     <span class="n">plot</span><span class="p">(</span><span class="n">cos</span><span class="p">,</span> <span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">*</span><span class="n">pi</span><span class="p">))])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span>
+<span class="go">Graphics Array of size 1 x 2</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">and add some inset at the default position:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--20-input--1" name="tab-set--20" type="radio" /><label class="tab-label" for="tab-set--20-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">c</span> <span class="o">=</span> <span class="n">circle</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">),</span> <span class="mi">1</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="n">thickness</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">frame</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">G</span><span class="o">.</span><span class="n">inset</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+<span class="go">Multigraphics with 3 elements</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--20-input--2" name="tab-set--20" type="radio" /><label class="tab-label" for="tab-set--20-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">c</span> <span class="o">=</span> <span class="n">circle</span><span class="p">((</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="n">thickness</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">frame</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span><span class="o">.</span><span class="n">inset</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+<span class="go">Multigraphics with 3 elements</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">We may customize the position and font size of the inset:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--21-input--1" name="tab-set--21" type="radio" /><label class="tab-label" for="tab-set--21-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">G</span><span class="o">.</span><span class="n">inset</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">),</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="go">Multigraphics with 3 elements</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--21-input--2" name="tab-set--21" type="radio" /><label class="tab-label" for="tab-set--21-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span><span class="o">.</span><span class="n">inset</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="p">(</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.3&#39;</span><span class="p">),</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.7&#39;</span><span class="p">),</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.2&#39;</span><span class="p">),</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.2&#39;</span><span class="p">)),</span> <span class="n">fontsize</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">8</span><span class="p">))</span>
+<span class="go">Multigraphics with 3 elements</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.plot.multigraphics.MultiGraphics.matplotlib">
+<span class="sig-name descname"><span class="pre">matplotlib</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">figure</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">figsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwds</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/plot/multigraphics.py#L268"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.plot.multigraphics.MultiGraphics.matplotlib" title="Link to this definition">¶</a></dt>
+<dd><p>Construct or modify a Matplotlib figure by drawing <code class="docutils literal notranslate"><span class="pre">self</span></code> on it.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">figure</span></code> – (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>) Matplotlib figure (class
+<code class="docutils literal notranslate"><span class="pre">matplotlib.figure.Figure</span></code>) on which <code class="docutils literal notranslate"><span class="pre">self</span></code> is to be displayed;
+if <code class="docutils literal notranslate"><span class="pre">None</span></code>, the figure will be created from the parameter
+<code class="docutils literal notranslate"><span class="pre">figsize</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">figsize</span></code> – (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>) width or [width, height] in inches
+of the Matplotlib figure in case <code class="docutils literal notranslate"><span class="pre">figure</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>; if
+<code class="docutils literal notranslate"><span class="pre">figsize</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>, Matplotlib’s default (6.4 x 4.8 inches) is
+used</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">kwds</span></code> – options passed to the
+<a class="reference internal" href="graphics.html#sage.plot.graphics.Graphics.matplotlib" title="sage.plot.graphics.Graphics.matplotlib"><code class="xref py py-meth docutils literal notranslate"><span class="pre">matplotlib()</span></code></a> method of
+each graphics object constituting <code class="docutils literal notranslate"><span class="pre">self</span></code></p></li>
+</ul>
+<p>OUTPUT:</p>
+<ul class="simple">
+<li><p>a <code class="docutils literal notranslate"><span class="pre">matplotlib.figure.Figure</span></code> object; if the argument <code class="docutils literal notranslate"><span class="pre">figure</span></code> is
+provided, this is the same object as <code class="docutils literal notranslate"><span class="pre">figure</span></code>.</p></li>
+</ul>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">Let us consider a <a class="reference internal" href="#sage.plot.multigraphics.GraphicsArray" title="sage.plot.multigraphics.GraphicsArray"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicsArray</span></code></a> object with 3 elements:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--22-input--1" name="tab-set--22" type="radio" /><label class="tab-label" for="tab-set--22-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">G</span> <span class="o">=</span> <span class="n">graphics_array</span><span class="p">([</span><span class="n">plot</span><span class="p">(</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="o">^</span><span class="n">k</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="gp">....:</span>                     <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)])</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--22-input--2" name="tab-set--22" type="radio" /><label class="tab-label" for="tab-set--22-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span> <span class="o">=</span> <span class="n">graphics_array</span><span class="p">([</span><span class="n">plot</span><span class="p">(</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="n">k</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)))</span>
+<span class="gp">...</span>                     <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">))])</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">If <code class="docutils literal notranslate"><span class="pre">matplotlib()</span></code> is invoked without any argument, a Matplotlib
+figure is created and contains the 3 graphics element of the array
+as 3 Matplotlib <code class="docutils literal notranslate"><span class="pre">Axes</span></code>:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--23-input--1" name="tab-set--23" type="radio" /><label class="tab-label" for="tab-set--23-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">fig</span> <span class="o">=</span> <span class="n">G</span><span class="o">.</span><span class="n">matplotlib</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">fig</span>
+<span class="go">&lt;Figure size 640x480 with 3 Axes&gt;</span>
+<span class="gp">sage:</span> <span class="nb">type</span><span class="p">(</span><span class="n">fig</span><span class="p">)</span>
+<span class="go">&lt;class &#39;matplotlib.figure.Figure&#39;&gt;</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--23-input--2" name="tab-set--23" type="radio" /><label class="tab-label" for="tab-set--23-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">fig</span> <span class="o">=</span> <span class="n">G</span><span class="o">.</span><span class="n">matplotlib</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">fig</span>
+<span class="go">&lt;Figure size 640x480 with 3 Axes&gt;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">type</span><span class="p">(</span><span class="n">fig</span><span class="p">)</span>
+<span class="go">&lt;class &#39;matplotlib.figure.Figure&#39;&gt;</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Specifying the figure size (in inches):</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--24-input--1" name="tab-set--24" type="radio" /><label class="tab-label" for="tab-set--24-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">G</span><span class="o">.</span><span class="n">matplotlib</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">8.</span><span class="p">,</span> <span class="mf">5.</span><span class="p">))</span>
+<span class="go">&lt;Figure size 800x500 with 3 Axes&gt;</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--24-input--2" name="tab-set--24" type="radio" /><label class="tab-label" for="tab-set--24-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span><span class="o">.</span><span class="n">matplotlib</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;8.&#39;</span><span class="p">),</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;5.&#39;</span><span class="p">)))</span>
+<span class="go">&lt;Figure size 800x500 with 3 Axes&gt;</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">If a single number is provided for <code class="docutils literal notranslate"><span class="pre">figsize</span></code>, it is considered to be
+the width; the height is then computed according to Matplotlib’s
+default aspect ratio (4/3):</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--25-input--1" name="tab-set--25" type="radio" /><label class="tab-label" for="tab-set--25-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">G</span><span class="o">.</span><span class="n">matplotlib</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="mf">8.</span><span class="p">)</span>
+<span class="go">&lt;Figure size 800x600 with 3 Axes&gt;</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--25-input--2" name="tab-set--25" type="radio" /><label class="tab-label" for="tab-set--25-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span><span class="o">.</span><span class="n">matplotlib</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;8.&#39;</span><span class="p">))</span>
+<span class="go">&lt;Figure size 800x600 with 3 Axes&gt;</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">An example of use with a preexisting created figure, created by
+<code class="docutils literal notranslate"><span class="pre">pyplot</span></code>:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--26-input--1" name="tab-set--26" type="radio" /><label class="tab-label" for="tab-set--26-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="gp">sage:</span> <span class="n">fig1</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">fig1</span>
+<span class="go">&lt;Figure size 640x480 with 0 Axes&gt;</span>
+<span class="gp">sage:</span> <span class="n">fig_out</span> <span class="o">=</span> <span class="n">G</span><span class="o">.</span><span class="n">matplotlib</span><span class="p">(</span><span class="n">figure</span><span class="o">=</span><span class="n">fig1</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">fig_out</span>
+<span class="go">&lt;Figure size 640x480 with 3 Axes&gt;</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--26-input--2" name="tab-set--26" type="radio" /><label class="tab-label" for="tab-set--26-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">fig1</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">fig1</span>
+<span class="go">&lt;Figure size 640x480 with 0 Axes&gt;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">fig_out</span> <span class="o">=</span> <span class="n">G</span><span class="o">.</span><span class="n">matplotlib</span><span class="p">(</span><span class="n">figure</span><span class="o">=</span><span class="n">fig1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">fig_out</span>
+<span class="go">&lt;Figure size 640x480 with 3 Axes&gt;</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Note that the output figure is the same object as the input one:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--27-input--1" name="tab-set--27" type="radio" /><label class="tab-label" for="tab-set--27-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">fig_out</span> <span class="ow">is</span> <span class="n">fig1</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--27-input--2" name="tab-set--27" type="radio" /><label class="tab-label" for="tab-set--27-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">fig_out</span> <span class="ow">is</span> <span class="n">fig1</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>It has however been modified by <code class="docutils literal notranslate"><span class="pre">G.matplotlib(figure=fig1)</span></code>, which
+has added 3 new <code class="docutils literal notranslate"><span class="pre">Axes</span></code> to it.</p>
+<p class="with-sage-tab with-python-tab">Another example, with a figure created from scratch, via Matplolib’s
+<code class="docutils literal notranslate"><span class="pre">Figure</span></code>:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--28-input--1" name="tab-set--28" type="radio" /><label class="tab-label" for="tab-set--28-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.figure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Figure</span>
+<span class="gp">sage:</span> <span class="n">fig2</span> <span class="o">=</span> <span class="n">Figure</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">fig2</span>
+<span class="go">&lt;Figure size 640x480 with 0 Axes&gt;</span>
+<span class="gp">sage:</span> <span class="n">G</span><span class="o">.</span><span class="n">matplotlib</span><span class="p">(</span><span class="n">figure</span><span class="o">=</span><span class="n">fig2</span><span class="p">)</span>
+<span class="go">&lt;Figure size 640x480 with 3 Axes&gt;</span>
+<span class="gp">sage:</span> <span class="n">fig2</span>
+<span class="go">&lt;Figure size 640x480 with 3 Axes&gt;</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--28-input--2" name="tab-set--28" type="radio" /><label class="tab-label" for="tab-set--28-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.figure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Figure</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">fig2</span> <span class="o">=</span> <span class="n">Figure</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">fig2</span>
+<span class="go">&lt;Figure size 640x480 with 0 Axes&gt;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span><span class="o">.</span><span class="n">matplotlib</span><span class="p">(</span><span class="n">figure</span><span class="o">=</span><span class="n">fig2</span><span class="p">)</span>
+<span class="go">&lt;Figure size 640x480 with 3 Axes&gt;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">fig2</span>
+<span class="go">&lt;Figure size 640x480 with 3 Axes&gt;</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.plot.multigraphics.MultiGraphics.plot">
+<span class="sig-name descname"><span class="pre">plot</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/plot/multigraphics.py#L613"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.plot.multigraphics.MultiGraphics.plot" title="Link to this definition">¶</a></dt>
+<dd><p>Return <code class="docutils literal notranslate"><span class="pre">self</span></code> since <code class="docutils literal notranslate"><span class="pre">self</span></code> is already a graphics object.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--29-input--1" name="tab-set--29" type="radio" /><label class="tab-label" for="tab-set--29-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">g1</span> <span class="o">=</span> <span class="n">plot</span><span class="p">(</span><span class="n">cos</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">g2</span> <span class="o">=</span> <span class="n">circle</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">G</span> <span class="o">=</span> <span class="n">multi_graphics</span><span class="p">([</span><span class="n">g1</span><span class="p">,</span> <span class="n">g2</span><span class="p">])</span>
+<span class="gp">sage:</span> <span class="n">G</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span> <span class="ow">is</span> <span class="n">G</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--29-input--2" name="tab-set--29" type="radio" /><label class="tab-label" for="tab-set--29-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">g1</span> <span class="o">=</span> <span class="n">plot</span><span class="p">(</span><span class="n">cos</span><span class="p">,</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">g2</span> <span class="o">=</span> <span class="n">circle</span><span class="p">((</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span> <span class="o">=</span> <span class="n">multi_graphics</span><span class="p">([</span><span class="n">g1</span><span class="p">,</span> <span class="n">g2</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span> <span class="ow">is</span> <span class="n">G</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.plot.multigraphics.MultiGraphics.position">
+<span class="sig-name descname"><span class="pre">position</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/plot/multigraphics.py#L779"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.plot.multigraphics.MultiGraphics.position" title="Link to this definition">¶</a></dt>
+<dd><p>Return the position and relative size of an element of <code class="docutils literal notranslate"><span class="pre">self</span></code> on the
+canvas.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">index</span></code> – integer specifying which element of <code class="docutils literal notranslate"><span class="pre">self</span></code></p></li>
+</ul>
+<p>OUTPUT:</p>
+<ul class="simple">
+<li><p>a 4-tuple <code class="docutils literal notranslate"><span class="pre">(left,</span> <span class="pre">bottom,</span> <span class="pre">width,</span> <span class="pre">height)</span></code> giving the location and
+relative size of the element on the canvas, all quantities being
+expressed in fractions of the canvas width and height</p></li>
+</ul>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--30-input--1" name="tab-set--30" type="radio" /><label class="tab-label" for="tab-set--30-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">g1</span> <span class="o">=</span> <span class="n">plot</span><span class="p">(</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="o">^</span><span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="gp">sage:</span> <span class="n">g2</span> <span class="o">=</span> <span class="n">circle</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">),</span> <span class="mi">1</span><span class="p">,</span> <span class="n">rgbcolor</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">axes</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">G</span> <span class="o">=</span> <span class="n">multi_graphics</span><span class="p">([</span><span class="n">g1</span><span class="p">,</span> <span class="p">(</span><span class="n">g2</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.15</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">))])</span>
+<span class="gp">sage:</span> <span class="n">G</span><span class="o">.</span><span class="n">position</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>  <span class="c1"># tol 1.0e-13</span>
+<span class="go">(0.125, 0.11, 0.775, 0.77)</span>
+<span class="gp">sage:</span> <span class="n">G</span><span class="o">.</span><span class="n">position</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># tol 1.0e-13</span>
+<span class="go">(0.15, 0.2, 0.1, 0.15)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--30-input--2" name="tab-set--30" type="radio" /><label class="tab-label" for="tab-set--30-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">g1</span> <span class="o">=</span> <span class="n">plot</span><span class="p">(</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">)))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">g2</span> <span class="o">=</span> <span class="n">circle</span><span class="p">((</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">rgbcolor</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">axes</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span> <span class="o">=</span> <span class="n">multi_graphics</span><span class="p">([</span><span class="n">g1</span><span class="p">,</span> <span class="p">(</span><span class="n">g2</span><span class="p">,</span> <span class="p">(</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.15&#39;</span><span class="p">),</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.2&#39;</span><span class="p">),</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.1&#39;</span><span class="p">),</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.15&#39;</span><span class="p">)))])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span><span class="o">.</span><span class="n">position</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>  <span class="c1"># tol 1.0e-13</span>
+<span class="go">(0.125, 0.11, 0.775, 0.77)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span><span class="o">.</span><span class="n">position</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>  <span class="c1"># tol 1.0e-13</span>
+<span class="go">(0.15, 0.2, 0.1, 0.15)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.plot.multigraphics.MultiGraphics.save">
+<span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">figsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwds</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/plot/multigraphics.py#L384"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.plot.multigraphics.MultiGraphics.save" title="Link to this definition">¶</a></dt>
+<dd><p>Save <code class="docutils literal notranslate"><span class="pre">self</span></code> to a file, in various formats.</p>
+<p>INPUT:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">filename</span></code> – string; the file name. The image format is given by
+the extension, which can be one of the following:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">.eps</span></code>,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.pdf</span></code>,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.png</span></code>,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.ps</span></code>,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.sobj</span></code> (for a Sage object you can load later),</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.svg</span></code>,</p></li>
+<li><p>empty extension will be treated as <code class="docutils literal notranslate"><span class="pre">.sobj</span></code>.</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">figsize</span></code> – (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>) width or [width, height] in inches
+of the Matplotlib figure; if none is provided, Matplotlib’s default
+(6.4 x 4.8 inches) is used</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">kwds</span></code> – keyword arguments, like <code class="docutils literal notranslate"><span class="pre">dpi=...</span></code>, passed to the
+plotter, see <a class="reference internal" href="#sage.plot.multigraphics.MultiGraphics.show" title="sage.plot.multigraphics.MultiGraphics.show"><code class="xref py py-meth docutils literal notranslate"><span class="pre">show()</span></code></a></p></li>
+</ul>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--31-input--1" name="tab-set--31" type="radio" /><label class="tab-label" for="tab-set--31-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">F</span> <span class="o">=</span> <span class="n">tmp_filename</span><span class="p">(</span><span class="n">ext</span><span class="o">=</span><span class="s1">&#39;.png&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">L</span> <span class="o">=</span> <span class="p">[</span><span class="n">plot</span><span class="p">(</span><span class="n">sin</span><span class="p">(</span><span class="n">k</span><span class="o">*</span><span class="n">x</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="o">-</span><span class="n">pi</span><span class="p">,</span><span class="n">pi</span><span class="p">))</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">[</span><span class="mf">1..3</span><span class="p">]]</span>
+<span class="gp">sage:</span> <span class="n">G</span> <span class="o">=</span> <span class="n">graphics_array</span><span class="p">(</span><span class="n">L</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">G</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">axes</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--31-input--2" name="tab-set--31" type="radio" /><label class="tab-label" for="tab-set--31-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">F</span> <span class="o">=</span> <span class="n">tmp_filename</span><span class="p">(</span><span class="n">ext</span><span class="o">=</span><span class="s1">&#39;.png&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">L</span> <span class="o">=</span> <span class="p">[</span><span class="n">plot</span><span class="p">(</span><span class="n">sin</span><span class="p">(</span><span class="n">k</span><span class="o">*</span><span class="n">x</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="o">-</span><span class="n">pi</span><span class="p">,</span><span class="n">pi</span><span class="p">))</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="n">ellipsis_range</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="bp">Ellipsis</span><span class="p">,</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)))]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span> <span class="o">=</span> <span class="n">graphics_array</span><span class="p">(</span><span class="n">L</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">500</span><span class="p">),</span> <span class="n">axes</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.plot.multigraphics.MultiGraphics.save_image">
+<span class="sig-name descname"><span class="pre">save_image</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwds</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/plot/multigraphics.py#L491"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.plot.multigraphics.MultiGraphics.save_image" title="Link to this definition">¶</a></dt>
+<dd><p>Save an image representation of <code class="docutils literal notranslate"><span class="pre">self</span></code>.  The image type is
+determined by the extension of the filename.  For example,
+this could be <code class="docutils literal notranslate"><span class="pre">.png</span></code>, <code class="docutils literal notranslate"><span class="pre">.jpg</span></code>, <code class="docutils literal notranslate"><span class="pre">.gif</span></code>, <code class="docutils literal notranslate"><span class="pre">.pdf</span></code>,
+<code class="docutils literal notranslate"><span class="pre">.svg</span></code>.  Currently this is implemented by calling the
+<a class="reference internal" href="#sage.plot.multigraphics.MultiGraphics.save" title="sage.plot.multigraphics.MultiGraphics.save"><code class="xref py py-meth docutils literal notranslate"><span class="pre">save()</span></code></a> method of self, passing along all arguments and
+keywords.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Not all image types are necessarily implemented for all
+graphics types.  See <a class="reference internal" href="#sage.plot.multigraphics.MultiGraphics.save" title="sage.plot.multigraphics.MultiGraphics.save"><code class="xref py py-meth docutils literal notranslate"><span class="pre">save()</span></code></a> for more details.</p>
+</div>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--32-input--1" name="tab-set--32" type="radio" /><label class="tab-label" for="tab-set--32-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">plots</span> <span class="o">=</span> <span class="p">[[</span><span class="n">plot</span><span class="p">(</span><span class="n">m</span><span class="o">*</span><span class="n">cos</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">n</span><span class="o">*</span><span class="n">pi</span><span class="o">/</span><span class="mi">4</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="o">*</span><span class="n">pi</span><span class="p">))</span>
+<span class="gp">....:</span>           <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)]</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">)]</span>
+<span class="gp">sage:</span> <span class="n">G</span> <span class="o">=</span> <span class="n">graphics_array</span><span class="p">(</span><span class="n">plots</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">G</span><span class="o">.</span><span class="n">save_image</span><span class="p">(</span><span class="n">tmp_filename</span><span class="p">(</span><span class="n">ext</span><span class="o">=</span><span class="s1">&#39;.png&#39;</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--32-input--2" name="tab-set--32" type="radio" /><label class="tab-label" for="tab-set--32-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">plots</span> <span class="o">=</span> <span class="p">[[</span><span class="n">plot</span><span class="p">(</span><span class="n">m</span><span class="o">*</span><span class="n">cos</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">n</span><span class="o">*</span><span class="n">pi</span><span class="o">/</span><span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">)),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">*</span><span class="n">pi</span><span class="p">))</span>
+<span class="gp">...</span>           <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">))]</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">))]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span> <span class="o">=</span> <span class="n">graphics_array</span><span class="p">(</span><span class="n">plots</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span><span class="o">.</span><span class="n">save_image</span><span class="p">(</span><span class="n">tmp_filename</span><span class="p">(</span><span class="n">ext</span><span class="o">=</span><span class="s1">&#39;.png&#39;</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.plot.multigraphics.MultiGraphics.show">
+<span class="sig-name descname"><span class="pre">show</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwds</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/plot/multigraphics.py#L538"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.plot.multigraphics.MultiGraphics.show" title="Link to this definition">¶</a></dt>
+<dd><p>Show <code class="docutils literal notranslate"><span class="pre">self</span></code> immediately.</p>
+<p>This method attempts to display the graphics immediately,
+without waiting for the currently running code (if any) to
+return to the command line. Be careful, calling it from within
+a loop will potentially launch a large number of external
+viewer programs.</p>
+<p>OPTIONAL INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dpi</span></code> – dots per inch</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">figsize</span></code> – width or [width, height] of the figure, in inches; the
+default is 6.4 x 4.8 inches</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">axes</span></code> – boolean; if <code class="docutils literal notranslate"><span class="pre">True</span></code>, all individual graphics are
+endowed with axes; if <code class="docutils literal notranslate"><span class="pre">False</span></code>, all axes are removed (this overrides
+the <code class="docutils literal notranslate"><span class="pre">axes</span></code> option set in each graphics)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">frame</span></code> – boolean; if <code class="docutils literal notranslate"><span class="pre">True</span></code>, all individual graphics are
+drawn with a frame around them; if <code class="docutils literal notranslate"><span class="pre">False</span></code>, all frames are removed
+(this overrides the <code class="docutils literal notranslate"><span class="pre">frame</span></code> option set in each graphics)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fontsize</span></code> – positive integer, the size of fonts for the axes
+labels (this overrides the <code class="docutils literal notranslate"><span class="pre">fontsize</span></code> option set in each graphics)</p></li>
+</ul>
+<p>OUTPUT:</p>
+<p>This method does not return anything. Use <a class="reference internal" href="#sage.plot.multigraphics.MultiGraphics.save" title="sage.plot.multigraphics.MultiGraphics.save"><code class="xref py py-meth docutils literal notranslate"><span class="pre">save()</span></code></a> if you
+want to save the figure as an image.</p>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">This draws a graphics array with four trig plots and no axes in any of
+the plots and a figure width of 4 inches:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--33-input--1" name="tab-set--33" type="radio" /><label class="tab-label" for="tab-set--33-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">G</span> <span class="o">=</span> <span class="n">graphics_array</span><span class="p">([[</span><span class="n">plot</span><span class="p">(</span><span class="n">sin</span><span class="p">),</span> <span class="n">plot</span><span class="p">(</span><span class="n">cos</span><span class="p">)],</span>
+<span class="gp">....:</span>                     <span class="p">[</span><span class="n">plot</span><span class="p">(</span><span class="n">tan</span><span class="p">),</span> <span class="n">plot</span><span class="p">(</span><span class="n">sec</span><span class="p">)]])</span>
+<span class="gp">sage:</span> <span class="n">G</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">axes</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--33-input--2" name="tab-set--33" type="radio" /><label class="tab-label" for="tab-set--33-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span> <span class="o">=</span> <span class="n">graphics_array</span><span class="p">([[</span><span class="n">plot</span><span class="p">(</span><span class="n">sin</span><span class="p">),</span> <span class="n">plot</span><span class="p">(</span><span class="n">cos</span><span class="p">)],</span>
+<span class="gp">...</span>                     <span class="p">[</span><span class="n">plot</span><span class="p">(</span><span class="n">tan</span><span class="p">),</span> <span class="n">plot</span><span class="p">(</span><span class="n">sec</span><span class="p">)]])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">axes</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Same thing with a frame around each individual graphics:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--34-input--1" name="tab-set--34" type="radio" /><label class="tab-label" for="tab-set--34-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">G</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">axes</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">frame</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--34-input--2" name="tab-set--34" type="radio" /><label class="tab-label" for="tab-set--34-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">axes</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">frame</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Actually, many options are possible; for instance, we may set
+<code class="docutils literal notranslate"><span class="pre">fontsize</span></code> and <code class="docutils literal notranslate"><span class="pre">gridlines</span></code>:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--35-input--1" name="tab-set--35" type="radio" /><label class="tab-label" for="tab-set--35-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">G</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">axes</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">frame</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+<span class="gp">....:</span>        <span class="n">gridlines</span><span class="o">=</span><span class="s1">&#39;major&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--35-input--2" name="tab-set--35" type="radio" /><label class="tab-label" for="tab-set--35-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">axes</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">frame</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="n">fontsize</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">8</span><span class="p">),</span>
+<span class="gp">...</span>        <span class="n">gridlines</span><span class="o">=</span><span class="s1">&#39;major&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="primitive.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Plotting primitives</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="graphics.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Graphics objects</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2005--2026, The Sage Development Team
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Graphics arrays and insets</a><ul>
+<li><a class="reference internal" href="#sage.plot.multigraphics.GraphicsArray"><code class="docutils literal notranslate"><span class="pre">GraphicsArray</span></code></a><ul>
+<li><a class="reference internal" href="#sage.plot.multigraphics.GraphicsArray.append"><code class="docutils literal notranslate"><span class="pre">append()</span></code></a></li>
+<li><a class="reference internal" href="#sage.plot.multigraphics.GraphicsArray.ncols"><code class="docutils literal notranslate"><span class="pre">ncols()</span></code></a></li>
+<li><a class="reference internal" href="#sage.plot.multigraphics.GraphicsArray.nrows"><code class="docutils literal notranslate"><span class="pre">nrows()</span></code></a></li>
+<li><a class="reference internal" href="#sage.plot.multigraphics.GraphicsArray.position"><code class="docutils literal notranslate"><span class="pre">position()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#sage.plot.multigraphics.MultiGraphics"><code class="docutils literal notranslate"><span class="pre">MultiGraphics</span></code></a><ul>
+<li><a class="reference internal" href="#sage.plot.multigraphics.MultiGraphics.append"><code class="docutils literal notranslate"><span class="pre">append()</span></code></a></li>
+<li><a class="reference internal" href="#sage.plot.multigraphics.MultiGraphics.inset"><code class="docutils literal notranslate"><span class="pre">inset()</span></code></a></li>
+<li><a class="reference internal" href="#sage.plot.multigraphics.MultiGraphics.matplotlib"><code class="docutils literal notranslate"><span class="pre">matplotlib()</span></code></a></li>
+<li><a class="reference internal" href="#sage.plot.multigraphics.MultiGraphics.plot"><code class="docutils literal notranslate"><span class="pre">plot()</span></code></a></li>
+<li><a class="reference internal" href="#sage.plot.multigraphics.MultiGraphics.position"><code class="docutils literal notranslate"><span class="pre">position()</span></code></a></li>
+<li><a class="reference internal" href="#sage.plot.multigraphics.MultiGraphics.save"><code class="docutils literal notranslate"><span class="pre">save()</span></code></a></li>
+<li><a class="reference internal" href="#sage.plot.multigraphics.MultiGraphics.save_image"><code class="docutils literal notranslate"><span class="pre">save_image()</span></code></a></li>
+<li><a class="reference internal" href="#sage.plot.multigraphics.MultiGraphics.show"><code class="docutils literal notranslate"><span class="pre">show()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../_static/documentation_options.js"></script>
+    <script src="../../_static/doctools.js"></script>
+    <script src="../../_static/sphinx_highlight.js"></script>
+    <script src="../../_static/scripts/furo.js"></script>
+    <script src="../../_static/clipboard.min.js"></script>
+    <script src="../../_static/copybutton.js"></script>
+    <script src="../../_static/tabs.js"></script>
+    <script src="../../_static/thebelab-helper.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script src="../../_static/jupyter-sphinx-furo.js"></script>
+    </body>
+</html>

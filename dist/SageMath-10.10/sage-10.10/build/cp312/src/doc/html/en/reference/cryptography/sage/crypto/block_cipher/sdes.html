@@ -1,0 +1,1492 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../../..%5Cgenindex.html"><link rel="search" title="Search" href="../../../..%5Csearch.html"><link rel="next" title="Mini-AES" href="miniaes.html"><link rel="prev" title="(Ring-)LWE oracle generators" href="../lwe.html">
+        <link rel="prefetch" href="../../../_static/logo_sagemath_black.svg" as="image">
+        <link rel="prefetch" href="../../../_static/logo_sagemath_white.svg" as="image">
+
+    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>Simplified DES - Cryptography</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=9e535fb7" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/plot_directive.css?v=7f9a90b1" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/jupyter-sphinx.css?v=572af1d6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/thebelab.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom-furo.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom-jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom-codemirror-monokai.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom-tabs.css" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #eeffcc;
+  --color-code-foreground: black;
+  --color-brand-primary: #0f0fff;
+  --color-brand-content: #0f0fff;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../../index.html"><div class="brand">Cryptography</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><div class="sidebar-scroll"><a class="sidebar-brand" href="..\..\..\..\index.html">
+  
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../../../_static/logo_sagemath_black.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../../../_static/logo_sagemath_white.svg" alt="Dark Logo"/>
+  </div>
+  
+      <span class="sidebar-brand-text">Version 10.10 Reference Manual</span>
+  
+</a><div class="select-wrapper">
+  <select id="versions-menu" onchange="changeVersion()">
+    <option value="" selected>other version</option>
+    <option value="https://doc-develop--sagemath.netlify.app">develop</option>
+  </select>
+</div><form class="sidebar-search-container" method="get" action="../../../..%5Csearch.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-home">
+  <div class="sidebar-tree">
+    <ul><li class="toctree-l1">
+      <a class="reference internal" href="../../../index.html">Home - Cryptography</a>
+    </li></ul>
+  </div>
+</div><div class="sidebar-tree">
+  <ul>
+<li class="toctree-l1"><a class="reference internal" href="../cryptosystem.html">This module contains base classes for symmetric key cryptosystems.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cipher.html">Ciphers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../classical.html">Classical Cryptosystems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../classical_cipher.html">Classical Ciphers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stream.html">Stream Cryptosystems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stream_cipher.html">Stream Ciphers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lfsr.html">Linear feedback shift register (LFSR) sequence commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../util.html">Utility Functions for Cryptography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../boolean_function.html">Boolean functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sbox.html">S-Boxes and Their Algebraic Representations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sboxes.html">S-Boxes used in cryptographic schemes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mq/mpolynomialsystemgenerator.html">Abstract base class for generators of polynomial systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mq/sr.html">Small Scale Variants of the AES (SR) Polynomial System Generator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mq/rijndael_gf.html">Rijndael-GF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lattice.html">Hard Lattice Generator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lwe.html">(Ring-)LWE oracle generators</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Simplified DES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="miniaes.html">Mini-AES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="des.html">DES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="present.html">PRESENT</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../public_key/key_exchange/key_exchange_base.html">Base Classes for Key Exchange Schemes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../public_key/key_exchange/finite_field_diffie_hellman.html">Finite Field Diffie-Hellman</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../public_key/key_exchange/sidh.html">Supersingular Isogeny Diffie-Hellman</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../public_key/blum_goldwasser.html">Blum-Goldwasser Probabilistic Encryption</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/sagemath/sage/blob/develop/src\sage/crypto/block_cipher/sdes.py" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/sagemath/sage/edit/develop/src\sage/crypto/block_cipher/sdes.py" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="simplified-des">
+<span id="sage-crypto-block-cipher-sdes"></span><h1>Simplified DES<a class="headerlink" href="#simplified-des" title="Link to this heading">¶</a></h1>
+<p id="module-sage.crypto.block_cipher.sdes">A simplified variant of the Data Encryption Standard (DES). Note that
+Simplified DES or S-DES is for educational purposes only. It is a
+small-scale version of the DES designed to help beginners understand the
+basic structure of DES.</p>
+<p>AUTHORS:</p>
+<ul class="simple">
+<li><p>Minh Van Nguyen (2009-06): initial version</p></li>
+</ul>
+<dl class="py class">
+<dt class="sig sig-object py" id="sage.crypto.block_cipher.sdes.SimplifiedDES">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sage.crypto.block_cipher.sdes.</span></span><span class="sig-name descname"><span class="pre">SimplifiedDES</span></span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/block_cipher/sdes.py#L35"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.block_cipher.sdes.SimplifiedDES" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/structure/sage/structure/sage_object.html#sage.structure.sage_object.SageObject" title="(in Parents and Elements v10.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SageObject</span></code></a></p>
+<p>This class implements the Simplified Data Encryption Standard (S-DES)
+described in <a class="reference internal" href="../../../..%5Creferences%5Cindex.html#sch1996" id="id1"><span>[Sch1996]</span></a>. Schaefer’s S-DES is for educational purposes
+only and is not secure for practical purposes. S-DES is a version of
+the DES with all parameters significantly reduced, but at the same time
+preserving the structure of DES. The goal of S-DES is to allow a
+beginner to understand the structure of DES, thus laying a foundation
+for a thorough study of DES. Its goal is as a teaching tool in the same
+spirit as Phan’s
+<a class="reference internal" href="miniaes.html#module-sage.crypto.block_cipher.miniaes" title="sage.crypto.block_cipher.miniaes"><code class="xref py py-mod docutils literal notranslate"><span class="pre">Mini-AES</span></code></a> <a class="reference internal" href="../../../..%5Creferences%5Cindex.html#pha2002" id="id2"><span>[Pha2002]</span></a>.</p>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">Encrypt a random block of 8-bit plaintext using a random key, decrypt
+the ciphertext, and compare the result with the original plaintext:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--0-input--1" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.block_cipher.sdes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimplifiedDES</span>
+<span class="gp">sage:</span> <span class="n">sdes</span> <span class="o">=</span> <span class="n">SimplifiedDES</span><span class="p">();</span> <span class="n">sdes</span>
+<span class="go">Simplified DES block cipher with 10-bit keys</span>
+<span class="gp">sage:</span> <span class="nb">bin</span> <span class="o">=</span> <span class="n">BinaryStrings</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">P</span> <span class="o">=</span> <span class="p">[</span><span class="nb">bin</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)))</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">8</span><span class="p">)]</span>
+<span class="gp">sage:</span> <span class="n">K</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">random_key</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">C</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">encrypt</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">K</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">plaintxt</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">decrypt</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">K</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">plaintxt</span> <span class="o">==</span> <span class="n">P</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--0-input--2" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.block_cipher.sdes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimplifiedDES</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span> <span class="o">=</span> <span class="n">SimplifiedDES</span><span class="p">();</span> <span class="n">sdes</span>
+<span class="go">Simplified DES block cipher with 10-bit keys</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">bin</span> <span class="o">=</span> <span class="n">BinaryStrings</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">P</span> <span class="o">=</span> <span class="p">[</span><span class="nb">bin</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">randint</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))))</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">8</span><span class="p">))]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">K</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">random_key</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">encrypt</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">K</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">plaintxt</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">decrypt</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">K</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">plaintxt</span> <span class="o">==</span> <span class="n">P</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">We can also encrypt binary strings that are larger than 8 bits in length.
+However, the number of bits in that binary string must be positive
+and a multiple of 8:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--1-input--1" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.block_cipher.sdes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimplifiedDES</span>
+<span class="gp">sage:</span> <span class="n">sdes</span> <span class="o">=</span> <span class="n">SimplifiedDES</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="nb">bin</span> <span class="o">=</span> <span class="n">BinaryStrings</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">P</span> <span class="o">=</span> <span class="nb">bin</span><span class="o">.</span><span class="n">encoding</span><span class="p">(</span><span class="s2">&quot;Encrypt this using S-DES!&quot;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">Mod</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">P</span><span class="p">),</span> <span class="mi">8</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+<span class="go">True</span>
+<span class="gp">sage:</span> <span class="n">K</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">list_to_string</span><span class="p">(</span><span class="n">sdes</span><span class="o">.</span><span class="n">random_key</span><span class="p">())</span>
+<span class="gp">sage:</span> <span class="n">C</span> <span class="o">=</span> <span class="n">sdes</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">algorithm</span><span class="o">=</span><span class="s1">&#39;encrypt&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">plaintxt</span> <span class="o">=</span> <span class="n">sdes</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">algorithm</span><span class="o">=</span><span class="s1">&#39;decrypt&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">plaintxt</span> <span class="o">==</span> <span class="n">P</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--1-input--2" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.block_cipher.sdes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimplifiedDES</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span> <span class="o">=</span> <span class="n">SimplifiedDES</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">bin</span> <span class="o">=</span> <span class="n">BinaryStrings</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">P</span> <span class="o">=</span> <span class="nb">bin</span><span class="o">.</span><span class="n">encoding</span><span class="p">(</span><span class="s2">&quot;Encrypt this using S-DES!&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">Mod</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">P</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">8</span><span class="p">))</span> <span class="o">==</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">K</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">list_to_string</span><span class="p">(</span><span class="n">sdes</span><span class="o">.</span><span class="n">random_key</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span> <span class="o">=</span> <span class="n">sdes</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">algorithm</span><span class="o">=</span><span class="s1">&#39;encrypt&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">plaintxt</span> <span class="o">=</span> <span class="n">sdes</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">algorithm</span><span class="o">=</span><span class="s1">&#39;decrypt&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">plaintxt</span> <span class="o">==</span> <span class="n">P</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.crypto.block_cipher.sdes.SimplifiedDES.block_length">
+<span class="sig-name descname"><span class="pre">block_length</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/block_cipher/sdes.py#L269"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.block_cipher.sdes.SimplifiedDES.block_length" title="Link to this definition">¶</a></dt>
+<dd><p>Return the block length of Schaefer’s S-DES block cipher. A key in
+Schaefer’s S-DES is a block of 10 bits.</p>
+<p>OUTPUT:</p>
+<ul class="simple">
+<li><p>The block (or key) length in number of bits.</p></li>
+</ul>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--2-input--1" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.block_cipher.sdes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimplifiedDES</span>
+<span class="gp">sage:</span> <span class="n">sdes</span> <span class="o">=</span> <span class="n">SimplifiedDES</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">block_length</span><span class="p">()</span>
+<span class="go">10</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--2-input--2" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.block_cipher.sdes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimplifiedDES</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span> <span class="o">=</span> <span class="n">SimplifiedDES</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">block_length</span><span class="p">()</span>
+<span class="go">10</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.crypto.block_cipher.sdes.SimplifiedDES.decrypt">
+<span class="sig-name descname"><span class="pre">decrypt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">C</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">K</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/block_cipher/sdes.py#L287"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.block_cipher.sdes.SimplifiedDES.decrypt" title="Link to this definition">¶</a></dt>
+<dd><p>Return an 8-bit plaintext corresponding to the ciphertext <code class="docutils literal notranslate"><span class="pre">C</span></code>,
+using S-DES decryption with key <code class="docutils literal notranslate"><span class="pre">K</span></code>. The decryption process of
+S-DES is as follows. Let <span class="math notranslate nohighlight">\(P\)</span> be the initial permutation function,
+<span class="math notranslate nohighlight">\(P^{-1}\)</span> the corresponding inverse permutation, <span class="math notranslate nohighlight">\(\Pi_F\)</span> the
+permutation/substitution function, and <span class="math notranslate nohighlight">\(\sigma\)</span> the switch function.
+The ciphertext block <code class="docutils literal notranslate"><span class="pre">C</span></code> first goes through <span class="math notranslate nohighlight">\(P\)</span>, the output of
+which goes through <span class="math notranslate nohighlight">\(\Pi_F\)</span> using the second subkey. Then we apply
+the switch function to the output of the last function, and the
+result is then fed into <span class="math notranslate nohighlight">\(\Pi_F\)</span> using the first subkey. Finally,
+run the output through <span class="math notranslate nohighlight">\(P^{-1}\)</span> to get the plaintext.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">C</span></code> – an 8-bit ciphertext; a block of 8 bits</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">K</span></code> – a 10-bit key; a block of 10 bits</p></li>
+</ul>
+<p>OUTPUT:</p>
+<p>The 8-bit plaintext corresponding to <code class="docutils literal notranslate"><span class="pre">C</span></code>, obtained using the
+key <code class="docutils literal notranslate"><span class="pre">K</span></code>.</p>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">Decrypt an 8-bit ciphertext block:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--3-input--1" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.block_cipher.sdes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimplifiedDES</span>
+<span class="gp">sage:</span> <span class="n">sdes</span> <span class="o">=</span> <span class="n">SimplifiedDES</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">C</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+<span class="gp">sage:</span> <span class="n">K</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">decrypt</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">K</span><span class="p">)</span>
+<span class="go">[0, 0, 0, 1, 0, 1, 0, 1]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--3-input--2" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.block_cipher.sdes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimplifiedDES</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span> <span class="o">=</span> <span class="n">SimplifiedDES</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span> <span class="o">=</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">K</span> <span class="o">=</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">decrypt</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">K</span><span class="p">)</span>
+<span class="go">[0, 0, 0, 1, 0, 1, 0, 1]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">We can also work with strings of bits:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--4-input--1" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">C</span> <span class="o">=</span> <span class="s2">&quot;01010101&quot;</span>
+<span class="gp">sage:</span> <span class="n">K</span> <span class="o">=</span> <span class="s2">&quot;1010000010&quot;</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">decrypt</span><span class="p">(</span><span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="n">C</span><span class="p">),</span> <span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="n">K</span><span class="p">))</span>
+<span class="go">[0, 0, 0, 1, 0, 1, 0, 1]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--4-input--2" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span> <span class="o">=</span> <span class="s2">&quot;01010101&quot;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">K</span> <span class="o">=</span> <span class="s2">&quot;1010000010&quot;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">decrypt</span><span class="p">(</span><span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="n">C</span><span class="p">),</span> <span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="n">K</span><span class="p">))</span>
+<span class="go">[0, 0, 0, 1, 0, 1, 0, 1]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.crypto.block_cipher.sdes.SimplifiedDES.encrypt">
+<span class="sig-name descname"><span class="pre">encrypt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">P</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">K</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/block_cipher/sdes.py#L401"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.block_cipher.sdes.SimplifiedDES.encrypt" title="Link to this definition">¶</a></dt>
+<dd><p>Return an 8-bit ciphertext corresponding to the plaintext <code class="docutils literal notranslate"><span class="pre">P</span></code>,
+using S-DES encryption with key <code class="docutils literal notranslate"><span class="pre">K</span></code>. The encryption process of
+S-DES is as follows. Let <span class="math notranslate nohighlight">\(P\)</span> be the initial permutation function,
+<span class="math notranslate nohighlight">\(P^{-1}\)</span> the corresponding inverse permutation, <span class="math notranslate nohighlight">\(\Pi_F\)</span> the
+permutation/substitution function, and <span class="math notranslate nohighlight">\(\sigma\)</span> the switch function.
+The plaintext block <code class="docutils literal notranslate"><span class="pre">P</span></code> first goes through <span class="math notranslate nohighlight">\(P\)</span>, the output of
+which goes through <span class="math notranslate nohighlight">\(\Pi_F\)</span> using the first subkey. Then we apply
+the switch function to the output of the last function, and the
+result is then fed into <span class="math notranslate nohighlight">\(\Pi_F\)</span> using the second subkey. Finally,
+run the output through <span class="math notranslate nohighlight">\(P^{-1}\)</span> to get the ciphertext.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">P</span></code> – an 8-bit plaintext; a block of 8 bits</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">K</span></code> – a 10-bit key; a block of 10 bits</p></li>
+</ul>
+<p>OUTPUT:</p>
+<p>The 8-bit ciphertext corresponding to <code class="docutils literal notranslate"><span class="pre">P</span></code>, obtained using the
+key <code class="docutils literal notranslate"><span class="pre">K</span></code>.</p>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">Encrypt an 8-bit plaintext block:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--5-input--1" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.block_cipher.sdes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimplifiedDES</span>
+<span class="gp">sage:</span> <span class="n">sdes</span> <span class="o">=</span> <span class="n">SimplifiedDES</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">P</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+<span class="gp">sage:</span> <span class="n">K</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">encrypt</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">K</span><span class="p">)</span>
+<span class="go">[1, 1, 0, 0, 0, 0, 0, 1]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--5-input--2" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.block_cipher.sdes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimplifiedDES</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span> <span class="o">=</span> <span class="n">SimplifiedDES</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">P</span> <span class="o">=</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">K</span> <span class="o">=</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">encrypt</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">K</span><span class="p">)</span>
+<span class="go">[1, 1, 0, 0, 0, 0, 0, 1]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">We can also work with strings of bits:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--6-input--1" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">P</span> <span class="o">=</span> <span class="s2">&quot;01010101&quot;</span>
+<span class="gp">sage:</span> <span class="n">K</span> <span class="o">=</span> <span class="s2">&quot;1010000010&quot;</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">encrypt</span><span class="p">(</span><span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="n">P</span><span class="p">),</span> <span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="n">K</span><span class="p">))</span>
+<span class="go">[1, 1, 0, 0, 0, 0, 0, 1]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--6-input--2" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">P</span> <span class="o">=</span> <span class="s2">&quot;01010101&quot;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">K</span> <span class="o">=</span> <span class="s2">&quot;1010000010&quot;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">encrypt</span><span class="p">(</span><span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="n">P</span><span class="p">),</span> <span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="n">K</span><span class="p">))</span>
+<span class="go">[1, 1, 0, 0, 0, 0, 0, 1]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.crypto.block_cipher.sdes.SimplifiedDES.initial_permutation">
+<span class="sig-name descname"><span class="pre">initial_permutation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">B</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inverse</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/block_cipher/sdes.py#L515"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.block_cipher.sdes.SimplifiedDES.initial_permutation" title="Link to this definition">¶</a></dt>
+<dd><p>Return the initial permutation of <code class="docutils literal notranslate"><span class="pre">B</span></code>. Denote the initial
+permutation function by <span class="math notranslate nohighlight">\(P\)</span> and let <span class="math notranslate nohighlight">\((b_0, b_1, b_2, \dots, b_7)\)</span>
+be a vector of 8 bits, where each <span class="math notranslate nohighlight">\(b_i \in \{ 0, 1 \}\)</span>. Then</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[P(b_0, b_1, b_2, b_3, b_4, b_5, b_6, b_7)
+= (b_1, b_5, b_2, b_0, b_3, b_7, b_4, b_6)\]</div>
+</div>
+<p>The inverse permutation is <span class="math notranslate nohighlight">\(P^{-1}\)</span>:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[P^{-1}(b_0, b_1, b_2, b_3, b_4, b_5, b_6, b_7)
+= (b_3, b_0, b_2, b_4, b_6, b_1, b_7, b_5)\]</div>
+</div>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">B</span></code> – list; a block of 8 bits</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">inverse</span></code> – boolean (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>); if <code class="docutils literal notranslate"><span class="pre">True</span></code> then use the
+inverse permutation <span class="math notranslate nohighlight">\(P^{-1}\)</span>. If <code class="docutils literal notranslate"><span class="pre">False</span></code> then use the initial
+permutation <span class="math notranslate nohighlight">\(P\)</span>.</p></li>
+</ul>
+<p>OUTPUT:</p>
+<p>The initial permutation of <code class="docutils literal notranslate"><span class="pre">B</span></code> if <code class="docutils literal notranslate"><span class="pre">inverse=False</span></code>, or the
+inverse permutation of <code class="docutils literal notranslate"><span class="pre">B</span></code> if <code class="docutils literal notranslate"><span class="pre">inverse=True</span></code>.</p>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">The initial permutation of a list of 8 bits:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--7-input--1" name="tab-set--7" type="radio" /><label class="tab-label" for="tab-set--7-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.block_cipher.sdes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimplifiedDES</span>
+<span class="gp">sage:</span> <span class="n">sdes</span> <span class="o">=</span> <span class="n">SimplifiedDES</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">B</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+<span class="gp">sage:</span> <span class="n">P</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">initial_permutation</span><span class="p">(</span><span class="n">B</span><span class="p">);</span> <span class="n">P</span>
+<span class="go">[0, 1, 1, 1, 1, 0, 0, 0]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--7-input--2" name="tab-set--7" type="radio" /><label class="tab-label" for="tab-set--7-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.block_cipher.sdes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimplifiedDES</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span> <span class="o">=</span> <span class="n">SimplifiedDES</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">B</span> <span class="o">=</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">P</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">initial_permutation</span><span class="p">(</span><span class="n">B</span><span class="p">);</span> <span class="n">P</span>
+<span class="go">[0, 1, 1, 1, 1, 0, 0, 0]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Recovering the original list of 8 bits from the permutation:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--8-input--1" name="tab-set--8" type="radio" /><label class="tab-label" for="tab-set--8-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">Pinv</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">initial_permutation</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">inverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">Pinv</span><span class="p">;</span> <span class="n">B</span>
+<span class="go">[1, 0, 1, 1, 0, 1, 0, 0]</span>
+<span class="go">[1, 0, 1, 1, 0, 1, 0, 0]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--8-input--2" name="tab-set--8" type="radio" /><label class="tab-label" for="tab-set--8-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">Pinv</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">initial_permutation</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">inverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">Pinv</span><span class="p">;</span> <span class="n">B</span>
+<span class="go">[1, 0, 1, 1, 0, 1, 0, 0]</span>
+<span class="go">[1, 0, 1, 1, 0, 1, 0, 0]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">We can also work with a string of bits:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--9-input--1" name="tab-set--9" type="radio" /><label class="tab-label" for="tab-set--9-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">S</span> <span class="o">=</span> <span class="s2">&quot;10110100&quot;</span>
+<span class="gp">sage:</span> <span class="n">L</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="n">S</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">P</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">initial_permutation</span><span class="p">(</span><span class="n">L</span><span class="p">);</span> <span class="n">P</span>
+<span class="go">[0, 1, 1, 1, 1, 0, 0, 0]</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">initial_permutation</span><span class="p">(</span><span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="s2">&quot;01111000&quot;</span><span class="p">),</span> <span class="n">inverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="go">[1, 0, 1, 1, 0, 1, 0, 0]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--9-input--2" name="tab-set--9" type="radio" /><label class="tab-label" for="tab-set--9-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">S</span> <span class="o">=</span> <span class="s2">&quot;10110100&quot;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">L</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="n">S</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">P</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">initial_permutation</span><span class="p">(</span><span class="n">L</span><span class="p">);</span> <span class="n">P</span>
+<span class="go">[0, 1, 1, 1, 1, 0, 0, 0]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">initial_permutation</span><span class="p">(</span><span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="s2">&quot;01111000&quot;</span><span class="p">),</span> <span class="n">inverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="go">[1, 0, 1, 1, 0, 1, 0, 0]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.crypto.block_cipher.sdes.SimplifiedDES.left_shift">
+<span class="sig-name descname"><span class="pre">left_shift</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">B</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/block_cipher/sdes.py#L628"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.block_cipher.sdes.SimplifiedDES.left_shift" title="Link to this definition">¶</a></dt>
+<dd><p>Return a circular left shift of <code class="docutils literal notranslate"><span class="pre">B</span></code> by <code class="docutils literal notranslate"><span class="pre">n</span></code> positions. Let
+<span class="math notranslate nohighlight">\(B = (b_0, b_1, b_2, b_3, b_4, b_5, b_6, b_7, b_8, b_9)\)</span> be a vector
+of 10 bits. Then the left shift operation <span class="math notranslate nohighlight">\(L_n\)</span> is performed on the
+first 5 bits and the last 5 bits of <span class="math notranslate nohighlight">\(B\)</span> separately. That is, if the
+number of shift positions is <code class="docutils literal notranslate"><span class="pre">n=1</span></code>, then <span class="math notranslate nohighlight">\(L_1\)</span> is defined as</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[L_1(b_0, b_1, b_2, b_3, b_4, b_5, b_6, b_7, b_8, b_9)
+= (b_1, b_2, b_3, b_4, b_0, b_6, b_7, b_8, b_9, b_5)\]</div>
+</div>
+<p>If the number of shift positions is <code class="docutils literal notranslate"><span class="pre">n=2</span></code>, then <span class="math notranslate nohighlight">\(L_2\)</span> is given by</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[L_2(b_0, b_1, b_2, b_3, b_4, b_5, b_6, b_7, b_8, b_9)
+= (b_2, b_3, b_4, b_0, b_1, b_7, b_8, b_9, b_5, b_6)\]</div>
+</div>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">B</span></code> – list of 10 bits</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">n</span></code> – (default: 1) if <code class="docutils literal notranslate"><span class="pre">n=1</span></code> then perform left shift by 1
+position; if <code class="docutils literal notranslate"><span class="pre">n=2</span></code> then perform left shift by 2 positions. The
+valid values for <code class="docutils literal notranslate"><span class="pre">n</span></code> are 1 and 2, since only up to 2 positions
+are defined for this circular left shift operation.</p></li>
+</ul>
+<p>OUTPUT: the circular left shift of each half of <code class="docutils literal notranslate"><span class="pre">B</span></code></p>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">Circular left shift by 1 position of a 10-bit string:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--10-input--1" name="tab-set--10" type="radio" /><label class="tab-label" for="tab-set--10-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.block_cipher.sdes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimplifiedDES</span>
+<span class="gp">sage:</span> <span class="n">sdes</span> <span class="o">=</span> <span class="n">SimplifiedDES</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">B</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">left_shift</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="go">[0, 0, 0, 0, 1, 1, 1, 0, 0, 0]</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">left_shift</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+<span class="go">[0, 1, 0, 0, 1, 0, 0, 1, 0, 0]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--10-input--2" name="tab-set--10" type="radio" /><label class="tab-label" for="tab-set--10-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.block_cipher.sdes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimplifiedDES</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span> <span class="o">=</span> <span class="n">SimplifiedDES</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">B</span> <span class="o">=</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">left_shift</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="go">[0, 0, 0, 0, 1, 1, 1, 0, 0, 0]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">left_shift</span><span class="p">([</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)])</span>
+<span class="go">[0, 1, 0, 0, 1, 0, 0, 1, 0, 0]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Circular left shift by 2 positions of a 10-bit string:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--11-input--1" name="tab-set--11" type="radio" /><label class="tab-label" for="tab-set--11-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">B</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">left_shift</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">[0, 0, 1, 0, 0, 0, 0, 0, 1, 1]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--11-input--2" name="tab-set--11" type="radio" /><label class="tab-label" for="tab-set--11-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">B</span> <span class="o">=</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">left_shift</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">[0, 0, 1, 0, 0, 0, 0, 0, 1, 1]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Here we work with a string of bits:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--12-input--1" name="tab-set--12" type="radio" /><label class="tab-label" for="tab-set--12-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">S</span> <span class="o">=</span> <span class="s2">&quot;1000001100&quot;</span>
+<span class="gp">sage:</span> <span class="n">L</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="n">S</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">left_shift</span><span class="p">(</span><span class="n">L</span><span class="p">)</span>
+<span class="go">[0, 0, 0, 0, 1, 1, 1, 0, 0, 0]</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">left_shift</span><span class="p">(</span><span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="s2">&quot;1010000010&quot;</span><span class="p">),</span> <span class="n">n</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">[1, 0, 0, 1, 0, 0, 1, 0, 0, 0]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--12-input--2" name="tab-set--12" type="radio" /><label class="tab-label" for="tab-set--12-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">S</span> <span class="o">=</span> <span class="s2">&quot;1000001100&quot;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">L</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="n">S</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">left_shift</span><span class="p">(</span><span class="n">L</span><span class="p">)</span>
+<span class="go">[0, 0, 0, 0, 1, 1, 1, 0, 0, 0]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">left_shift</span><span class="p">(</span><span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="s2">&quot;1010000010&quot;</span><span class="p">),</span> <span class="n">n</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">[1, 0, 0, 1, 0, 0, 1, 0, 0, 0]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.crypto.block_cipher.sdes.SimplifiedDES.list_to_string">
+<span class="sig-name descname"><span class="pre">list_to_string</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">B</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/block_cipher/sdes.py#L755"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.block_cipher.sdes.SimplifiedDES.list_to_string" title="Link to this definition">¶</a></dt>
+<dd><p>Return a binary string representation of the list <code class="docutils literal notranslate"><span class="pre">B</span></code>.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">B</span></code> – a non-empty list of bits</p></li>
+</ul>
+<p>OUTPUT: the binary string representation of <code class="docutils literal notranslate"><span class="pre">B</span></code></p>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">A binary string representation of a list of bits:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--13-input--1" name="tab-set--13" type="radio" /><label class="tab-label" for="tab-set--13-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.block_cipher.sdes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimplifiedDES</span>
+<span class="gp">sage:</span> <span class="n">sdes</span> <span class="o">=</span> <span class="n">SimplifiedDES</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">L</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">list_to_string</span><span class="p">(</span><span class="n">L</span><span class="p">)</span>
+<span class="go">0000110100</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--13-input--2" name="tab-set--13" type="radio" /><label class="tab-label" for="tab-set--13-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.block_cipher.sdes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimplifiedDES</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span> <span class="o">=</span> <span class="n">SimplifiedDES</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">L</span> <span class="o">=</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">list_to_string</span><span class="p">(</span><span class="n">L</span><span class="p">)</span>
+<span class="go">0000110100</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.crypto.block_cipher.sdes.SimplifiedDES.permutation10">
+<span class="sig-name descname"><span class="pre">permutation10</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">B</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/block_cipher/sdes.py#L977"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.block_cipher.sdes.SimplifiedDES.permutation10" title="Link to this definition">¶</a></dt>
+<dd><p>Return a permutation of a 10-bit string. This permutation is called
+<span class="math notranslate nohighlight">\(P_{10}\)</span> and is specified as follows. Let
+<span class="math notranslate nohighlight">\((b_0, b_1, b_2, b_3, b_4, b_5, b_6, b_7, b_8, b_9)\)</span> be a vector of
+10 bits where each <span class="math notranslate nohighlight">\(b_i \in \{ 0, 1 \}\)</span>. Then <span class="math notranslate nohighlight">\(P_{10}\)</span> is given by</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[P_{10}(b_0, b_1, b_2, b_3, b_4, b_5, b_6, b_7, b_8, b_9)
+=
+(b_2, b_4, b_1, b_6, b_3, b_9, b_0, b_8, b_7, b_5)\]</div>
+</div>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">B</span></code> – a block of 10-bit string</p></li>
+</ul>
+<p>OUTPUT: a permutation of <code class="docutils literal notranslate"><span class="pre">B</span></code></p>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">Permute a 10-bit string:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--14-input--1" name="tab-set--14" type="radio" /><label class="tab-label" for="tab-set--14-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.block_cipher.sdes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimplifiedDES</span>
+<span class="gp">sage:</span> <span class="n">sdes</span> <span class="o">=</span> <span class="n">SimplifiedDES</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">B</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">permutation10</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="go">[0, 1, 1, 0, 0, 1, 1, 0, 1, 0]</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">permutation10</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="go">[1, 1, 1, 0, 0, 1, 0, 0, 1, 0]</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">permutation10</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+<span class="go">[1, 0, 0, 0, 0, 0, 1, 1, 0, 0]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--14-input--2" name="tab-set--14" type="radio" /><label class="tab-label" for="tab-set--14-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.block_cipher.sdes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimplifiedDES</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span> <span class="o">=</span> <span class="n">SimplifiedDES</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">B</span> <span class="o">=</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">permutation10</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="go">[0, 1, 1, 0, 0, 1, 1, 0, 1, 0]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">permutation10</span><span class="p">([</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)])</span>
+<span class="go">[1, 1, 1, 0, 0, 1, 0, 0, 1, 0]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">permutation10</span><span class="p">([</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)])</span>
+<span class="go">[1, 0, 0, 0, 0, 0, 1, 1, 0, 0]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Here we work with a string of bits:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--15-input--1" name="tab-set--15" type="radio" /><label class="tab-label" for="tab-set--15-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">S</span> <span class="o">=</span> <span class="s2">&quot;1100100101&quot;</span>
+<span class="gp">sage:</span> <span class="n">L</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="n">S</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">permutation10</span><span class="p">(</span><span class="n">L</span><span class="p">)</span>
+<span class="go">[0, 1, 1, 0, 0, 1, 1, 0, 1, 0]</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">permutation10</span><span class="p">(</span><span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="s2">&quot;0110100101&quot;</span><span class="p">))</span>
+<span class="go">[1, 1, 1, 0, 0, 1, 0, 0, 1, 0]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--15-input--2" name="tab-set--15" type="radio" /><label class="tab-label" for="tab-set--15-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">S</span> <span class="o">=</span> <span class="s2">&quot;1100100101&quot;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">L</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="n">S</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">permutation10</span><span class="p">(</span><span class="n">L</span><span class="p">)</span>
+<span class="go">[0, 1, 1, 0, 0, 1, 1, 0, 1, 0]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">permutation10</span><span class="p">(</span><span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="s2">&quot;0110100101&quot;</span><span class="p">))</span>
+<span class="go">[1, 1, 1, 0, 0, 1, 0, 0, 1, 0]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.crypto.block_cipher.sdes.SimplifiedDES.permutation4">
+<span class="sig-name descname"><span class="pre">permutation4</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">B</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/block_cipher/sdes.py#L806"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.block_cipher.sdes.SimplifiedDES.permutation4" title="Link to this definition">¶</a></dt>
+<dd><p>Return a permutation of a 4-bit string. This permutation is called
+<span class="math notranslate nohighlight">\(P_4\)</span> and is specified as follows. Let
+<span class="math notranslate nohighlight">\((b_0, b_1, b_2, b_3)\)</span> be a vector of 4 bits where each
+<span class="math notranslate nohighlight">\(b_i \in \{ 0, 1 \}\)</span>. Then <span class="math notranslate nohighlight">\(P_4\)</span> is defined by</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[P_4(b_0, b_1, b_2, b_3) = (b_1, b_3, b_2, b_0)\]</div>
+</div>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">B</span></code> – a block of 4-bit string</p></li>
+</ul>
+<p>OUTPUT: a permutation of <code class="docutils literal notranslate"><span class="pre">B</span></code></p>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">Permute a 4-bit string:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--16-input--1" name="tab-set--16" type="radio" /><label class="tab-label" for="tab-set--16-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.block_cipher.sdes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimplifiedDES</span>
+<span class="gp">sage:</span> <span class="n">sdes</span> <span class="o">=</span> <span class="n">SimplifiedDES</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">B</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">permutation4</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="go">[1, 0, 0, 1]</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">permutation4</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="go">[1, 1, 0, 0]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--16-input--2" name="tab-set--16" type="radio" /><label class="tab-label" for="tab-set--16-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.block_cipher.sdes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimplifiedDES</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span> <span class="o">=</span> <span class="n">SimplifiedDES</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">B</span> <span class="o">=</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">permutation4</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="go">[1, 0, 0, 1]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">permutation4</span><span class="p">([</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)])</span>
+<span class="go">[1, 1, 0, 0]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">We can also work with a string of bits:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--17-input--1" name="tab-set--17" type="radio" /><label class="tab-label" for="tab-set--17-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">S</span> <span class="o">=</span> <span class="s2">&quot;1100&quot;</span>
+<span class="gp">sage:</span> <span class="n">L</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="n">S</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">permutation4</span><span class="p">(</span><span class="n">L</span><span class="p">)</span>
+<span class="go">[1, 0, 0, 1]</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">permutation4</span><span class="p">(</span><span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="s2">&quot;0101&quot;</span><span class="p">))</span>
+<span class="go">[1, 1, 0, 0]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--17-input--2" name="tab-set--17" type="radio" /><label class="tab-label" for="tab-set--17-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">S</span> <span class="o">=</span> <span class="s2">&quot;1100&quot;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">L</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="n">S</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">permutation4</span><span class="p">(</span><span class="n">L</span><span class="p">)</span>
+<span class="go">[1, 0, 0, 1]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">permutation4</span><span class="p">(</span><span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="s2">&quot;0101&quot;</span><span class="p">))</span>
+<span class="go">[1, 1, 0, 0]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.crypto.block_cipher.sdes.SimplifiedDES.permutation8">
+<span class="sig-name descname"><span class="pre">permutation8</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">B</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/block_cipher/sdes.py#L888"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.block_cipher.sdes.SimplifiedDES.permutation8" title="Link to this definition">¶</a></dt>
+<dd><p>Return a permutation of an 8-bit string. This permutation is called
+<span class="math notranslate nohighlight">\(P_8\)</span> and is specified as follows. Let
+<span class="math notranslate nohighlight">\((b_0, b_1, b_2, b_3, b_4, b_5, b_6, b_7, b_8, b_9)\)</span> be a vector of
+10 bits where each <span class="math notranslate nohighlight">\(b_i \in \{ 0, 1 \}\)</span>. Then <span class="math notranslate nohighlight">\(P_8\)</span> picks out 8 of
+those 10 bits and permutes those 8 bits:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[P_8(b_0, b_1, b_2, b_3, b_4, b_5, b_6, b_7, b_8, b_9)
+=
+(b_5, b_2, b_6, b_3, b_7, b_4, b_9, b_8)\]</div>
+</div>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">B</span></code> – a block of 10-bit string</p></li>
+</ul>
+<p>OUTPUT: pick out 8 of the 10 bits of <code class="docutils literal notranslate"><span class="pre">B</span></code> and permute those 8 bits</p>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">Permute a 10-bit string:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--18-input--1" name="tab-set--18" type="radio" /><label class="tab-label" for="tab-set--18-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.block_cipher.sdes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimplifiedDES</span>
+<span class="gp">sage:</span> <span class="n">sdes</span> <span class="o">=</span> <span class="n">SimplifiedDES</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">B</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">permutation8</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="go">[0, 0, 0, 0, 1, 1, 1, 0]</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">permutation8</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="go">[0, 1, 0, 0, 1, 1, 1, 0]</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">permutation8</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+<span class="go">[1, 0, 1, 0, 0, 1, 0, 0]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--18-input--2" name="tab-set--18" type="radio" /><label class="tab-label" for="tab-set--18-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.block_cipher.sdes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimplifiedDES</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span> <span class="o">=</span> <span class="n">SimplifiedDES</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">B</span> <span class="o">=</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">permutation8</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="go">[0, 0, 0, 0, 1, 1, 1, 0]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">permutation8</span><span class="p">([</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)])</span>
+<span class="go">[0, 1, 0, 0, 1, 1, 1, 0]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">permutation8</span><span class="p">([</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)])</span>
+<span class="go">[1, 0, 1, 0, 0, 1, 0, 0]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">We can also work with a string of bits:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--19-input--1" name="tab-set--19" type="radio" /><label class="tab-label" for="tab-set--19-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">S</span> <span class="o">=</span> <span class="s2">&quot;1100100101&quot;</span>
+<span class="gp">sage:</span> <span class="n">L</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="n">S</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">permutation8</span><span class="p">(</span><span class="n">L</span><span class="p">)</span>
+<span class="go">[0, 0, 0, 0, 1, 1, 1, 0]</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">permutation8</span><span class="p">(</span><span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="s2">&quot;0110100101&quot;</span><span class="p">))</span>
+<span class="go">[0, 1, 0, 0, 1, 1, 1, 0]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--19-input--2" name="tab-set--19" type="radio" /><label class="tab-label" for="tab-set--19-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">S</span> <span class="o">=</span> <span class="s2">&quot;1100100101&quot;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">L</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="n">S</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">permutation8</span><span class="p">(</span><span class="n">L</span><span class="p">)</span>
+<span class="go">[0, 0, 0, 0, 1, 1, 1, 0]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">permutation8</span><span class="p">(</span><span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="s2">&quot;0110100101&quot;</span><span class="p">))</span>
+<span class="go">[0, 1, 0, 0, 1, 1, 1, 0]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.crypto.block_cipher.sdes.SimplifiedDES.permute_substitute">
+<span class="sig-name descname"><span class="pre">permute_substitute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">B</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/block_cipher/sdes.py#L1066"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.block_cipher.sdes.SimplifiedDES.permute_substitute" title="Link to this definition">¶</a></dt>
+<dd><p>Apply the function <span class="math notranslate nohighlight">\(\Pi_F\)</span> on the block <code class="docutils literal notranslate"><span class="pre">B</span></code> using subkey <code class="docutils literal notranslate"><span class="pre">key</span></code>.
+Let <span class="math notranslate nohighlight">\((b_0, b_1, b_2, b_3, b_4, b_5, b_6, b_7)\)</span>
+be a vector of 8 bits where each <span class="math notranslate nohighlight">\(b_i \in \{ 0, 1 \}\)</span>, let <span class="math notranslate nohighlight">\(L\)</span> and
+<span class="math notranslate nohighlight">\(R\)</span> be the leftmost 4 bits and rightmost 4 bits of <code class="docutils literal notranslate"><span class="pre">B</span></code>
+respectively, and let <span class="math notranslate nohighlight">\(F\)</span> be a function mapping 4-bit strings to
+4-bit strings. Then</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\Pi_F(L, R) = (L \oplus F(R, S), R)\]</div>
+</div>
+<p>where <span class="math notranslate nohighlight">\(S\)</span> is a subkey and <span class="math notranslate nohighlight">\(\oplus\)</span> denotes the bit-wise
+exclusive-OR function.</p>
+<p>The function <span class="math notranslate nohighlight">\(F\)</span> can be described as follows. Its 4-bit input block
+<span class="math notranslate nohighlight">\((n_0, n_1, n_2, n_3)\)</span> is first expanded into an 8-bit block
+to become <span class="math notranslate nohighlight">\((n_3, n_0, n_1, n_2, n_1, n_2, n_3, n_0)\)</span>. This is
+usually represented as follows</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{tabular}{c|cc|c}
+  $n_3$ &amp; $n_0$ &amp; $n_1$ &amp; $n_2$ \\
+  $n_1$ &amp; $n_2$ &amp; $n_3$ &amp; $n_0$
+\end{tabular}\end{split}\]</div>
+</div>
+<p>Let <span class="math notranslate nohighlight">\(K = (k_0, k_1, k_2, k_3, k_4, k_5, k_6, k_7)\)</span> be an 8-bit
+subkey. Then <span class="math notranslate nohighlight">\(K\)</span> is added to the above expanded input block using
+exclusive-OR to produce</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{tabular}{c|cc|c}
+  $n_3 + k_0$ &amp; $n_0 + k_1$ &amp; $n_1 + k_2$ &amp; $n_2 + k_3$ \\
+  $n_1 + k_4$ &amp; $n_2 + k_5$ &amp; $n_3 + k_6$ &amp; $n_0 + k_7$
+\end{tabular}
+=
+\begin{tabular}{c|cc|c}
+  $p_{0,0}$ &amp; $p_{0,1}$ &amp; $p_{0,2}$ &amp; $p_{0,3}$ \\
+  $p_{1,0}$ &amp; $p_{1,1}$ &amp; $p_{1,2}$ &amp; $p_{1,3}$
+\end{tabular}\end{split}\]</div>
+</div>
+<p>Now read the first row as the 4-bit string
+<span class="math notranslate nohighlight">\(p_{0,0} p_{0,3} p_{0,1} p_{0,2}\)</span> and input this 4-bit string through
+S-box <span class="math notranslate nohighlight">\(S_0\)</span> to get a 2-bit output.</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}S_0
+=
+\begin{tabular}{cc|cc}            \hline
+  Input &amp; Output &amp; Input &amp; Output \\\hline
+  0000  &amp; 01     &amp; 1000  &amp; 00     \\
+  0001  &amp; 00     &amp; 1001  &amp; 10     \\
+  0010  &amp; 11     &amp; 1010  &amp; 01     \\
+  0011  &amp; 10     &amp; 1011  &amp; 11     \\
+  0100  &amp; 11     &amp; 1100  &amp; 11     \\
+  0101  &amp; 10     &amp; 1101  &amp; 01     \\
+  0110  &amp; 01     &amp; 1110  &amp; 11     \\
+  0111  &amp; 00     &amp; 1111  &amp; 10     \\\hline
+\end{tabular}\end{split}\]</div>
+</div>
+<p>Next read the second row as the 4-bit string
+<span class="math notranslate nohighlight">\(p_{1,0} p_{1,3} p_{1,1} p_{1,2}\)</span> and input this 4-bit string through
+S-box <span class="math notranslate nohighlight">\(S_1\)</span> to get another 2-bit output.</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}S_1
+=
+\begin{tabular}{cc|cc}            \hline
+  Input &amp; Output &amp; Input &amp; Output \\\hline
+  0000  &amp; 00     &amp; 1000  &amp; 11     \\
+  0001  &amp; 01     &amp; 1001  &amp; 00     \\
+  0010  &amp; 10     &amp; 1010  &amp; 01     \\
+  0011  &amp; 11     &amp; 1011  &amp; 00     \\
+  0100  &amp; 10     &amp; 1100  &amp; 10     \\
+  0101  &amp; 00     &amp; 1101  &amp; 01     \\
+  0110  &amp; 01     &amp; 1110  &amp; 00     \\
+  0111  &amp; 11     &amp; 1111  &amp; 11     \\\hline
+\end{tabular}\end{split}\]</div>
+</div>
+<p>Denote the 4 bits produced by <span class="math notranslate nohighlight">\(S_0\)</span> and <span class="math notranslate nohighlight">\(S_1\)</span> as <span class="math notranslate nohighlight">\(b_0 b_1 b_2 b_3\)</span>.
+This 4-bit string undergoes another permutation called <span class="math notranslate nohighlight">\(P_4\)</span> as
+follows:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[P_4(b_0, b_1, b_2, b_3) = (b_1, b_3, b_2, b_0)\]</div>
+</div>
+<p>The output of <span class="math notranslate nohighlight">\(P_4\)</span> is the output of the function <span class="math notranslate nohighlight">\(F\)</span>.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">B</span></code> – list of 8 bits</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">key</span></code> – an 8-bit subkey</p></li>
+</ul>
+<p>OUTPUT: the result of applying the function <span class="math notranslate nohighlight">\(\Pi_F\)</span> to <code class="docutils literal notranslate"><span class="pre">B</span></code></p>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">Applying the function <span class="math notranslate nohighlight">\(\Pi_F\)</span> to an 8-bit block and an 8-bit subkey:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--20-input--1" name="tab-set--20" type="radio" /><label class="tab-label" for="tab-set--20-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.block_cipher.sdes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimplifiedDES</span>
+<span class="gp">sage:</span> <span class="n">sdes</span> <span class="o">=</span> <span class="n">SimplifiedDES</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">B</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+<span class="gp">sage:</span> <span class="n">K</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">permute_substitute</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">K</span><span class="p">)</span>
+<span class="go">[1, 0, 1, 0, 1, 1, 0, 1]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--20-input--2" name="tab-set--20" type="radio" /><label class="tab-label" for="tab-set--20-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.block_cipher.sdes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimplifiedDES</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span> <span class="o">=</span> <span class="n">SimplifiedDES</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">B</span> <span class="o">=</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">K</span> <span class="o">=</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">permute_substitute</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">K</span><span class="p">)</span>
+<span class="go">[1, 0, 1, 0, 1, 1, 0, 1]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">We can also work with strings of bits:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--21-input--1" name="tab-set--21" type="radio" /><label class="tab-label" for="tab-set--21-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">B</span> <span class="o">=</span> <span class="s2">&quot;10111101&quot;</span>
+<span class="gp">sage:</span> <span class="n">K</span> <span class="o">=</span> <span class="s2">&quot;11010101&quot;</span>
+<span class="gp">sage:</span> <span class="n">B</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="n">B</span><span class="p">);</span> <span class="n">K</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="n">K</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">permute_substitute</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">K</span><span class="p">)</span>
+<span class="go">[1, 0, 1, 0, 1, 1, 0, 1]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--21-input--2" name="tab-set--21" type="radio" /><label class="tab-label" for="tab-set--21-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">B</span> <span class="o">=</span> <span class="s2">&quot;10111101&quot;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">K</span> <span class="o">=</span> <span class="s2">&quot;11010101&quot;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">B</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="n">B</span><span class="p">);</span> <span class="n">K</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="n">K</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">permute_substitute</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">K</span><span class="p">)</span>
+<span class="go">[1, 0, 1, 0, 1, 1, 0, 1]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.crypto.block_cipher.sdes.SimplifiedDES.random_key">
+<span class="sig-name descname"><span class="pre">random_key</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/block_cipher/sdes.py#L1265"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.block_cipher.sdes.SimplifiedDES.random_key" title="Link to this definition">¶</a></dt>
+<dd><p>Return a random 10-bit key.</p>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">The size of each key is the same as the block size:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--22-input--1" name="tab-set--22" type="radio" /><label class="tab-label" for="tab-set--22-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.block_cipher.sdes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimplifiedDES</span>
+<span class="gp">sage:</span> <span class="n">sdes</span> <span class="o">=</span> <span class="n">SimplifiedDES</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">key</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">random_key</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="nb">len</span><span class="p">(</span><span class="n">key</span><span class="p">)</span> <span class="o">==</span> <span class="n">sdes</span><span class="o">.</span><span class="n">block_length</span><span class="p">()</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--22-input--2" name="tab-set--22" type="radio" /><label class="tab-label" for="tab-set--22-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.block_cipher.sdes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimplifiedDES</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span> <span class="o">=</span> <span class="n">SimplifiedDES</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">key</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">random_key</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">key</span><span class="p">)</span> <span class="o">==</span> <span class="n">sdes</span><span class="o">.</span><span class="n">block_length</span><span class="p">()</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.crypto.block_cipher.sdes.SimplifiedDES.sbox">
+<span class="sig-name descname"><span class="pre">sbox</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/block_cipher/sdes.py#L1283"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.block_cipher.sdes.SimplifiedDES.sbox" title="Link to this definition">¶</a></dt>
+<dd><p>Return the S-boxes of simplified DES.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--23-input--1" name="tab-set--23" type="radio" /><label class="tab-label" for="tab-set--23-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.block_cipher.sdes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimplifiedDES</span>
+<span class="gp">sage:</span> <span class="n">sdes</span> <span class="o">=</span> <span class="n">SimplifiedDES</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">sbox</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">sbox</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">sbox</span><span class="p">[</span><span class="mi">0</span><span class="p">];</span> <span class="n">sbox</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<span class="go">(1, 0, 3, 2, 3, 2, 1, 0, 0, 2, 1, 3, 3, 1, 3, 2)</span>
+<span class="go">(0, 1, 2, 3, 2, 0, 1, 3, 3, 0, 1, 0, 2, 1, 0, 3)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--23-input--2" name="tab-set--23" type="radio" /><label class="tab-label" for="tab-set--23-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.block_cipher.sdes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimplifiedDES</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span> <span class="o">=</span> <span class="n">SimplifiedDES</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sbox</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">sbox</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sbox</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)];</span> <span class="n">sbox</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span>
+<span class="go">(1, 0, 3, 2, 3, 2, 1, 0, 0, 2, 1, 3, 3, 1, 3, 2)</span>
+<span class="go">(0, 1, 2, 3, 2, 0, 1, 3, 3, 0, 1, 0, 2, 1, 0, 3)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.crypto.block_cipher.sdes.SimplifiedDES.string_to_list">
+<span class="sig-name descname"><span class="pre">string_to_list</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">S</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/block_cipher/sdes.py#L1298"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.block_cipher.sdes.SimplifiedDES.string_to_list" title="Link to this definition">¶</a></dt>
+<dd><p>Return a list representation of the binary string <code class="docutils literal notranslate"><span class="pre">S</span></code>.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">S</span></code> – string of bits</p></li>
+</ul>
+<p>OUTPUT: list representation of the string <code class="docutils literal notranslate"><span class="pre">S</span></code></p>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">A list representation of a string of bits:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--24-input--1" name="tab-set--24" type="radio" /><label class="tab-label" for="tab-set--24-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.block_cipher.sdes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimplifiedDES</span>
+<span class="gp">sage:</span> <span class="n">sdes</span> <span class="o">=</span> <span class="n">SimplifiedDES</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">S</span> <span class="o">=</span> <span class="s2">&quot;0101010110&quot;</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="n">S</span><span class="p">)</span>
+<span class="go">[0, 1, 0, 1, 0, 1, 0, 1, 1, 0]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--24-input--2" name="tab-set--24" type="radio" /><label class="tab-label" for="tab-set--24-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.block_cipher.sdes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimplifiedDES</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span> <span class="o">=</span> <span class="n">SimplifiedDES</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">S</span> <span class="o">=</span> <span class="s2">&quot;0101010110&quot;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="n">S</span><span class="p">)</span>
+<span class="go">[0, 1, 0, 1, 0, 1, 0, 1, 1, 0]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.crypto.block_cipher.sdes.SimplifiedDES.subkey">
+<span class="sig-name descname"><span class="pre">subkey</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">K</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/block_cipher/sdes.py#L1350"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.block_cipher.sdes.SimplifiedDES.subkey" title="Link to this definition">¶</a></dt>
+<dd><p>Return the <span class="math notranslate nohighlight">\(n\)</span>-th subkey based on the key <code class="docutils literal notranslate"><span class="pre">K</span></code>.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">K</span></code> – a 10-bit secret key of this Simplified DES</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">n</span></code> – (default: 1) if <code class="docutils literal notranslate"><span class="pre">n=1</span></code> then return the first subkey based
+on <code class="docutils literal notranslate"><span class="pre">K</span></code>; if <code class="docutils literal notranslate"><span class="pre">n=2</span></code> then return the second subkey. The valid
+values for <code class="docutils literal notranslate"><span class="pre">n</span></code> are 1 and 2, since only two subkeys are defined
+for each secret key in Schaefer’s S-DES.</p></li>
+</ul>
+<p>OUTPUT: the <span class="math notranslate nohighlight">\(n\)</span>-th subkey based on the secret key <code class="docutils literal notranslate"><span class="pre">K</span></code></p>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">Obtain the first subkey from a secret key:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--25-input--1" name="tab-set--25" type="radio" /><label class="tab-label" for="tab-set--25-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.block_cipher.sdes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimplifiedDES</span>
+<span class="gp">sage:</span> <span class="n">sdes</span> <span class="o">=</span> <span class="n">SimplifiedDES</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">key</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">subkey</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="go">[1, 0, 1, 0, 0, 1, 0, 0]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--25-input--2" name="tab-set--25" type="radio" /><label class="tab-label" for="tab-set--25-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.block_cipher.sdes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimplifiedDES</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span> <span class="o">=</span> <span class="n">SimplifiedDES</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">key</span> <span class="o">=</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">subkey</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="go">[1, 0, 1, 0, 0, 1, 0, 0]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Obtain the second subkey from a secret key:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--26-input--1" name="tab-set--26" type="radio" /><label class="tab-label" for="tab-set--26-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">key</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">subkey</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">[0, 1, 0, 0, 0, 0, 1, 1]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--26-input--2" name="tab-set--26" type="radio" /><label class="tab-label" for="tab-set--26-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">key</span> <span class="o">=</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">subkey</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">[0, 1, 0, 0, 0, 0, 1, 1]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">We can also work with strings of bits:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--27-input--1" name="tab-set--27" type="radio" /><label class="tab-label" for="tab-set--27-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">K</span> <span class="o">=</span> <span class="s2">&quot;1010010010&quot;</span>
+<span class="gp">sage:</span> <span class="n">L</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="n">K</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">subkey</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="go">[1, 0, 1, 0, 0, 1, 0, 1]</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">subkey</span><span class="p">(</span><span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="s2">&quot;0010010011&quot;</span><span class="p">),</span> <span class="n">n</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">[0, 1, 1, 0, 1, 0, 1, 0]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--27-input--2" name="tab-set--27" type="radio" /><label class="tab-label" for="tab-set--27-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">K</span> <span class="o">=</span> <span class="s2">&quot;1010010010&quot;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">L</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="n">K</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">subkey</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="go">[1, 0, 1, 0, 0, 1, 0, 1]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">subkey</span><span class="p">(</span><span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="s2">&quot;0010010011&quot;</span><span class="p">),</span> <span class="n">n</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">[0, 1, 1, 0, 1, 0, 1, 0]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.crypto.block_cipher.sdes.SimplifiedDES.switch">
+<span class="sig-name descname"><span class="pre">switch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">B</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/block_cipher/sdes.py#L1437"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.block_cipher.sdes.SimplifiedDES.switch" title="Link to this definition">¶</a></dt>
+<dd><p>Interchange the first 4 bits with the last 4 bits in the list <code class="docutils literal notranslate"><span class="pre">B</span></code>
+of 8 bits. Let <span class="math notranslate nohighlight">\((b_0, b_1, b_2, b_3, b_4, b_5, b_6, b_7)\)</span>
+be a vector of 8 bits, where each <span class="math notranslate nohighlight">\(b_i \in \{ 0, 1 \}\)</span>. Then the
+switch function <span class="math notranslate nohighlight">\(\sigma\)</span> is given by</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\sigma(b_0, b_1, b_2, b_3, b_4, b_5, b_6, b_7)
+= (b_4, b_5, b_6, b_7, b_0, b_1, b_2, b_3)\]</div>
+</div>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">B</span></code> – list; a block of 8 bits</p></li>
+</ul>
+<p>OUTPUT:</p>
+<p>A block of the same dimension, but in which the first 4 bits from
+<code class="docutils literal notranslate"><span class="pre">B</span></code> has been switched for the last 4 bits in <code class="docutils literal notranslate"><span class="pre">B</span></code>.</p>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">Interchange the first 4 bits with the last 4 bits:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--28-input--1" name="tab-set--28" type="radio" /><label class="tab-label" for="tab-set--28-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.block_cipher.sdes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimplifiedDES</span>
+<span class="gp">sage:</span> <span class="n">sdes</span> <span class="o">=</span> <span class="n">SimplifiedDES</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">B</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">switch</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="go">[1, 0, 0, 0, 1, 1, 1, 0]</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">switch</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+<span class="go">[0, 0, 0, 0, 1, 1, 1, 1]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--28-input--2" name="tab-set--28" type="radio" /><label class="tab-label" for="tab-set--28-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.block_cipher.sdes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimplifiedDES</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span> <span class="o">=</span> <span class="n">SimplifiedDES</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">B</span> <span class="o">=</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">switch</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="go">[1, 0, 0, 0, 1, 1, 1, 0]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">switch</span><span class="p">([</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)])</span>
+<span class="go">[0, 0, 0, 0, 1, 1, 1, 1]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">We can also work with a string of bits:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--29-input--1" name="tab-set--29" type="radio" /><label class="tab-label" for="tab-set--29-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">S</span> <span class="o">=</span> <span class="s2">&quot;11101000&quot;</span>
+<span class="gp">sage:</span> <span class="n">L</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="n">S</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">switch</span><span class="p">(</span><span class="n">L</span><span class="p">)</span>
+<span class="go">[1, 0, 0, 0, 1, 1, 1, 0]</span>
+<span class="gp">sage:</span> <span class="n">sdes</span><span class="o">.</span><span class="n">switch</span><span class="p">(</span><span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="s2">&quot;11110000&quot;</span><span class="p">))</span>
+<span class="go">[0, 0, 0, 0, 1, 1, 1, 1]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--29-input--2" name="tab-set--29" type="radio" /><label class="tab-label" for="tab-set--29-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">S</span> <span class="o">=</span> <span class="s2">&quot;11101000&quot;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">L</span> <span class="o">=</span> <span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="n">S</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">switch</span><span class="p">(</span><span class="n">L</span><span class="p">)</span>
+<span class="go">[1, 0, 0, 0, 1, 1, 1, 0]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sdes</span><span class="o">.</span><span class="n">switch</span><span class="p">(</span><span class="n">sdes</span><span class="o">.</span><span class="n">string_to_list</span><span class="p">(</span><span class="s2">&quot;11110000&quot;</span><span class="p">))</span>
+<span class="go">[0, 0, 0, 0, 1, 1, 1, 1]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="miniaes.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Mini-AES</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="../lwe.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">(Ring-)LWE oracle generators</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2005--2026, The Sage Development Team
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Simplified DES</a><ul>
+<li><a class="reference internal" href="#sage.crypto.block_cipher.sdes.SimplifiedDES"><code class="docutils literal notranslate"><span class="pre">SimplifiedDES</span></code></a><ul>
+<li><a class="reference internal" href="#sage.crypto.block_cipher.sdes.SimplifiedDES.block_length"><code class="docutils literal notranslate"><span class="pre">block_length()</span></code></a></li>
+<li><a class="reference internal" href="#sage.crypto.block_cipher.sdes.SimplifiedDES.decrypt"><code class="docutils literal notranslate"><span class="pre">decrypt()</span></code></a></li>
+<li><a class="reference internal" href="#sage.crypto.block_cipher.sdes.SimplifiedDES.encrypt"><code class="docutils literal notranslate"><span class="pre">encrypt()</span></code></a></li>
+<li><a class="reference internal" href="#sage.crypto.block_cipher.sdes.SimplifiedDES.initial_permutation"><code class="docutils literal notranslate"><span class="pre">initial_permutation()</span></code></a></li>
+<li><a class="reference internal" href="#sage.crypto.block_cipher.sdes.SimplifiedDES.left_shift"><code class="docutils literal notranslate"><span class="pre">left_shift()</span></code></a></li>
+<li><a class="reference internal" href="#sage.crypto.block_cipher.sdes.SimplifiedDES.list_to_string"><code class="docutils literal notranslate"><span class="pre">list_to_string()</span></code></a></li>
+<li><a class="reference internal" href="#sage.crypto.block_cipher.sdes.SimplifiedDES.permutation10"><code class="docutils literal notranslate"><span class="pre">permutation10()</span></code></a></li>
+<li><a class="reference internal" href="#sage.crypto.block_cipher.sdes.SimplifiedDES.permutation4"><code class="docutils literal notranslate"><span class="pre">permutation4()</span></code></a></li>
+<li><a class="reference internal" href="#sage.crypto.block_cipher.sdes.SimplifiedDES.permutation8"><code class="docutils literal notranslate"><span class="pre">permutation8()</span></code></a></li>
+<li><a class="reference internal" href="#sage.crypto.block_cipher.sdes.SimplifiedDES.permute_substitute"><code class="docutils literal notranslate"><span class="pre">permute_substitute()</span></code></a></li>
+<li><a class="reference internal" href="#sage.crypto.block_cipher.sdes.SimplifiedDES.random_key"><code class="docutils literal notranslate"><span class="pre">random_key()</span></code></a></li>
+<li><a class="reference internal" href="#sage.crypto.block_cipher.sdes.SimplifiedDES.sbox"><code class="docutils literal notranslate"><span class="pre">sbox()</span></code></a></li>
+<li><a class="reference internal" href="#sage.crypto.block_cipher.sdes.SimplifiedDES.string_to_list"><code class="docutils literal notranslate"><span class="pre">string_to_list()</span></code></a></li>
+<li><a class="reference internal" href="#sage.crypto.block_cipher.sdes.SimplifiedDES.subkey"><code class="docutils literal notranslate"><span class="pre">subkey()</span></code></a></li>
+<li><a class="reference internal" href="#sage.crypto.block_cipher.sdes.SimplifiedDES.switch"><code class="docutils literal notranslate"><span class="pre">switch()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../../_static/documentation_options.js"></script>
+    <script src="../../../_static/doctools.js"></script>
+    <script src="../../../_static/sphinx_highlight.js"></script>
+    <script src="../../../_static/scripts/furo.js"></script>
+    <script src="../../../_static/clipboard.min.js"></script>
+    <script src="../../../_static/copybutton.js"></script>
+    <script src="../../../_static/tabs.js"></script>
+    <script src="../../../_static/thebelab-helper.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script>window.MathJax = {"tex": {"macros": {"ZZ": "\\Bold{Z}", "NN": "\\Bold{N}", "RR": "\\Bold{R}", "CC": "\\Bold{C}", "QQ": "\\Bold{Q}", "QQbar": "\\overline{\\QQ}", "GF": ["\\Bold{F}_{#1}", 1], "Zp": ["\\Bold{Z}_{#1}", 1], "Qp": ["\\Bold{Q}_{#1}", 1], "Zmod": ["\\ZZ/#1\\ZZ", 1], "CDF": "\\Bold{C}", "CIF": "\\Bold{C}", "CLF": "\\Bold{C}", "RDF": "\\Bold{R}", "RIF": "\\Bold{I} \\Bold{R}", "RLF": "\\Bold{R}", "SL": "\\mathrm{SL}", "PSL": "\\mathrm{PSL}", "lcm": "\\mathop{\\operatorname{lcm}}", "dist": "\\mathrm{dist}", "Bold": ["\\mathbf{#1}", 1]}, "inlineMath": [["$", "$"], ["\\(", "\\)"]], "maxBuffer": 51200, "autoload": {"color": [], "colorv2": ["color"]}}}</script>
+    <script defer="defer" src="../../../../../../_static/mathjax/tex-chtml.js"></script>
+    <script src="../../../_static/jupyter-sphinx-furo.js"></script>
+    </body>
+</html>

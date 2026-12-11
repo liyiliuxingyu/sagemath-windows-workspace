@@ -1,0 +1,1322 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../..%5Cgenindex.html"><link rel="search" title="Search" href="../../..%5Csearch.html"><link rel="next" title="Sage’s IPython Extension" href="ipython_extension.html"><link rel="prev" title="IPython Backend for the Sage Rich Output System" href="rich_output/backend_ipython.html">
+        <link rel="prefetch" href="../../_static/logo_sagemath_black.svg" as="image">
+        <link rel="prefetch" href="../../_static/logo_sagemath_white.svg" as="image">
+
+    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>Sage’s IPython Modifications - The Sage Command Line</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=9e535fb7" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tabs.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css?v=7f9a90b1" />
+    <link rel="stylesheet" type="text/css" href="../../_static/jupyter-sphinx.css?v=572af1d6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/thebelab.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom-furo.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom-jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom-codemirror-monokai.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom-tabs.css" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #eeffcc;
+  --color-code-foreground: black;
+  --color-brand-primary: #0f0fff;
+  --color-brand-content: #0f0fff;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">The Sage Command Line</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><div class="sidebar-scroll"><a class="sidebar-brand" href="..\..\..\index.html">
+  
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../../_static/logo_sagemath_black.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../../_static/logo_sagemath_white.svg" alt="Dark Logo"/>
+  </div>
+  
+      <span class="sidebar-brand-text">Version 10.10 Reference Manual</span>
+  
+</a><div class="select-wrapper">
+  <select id="versions-menu" onchange="changeVersion()">
+    <option value="" selected>other version</option>
+    <option value="https://doc-develop--sagemath.netlify.app">develop</option>
+  </select>
+</div><form class="sidebar-search-container" method="get" action="../../..%5Csearch.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-home">
+  <div class="sidebar-tree">
+    <ul><li class="toctree-l1">
+      <a class="reference internal" href="../../index.html">Home - The Sage Command Line</a>
+    </li></ul>
+  </div>
+</div><div class="sidebar-tree">
+  <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../options.html">Invoking Sage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../startup.html">Sage startup scripts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../environ.html">Environment variables used by Sage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../environ.html#relevant-environment-variables-for-other-packages">Relevant environment variables for other packages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../misc/trace.html">Interactively tracing execution of a command</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="preparse.html">The Sage Preparser</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="load.html">Load Python, Sage, Cython, Fortran and Magma files in Sage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="attach.html">Keep track of attached files</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="display/formatter.html">IPython Displayhook Formatters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="display/pretty_print.html">The Sage pretty printer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="display/fancy_repr.html">Representations of objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="display/util.html">Utility functions for pretty-printing</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="rich_output/display_manager.html">Display Manager</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rich_output/preferences.html">Display Preferences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rich_output/pretty_print.html">The <code class="docutils literal notranslate"><span class="pre">pretty_print</span></code> command</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rich_output/buffer.html">Output Buffer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rich_output/output_basic.html">Basic Output Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rich_output/output_browser.html">Rich Output for the Browser</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rich_output/output_graphics.html">Graphics Output Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rich_output/output_graphics3d.html">Three-Dimensional Graphics Output Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rich_output/output_video.html">Video Output Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rich_output/output_catalog.html">Catalog of all available output container types.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rich_output/backend_base.html">Base Class for Backends</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rich_output/test_backend.html">Test Backend</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rich_output/backend_doctest.html">The backend used for doctests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rich_output/backend_ipython.html">IPython Backend for the Sage Rich Output System</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Sage’s IPython Modifications</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ipython_extension.html">Sage’s IPython Extension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interface_magic.html">Magics for each of the Sage interfaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ipython_kernel/interact.html">Interacts for the Sage Jupyter notebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ipython_kernel/widgets.html">Widgets to be used for the Sage Jupyter notebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ipython_kernel/widgets_sagenb.html">Functions to construct widgets, based on the old SageNB interface.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ipython_kernel/install.html">Installing the SageMath Jupyter Kernel and Extensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ipython_kernel/kernel.html">The Sage ZMQ Kernel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ipython_tests.html">Tests for the IPython integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="display/jsmol_iframe.html">HTML Generator for JSmol</a></li>
+<li class="toctree-l1"><a class="reference internal" href="image.html">Sage Wrapper for Bitmap Images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="inputhook.html">The Sage Input Hook</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/sagemath/sage/blob/develop/src\sage/repl/interpreter.py" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/sagemath/sage/edit/develop/src\sage/repl/interpreter.py" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="sage-s-ipython-modifications">
+<span id="sage-repl-interpreter"></span><h1>Sage’s IPython Modifications<a class="headerlink" href="#sage-s-ipython-modifications" title="Link to this heading">¶</a></h1>
+<p id="module-sage.repl.interpreter">This module contains all of Sage’s customizations to the IPython
+interpreter.  These changes consist of the following major components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><a class="reference internal" href="#sage.repl.interpreter.SageTerminalApp" title="sage.repl.interpreter.SageTerminalApp"><code class="xref py py-class docutils literal notranslate"><span class="pre">SageTerminalApp</span></code></a></p></li>
+<li><p><a class="reference internal" href="#sage.repl.interpreter.SageTerminalInteractiveShell" title="sage.repl.interpreter.SageTerminalInteractiveShell"><code class="xref py py-class docutils literal notranslate"><span class="pre">SageTerminalInteractiveShell</span></code></a></p></li>
+<li><p><a class="reference internal" href="#sage.repl.interpreter.SageTerminalInteractiveShell" title="sage.repl.interpreter.SageTerminalInteractiveShell"><code class="xref py py-class docutils literal notranslate"><span class="pre">SageTerminalInteractiveShell</span></code></a></p></li>
+<li><p><a class="reference internal" href="#sage.repl.interpreter.interface_shell_embed" title="sage.repl.interpreter.interface_shell_embed"><code class="xref py py-func docutils literal notranslate"><span class="pre">interface_shell_embed()</span></code></a></p></li>
+</ul>
+</div></blockquote>
+<section id="sageterminalapp">
+<h2>SageTerminalApp<a class="headerlink" href="#sageterminalapp" title="Link to this heading">¶</a></h2>
+<p>This is the main application object.  It is used by the
+<code class="docutils literal notranslate"><span class="pre">$SAGE_LOCAL/bin/sage-ipython</span></code> script to start the Sage
+command-line.  It’s primary purpose is to</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Initialize the <a class="reference internal" href="#sage.repl.interpreter.SageTerminalInteractiveShell" title="sage.repl.interpreter.SageTerminalInteractiveShell"><code class="xref py py-class docutils literal notranslate"><span class="pre">SageTerminalInteractiveShell</span></code></a>.</p></li>
+<li><p>Provide default configuration options for the shell, and its
+subcomponents.  These work with (and can be overridden by)
+IPython’s configuration system.</p></li>
+<li><p>Load the Sage ipython extension (which does things like preparsing,
+add magics, etc.).</p></li>
+<li><p>Provide a custom <a class="reference internal" href="#sage.repl.interpreter.SageCrashHandler" title="sage.repl.interpreter.SageCrashHandler"><code class="xref py py-class docutils literal notranslate"><span class="pre">SageCrashHandler</span></code></a> to give the user
+instructions on how to report the crash to the Sage support
+mailing list.</p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="sageterminalinteractiveshell">
+<h2>SageTerminalInteractiveShell<a class="headerlink" href="#sageterminalinteractiveshell" title="Link to this heading">¶</a></h2>
+<p class="with-sage-tab with-python-tab">The <a class="reference internal" href="#sage.repl.interpreter.SageTerminalInteractiveShell" title="sage.repl.interpreter.SageTerminalInteractiveShell"><code class="xref py py-class docutils literal notranslate"><span class="pre">SageTerminalInteractiveShell</span></code></a> object is the object responsible for
+accepting input from the user and evaluating it.  From the command-line,
+this object can be retrieved by running:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--0-input--1" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">shell</span> <span class="o">=</span> <span class="n">get_ipython</span><span class="p">()</span>   <span class="c1"># not tested</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--0-input--2" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">shell</span> <span class="o">=</span> <span class="n">get_ipython</span><span class="p">()</span>   <span class="c1"># not tested</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Any input is preprocessed and evaluated inside the <code class="docutils literal notranslate"><span class="pre">shell.run_cell</span></code>
+method. If the command line processing does not do what you want it to
+do, you can step through it in the debugger:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--1-input--1" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="o">%</span><span class="k">debug</span> shell.run_cell(&#39;?&#39;)        # not tested
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--1-input--2" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="o">%</span><span class="k">debug</span> shell.run_cell(&#39;?&#39;)        # not tested
+</pre></div>
+</div>
+</div>
+</div>
+<p>The <a class="reference internal" href="#sage.repl.interpreter.SageTerminalInteractiveShell" title="sage.repl.interpreter.SageTerminalInteractiveShell"><code class="xref py py-class docutils literal notranslate"><span class="pre">SageTerminalInteractiveShell</span></code></a> provides the following
+customizations:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Modify the libraries before calling system commands. See
+<a class="reference internal" href="#sage.repl.interpreter.SageShellOverride.system_raw" title="sage.repl.interpreter.SageShellOverride.system_raw"><code class="xref py py-meth docutils literal notranslate"><span class="pre">system_raw()</span></code></a>.</p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="id1">
+<h2>SageTerminalInteractiveShell<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<p>The <a class="reference internal" href="#sage.repl.interpreter.SageTerminalInteractiveShell" title="sage.repl.interpreter.SageTerminalInteractiveShell"><code class="xref py py-class docutils literal notranslate"><span class="pre">SageTerminalInteractiveShell</span></code></a> is a close relative of
+<a class="reference external" href="https://ipython.readthedocs.io/en/stable/api/generated/IPython.core.interactiveshell.html#IPython.core.interactiveshell.InteractiveShell" title="(in IPython v9.15.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">InteractiveShell</span></code></a> that is specialized for running in a
+terminal. In particular, running commands like <code class="docutils literal notranslate"><span class="pre">!ls</span></code> will directly
+write to stdout. Technically, the <code class="docutils literal notranslate"><span class="pre">system</span></code> attribute will point to
+<code class="docutils literal notranslate"><span class="pre">system_raw</span></code> instead of <code class="docutils literal notranslate"><span class="pre">system_piped</span></code>.</p>
+</section>
+<section id="interface-shell">
+<h2>Interface Shell<a class="headerlink" href="#interface-shell" title="Link to this heading">¶</a></h2>
+<p>The function <a class="reference internal" href="#sage.repl.interpreter.interface_shell_embed" title="sage.repl.interpreter.interface_shell_embed"><code class="xref py py-func docutils literal notranslate"><span class="pre">interface_shell_embed()</span></code></a> takes a
+<code class="xref py py-class docutils literal notranslate"><span class="pre">Interface</span></code> object and returns an
+embeddable IPython shell which can be used to directly interact with
+that shell.  The bulk of this functionality is provided through
+<a class="reference internal" href="#sage.repl.interpreter.InterfaceShellTransformer" title="sage.repl.interpreter.InterfaceShellTransformer"><code class="xref py py-class docutils literal notranslate"><span class="pre">InterfaceShellTransformer</span></code></a>.</p>
+</section>
+<dl class="py class">
+<dt class="sig sig-object py" id="sage.repl.interpreter.InterfaceShellTransformer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sage.repl.interpreter.</span></span><span class="sig-name descname"><span class="pre">InterfaceShellTransformer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/library/typing.html#typing.Any" title="(in Python v3.12)"><span class="pre">Any</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/library/typing.html#typing.Any" title="(in Python v3.12)"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/repl/interpreter.py#L552"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.repl.interpreter.InterfaceShellTransformer" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://ipython.readthedocs.io/en/stable/api/generated/IPython.core.prefilter.html#IPython.core.prefilter.PrefilterTransformer" title="(in IPython v9.15.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">PrefilterTransformer</span></code></a></p>
+<p>Initialize this class.  All of the arguments get passed to
+<a class="reference external" href="https://ipython.readthedocs.io/en/stable/api/generated/IPython.core.prefilter.html#IPython.core.prefilter.PrefilterTransformer.__init__" title="(in IPython v9.15.0)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">PrefilterTransformer.__init__</span></code></a>.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="sage.repl.interpreter.InterfaceShellTransformer.temporary_objects">
+<span class="sig-name descname"><span class="pre">temporary_objects</span></span><a class="headerlink" href="#sage.repl.interpreter.InterfaceShellTransformer.temporary_objects" title="Link to this definition">¶</a></dt>
+<dd><p>a list of hold onto interface objects and keep them from being
+garbage collected</p>
+</dd></dl>
+
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#sage.repl.interpreter.interface_shell_embed" title="sage.repl.interpreter.interface_shell_embed"><code class="xref py py-func docutils literal notranslate"><span class="pre">interface_shell_embed()</span></code></a></p>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.repl.interpreter.InterfaceShellTransformer.preparse_imports_from_sage">
+<span class="sig-name descname"><span class="pre">preparse_imports_from_sage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">line</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/repl/interpreter.py#L582"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.repl.interpreter.InterfaceShellTransformer.preparse_imports_from_sage" title="Link to this definition">¶</a></dt>
+<dd><p>Finds occurrences of strings such as <code class="docutils literal notranslate"><span class="pre">sage(object)</span></code> in
+<em>line</em>, converts <code class="docutils literal notranslate"><span class="pre">object</span></code> to <code class="docutils literal notranslate"><span class="pre">shell.interface</span></code>,
+and replaces those strings with their identifier in the new
+system.  This also works with strings such as
+<code class="docutils literal notranslate"><span class="pre">maxima(object)</span></code> if <code class="docutils literal notranslate"><span class="pre">shell.interface</span></code> is
+<code class="docutils literal notranslate"><span class="pre">maxima</span></code>.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">line</span></code> – string; the line to transform</p></li>
+</ul>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--2-input--1" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.interpreter</span><span class="w"> </span><span class="kn">import</span> <span class="n">interface_shell_embed</span><span class="p">,</span> <span class="n">InterfaceShellTransformer</span>
+<span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.interfaces.maxima_lib</span><span class="w"> </span><span class="kn">import</span> <span class="n">maxima</span>
+<span class="gp">sage:</span> <span class="n">shell</span> <span class="o">=</span> <span class="n">interface_shell_embed</span><span class="p">(</span><span class="n">maxima</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">ift</span> <span class="o">=</span> <span class="n">InterfaceShellTransformer</span><span class="p">(</span><span class="n">shell</span><span class="o">=</span><span class="n">shell</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">shell</span><span class="o">.</span><span class="n">config</span><span class="p">,</span>
+<span class="gp">....:</span>     <span class="n">prefilter_manager</span><span class="o">=</span><span class="n">shell</span><span class="o">.</span><span class="n">prefilter_manager</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">ift</span><span class="o">.</span><span class="n">shell</span><span class="o">.</span><span class="n">ex</span><span class="p">(</span><span class="s1">&#39;a = 3&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">ift</span><span class="o">.</span><span class="n">preparse_imports_from_sage</span><span class="p">(</span><span class="s1">&#39;2 + sage(a)&#39;</span><span class="p">)</span>
+<span class="go">&#39;2 + sage0 &#39;</span>
+<span class="gp">sage:</span> <span class="n">maxima</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="s1">&#39;sage0&#39;</span><span class="p">)</span>
+<span class="go">&#39;3&#39;</span>
+<span class="gp">sage:</span> <span class="n">ift</span><span class="o">.</span><span class="n">preparse_imports_from_sage</span><span class="p">(</span><span class="s1">&#39;2 + maxima(a)&#39;</span><span class="p">)</span>
+<span class="go">&#39;2 +  sage1 &#39;</span>
+<span class="gp">sage:</span> <span class="n">ift</span><span class="o">.</span><span class="n">preparse_imports_from_sage</span><span class="p">(</span><span class="s1">&#39;2 + gap(a)&#39;</span><span class="p">)</span>
+<span class="go">&#39;2 + gap(a)&#39;</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--2-input--2" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.interpreter</span><span class="w"> </span><span class="kn">import</span> <span class="n">interface_shell_embed</span><span class="p">,</span> <span class="n">InterfaceShellTransformer</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.interfaces.maxima_lib</span><span class="w"> </span><span class="kn">import</span> <span class="n">maxima</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">shell</span> <span class="o">=</span> <span class="n">interface_shell_embed</span><span class="p">(</span><span class="n">maxima</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">ift</span> <span class="o">=</span> <span class="n">InterfaceShellTransformer</span><span class="p">(</span><span class="n">shell</span><span class="o">=</span><span class="n">shell</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">shell</span><span class="o">.</span><span class="n">config</span><span class="p">,</span>
+<span class="gp">...</span>     <span class="n">prefilter_manager</span><span class="o">=</span><span class="n">shell</span><span class="o">.</span><span class="n">prefilter_manager</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">ift</span><span class="o">.</span><span class="n">shell</span><span class="o">.</span><span class="n">ex</span><span class="p">(</span><span class="s1">&#39;a = 3&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">ift</span><span class="o">.</span><span class="n">preparse_imports_from_sage</span><span class="p">(</span><span class="s1">&#39;2 + sage(a)&#39;</span><span class="p">)</span>
+<span class="go">&#39;2 + sage0 &#39;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">maxima</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="s1">&#39;sage0&#39;</span><span class="p">)</span>
+<span class="go">&#39;3&#39;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">ift</span><span class="o">.</span><span class="n">preparse_imports_from_sage</span><span class="p">(</span><span class="s1">&#39;2 + maxima(a)&#39;</span><span class="p">)</span>
+<span class="go">&#39;2 +  sage1 &#39;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">ift</span><span class="o">.</span><span class="n">preparse_imports_from_sage</span><span class="p">(</span><span class="s1">&#39;2 + gap(a)&#39;</span><span class="p">)</span>
+<span class="go">&#39;2 + gap(a)&#39;</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Since <a class="extlink-issue reference external" href="https://github.com/sagemath/sage/issues/28439">Issue #28439</a>, this also works with more complicated expressions
+containing nested parentheses:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--3-input--1" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">shell</span> <span class="o">=</span> <span class="n">interface_shell_embed</span><span class="p">(</span><span class="n">gap</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">shell</span><span class="o">.</span><span class="n">user_ns</span> <span class="o">=</span> <span class="nb">locals</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">ift</span> <span class="o">=</span> <span class="n">InterfaceShellTransformer</span><span class="p">(</span><span class="n">shell</span><span class="o">=</span><span class="n">shell</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">shell</span><span class="o">.</span><span class="n">config</span><span class="p">,</span>
+<span class="gp">....:</span>     <span class="n">prefilter_manager</span><span class="o">=</span><span class="n">shell</span><span class="o">.</span><span class="n">prefilter_manager</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">line</span> <span class="o">=</span> <span class="s1">&#39;2 + sage((1+2)*gap(-(5-3)^2).sage()) - gap(1+(2-1))&#39;</span>
+<span class="gp">sage:</span> <span class="n">line</span> <span class="o">=</span> <span class="n">ift</span><span class="o">.</span><span class="n">preparse_imports_from_sage</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">gap</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+<span class="go">&#39;-12&#39;</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--3-input--2" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">shell</span> <span class="o">=</span> <span class="n">interface_shell_embed</span><span class="p">(</span><span class="n">gap</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">shell</span><span class="o">.</span><span class="n">user_ns</span> <span class="o">=</span> <span class="nb">locals</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">ift</span> <span class="o">=</span> <span class="n">InterfaceShellTransformer</span><span class="p">(</span><span class="n">shell</span><span class="o">=</span><span class="n">shell</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">shell</span><span class="o">.</span><span class="n">config</span><span class="p">,</span>
+<span class="gp">...</span>     <span class="n">prefilter_manager</span><span class="o">=</span><span class="n">shell</span><span class="o">.</span><span class="n">prefilter_manager</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">line</span> <span class="o">=</span> <span class="s1">&#39;2 + sage((1+2)*gap(-(5-3)^2).sage()) - gap(1+(2-1))&#39;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">line</span> <span class="o">=</span> <span class="n">ift</span><span class="o">.</span><span class="n">preparse_imports_from_sage</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">gap</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+<span class="go">&#39;-12&#39;</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="sage.repl.interpreter.InterfaceShellTransformer.priority">
+<span class="sig-name descname"><span class="pre">priority</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">50</span></span><a class="headerlink" href="#sage.repl.interpreter.InterfaceShellTransformer.priority" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.repl.interpreter.InterfaceShellTransformer.transform">
+<span class="sig-name descname"><span class="pre">transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">line</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">continue_prompt</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/repl/interpreter.py#L638"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.repl.interpreter.InterfaceShellTransformer.transform" title="Link to this definition">¶</a></dt>
+<dd><p>Evaluates <em>line</em> in <code class="docutils literal notranslate"><span class="pre">shell.interface</span></code> and returns a
+string representing the result of that evaluation.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">line</span></code> – string; the line to be transformed <em>and evaluated</em></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">continue_prompt</span></code> – boolean; whether this line is a continuation in a
+sequence of multiline input</p></li>
+</ul>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--4-input--1" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.interpreter</span><span class="w"> </span><span class="kn">import</span> <span class="n">interface_shell_embed</span><span class="p">,</span> <span class="n">InterfaceShellTransformer</span>
+<span class="gp">sage:</span> <span class="n">shell</span> <span class="o">=</span> <span class="n">interface_shell_embed</span><span class="p">(</span><span class="n">maxima</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">ift</span> <span class="o">=</span> <span class="n">InterfaceShellTransformer</span><span class="p">(</span><span class="n">shell</span><span class="o">=</span><span class="n">shell</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">shell</span><span class="o">.</span><span class="n">config</span><span class="p">,</span>
+<span class="gp">....:</span>     <span class="n">prefilter_manager</span><span class="o">=</span><span class="n">shell</span><span class="o">.</span><span class="n">prefilter_manager</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">ift</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="s1">&#39;2+2&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>   <span class="c1"># note: output contains triple quotation marks</span>
+<span class="go">&#39;sage.repl.interpreter.logstr(r&quot;&quot;&quot;4&quot;&quot;&quot;)&#39;</span>
+<span class="gp">sage:</span> <span class="n">ift</span><span class="o">.</span><span class="n">shell</span><span class="o">.</span><span class="n">ex</span><span class="p">(</span><span class="s1">&#39;a = 4&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">ift</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;sage(a)+4&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+<span class="go">&#39;sage.repl.interpreter.logstr(r&quot;&quot;&quot;8&quot;&quot;&quot;)&#39;</span>
+<span class="gp">sage:</span> <span class="n">ift</span><span class="o">.</span><span class="n">temporary_objects</span>
+<span class="go">set()</span>
+<span class="gp">sage:</span> <span class="n">shell</span> <span class="o">=</span> <span class="n">interface_shell_embed</span><span class="p">(</span><span class="n">gap</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">ift</span> <span class="o">=</span> <span class="n">InterfaceShellTransformer</span><span class="p">(</span><span class="n">shell</span><span class="o">=</span><span class="n">shell</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">shell</span><span class="o">.</span><span class="n">config</span><span class="p">,</span>
+<span class="gp">....:</span>     <span class="n">prefilter_manager</span><span class="o">=</span><span class="n">shell</span><span class="o">.</span><span class="n">prefilter_manager</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">ift</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="s1">&#39;2+2&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+<span class="go">&#39;sage.repl.interpreter.logstr(r&quot;&quot;&quot;4&quot;&quot;&quot;)&#39;</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--4-input--2" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.interpreter</span><span class="w"> </span><span class="kn">import</span> <span class="n">interface_shell_embed</span><span class="p">,</span> <span class="n">InterfaceShellTransformer</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">shell</span> <span class="o">=</span> <span class="n">interface_shell_embed</span><span class="p">(</span><span class="n">maxima</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">ift</span> <span class="o">=</span> <span class="n">InterfaceShellTransformer</span><span class="p">(</span><span class="n">shell</span><span class="o">=</span><span class="n">shell</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">shell</span><span class="o">.</span><span class="n">config</span><span class="p">,</span>
+<span class="gp">...</span>     <span class="n">prefilter_manager</span><span class="o">=</span><span class="n">shell</span><span class="o">.</span><span class="n">prefilter_manager</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">ift</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="s1">&#39;2+2&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>   <span class="c1"># note: output contains triple quotation marks</span>
+<span class="go">&#39;sage.repl.interpreter.logstr(r&quot;&quot;&quot;4&quot;&quot;&quot;)&#39;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">ift</span><span class="o">.</span><span class="n">shell</span><span class="o">.</span><span class="n">ex</span><span class="p">(</span><span class="s1">&#39;a = 4&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">ift</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;sage(a)+4&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+<span class="go">&#39;sage.repl.interpreter.logstr(r&quot;&quot;&quot;8&quot;&quot;&quot;)&#39;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">ift</span><span class="o">.</span><span class="n">temporary_objects</span>
+<span class="go">set()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">shell</span> <span class="o">=</span> <span class="n">interface_shell_embed</span><span class="p">(</span><span class="n">gap</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">ift</span> <span class="o">=</span> <span class="n">InterfaceShellTransformer</span><span class="p">(</span><span class="n">shell</span><span class="o">=</span><span class="n">shell</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">shell</span><span class="o">.</span><span class="n">config</span><span class="p">,</span>
+<span class="gp">...</span>     <span class="n">prefilter_manager</span><span class="o">=</span><span class="n">shell</span><span class="o">.</span><span class="n">prefilter_manager</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">ift</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="s1">&#39;2+2&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+<span class="go">&#39;sage.repl.interpreter.logstr(r&quot;&quot;&quot;4&quot;&quot;&quot;)&#39;</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="sage.repl.interpreter.SageCrashHandler">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sage.repl.interpreter.</span></span><span class="sig-name descname"><span class="pre">SageCrashHandler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">app</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/repl/interpreter.py#L783"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.repl.interpreter.SageCrashHandler" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://ipython.readthedocs.io/en/stable/api/generated/IPython.terminal.ipapp.html#IPython.terminal.ipapp.IPAppCrashHandler" title="(in IPython v9.15.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">IPAppCrashHandler</span></code></a></p>
+<p>A custom <a class="reference external" href="https://ipython.readthedocs.io/en/stable/api/generated/IPython.core.crashhandler.html#IPython.core.crashhandler.CrashHandler" title="(in IPython v9.15.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">CrashHandler</span></code></a> which gives the user
+instructions on how to post the problem to sage-support.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--5-input--1" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.interpreter</span><span class="w"> </span><span class="kn">import</span> <span class="n">SageTerminalApp</span><span class="p">,</span> <span class="n">SageCrashHandler</span>
+<span class="gp">sage:</span> <span class="n">app</span> <span class="o">=</span> <span class="n">SageTerminalApp</span><span class="o">.</span><span class="n">instance</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">sch</span> <span class="o">=</span> <span class="n">SageCrashHandler</span><span class="p">(</span><span class="n">app</span><span class="p">);</span> <span class="n">sch</span>
+<span class="go">&lt;sage.repl.interpreter.SageCrashHandler object at 0x...&gt;</span>
+<span class="gp">sage:</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">sch</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
+<span class="go">[(&#39;app_name&#39;, &#39;Sage&#39;),</span>
+<span class="go"> (&#39;bug_tracker&#39;, &#39;https://github.com/sagemath/sage/issues&#39;),</span>
+<span class="go"> (&#39;contact_email&#39;, &#39;sage-support@googlegroups.com&#39;),</span>
+<span class="go"> (&#39;contact_name&#39;, &#39;sage-support&#39;),</span>
+<span class="go"> (&#39;crash_report_fname&#39;, &#39;Crash_report_Sage.txt&#39;)]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--5-input--2" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.interpreter</span><span class="w"> </span><span class="kn">import</span> <span class="n">SageTerminalApp</span><span class="p">,</span> <span class="n">SageCrashHandler</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">app</span> <span class="o">=</span> <span class="n">SageTerminalApp</span><span class="o">.</span><span class="n">instance</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sch</span> <span class="o">=</span> <span class="n">SageCrashHandler</span><span class="p">(</span><span class="n">app</span><span class="p">);</span> <span class="n">sch</span>
+<span class="go">&lt;sage.repl.interpreter.SageCrashHandler object at 0x...&gt;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">sch</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
+<span class="go">[(&#39;app_name&#39;, &#39;Sage&#39;),</span>
+<span class="go"> (&#39;bug_tracker&#39;, &#39;https://github.com/sagemath/sage/issues&#39;),</span>
+<span class="go"> (&#39;contact_email&#39;, &#39;sage-support@googlegroups.com&#39;),</span>
+<span class="go"> (&#39;contact_name&#39;, &#39;sage-support&#39;),</span>
+<span class="go"> (&#39;crash_report_fname&#39;, &#39;Crash_report_Sage.txt&#39;)]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="sage.repl.interpreter.SageNotebookInteractiveShell">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sage.repl.interpreter.</span></span><span class="sig-name descname"><span class="pre">SageNotebookInteractiveShell</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/library/typing.html#typing.Any" title="(in Python v3.12)"><span class="pre">Any</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/library/typing.html#typing.Any" title="(in Python v3.12)"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/repl/interpreter.py#L281"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.repl.interpreter.SageNotebookInteractiveShell" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#sage.repl.interpreter.SageShellOverride" title="sage.repl.interpreter.SageShellOverride"><code class="xref py py-class docutils literal notranslate"><span class="pre">SageShellOverride</span></code></a>, <a class="reference external" href="https://ipython.readthedocs.io/en/stable/api/generated/IPython.core.interactiveshell.html#IPython.core.interactiveshell.InteractiveShell" title="(in IPython v9.15.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">InteractiveShell</span></code></a></p>
+<p>IPython Shell for the Sage IPython Notebook.</p>
+<p>The doctests are not tested since they would change the current
+rich output backend away from the doctest rich output backend.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--6-input--1" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.interpreter</span><span class="w"> </span><span class="kn">import</span> <span class="n">SageNotebookInteractiveShell</span>
+<span class="gp">sage:</span> <span class="n">SageNotebookInteractiveShell</span><span class="p">()</span>   <span class="c1"># not tested</span>
+<span class="go">&lt;sage.repl.interpreter.SageNotebookInteractiveShell object at 0x...&gt;</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--6-input--2" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.interpreter</span><span class="w"> </span><span class="kn">import</span> <span class="n">SageNotebookInteractiveShell</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">SageNotebookInteractiveShell</span><span class="p">()</span>   <span class="c1"># not tested</span>
+<span class="go">&lt;sage.repl.interpreter.SageNotebookInteractiveShell object at 0x...&gt;</span>
+</pre></div>
+</div>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.repl.interpreter.SageNotebookInteractiveShell.init_display_formatter">
+<span class="sig-name descname"><span class="pre">init_display_formatter</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/repl/interpreter.py#L295"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.repl.interpreter.SageNotebookInteractiveShell.init_display_formatter" title="Link to this definition">¶</a></dt>
+<dd><p>Switch to the Sage IPython notebook rich output backend.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--7-input--1" name="tab-set--7" type="radio" /><label class="tab-label" for="tab-set--7-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.interpreter</span><span class="w"> </span><span class="kn">import</span> <span class="n">SageNotebookInteractiveShell</span>
+<span class="gp">sage:</span> <span class="n">SageNotebookInteractiveShell</span><span class="p">()</span><span class="o">.</span><span class="n">init_display_formatter</span><span class="p">()</span>   <span class="c1"># not tested</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--7-input--2" name="tab-set--7" type="radio" /><label class="tab-label" for="tab-set--7-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.interpreter</span><span class="w"> </span><span class="kn">import</span> <span class="n">SageNotebookInteractiveShell</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">SageNotebookInteractiveShell</span><span class="p">()</span><span class="o">.</span><span class="n">init_display_formatter</span><span class="p">()</span>   <span class="c1"># not tested</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.repl.interpreter.SagePreparseTransformer">
+<span class="sig-prename descclassname"><span class="pre">sage.repl.interpreter.</span></span><span class="sig-name descname"><span class="pre">SagePreparseTransformer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lines</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/repl/interpreter.py#L457"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.repl.interpreter.SagePreparseTransformer" title="Link to this definition">¶</a></dt>
+<dd><p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--8-input--1" name="tab-set--8" type="radio" /><label class="tab-label" for="tab-set--8-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.interpreter</span><span class="w"> </span><span class="kn">import</span> <span class="n">SagePreparseTransformer</span>
+<span class="gp">sage:</span> <span class="n">spt</span> <span class="o">=</span> <span class="n">SagePreparseTransformer</span>
+<span class="gp">sage:</span> <span class="n">spt</span><span class="p">([</span><span class="s1">&#39;1+1r+2.3^2.3r</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">])</span>
+<span class="go">[&quot;Integer(1)+1+RealNumber(&#39;2.3&#39;)**2.3\n&quot;]</span>
+<span class="gp">sage:</span> <span class="n">preparser</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">spt</span><span class="p">([</span><span class="s1">&#39;2.3^2</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">])</span>
+<span class="go">[&#39;2.3^2\n&#39;]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--8-input--2" name="tab-set--8" type="radio" /><label class="tab-label" for="tab-set--8-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.interpreter</span><span class="w"> </span><span class="kn">import</span> <span class="n">SagePreparseTransformer</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">spt</span> <span class="o">=</span> <span class="n">SagePreparseTransformer</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">spt</span><span class="p">([</span><span class="s1">&#39;1+1r+2.3^2.3r</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">])</span>
+<span class="go">[&quot;Integer(1)+1+RealNumber(&#39;2.3&#39;)**2.3\n&quot;]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">preparser</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">spt</span><span class="p">([</span><span class="s1">&#39;2.3^2</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">])</span>
+<span class="go">[&#39;2.3^2\n&#39;]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>IPython may call this function more than once for the same input lines.
+So when debugging the preparser, print outs may be duplicated. If using
+IPython &gt;= 7.17, try:
+<code class="docutils literal notranslate"><span class="pre">sage.repl.interpreter.SagePreparseTransformer.has_side_effects</span> <span class="pre">=</span> <span class="pre">True</span></code></p>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="sage.repl.interpreter.SageShellOverride">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sage.repl.interpreter.</span></span><span class="sig-name descname"><span class="pre">SageShellOverride</span></span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/repl/interpreter.py#L234"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.repl.interpreter.SageShellOverride" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/library/functions.html#object" title="(in Python v3.12)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Mixin to override methods in IPython’s [Terminal]InteractiveShell
+classes.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.repl.interpreter.SageShellOverride.show_usage">
+<span class="sig-name descname"><span class="pre">show_usage</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/repl/interpreter.py#L240"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.repl.interpreter.SageShellOverride.show_usage" title="Link to this definition">¶</a></dt>
+<dd><p>Print the basic Sage usage.</p>
+<p>This method ends up being called when you enter <code class="docutils literal notranslate"><span class="pre">?</span></code> and
+nothing else on the command line.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--9-input--1" name="tab-set--9" type="radio" /><label class="tab-label" for="tab-set--9-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.interpreter</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_test_shell</span>
+<span class="gp">sage:</span> <span class="n">shell</span> <span class="o">=</span> <span class="n">get_test_shell</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">shell</span><span class="o">.</span><span class="n">run_cell</span><span class="p">(</span><span class="s1">&#39;?&#39;</span><span class="p">)</span>
+<span class="go">Welcome to Sage ...</span>
+<span class="gp">sage:</span> <span class="n">shell</span><span class="o">.</span><span class="n">quit</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--9-input--2" name="tab-set--9" type="radio" /><label class="tab-label" for="tab-set--9-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.interpreter</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_test_shell</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">shell</span> <span class="o">=</span> <span class="n">get_test_shell</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">shell</span><span class="o">.</span><span class="n">run_cell</span><span class="p">(</span><span class="s1">&#39;?&#39;</span><span class="p">)</span>
+<span class="go">Welcome to Sage ...</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">shell</span><span class="o">.</span><span class="n">quit</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.repl.interpreter.SageShellOverride.system_raw">
+<span class="sig-name descname"><span class="pre">system_raw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cmd</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/repl/interpreter.py#L258"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.repl.interpreter.SageShellOverride.system_raw" title="Link to this definition">¶</a></dt>
+<dd><p>Run a system command.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--10-input--1" name="tab-set--10" type="radio" /><label class="tab-label" for="tab-set--10-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.interpreter</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_test_shell</span>
+<span class="gp">sage:</span> <span class="n">shell</span> <span class="o">=</span> <span class="n">get_test_shell</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">shell</span><span class="o">.</span><span class="n">system_raw</span><span class="p">(</span><span class="s1">&#39;false&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">shell</span><span class="o">.</span><span class="n">user_ns</span><span class="p">[</span><span class="s1">&#39;_exit_code&#39;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span>
+<span class="go">True</span>
+<span class="gp">sage:</span> <span class="n">shell</span><span class="o">.</span><span class="n">system_raw</span><span class="p">(</span><span class="s1">&#39;true&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">shell</span><span class="o">.</span><span class="n">user_ns</span><span class="p">[</span><span class="s1">&#39;_exit_code&#39;</span><span class="p">]</span>
+<span class="go">0</span>
+<span class="gp">sage:</span> <span class="n">shell</span><span class="o">.</span><span class="n">system_raw</span><span class="p">(</span><span class="s1">&#39;R --version&#39;</span><span class="p">)</span>   <span class="c1"># optional - r</span>
+<span class="go">R version ...</span>
+<span class="gp">sage:</span> <span class="n">shell</span><span class="o">.</span><span class="n">user_ns</span><span class="p">[</span><span class="s1">&#39;_exit_code&#39;</span><span class="p">]</span>       <span class="c1"># optional - r</span>
+<span class="go">0</span>
+<span class="gp">sage:</span> <span class="n">shell</span><span class="o">.</span><span class="n">quit</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--10-input--2" name="tab-set--10" type="radio" /><label class="tab-label" for="tab-set--10-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.interpreter</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_test_shell</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">shell</span> <span class="o">=</span> <span class="n">get_test_shell</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">shell</span><span class="o">.</span><span class="n">system_raw</span><span class="p">(</span><span class="s1">&#39;false&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">shell</span><span class="o">.</span><span class="n">user_ns</span><span class="p">[</span><span class="s1">&#39;_exit_code&#39;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">shell</span><span class="o">.</span><span class="n">system_raw</span><span class="p">(</span><span class="s1">&#39;true&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">shell</span><span class="o">.</span><span class="n">user_ns</span><span class="p">[</span><span class="s1">&#39;_exit_code&#39;</span><span class="p">]</span>
+<span class="go">0</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">shell</span><span class="o">.</span><span class="n">system_raw</span><span class="p">(</span><span class="s1">&#39;R --version&#39;</span><span class="p">)</span>   <span class="c1"># optional - r</span>
+<span class="go">R version ...</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">shell</span><span class="o">.</span><span class="n">user_ns</span><span class="p">[</span><span class="s1">&#39;_exit_code&#39;</span><span class="p">]</span>       <span class="c1"># optional - r</span>
+<span class="go">0</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">shell</span><span class="o">.</span><span class="n">quit</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="sage.repl.interpreter.SageTerminalApp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sage.repl.interpreter.</span></span><span class="sig-name descname"><span class="pre">SageTerminalApp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/library/typing.html#typing.Any" title="(in Python v3.12)"><span class="pre">Any</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/library/typing.html#typing.Any" title="(in Python v3.12)"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/repl/interpreter.py#L811"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.repl.interpreter.SageTerminalApp" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://ipython.readthedocs.io/en/stable/api/generated/IPython.terminal.ipapp.html#IPython.terminal.ipapp.TerminalIPythonApp" title="(in IPython v9.15.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">TerminalIPythonApp</span></code></a></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="sage.repl.interpreter.SageTerminalApp.crash_handler_class">
+<span class="sig-name descname"><span class="pre">crash_handler_class</span></span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/repl/interpreter.py#L783"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.repl.interpreter.SageTerminalApp.crash_handler_class" title="Link to this definition">¶</a></dt>
+<dd><p>alias of <a class="reference internal" href="#sage.repl.interpreter.SageCrashHandler" title="sage.repl.interpreter.SageCrashHandler"><code class="xref py py-class docutils literal notranslate"><span class="pre">SageCrashHandler</span></code></a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.repl.interpreter.SageTerminalApp.init_shell">
+<span class="sig-name descname"><span class="pre">init_shell</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/repl/interpreter.py#L848"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.repl.interpreter.SageTerminalApp.init_shell" title="Link to this definition">¶</a></dt>
+<dd><p>Initialize the Sage interactive shell instance.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This code is based on
+<a class="reference external" href="https://ipython.readthedocs.io/en/stable/api/generated/IPython.terminal.ipapp.html#IPython.terminal.ipapp.TerminalIPythonApp.init_shell" title="(in IPython v9.15.0)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">TerminalIPythonApp.init_shell</span></code></a>.</p>
+</div>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--11-input--1" name="tab-set--11" type="radio" /><label class="tab-label" for="tab-set--11-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.interpreter</span><span class="w"> </span><span class="kn">import</span> <span class="n">SageTerminalApp</span>
+<span class="gp">sage:</span> <span class="n">app</span> <span class="o">=</span> <span class="n">SageTerminalApp</span><span class="o">.</span><span class="n">instance</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">app</span><span class="o">.</span><span class="n">shell</span>
+<span class="go">&lt;sage.repl.interpreter.SageTestShell object at 0x...&gt;</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--11-input--2" name="tab-set--11" type="radio" /><label class="tab-label" for="tab-set--11-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.interpreter</span><span class="w"> </span><span class="kn">import</span> <span class="n">SageTerminalApp</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">app</span> <span class="o">=</span> <span class="n">SageTerminalApp</span><span class="o">.</span><span class="n">instance</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">app</span><span class="o">.</span><span class="n">shell</span>
+<span class="go">&lt;sage.repl.interpreter.SageTestShell object at 0x...&gt;</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.repl.interpreter.SageTerminalApp.load_config_file">
+<span class="sig-name descname"><span class="pre">load_config_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwds</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/repl/interpreter.py#L820"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.repl.interpreter.SageTerminalApp.load_config_file" title="Link to this definition">¶</a></dt>
+<dd><p>Merges a config file with the default sage config.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This code is based on
+<a class="reference external" href="https://traitlets.readthedocs.io/en/stable/config-api.html#traitlets.config.Configurable.update_config" title="(in traitlets v5.15)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Configurable.update_config</span></code></a>.</p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="sage.repl.interpreter.SageTerminalApp.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/library/stdtypes.html#str" title="(in Python v3.12)"><span class="pre">str</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Sage'</span></span><a class="headerlink" href="#sage.repl.interpreter.SageTerminalApp.name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="sage.repl.interpreter.SageTerminalApp.shell_class">
+<span class="sig-name descname"><span class="pre">shell_class</span></span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/repl/interpreter.py#L2018"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.repl.interpreter.SageTerminalApp.shell_class" title="Link to this definition">¶</a></dt>
+<dd><p>Type of the shell</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="sage.repl.interpreter.SageTerminalApp.test_shell">
+<span class="sig-name descname"><span class="pre">test_shell</span></span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/repl/interpreter.py#L3060"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.repl.interpreter.SageTerminalApp.test_shell" title="Link to this definition">¶</a></dt>
+<dd><p>Whether the shell is a test shell</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="sage.repl.interpreter.SageTerminalInteractiveShell">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sage.repl.interpreter.</span></span><span class="sig-name descname"><span class="pre">SageTerminalInteractiveShell</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/library/typing.html#typing.Any" title="(in Python v3.12)"><span class="pre">Any</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/library/typing.html#typing.Any" title="(in Python v3.12)"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/repl/interpreter.py#L309"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.repl.interpreter.SageTerminalInteractiveShell" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#sage.repl.interpreter.SageShellOverride" title="sage.repl.interpreter.SageShellOverride"><code class="xref py py-class docutils literal notranslate"><span class="pre">SageShellOverride</span></code></a>, <a class="reference external" href="https://ipython.readthedocs.io/en/stable/api/generated/IPython.terminal.interactiveshell.html#IPython.terminal.interactiveshell.TerminalInteractiveShell" title="(in IPython v9.15.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">TerminalInteractiveShell</span></code></a></p>
+<p>IPython Shell for the Sage IPython Commandline Interface.</p>
+<p>The doctests are not tested since they would change the current
+rich output backend away from the doctest rich output backend.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--12-input--1" name="tab-set--12" type="radio" /><label class="tab-label" for="tab-set--12-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.interpreter</span><span class="w"> </span><span class="kn">import</span> <span class="n">SageTerminalInteractiveShell</span>
+<span class="gp">sage:</span> <span class="n">SageTerminalInteractiveShell</span><span class="p">()</span>   <span class="c1"># not tested</span>
+<span class="go">&lt;sage.repl.interpreter.SageNotebookInteractiveShell object at 0x...&gt;</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--12-input--2" name="tab-set--12" type="radio" /><label class="tab-label" for="tab-set--12-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.interpreter</span><span class="w"> </span><span class="kn">import</span> <span class="n">SageTerminalInteractiveShell</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">SageTerminalInteractiveShell</span><span class="p">()</span>   <span class="c1"># not tested</span>
+<span class="go">&lt;sage.repl.interpreter.SageNotebookInteractiveShell object at 0x...&gt;</span>
+</pre></div>
+</div>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.repl.interpreter.SageTerminalInteractiveShell.init_display_formatter">
+<span class="sig-name descname"><span class="pre">init_display_formatter</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/repl/interpreter.py#L323"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.repl.interpreter.SageTerminalInteractiveShell.init_display_formatter" title="Link to this definition">¶</a></dt>
+<dd><p>Switch to the Sage IPython commandline rich output backend.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--13-input--1" name="tab-set--13" type="radio" /><label class="tab-label" for="tab-set--13-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.interpreter</span><span class="w"> </span><span class="kn">import</span> <span class="n">SageTerminalInteractiveShell</span>
+<span class="gp">sage:</span> <span class="n">SageTerminalInteractiveShell</span><span class="p">()</span><span class="o">.</span><span class="n">init_display_formatter</span><span class="p">()</span>   <span class="c1"># not tested</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--13-input--2" name="tab-set--13" type="radio" /><label class="tab-label" for="tab-set--13-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.interpreter</span><span class="w"> </span><span class="kn">import</span> <span class="n">SageTerminalInteractiveShell</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">SageTerminalInteractiveShell</span><span class="p">()</span><span class="o">.</span><span class="n">init_display_formatter</span><span class="p">()</span>   <span class="c1"># not tested</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.repl.interpreter.SageTerminalInteractiveShell.prompt_for_code">
+<span class="sig-name descname"><span class="pre">prompt_for_code</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/repl/interpreter.py#L337"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.repl.interpreter.SageTerminalInteractiveShell.prompt_for_code" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="sage.repl.interpreter.SageTestShell">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sage.repl.interpreter.</span></span><span class="sig-name descname"><span class="pre">SageTestShell</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/library/typing.html#typing.Any" title="(in Python v3.12)"><span class="pre">Any</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/library/typing.html#typing.Any" title="(in Python v3.12)"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/repl/interpreter.py#L351"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.repl.interpreter.SageTestShell" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#sage.repl.interpreter.SageShellOverride" title="sage.repl.interpreter.SageShellOverride"><code class="xref py py-class docutils literal notranslate"><span class="pre">SageShellOverride</span></code></a>, <a class="reference external" href="https://ipython.readthedocs.io/en/stable/api/generated/IPython.terminal.interactiveshell.html#IPython.terminal.interactiveshell.TerminalInteractiveShell" title="(in IPython v9.15.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">TerminalInteractiveShell</span></code></a></p>
+<p>Test Shell.</p>
+<p>Care must be taken in these doctests to quit the test shell in
+order to switch back the rich output display backend to the
+doctest backend.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--14-input--1" name="tab-set--14" type="radio" /><label class="tab-label" for="tab-set--14-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.interpreter</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_test_shell</span>
+<span class="gp">sage:</span> <span class="n">shell</span> <span class="o">=</span> <span class="n">get_test_shell</span><span class="p">();</span>  <span class="n">shell</span>
+<span class="go">&lt;sage.repl.interpreter.SageTestShell object at 0x...&gt;</span>
+<span class="gp">sage:</span> <span class="n">shell</span><span class="o">.</span><span class="n">quit</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--14-input--2" name="tab-set--14" type="radio" /><label class="tab-label" for="tab-set--14-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.interpreter</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_test_shell</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">shell</span> <span class="o">=</span> <span class="n">get_test_shell</span><span class="p">();</span>  <span class="n">shell</span>
+<span class="go">&lt;sage.repl.interpreter.SageTestShell object at 0x...&gt;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">shell</span><span class="o">.</span><span class="n">quit</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.repl.interpreter.SageTestShell.init_display_formatter">
+<span class="sig-name descname"><span class="pre">init_display_formatter</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/repl/interpreter.py#L367"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.repl.interpreter.SageTestShell.init_display_formatter" title="Link to this definition">¶</a></dt>
+<dd><p>Switch to the Sage IPython commandline rich output backend.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--15-input--1" name="tab-set--15" type="radio" /><label class="tab-label" for="tab-set--15-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.interpreter</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_test_shell</span>
+<span class="gp">sage:</span> <span class="n">shell</span> <span class="o">=</span> <span class="n">get_test_shell</span><span class="p">();</span>  <span class="n">shell</span>
+<span class="go">&lt;sage.repl.interpreter.SageTestShell object at 0x...&gt;</span>
+<span class="gp">sage:</span> <span class="n">shell</span><span class="o">.</span><span class="n">quit</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">shell</span><span class="o">.</span><span class="n">init_display_formatter</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">shell</span><span class="o">.</span><span class="n">quit</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--15-input--2" name="tab-set--15" type="radio" /><label class="tab-label" for="tab-set--15-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.interpreter</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_test_shell</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">shell</span> <span class="o">=</span> <span class="n">get_test_shell</span><span class="p">();</span>  <span class="n">shell</span>
+<span class="go">&lt;sage.repl.interpreter.SageTestShell object at 0x...&gt;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">shell</span><span class="o">.</span><span class="n">quit</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">shell</span><span class="o">.</span><span class="n">init_display_formatter</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">shell</span><span class="o">.</span><span class="n">quit</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.repl.interpreter.SageTestShell.quit">
+<span class="sig-name descname"><span class="pre">quit</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/repl/interpreter.py#L385"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.repl.interpreter.SageTestShell.quit" title="Link to this definition">¶</a></dt>
+<dd><p>Quit the test shell.</p>
+<p>To make the test shell as realistic as possible, we switch to
+the
+<a class="reference internal" href="rich_output/backend_ipython.html#sage.repl.rich_output.backend_ipython.BackendIPythonCommandline" title="sage.repl.rich_output.backend_ipython.BackendIPythonCommandline"><code class="xref py py-class docutils literal notranslate"><span class="pre">BackendIPythonCommandline</span></code></a>
+display backend. This method restores the previous display
+backend, which is the
+<a class="reference internal" href="rich_output/backend_doctest.html#sage.repl.rich_output.backend_doctest.BackendDoctest" title="sage.repl.rich_output.backend_doctest.BackendDoctest"><code class="xref py py-class docutils literal notranslate"><span class="pre">BackendDoctest</span></code></a>
+during doctests.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--16-input--1" name="tab-set--16" type="radio" /><label class="tab-label" for="tab-set--16-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.interpreter</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_test_shell</span>
+<span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.rich_output</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_display_manager</span>
+<span class="gp">sage:</span> <span class="n">get_display_manager</span><span class="p">()</span>
+<span class="go">The Sage display manager using the doctest backend</span>
+
+<span class="gp">sage:</span> <span class="n">shell</span> <span class="o">=</span> <span class="n">get_test_shell</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">get_display_manager</span><span class="p">()</span>
+<span class="go">The Sage display manager using the IPython command line backend</span>
+
+<span class="gp">sage:</span> <span class="n">shell</span><span class="o">.</span><span class="n">quit</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">get_display_manager</span><span class="p">()</span>
+<span class="go">The Sage display manager using the doctest backend</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--16-input--2" name="tab-set--16" type="radio" /><label class="tab-label" for="tab-set--16-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.interpreter</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_test_shell</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.rich_output</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_display_manager</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">get_display_manager</span><span class="p">()</span>
+<span class="go">The Sage display manager using the doctest backend</span>
+
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">shell</span> <span class="o">=</span> <span class="n">get_test_shell</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">get_display_manager</span><span class="p">()</span>
+<span class="go">The Sage display manager using the IPython command line backend</span>
+
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">shell</span><span class="o">.</span><span class="n">quit</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">get_display_manager</span><span class="p">()</span>
+<span class="go">The Sage display manager using the doctest backend</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.repl.interpreter.SageTestShell.run_cell">
+<span class="sig-name descname"><span class="pre">run_cell</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwds</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/repl/interpreter.py#L431"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.repl.interpreter.SageTestShell.run_cell" title="Link to this definition">¶</a></dt>
+<dd><p>Run IPython cell.</p>
+<p>Starting with IPython-3.0, this returns an success/failure
+information. Since it is more convenient for doctests, we
+ignore it.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--17-input--1" name="tab-set--17" type="radio" /><label class="tab-label" for="tab-set--17-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.interpreter</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_test_shell</span>
+<span class="gp">sage:</span> <span class="n">shell</span> <span class="o">=</span> <span class="n">get_test_shell</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">rc</span> <span class="o">=</span> <span class="n">shell</span><span class="o">.</span><span class="n">run_cell</span><span class="p">(</span><span class="s1">&#39;2^50&#39;</span><span class="p">)</span>
+<span class="go">1125899906842624</span>
+<span class="gp">sage:</span> <span class="n">rc</span> <span class="ow">is</span> <span class="kc">None</span>
+<span class="go">True</span>
+<span class="gp">sage:</span> <span class="n">shell</span><span class="o">.</span><span class="n">quit</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--17-input--2" name="tab-set--17" type="radio" /><label class="tab-label" for="tab-set--17-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.interpreter</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_test_shell</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">shell</span> <span class="o">=</span> <span class="n">get_test_shell</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">rc</span> <span class="o">=</span> <span class="n">shell</span><span class="o">.</span><span class="n">run_cell</span><span class="p">(</span><span class="s1">&#39;2^50&#39;</span><span class="p">)</span>
+<span class="go">1125899906842624</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">rc</span> <span class="ow">is</span> <span class="kc">None</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">shell</span><span class="o">.</span><span class="n">quit</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.repl.interpreter.get_test_shell">
+<span class="sig-prename descclassname"><span class="pre">sage.repl.interpreter.</span></span><span class="sig-name descname"><span class="pre">get_test_shell</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/repl/interpreter.py#L735"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.repl.interpreter.get_test_shell" title="Link to this definition">¶</a></dt>
+<dd><p>Return a IPython shell that can be used in testing the functions
+in this module.</p>
+<p>OUTPUT: an IPython shell</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--18-input--1" name="tab-set--18" type="radio" /><label class="tab-label" for="tab-set--18-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.interpreter</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_test_shell</span>
+<span class="gp">sage:</span> <span class="n">shell</span> <span class="o">=</span> <span class="n">get_test_shell</span><span class="p">();</span> <span class="n">shell</span>
+<span class="go">&lt;sage.repl.interpreter.SageTestShell object at 0x...&gt;</span>
+<span class="gp">sage:</span> <span class="n">shell</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">shell_class</span>
+<span class="go">&lt;class &#39;sage.repl.interpreter.SageTestShell&#39;&gt;</span>
+<span class="gp">sage:</span> <span class="n">shell</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">test_shell</span>
+<span class="go">True</span>
+<span class="gp">sage:</span> <span class="n">shell</span><span class="o">.</span><span class="n">quit</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--18-input--2" name="tab-set--18" type="radio" /><label class="tab-label" for="tab-set--18-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.interpreter</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_test_shell</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">shell</span> <span class="o">=</span> <span class="n">get_test_shell</span><span class="p">();</span> <span class="n">shell</span>
+<span class="go">&lt;sage.repl.interpreter.SageTestShell object at 0x...&gt;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">shell</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">shell_class</span>
+<span class="go">&lt;class &#39;sage.repl.interpreter.SageTestShell&#39;&gt;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">shell</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">test_shell</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">shell</span><span class="o">.</span><span class="n">quit</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.repl.interpreter.inline_plots">
+<span class="sig-prename descclassname"><span class="pre">sage.repl.interpreter.</span></span><span class="sig-name descname"><span class="pre">inline_plots</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">on</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/repl/interpreter.py#L195"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.repl.interpreter.inline_plots" title="Link to this definition">¶</a></dt>
+<dd><p>Turn inline plots on or off if supported. This feature requires IPython
+v9.13 or later running in a terminal emulator that implements the
+<a class="reference external" href="https://sw.kovidgoyal.net/kitty/graphics-protocol/">kitty graphics protocol</a>.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">on</span></code> – boolean; whether to turn on inline plots, returns the current state if None</p></li>
+</ul>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--19-input--1" name="tab-set--19" type="radio" /><label class="tab-label" for="tab-set--19-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="nb">type</span><span class="p">(</span><span class="n">inline_plots</span><span class="p">())</span> <span class="ow">is</span> <span class="nb">bool</span>
+<span class="go">True</span>
+<span class="gp">sage:</span> <span class="n">inline_plots</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span> <span class="c1"># random</span>
+<span class="gp">sage:</span> <span class="n">inline_plots</span><span class="p">()</span>
+<span class="go">False</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--19-input--2" name="tab-set--19" type="radio" /><label class="tab-label" for="tab-set--19-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">type</span><span class="p">(</span><span class="n">inline_plots</span><span class="p">())</span> <span class="ow">is</span> <span class="nb">bool</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">inline_plots</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span> <span class="c1"># random</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">inline_plots</span><span class="p">()</span>
+<span class="go">False</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.repl.interpreter.interface_shell_embed">
+<span class="sig-prename descclassname"><span class="pre">sage.repl.interpreter.</span></span><span class="sig-name descname"><span class="pre">interface_shell_embed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">interface</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/repl/interpreter.py#L697"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.repl.interpreter.interface_shell_embed" title="Link to this definition">¶</a></dt>
+<dd><p>Return an IPython shell which uses a Sage interface on the
+backend to perform the evaluations.  It uses
+<a class="reference internal" href="#sage.repl.interpreter.InterfaceShellTransformer" title="sage.repl.interpreter.InterfaceShellTransformer"><code class="xref py py-class docutils literal notranslate"><span class="pre">InterfaceShellTransformer</span></code></a> to transform the input into the
+appropriate <code class="docutils literal notranslate"><span class="pre">interface.eval(...)</span></code> input.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">interface</span></code> – a Sage <code class="docutils literal notranslate"><span class="pre">PExpect</span></code> interface instance</p></li>
+</ul>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--20-input--1" name="tab-set--20" type="radio" /><label class="tab-label" for="tab-set--20-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.interpreter</span><span class="w"> </span><span class="kn">import</span> <span class="n">interface_shell_embed</span>
+<span class="gp">sage:</span> <span class="n">shell</span> <span class="o">=</span> <span class="n">interface_shell_embed</span><span class="p">(</span><span class="n">gap</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">shell</span><span class="o">.</span><span class="n">run_cell</span><span class="p">(</span><span class="s1">&#39;List( [1..10], IsPrime )&#39;</span><span class="p">)</span>
+<span class="go">[ false, true, true, false, true, false, true, false, false, false ]</span>
+<span class="go">&lt;ExecutionResult object at ..., execution_count=... error_before_exec=None error_in_exec=None ...result=[ false, true, true, false, true, false, true, false, false, false ]&gt;</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--20-input--2" name="tab-set--20" type="radio" /><label class="tab-label" for="tab-set--20-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.repl.interpreter</span><span class="w"> </span><span class="kn">import</span> <span class="n">interface_shell_embed</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">shell</span> <span class="o">=</span> <span class="n">interface_shell_embed</span><span class="p">(</span><span class="n">gap</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">shell</span><span class="o">.</span><span class="n">run_cell</span><span class="p">(</span><span class="s1">&#39;List( [1..10], IsPrime )&#39;</span><span class="p">)</span>
+<span class="go">[ false, true, true, false, true, false, true, false, false, false ]</span>
+<span class="go">&lt;ExecutionResult object at ..., execution_count=... error_before_exec=None error_in_exec=None ...result=[ false, true, true, false, true, false, true, false, false, false ]&gt;</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="sage.repl.interpreter.logstr">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sage.repl.interpreter.</span></span><span class="sig-name descname"><span class="pre">logstr</span></span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/repl/interpreter.py#L516"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.repl.interpreter.logstr" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/library/stdtypes.html#str" title="(in Python v3.12)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></p>
+<p>For use by :meth`~InterfaceShellTransformer.transform`.
+This provides a <code class="docutils literal notranslate"><span class="pre">_latex_</span></code> method which is just the string
+wrapped in a <code class="docutils literal notranslate"><span class="pre">\verb</span></code> environment.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.repl.interpreter.preparser">
+<span class="sig-prename descclassname"><span class="pre">sage.repl.interpreter.</span></span><span class="sig-name descname"><span class="pre">preparser</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">on</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/repl/interpreter.py#L174"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.repl.interpreter.preparser" title="Link to this definition">¶</a></dt>
+<dd><p>Turn on or off the Sage preparser.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">on</span></code> – boolean; whether to turn on preparsing</p></li>
+</ul>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--21-input--1" name="tab-set--21" type="radio" /><label class="tab-label" for="tab-set--21-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="mi">2</span><span class="o">/</span><span class="mi">3</span>
+<span class="go">2/3</span>
+<span class="gp">sage:</span> <span class="n">preparser</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="mi">2</span><span class="o">/</span><span class="mi">3</span>  <span class="c1"># not tested since doctests are always preparsed</span>
+<span class="go">0</span>
+<span class="gp">sage:</span> <span class="n">preparser</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="mi">2</span><span class="o">^</span><span class="mi">3</span>
+<span class="go">8</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--21-input--2" name="tab-set--21" type="radio" /><label class="tab-label" for="tab-set--21-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">/</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="go">2/3</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">preparser</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">/</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>  <span class="c1"># not tested since doctests are always preparsed</span>
+<span class="go">0</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">preparser</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="go">8</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="ipython_extension.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Sage’s IPython Extension</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="rich_output/backend_ipython.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">IPython Backend for the Sage Rich Output System</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2005--2026, The Sage Development Team
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Sage’s IPython Modifications</a><ul>
+<li><a class="reference internal" href="#sageterminalapp">SageTerminalApp</a></li>
+<li><a class="reference internal" href="#sageterminalinteractiveshell">SageTerminalInteractiveShell</a></li>
+<li><a class="reference internal" href="#id1">SageTerminalInteractiveShell</a></li>
+<li><a class="reference internal" href="#interface-shell">Interface Shell</a></li>
+<li><a class="reference internal" href="#sage.repl.interpreter.InterfaceShellTransformer"><code class="docutils literal notranslate"><span class="pre">InterfaceShellTransformer</span></code></a><ul>
+<li><a class="reference internal" href="#sage.repl.interpreter.InterfaceShellTransformer.temporary_objects"><code class="docutils literal notranslate"><span class="pre">temporary_objects</span></code></a></li>
+<li><a class="reference internal" href="#sage.repl.interpreter.InterfaceShellTransformer.preparse_imports_from_sage"><code class="docutils literal notranslate"><span class="pre">preparse_imports_from_sage()</span></code></a></li>
+<li><a class="reference internal" href="#sage.repl.interpreter.InterfaceShellTransformer.priority"><code class="docutils literal notranslate"><span class="pre">priority</span></code></a></li>
+<li><a class="reference internal" href="#sage.repl.interpreter.InterfaceShellTransformer.transform"><code class="docutils literal notranslate"><span class="pre">transform()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#sage.repl.interpreter.SageCrashHandler"><code class="docutils literal notranslate"><span class="pre">SageCrashHandler</span></code></a></li>
+<li><a class="reference internal" href="#sage.repl.interpreter.SageNotebookInteractiveShell"><code class="docutils literal notranslate"><span class="pre">SageNotebookInteractiveShell</span></code></a><ul>
+<li><a class="reference internal" href="#sage.repl.interpreter.SageNotebookInteractiveShell.init_display_formatter"><code class="docutils literal notranslate"><span class="pre">init_display_formatter()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#sage.repl.interpreter.SagePreparseTransformer"><code class="docutils literal notranslate"><span class="pre">SagePreparseTransformer()</span></code></a></li>
+<li><a class="reference internal" href="#sage.repl.interpreter.SageShellOverride"><code class="docutils literal notranslate"><span class="pre">SageShellOverride</span></code></a><ul>
+<li><a class="reference internal" href="#sage.repl.interpreter.SageShellOverride.show_usage"><code class="docutils literal notranslate"><span class="pre">show_usage()</span></code></a></li>
+<li><a class="reference internal" href="#sage.repl.interpreter.SageShellOverride.system_raw"><code class="docutils literal notranslate"><span class="pre">system_raw()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#sage.repl.interpreter.SageTerminalApp"><code class="docutils literal notranslate"><span class="pre">SageTerminalApp</span></code></a><ul>
+<li><a class="reference internal" href="#sage.repl.interpreter.SageTerminalApp.crash_handler_class"><code class="docutils literal notranslate"><span class="pre">crash_handler_class</span></code></a></li>
+<li><a class="reference internal" href="#sage.repl.interpreter.SageTerminalApp.init_shell"><code class="docutils literal notranslate"><span class="pre">init_shell()</span></code></a></li>
+<li><a class="reference internal" href="#sage.repl.interpreter.SageTerminalApp.load_config_file"><code class="docutils literal notranslate"><span class="pre">load_config_file()</span></code></a></li>
+<li><a class="reference internal" href="#sage.repl.interpreter.SageTerminalApp.name"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li><a class="reference internal" href="#sage.repl.interpreter.SageTerminalApp.shell_class"><code class="docutils literal notranslate"><span class="pre">shell_class</span></code></a></li>
+<li><a class="reference internal" href="#sage.repl.interpreter.SageTerminalApp.test_shell"><code class="docutils literal notranslate"><span class="pre">test_shell</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#sage.repl.interpreter.SageTerminalInteractiveShell"><code class="docutils literal notranslate"><span class="pre">SageTerminalInteractiveShell</span></code></a><ul>
+<li><a class="reference internal" href="#sage.repl.interpreter.SageTerminalInteractiveShell.init_display_formatter"><code class="docutils literal notranslate"><span class="pre">init_display_formatter()</span></code></a></li>
+<li><a class="reference internal" href="#sage.repl.interpreter.SageTerminalInteractiveShell.prompt_for_code"><code class="docutils literal notranslate"><span class="pre">prompt_for_code()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#sage.repl.interpreter.SageTestShell"><code class="docutils literal notranslate"><span class="pre">SageTestShell</span></code></a><ul>
+<li><a class="reference internal" href="#sage.repl.interpreter.SageTestShell.init_display_formatter"><code class="docutils literal notranslate"><span class="pre">init_display_formatter()</span></code></a></li>
+<li><a class="reference internal" href="#sage.repl.interpreter.SageTestShell.quit"><code class="docutils literal notranslate"><span class="pre">quit()</span></code></a></li>
+<li><a class="reference internal" href="#sage.repl.interpreter.SageTestShell.run_cell"><code class="docutils literal notranslate"><span class="pre">run_cell()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#sage.repl.interpreter.get_test_shell"><code class="docutils literal notranslate"><span class="pre">get_test_shell()</span></code></a></li>
+<li><a class="reference internal" href="#sage.repl.interpreter.inline_plots"><code class="docutils literal notranslate"><span class="pre">inline_plots()</span></code></a></li>
+<li><a class="reference internal" href="#sage.repl.interpreter.interface_shell_embed"><code class="docutils literal notranslate"><span class="pre">interface_shell_embed()</span></code></a></li>
+<li><a class="reference internal" href="#sage.repl.interpreter.logstr"><code class="docutils literal notranslate"><span class="pre">logstr</span></code></a></li>
+<li><a class="reference internal" href="#sage.repl.interpreter.preparser"><code class="docutils literal notranslate"><span class="pre">preparser()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../_static/documentation_options.js"></script>
+    <script src="../../_static/doctools.js"></script>
+    <script src="../../_static/sphinx_highlight.js"></script>
+    <script src="../../_static/scripts/furo.js"></script>
+    <script src="../../_static/clipboard.min.js"></script>
+    <script src="../../_static/copybutton.js"></script>
+    <script src="../../_static/tabs.js"></script>
+    <script src="../../_static/thebelab-helper.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script src="../../_static/jupyter-sphinx-furo.js"></script>
+    </body>
+</html>

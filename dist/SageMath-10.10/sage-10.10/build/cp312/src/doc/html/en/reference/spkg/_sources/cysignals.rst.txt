@@ -1,0 +1,66 @@
+.. _spkg_cysignals:
+
+cysignals: Interrupt and signal handling for Cython
+===================================================
+
+Description
+-----------
+
+Interrupt and signal handling for Cython
+
+License
+-------
+
+LGPL version 3 or later
+
+
+Upstream Contact
+----------------
+
+https://github.com/sagemath/cysignals
+
+Type
+----
+
+standard
+
+
+Dependencies
+------------
+
+- $(PYTHON)
+- $(PYTHON_TOOLCHAIN)
+- :ref:`spkg_cython`
+
+Version Information
+-------------------
+
+package-version.txt::
+
+    1.12.6
+
+
+Equivalent System Packages
+--------------------------
+
+.. tab:: conda-forge
+
+   .. CODE-BLOCK:: bash
+
+       $ conda install cysignals 
+
+
+.. tab:: Gentoo Linux
+
+   .. CODE-BLOCK:: bash
+
+       $ sudo emerge dev-python/cysignals 
+
+
+
+See https://repology.org/project/cysignals/versions, https://repology.org/project/python:cysignals/versions
+
+If the system package is installed and if the (experimental) option
+``--enable-system-site-packages`` is passed to ``./configure``, then ``./configure``
+will check if the system package can be used.
+

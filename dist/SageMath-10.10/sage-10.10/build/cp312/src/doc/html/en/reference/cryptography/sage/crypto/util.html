@@ -1,0 +1,900 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../..%5Cgenindex.html"><link rel="search" title="Search" href="../../..%5Csearch.html"><link rel="next" title="Boolean functions" href="boolean_function.html"><link rel="prev" title="Linear feedback shift register (LFSR) sequence commands" href="lfsr.html">
+        <link rel="prefetch" href="../../_static/logo_sagemath_black.svg" as="image">
+        <link rel="prefetch" href="../../_static/logo_sagemath_white.svg" as="image">
+
+    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>Utility Functions for Cryptography - Cryptography</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=9e535fb7" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tabs.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css?v=7f9a90b1" />
+    <link rel="stylesheet" type="text/css" href="../../_static/jupyter-sphinx.css?v=572af1d6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/thebelab.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom-furo.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom-jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom-codemirror-monokai.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom-tabs.css" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #eeffcc;
+  --color-code-foreground: black;
+  --color-brand-primary: #0f0fff;
+  --color-brand-content: #0f0fff;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">Cryptography</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><div class="sidebar-scroll"><a class="sidebar-brand" href="..\..\..\index.html">
+  
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../../_static/logo_sagemath_black.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../../_static/logo_sagemath_white.svg" alt="Dark Logo"/>
+  </div>
+  
+      <span class="sidebar-brand-text">Version 10.10 Reference Manual</span>
+  
+</a><div class="select-wrapper">
+  <select id="versions-menu" onchange="changeVersion()">
+    <option value="" selected>other version</option>
+    <option value="https://doc-develop--sagemath.netlify.app">develop</option>
+  </select>
+</div><form class="sidebar-search-container" method="get" action="../../..%5Csearch.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-home">
+  <div class="sidebar-tree">
+    <ul><li class="toctree-l1">
+      <a class="reference internal" href="../../index.html">Home - Cryptography</a>
+    </li></ul>
+  </div>
+</div><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="cryptosystem.html">This module contains base classes for symmetric key cryptosystems.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cipher.html">Ciphers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="classical.html">Classical Cryptosystems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="classical_cipher.html">Classical Ciphers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stream.html">Stream Cryptosystems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stream_cipher.html">Stream Ciphers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lfsr.html">Linear feedback shift register (LFSR) sequence commands</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Utility Functions for Cryptography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="boolean_function.html">Boolean functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sbox.html">S-Boxes and Their Algebraic Representations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sboxes.html">S-Boxes used in cryptographic schemes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mq/mpolynomialsystemgenerator.html">Abstract base class for generators of polynomial systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mq/sr.html">Small Scale Variants of the AES (SR) Polynomial System Generator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mq/rijndael_gf.html">Rijndael-GF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lattice.html">Hard Lattice Generator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lwe.html">(Ring-)LWE oracle generators</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="block_cipher/sdes.html">Simplified DES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="block_cipher/miniaes.html">Mini-AES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="block_cipher/des.html">DES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="block_cipher/present.html">PRESENT</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="public_key/key_exchange/key_exchange_base.html">Base Classes for Key Exchange Schemes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="public_key/key_exchange/finite_field_diffie_hellman.html">Finite Field Diffie-Hellman</a></li>
+<li class="toctree-l1"><a class="reference internal" href="public_key/key_exchange/sidh.html">Supersingular Isogeny Diffie-Hellman</a></li>
+<li class="toctree-l1"><a class="reference internal" href="public_key/blum_goldwasser.html">Blum-Goldwasser Probabilistic Encryption</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/sagemath/sage/blob/develop/src\sage/crypto/util.py" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/sagemath/sage/edit/develop/src\sage/crypto/util.py" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="utility-functions-for-cryptography">
+<span id="sage-crypto-util"></span><h1>Utility Functions for Cryptography<a class="headerlink" href="#utility-functions-for-cryptography" title="Link to this heading">¶</a></h1>
+<p id="module-sage.crypto.util">Miscellaneous utility functions for cryptographic purposes.</p>
+<p>AUTHORS:</p>
+<ul class="simple">
+<li><p>Minh Van Nguyen (2009-12): initial version with the following functions:
+<code class="docutils literal notranslate"><span class="pre">ascii_integer</span></code>, <code class="docutils literal notranslate"><span class="pre">ascii_to_bin</span></code>, <code class="docutils literal notranslate"><span class="pre">bin_to_ascii</span></code>, <code class="docutils literal notranslate"><span class="pre">has_blum_prime</span></code>,
+<code class="docutils literal notranslate"><span class="pre">is_blum_prime</span></code>, <code class="docutils literal notranslate"><span class="pre">least_significant_bits</span></code>, <code class="docutils literal notranslate"><span class="pre">random_blum_prime</span></code>.</p></li>
+</ul>
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.crypto.util.ascii_integer">
+<span class="sig-prename descclassname"><span class="pre">sage.crypto.util.</span></span><span class="sig-name descname"><span class="pre">ascii_integer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">B</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/util.py#L32"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.util.ascii_integer" title="Link to this definition">¶</a></dt>
+<dd><p>Return the ASCII integer corresponding to the binary string <code class="docutils literal notranslate"><span class="pre">B</span></code>.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">B</span></code> – a non-empty binary string or a non-empty list of bits. The
+number of bits in <code class="docutils literal notranslate"><span class="pre">B</span></code> must be 8</p></li>
+</ul>
+<p>OUTPUT: the ASCII integer corresponding to the 8-bit block <code class="docutils literal notranslate"><span class="pre">B</span></code></p>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">The ASCII integers of some binary strings:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--0-input--1" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">ascii_integer</span>
+<span class="gp">sage:</span> <span class="nb">bin</span> <span class="o">=</span> <span class="n">BinaryStrings</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">B</span> <span class="o">=</span> <span class="nb">bin</span><span class="o">.</span><span class="n">encoding</span><span class="p">(</span><span class="s2">&quot;A&quot;</span><span class="p">);</span> <span class="n">B</span>
+<span class="go">01000001</span>
+<span class="gp">sage:</span> <span class="n">ascii_integer</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="go">65</span>
+<span class="gp">sage:</span> <span class="n">B</span> <span class="o">=</span> <span class="nb">bin</span><span class="o">.</span><span class="n">encoding</span><span class="p">(</span><span class="s2">&quot;C&quot;</span><span class="p">);</span> <span class="nb">list</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="go">[0, 1, 0, 0, 0, 0, 1, 1]</span>
+<span class="gp">sage:</span> <span class="n">ascii_integer</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">B</span><span class="p">))</span>
+<span class="go">67</span>
+<span class="gp">sage:</span> <span class="n">ascii_integer</span><span class="p">(</span><span class="s2">&quot;01000100&quot;</span><span class="p">)</span>
+<span class="go">68</span>
+<span class="gp">sage:</span> <span class="n">ascii_integer</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="go">69</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--0-input--2" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">ascii_integer</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">bin</span> <span class="o">=</span> <span class="n">BinaryStrings</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">B</span> <span class="o">=</span> <span class="nb">bin</span><span class="o">.</span><span class="n">encoding</span><span class="p">(</span><span class="s2">&quot;A&quot;</span><span class="p">);</span> <span class="n">B</span>
+<span class="go">01000001</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">ascii_integer</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="go">65</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">B</span> <span class="o">=</span> <span class="nb">bin</span><span class="o">.</span><span class="n">encoding</span><span class="p">(</span><span class="s2">&quot;C&quot;</span><span class="p">);</span> <span class="nb">list</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="go">[0, 1, 0, 0, 0, 0, 1, 1]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">ascii_integer</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">B</span><span class="p">))</span>
+<span class="go">67</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">ascii_integer</span><span class="p">(</span><span class="s2">&quot;01000100&quot;</span><span class="p">)</span>
+<span class="go">68</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">ascii_integer</span><span class="p">([</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)])</span>
+<span class="go">69</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.crypto.util.ascii_to_bin">
+<span class="sig-prename descclassname"><span class="pre">sage.crypto.util.</span></span><span class="sig-name descname"><span class="pre">ascii_to_bin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">A</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/util.py#L95"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.util.ascii_to_bin" title="Link to this definition">¶</a></dt>
+<dd><p>Return the binary representation of the ASCII string <code class="docutils literal notranslate"><span class="pre">A</span></code>.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">A</span></code> – string or list of ASCII characters</p></li>
+</ul>
+<p>OUTPUT: the binary representation of <code class="docutils literal notranslate"><span class="pre">A</span></code></p>
+<p>ALGORITHM:</p>
+<p>Let <span class="math notranslate nohighlight">\(A = a_0 a_1 \cdots a_{n-1}\)</span> be an ASCII string, where each <span class="math notranslate nohighlight">\(a_i\)</span> is
+an ASCII character. Let <span class="math notranslate nohighlight">\(c_i\)</span> be the ASCII integer corresponding to <span class="math notranslate nohighlight">\(a_i\)</span>
+and let <span class="math notranslate nohighlight">\(b_i\)</span> be the binary representation of <span class="math notranslate nohighlight">\(c_i\)</span>. The binary
+representation <span class="math notranslate nohighlight">\(B\)</span> of <span class="math notranslate nohighlight">\(A\)</span> is <span class="math notranslate nohighlight">\(B = b_0 b_1 \cdots b_{n-1}\)</span>.</p>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">The binary representation of some ASCII strings:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--1-input--1" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">ascii_to_bin</span>
+<span class="gp">sage:</span> <span class="n">ascii_to_bin</span><span class="p">(</span><span class="s2">&quot;A&quot;</span><span class="p">)</span>
+<span class="go">01000001</span>
+<span class="gp">sage:</span> <span class="n">ascii_to_bin</span><span class="p">(</span><span class="s2">&quot;Abc123&quot;</span><span class="p">)</span>
+<span class="go">010000010110001001100011001100010011001000110011</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--1-input--2" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">ascii_to_bin</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">ascii_to_bin</span><span class="p">(</span><span class="s2">&quot;A&quot;</span><span class="p">)</span>
+<span class="go">01000001</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">ascii_to_bin</span><span class="p">(</span><span class="s2">&quot;Abc123&quot;</span><span class="p">)</span>
+<span class="go">010000010110001001100011001100010011001000110011</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">The empty string is different from the string with one space character.
+For the empty string and the empty list, this function returns the same
+result:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--2-input--1" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">ascii_to_bin</span>
+<span class="gp">sage:</span> <span class="n">ascii_to_bin</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+
+<span class="gp">sage:</span> <span class="n">ascii_to_bin</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">)</span>
+<span class="go">00100000</span>
+<span class="gp">sage:</span> <span class="n">ascii_to_bin</span><span class="p">([])</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--2-input--2" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">ascii_to_bin</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">ascii_to_bin</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">ascii_to_bin</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">)</span>
+<span class="go">00100000</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">ascii_to_bin</span><span class="p">([])</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">This function also accepts a list of ASCII characters. You can also pass
+in a list of strings:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--3-input--1" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">ascii_to_bin</span>
+<span class="gp">sage:</span> <span class="n">ascii_to_bin</span><span class="p">([</span><span class="s2">&quot;A&quot;</span><span class="p">,</span> <span class="s2">&quot;b&quot;</span><span class="p">,</span> <span class="s2">&quot;c&quot;</span><span class="p">,</span> <span class="s2">&quot;1&quot;</span><span class="p">,</span> <span class="s2">&quot;2&quot;</span><span class="p">,</span> <span class="s2">&quot;3&quot;</span><span class="p">])</span>
+<span class="go">010000010110001001100011001100010011001000110011</span>
+<span class="gp">sage:</span> <span class="n">ascii_to_bin</span><span class="p">([</span><span class="s2">&quot;A&quot;</span><span class="p">,</span> <span class="s2">&quot;bc&quot;</span><span class="p">,</span> <span class="s2">&quot;1&quot;</span><span class="p">,</span> <span class="s2">&quot;23&quot;</span><span class="p">])</span>
+<span class="go">010000010110001001100011001100010011001000110011</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--3-input--2" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">ascii_to_bin</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">ascii_to_bin</span><span class="p">([</span><span class="s2">&quot;A&quot;</span><span class="p">,</span> <span class="s2">&quot;b&quot;</span><span class="p">,</span> <span class="s2">&quot;c&quot;</span><span class="p">,</span> <span class="s2">&quot;1&quot;</span><span class="p">,</span> <span class="s2">&quot;2&quot;</span><span class="p">,</span> <span class="s2">&quot;3&quot;</span><span class="p">])</span>
+<span class="go">010000010110001001100011001100010011001000110011</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">ascii_to_bin</span><span class="p">([</span><span class="s2">&quot;A&quot;</span><span class="p">,</span> <span class="s2">&quot;bc&quot;</span><span class="p">,</span> <span class="s2">&quot;1&quot;</span><span class="p">,</span> <span class="s2">&quot;23&quot;</span><span class="p">])</span>
+<span class="go">010000010110001001100011001100010011001000110011</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.crypto.util.bin_to_ascii">
+<span class="sig-prename descclassname"><span class="pre">sage.crypto.util.</span></span><span class="sig-name descname"><span class="pre">bin_to_ascii</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">B</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/util.py#L162"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.util.bin_to_ascii" title="Link to this definition">¶</a></dt>
+<dd><p>Return the ASCII representation of the binary string <code class="docutils literal notranslate"><span class="pre">B</span></code>.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">B</span></code> – a non-empty binary string or a non-empty list of bits. The
+number of bits in <code class="docutils literal notranslate"><span class="pre">B</span></code> must be a multiple of 8</p></li>
+</ul>
+<p>OUTPUT: the ASCII string corresponding to <code class="docutils literal notranslate"><span class="pre">B</span></code></p>
+<p>ALGORITHM:</p>
+<p>Consider a block of bits <span class="math notranslate nohighlight">\(B = b_0 b_1 \cdots b_{n-1}\)</span> where each
+sub-block <span class="math notranslate nohighlight">\(b_i\)</span> is a binary string of length 8. Then the total number
+of bits is a multiple of 8 and is given by <span class="math notranslate nohighlight">\(8n\)</span>. Let <span class="math notranslate nohighlight">\(c_i\)</span> be the
+integer representation of <span class="math notranslate nohighlight">\(b_i\)</span>. We can consider <span class="math notranslate nohighlight">\(c_i\)</span> as the integer
+representation of an ASCII character. Then the ASCII representation
+<span class="math notranslate nohighlight">\(A\)</span> of <span class="math notranslate nohighlight">\(B\)</span> is <span class="math notranslate nohighlight">\(A = a_0 a_1 \cdots a_{n-1}\)</span>.</p>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">Convert some ASCII strings to their binary representations and recover
+the ASCII strings from the binary representations:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--4-input--1" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">ascii_to_bin</span>
+<span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">bin_to_ascii</span>
+<span class="gp">sage:</span> <span class="n">A</span> <span class="o">=</span> <span class="s2">&quot;Abc&quot;</span>
+<span class="gp">sage:</span> <span class="n">B</span> <span class="o">=</span> <span class="n">ascii_to_bin</span><span class="p">(</span><span class="n">A</span><span class="p">);</span> <span class="n">B</span>
+<span class="go">010000010110001001100011</span>
+<span class="gp">sage:</span> <span class="n">bin_to_ascii</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="go">&#39;Abc&#39;</span>
+<span class="gp">sage:</span> <span class="n">bin_to_ascii</span><span class="p">(</span><span class="n">B</span><span class="p">)</span> <span class="o">==</span> <span class="n">A</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--4-input--2" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">ascii_to_bin</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">bin_to_ascii</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span> <span class="o">=</span> <span class="s2">&quot;Abc&quot;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">B</span> <span class="o">=</span> <span class="n">ascii_to_bin</span><span class="p">(</span><span class="n">A</span><span class="p">);</span> <span class="n">B</span>
+<span class="go">010000010110001001100011</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">bin_to_ascii</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="go">&#39;Abc&#39;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">bin_to_ascii</span><span class="p">(</span><span class="n">B</span><span class="p">)</span> <span class="o">==</span> <span class="n">A</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab"></p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--5-input--1" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">A</span> <span class="o">=</span> <span class="s2">&quot;123 </span><span class="se">\&quot;</span><span class="s2"> #&quot;</span>
+<span class="gp">sage:</span> <span class="n">B</span> <span class="o">=</span> <span class="n">ascii_to_bin</span><span class="p">(</span><span class="n">A</span><span class="p">);</span> <span class="n">B</span>
+<span class="go">00110001001100100011001100100000001000100010000000100011</span>
+<span class="gp">sage:</span> <span class="n">bin_to_ascii</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="go">&#39;123 &quot; #&#39;</span>
+<span class="gp">sage:</span> <span class="n">bin_to_ascii</span><span class="p">(</span><span class="n">B</span><span class="p">)</span> <span class="o">==</span> <span class="n">A</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--5-input--2" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span> <span class="o">=</span> <span class="s2">&quot;123 </span><span class="se">\&quot;</span><span class="s2"> #&quot;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">B</span> <span class="o">=</span> <span class="n">ascii_to_bin</span><span class="p">(</span><span class="n">A</span><span class="p">);</span> <span class="n">B</span>
+<span class="go">00110001001100100011001100100000001000100010000000100011</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">bin_to_ascii</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="go">&#39;123 &quot; #&#39;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">bin_to_ascii</span><span class="p">(</span><span class="n">B</span><span class="p">)</span> <span class="o">==</span> <span class="n">A</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">This function also accepts strings and lists of bits:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--6-input--1" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">bin_to_ascii</span>
+<span class="gp">sage:</span> <span class="n">bin_to_ascii</span><span class="p">(</span><span class="s2">&quot;010000010110001001100011&quot;</span><span class="p">)</span>
+<span class="go">&#39;Abc&#39;</span>
+<span class="gp">sage:</span> <span class="n">bin_to_ascii</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="go">&#39;A&#39;</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--6-input--2" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">bin_to_ascii</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">bin_to_ascii</span><span class="p">(</span><span class="s2">&quot;010000010110001001100011&quot;</span><span class="p">)</span>
+<span class="go">&#39;Abc&#39;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">bin_to_ascii</span><span class="p">([</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)])</span>
+<span class="go">&#39;A&#39;</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.crypto.util.has_blum_prime">
+<span class="sig-prename descclassname"><span class="pre">sage.crypto.util.</span></span><span class="sig-name descname"><span class="pre">has_blum_prime</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lbound</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ubound</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/util.py#L259"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.util.has_blum_prime" title="Link to this definition">¶</a></dt>
+<dd><p>Determine whether or not there is a Blum prime within the specified closed
+interval.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">lbound</span></code> – positive integer; the lower bound on how small a
+Blum prime can be. The lower bound must be distinct from the upper
+bound.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ubound</span></code> – positive integer; the upper bound on how large a
+Blum prime can be. The lower bound must be distinct from the upper
+bound.</p></li>
+</ul>
+<p>OUTPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if there is a Blum prime <code class="docutils literal notranslate"><span class="pre">p</span></code> such that
+<code class="docutils literal notranslate"><span class="pre">lbound</span> <span class="pre">&lt;=</span> <span class="pre">p</span> <span class="pre">&lt;=</span> <span class="pre">ubound</span></code>. <code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise.</p></li>
+</ul>
+<p>ALGORITHM:</p>
+<p>Let <span class="math notranslate nohighlight">\(L\)</span> and <span class="math notranslate nohighlight">\(U\)</span> be distinct positive integers. Let <span class="math notranslate nohighlight">\(P\)</span> be the set of all
+odd primes <span class="math notranslate nohighlight">\(p\)</span> such that <span class="math notranslate nohighlight">\(L \leq p \leq U\)</span>. Our main focus is on Blum
+primes, i.e. odd primes that are congruent to 3 modulo 4, so we assume
+that the lower bound <span class="math notranslate nohighlight">\(L &gt; 2\)</span>. The closed interval <span class="math notranslate nohighlight">\([L, U]\)</span> has a Blum
+prime if and only if the set <span class="math notranslate nohighlight">\(P\)</span> has a Blum prime.</p>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">Testing for the presence of Blum primes within some closed intervals.
+The interval <span class="math notranslate nohighlight">\([4, 100]\)</span> has a Blum prime, the smallest such prime being
+7. The interval <span class="math notranslate nohighlight">\([24, 28]\)</span> has no primes, hence no Blum primes.</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--7-input--1" name="tab-set--7" type="radio" /><label class="tab-label" for="tab-set--7-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">has_blum_prime</span>
+<span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_blum_prime</span>
+<span class="gp">sage:</span> <span class="n">has_blum_prime</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>                                                    <span class="c1"># needs sage.libs.pari</span>
+<span class="go">True</span>
+<span class="gp">sage:</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">100</span><span class="p">):</span>
+<span class="gp">....:</span>     <span class="k">if</span> <span class="n">is_blum_prime</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="gp">....:</span>         <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<span class="gp">....:</span>         <span class="k">break</span>
+<span class="go">7</span>
+<span class="gp">sage:</span> <span class="n">has_blum_prime</span><span class="p">(</span><span class="mi">24</span><span class="p">,</span> <span class="mi">28</span><span class="p">)</span>                                                    <span class="c1"># needs sage.libs.pari</span>
+<span class="go">False</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--7-input--2" name="tab-set--7" type="radio" /><label class="tab-label" for="tab-set--7-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">has_blum_prime</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_blum_prime</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">has_blum_prime</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">100</span><span class="p">))</span>                                                    <span class="c1"># needs sage.libs.pari</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">100</span><span class="p">)):</span>
+<span class="gp">...</span>     <span class="k">if</span> <span class="n">is_blum_prime</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="gp">...</span>         <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<span class="gp">...</span>         <span class="k">break</span>
+<span class="go">7</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">has_blum_prime</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">24</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">28</span><span class="p">))</span>                                                    <span class="c1"># needs sage.libs.pari</span>
+<span class="go">False</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.crypto.util.is_blum_prime">
+<span class="sig-prename descclassname"><span class="pre">sage.crypto.util.</span></span><span class="sig-name descname"><span class="pre">is_blum_prime</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/util.py#L348"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.util.is_blum_prime" title="Link to this definition">¶</a></dt>
+<dd><p>Determine whether or not <code class="docutils literal notranslate"><span class="pre">n</span></code> is a Blum prime.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">n</span></code> – a positive prime</p></li>
+</ul>
+<p>OUTPUT: <code class="docutils literal notranslate"><span class="pre">True</span></code> if <code class="docutils literal notranslate"><span class="pre">n</span></code> is a Blum prime; <code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise</p>
+<p>Let <span class="math notranslate nohighlight">\(n\)</span> be a positive prime. Then <span class="math notranslate nohighlight">\(n\)</span> is a Blum prime if <span class="math notranslate nohighlight">\(n\)</span> is
+congruent to 3 modulo 4, i.e. <span class="math notranslate nohighlight">\(n \equiv 3 \pmod{4}\)</span>.</p>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">Testing some integers to see if they are Blum primes:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--8-input--1" name="tab-set--8" type="radio" /><label class="tab-label" for="tab-set--8-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_blum_prime</span>
+<span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">random_blum_prime</span>
+<span class="gp">sage:</span> <span class="n">is_blum_prime</span><span class="p">(</span><span class="mi">101</span><span class="p">)</span>
+<span class="go">False</span>
+<span class="gp">sage:</span> <span class="n">is_blum_prime</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
+<span class="go">True</span>
+<span class="gp">sage:</span> <span class="n">p</span> <span class="o">=</span> <span class="n">random_blum_prime</span><span class="p">(</span><span class="mi">10</span><span class="o">**</span><span class="mi">3</span><span class="p">,</span> <span class="mi">10</span><span class="o">**</span><span class="mi">5</span><span class="p">)</span>                                       <span class="c1"># needs sage.libs.pari</span>
+<span class="gp">sage:</span> <span class="n">is_blum_prime</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>                                                          <span class="c1"># needs sage.libs.pari</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--8-input--2" name="tab-set--8" type="radio" /><label class="tab-label" for="tab-set--8-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_blum_prime</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">random_blum_prime</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">is_blum_prime</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">101</span><span class="p">))</span>
+<span class="go">False</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">is_blum_prime</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">7</span><span class="p">))</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">p</span> <span class="o">=</span> <span class="n">random_blum_prime</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>                                       <span class="c1"># needs sage.libs.pari</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">is_blum_prime</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>                                                          <span class="c1"># needs sage.libs.pari</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.crypto.util.least_significant_bits">
+<span class="sig-prename descclassname"><span class="pre">sage.crypto.util.</span></span><span class="sig-name descname"><span class="pre">least_significant_bits</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/util.py#L382"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.util.least_significant_bits" title="Link to this definition">¶</a></dt>
+<dd><p>Return the <code class="docutils literal notranslate"><span class="pre">k</span></code> least significant bits of <code class="docutils literal notranslate"><span class="pre">n</span></code>.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">n</span></code> – integer</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">k</span></code> – positive integer</p></li>
+</ul>
+<p>OUTPUT:</p>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">k</span></code> least significant bits of the integer <code class="docutils literal notranslate"><span class="pre">n</span></code>. If <code class="docutils literal notranslate"><span class="pre">k=1</span></code>,
+then return the parity bit of the integer <code class="docutils literal notranslate"><span class="pre">n</span></code>. Let <span class="math notranslate nohighlight">\(b\)</span> be the
+binary representation of <code class="docutils literal notranslate"><span class="pre">n</span></code>, where <span class="math notranslate nohighlight">\(m\)</span> is the length of the
+binary string <span class="math notranslate nohighlight">\(b\)</span>. If <span class="math notranslate nohighlight">\(k \geq m\)</span>, then return the binary
+representation of <code class="docutils literal notranslate"><span class="pre">n</span></code>.</p></li>
+</ul>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">Obtain the parity bits of some integers:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--9-input--1" name="tab-set--9" type="radio" /><label class="tab-label" for="tab-set--9-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">least_significant_bits</span>
+<span class="gp">sage:</span> <span class="n">least_significant_bits</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="go">[0]</span>
+<span class="gp">sage:</span> <span class="n">least_significant_bits</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="go">[0]</span>
+<span class="gp">sage:</span> <span class="n">least_significant_bits</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="go">[1]</span>
+<span class="gp">sage:</span> <span class="n">least_significant_bits</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="go">[0]</span>
+<span class="gp">sage:</span> <span class="n">least_significant_bits</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="go">[1]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--9-input--2" name="tab-set--9" type="radio" /><label class="tab-label" for="tab-set--9-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">least_significant_bits</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">least_significant_bits</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="go">[0]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">least_significant_bits</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="go">[0]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">least_significant_bits</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="go">[1]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">least_significant_bits</span><span class="p">(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="go">[0]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">least_significant_bits</span><span class="p">(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="go">[1]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Obtain the 4 least significant bits of some integers:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--10-input--1" name="tab-set--10" type="radio" /><label class="tab-label" for="tab-set--10-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">least_significant_bits</span><span class="p">(</span><span class="mi">101</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="go">[0, 1, 0, 1]</span>
+<span class="gp">sage:</span> <span class="n">least_significant_bits</span><span class="p">(</span><span class="o">-</span><span class="mi">101</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="go">[0, 1, 0, 1]</span>
+<span class="gp">sage:</span> <span class="n">least_significant_bits</span><span class="p">(</span><span class="mi">124</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="go">[1, 1, 0, 0]</span>
+<span class="gp">sage:</span> <span class="n">least_significant_bits</span><span class="p">(</span><span class="o">-</span><span class="mi">124</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="go">[1, 1, 0, 0]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--10-input--2" name="tab-set--10" type="radio" /><label class="tab-label" for="tab-set--10-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">least_significant_bits</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">101</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+<span class="go">[0, 1, 0, 1]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">least_significant_bits</span><span class="p">(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">101</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+<span class="go">[0, 1, 0, 1]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">least_significant_bits</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">124</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+<span class="go">[1, 1, 0, 0]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">least_significant_bits</span><span class="p">(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">124</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+<span class="go">[1, 1, 0, 0]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">The binary representation of 123:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--11-input--1" name="tab-set--11" type="radio" /><label class="tab-label" for="tab-set--11-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">123</span><span class="p">;</span> <span class="n">b</span> <span class="o">=</span> <span class="n">n</span><span class="o">.</span><span class="n">binary</span><span class="p">();</span> <span class="n">b</span>
+<span class="go">&#39;1111011&#39;</span>
+<span class="gp">sage:</span> <span class="n">least_significant_bits</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
+<span class="go">[1, 1, 1, 1, 0, 1, 1]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--11-input--2" name="tab-set--11" type="radio" /><label class="tab-label" for="tab-set--11-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">n</span> <span class="o">=</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">123</span><span class="p">);</span> <span class="n">b</span> <span class="o">=</span> <span class="n">n</span><span class="o">.</span><span class="n">binary</span><span class="p">();</span> <span class="n">b</span>
+<span class="go">&#39;1111011&#39;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">least_significant_bits</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
+<span class="go">[1, 1, 1, 1, 0, 1, 1]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.crypto.util.random_blum_prime">
+<span class="sig-prename descclassname"><span class="pre">sage.crypto.util.</span></span><span class="sig-name descname"><span class="pre">random_blum_prime</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lbound</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ubound</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ntries</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/crypto/util.py#L437"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.crypto.util.random_blum_prime" title="Link to this definition">¶</a></dt>
+<dd><p>A random Blum prime within the specified bounds.</p>
+<p>Let <span class="math notranslate nohighlight">\(p\)</span> be a positive prime. Then <span class="math notranslate nohighlight">\(p\)</span> is a Blum prime if <span class="math notranslate nohighlight">\(p\)</span> is
+congruent to 3 modulo 4, i.e. <span class="math notranslate nohighlight">\(p \equiv 3 \pmod{4}\)</span>.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">lbound</span></code> – positive integer; the lower bound on how small a
+random Blum prime <span class="math notranslate nohighlight">\(p\)</span> can be. So we have
+<code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">&lt;</span> <span class="pre">lbound</span> <span class="pre">&lt;=</span> <span class="pre">p</span> <span class="pre">&lt;=</span> <span class="pre">ubound</span></code>. The lower bound must be distinct from
+the upper bound.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ubound</span></code> – positive integer; the upper bound on how large a
+random Blum prime <span class="math notranslate nohighlight">\(p\)</span> can be. So we have
+<code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">&lt;</span> <span class="pre">lbound</span> <span class="pre">&lt;=</span> <span class="pre">p</span> <span class="pre">&lt;=</span> <span class="pre">ubound</span></code>. The lower bound must be distinct
+from the upper bound.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ntries</span></code> – (default: <code class="docutils literal notranslate"><span class="pre">100</span></code>) the number of attempts to generate
+a random Blum prime. If <code class="docutils literal notranslate"><span class="pre">ntries</span></code> is a positive integer, then
+perform that many attempts at generating a random Blum prime. This
+might or might not result in a Blum prime.</p></li>
+</ul>
+<p>OUTPUT: a random Blum prime within the specified lower and upper bounds</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Beware that there might not be any primes between the lower and
+upper bounds. So make sure that these two bounds are
+“sufficiently” far apart from each other for there to be primes
+congruent to 3 modulo 4. In particular, there should be at least
+two distinct Blum primes within the specified bounds.</p>
+</div>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">Choose a random prime and check that it is a Blum prime:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--12-input--1" name="tab-set--12" type="radio" /><label class="tab-label" for="tab-set--12-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">random_blum_prime</span>
+<span class="gp">sage:</span> <span class="n">p</span> <span class="o">=</span> <span class="n">random_blum_prime</span><span class="p">(</span><span class="mi">10</span><span class="o">**</span><span class="mi">4</span><span class="p">,</span> <span class="mi">10</span><span class="o">**</span><span class="mi">5</span><span class="p">)</span>                                       <span class="c1"># needs sage.libs.pari</span>
+<span class="gp">sage:</span> <span class="n">is_prime</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>                                                               <span class="c1"># needs sage.libs.pari</span>
+<span class="go">True</span>
+<span class="gp">sage:</span> <span class="n">mod</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span>                                                            <span class="c1"># needs sage.libs.pari</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--12-input--2" name="tab-set--12" type="radio" /><label class="tab-label" for="tab-set--12-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.crypto.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">random_blum_prime</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">p</span> <span class="o">=</span> <span class="n">random_blum_prime</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>                                       <span class="c1"># needs sage.libs.pari</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">is_prime</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>                                                               <span class="c1"># needs sage.libs.pari</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">mod</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span> <span class="o">==</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>                                                            <span class="c1"># needs sage.libs.pari</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="boolean_function.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Boolean functions</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="lfsr.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Linear feedback shift register (LFSR) sequence commands</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2005--2026, The Sage Development Team
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Utility Functions for Cryptography</a><ul>
+<li><a class="reference internal" href="#sage.crypto.util.ascii_integer"><code class="docutils literal notranslate"><span class="pre">ascii_integer()</span></code></a></li>
+<li><a class="reference internal" href="#sage.crypto.util.ascii_to_bin"><code class="docutils literal notranslate"><span class="pre">ascii_to_bin()</span></code></a></li>
+<li><a class="reference internal" href="#sage.crypto.util.bin_to_ascii"><code class="docutils literal notranslate"><span class="pre">bin_to_ascii()</span></code></a></li>
+<li><a class="reference internal" href="#sage.crypto.util.has_blum_prime"><code class="docutils literal notranslate"><span class="pre">has_blum_prime()</span></code></a></li>
+<li><a class="reference internal" href="#sage.crypto.util.is_blum_prime"><code class="docutils literal notranslate"><span class="pre">is_blum_prime()</span></code></a></li>
+<li><a class="reference internal" href="#sage.crypto.util.least_significant_bits"><code class="docutils literal notranslate"><span class="pre">least_significant_bits()</span></code></a></li>
+<li><a class="reference internal" href="#sage.crypto.util.random_blum_prime"><code class="docutils literal notranslate"><span class="pre">random_blum_prime()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../_static/documentation_options.js"></script>
+    <script src="../../_static/doctools.js"></script>
+    <script src="../../_static/sphinx_highlight.js"></script>
+    <script src="../../_static/scripts/furo.js"></script>
+    <script src="../../_static/clipboard.min.js"></script>
+    <script src="../../_static/copybutton.js"></script>
+    <script src="../../_static/tabs.js"></script>
+    <script src="../../_static/thebelab-helper.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script>window.MathJax = {"tex": {"macros": {"ZZ": "\\Bold{Z}", "NN": "\\Bold{N}", "RR": "\\Bold{R}", "CC": "\\Bold{C}", "QQ": "\\Bold{Q}", "QQbar": "\\overline{\\QQ}", "GF": ["\\Bold{F}_{#1}", 1], "Zp": ["\\Bold{Z}_{#1}", 1], "Qp": ["\\Bold{Q}_{#1}", 1], "Zmod": ["\\ZZ/#1\\ZZ", 1], "CDF": "\\Bold{C}", "CIF": "\\Bold{C}", "CLF": "\\Bold{C}", "RDF": "\\Bold{R}", "RIF": "\\Bold{I} \\Bold{R}", "RLF": "\\Bold{R}", "SL": "\\mathrm{SL}", "PSL": "\\mathrm{PSL}", "lcm": "\\mathop{\\operatorname{lcm}}", "dist": "\\mathrm{dist}", "Bold": ["\\mathbf{#1}", 1]}, "inlineMath": [["$", "$"], ["\\(", "\\)"]], "maxBuffer": 51200, "autoload": {"color": [], "colorv2": ["color"]}}}</script>
+    <script defer="defer" src="../../../../../_static/mathjax/tex-chtml.js"></script>
+    <script src="../../_static/jupyter-sphinx-furo.js"></script>
+    </body>
+</html>

@@ -1,0 +1,1313 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../../..%5Cgenindex.html"><link rel="search" title="Search" href="../../../..%5Csearch.html"><link rel="next" title="Testing whether elliptic curves over number fields are \(\QQ\)-curves" href="Qcurves.html"><link rel="prev" title="Tate-Shafarevich group" href="sha_tate.html">
+        <link rel="prefetch" href="../../../_static/logo_sagemath_black.svg" as="image">
+        <link rel="prefetch" href="../../../_static/logo_sagemath_white.svg" as="image">
+
+    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>Complex multiplication for elliptic curves - Elliptic curves</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=9e535fb7" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/plot_directive.css?v=7f9a90b1" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/jupyter-sphinx.css?v=572af1d6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/thebelab.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom-furo.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom-jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom-codemirror-monokai.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom-tabs.css" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #eeffcc;
+  --color-code-foreground: black;
+  --color-brand-primary: #0f0fff;
+  --color-brand-content: #0f0fff;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../../index.html"><div class="brand">Elliptic curves</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><div class="sidebar-scroll"><a class="sidebar-brand" href="..\..\..\..\index.html">
+  
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../../../_static/logo_sagemath_black.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../../../_static/logo_sagemath_white.svg" alt="Dark Logo"/>
+  </div>
+  
+      <span class="sidebar-brand-text">Version 10.10 Reference Manual</span>
+  
+</a><div class="select-wrapper">
+  <select id="versions-menu" onchange="changeVersion()">
+    <option value="" selected>other version</option>
+    <option value="https://doc-develop--sagemath.netlify.app">develop</option>
+  </select>
+</div><form class="sidebar-search-container" method="get" action="../../../..%5Csearch.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-home">
+  <div class="sidebar-tree">
+    <ul><li class="toctree-l1">
+      <a class="reference internal" href="../../../index.html">Home - Elliptic curves</a>
+    </li></ul>
+  </div>
+</div><div class="sidebar-tree">
+  <ul>
+<li class="toctree-l1"><a class="reference internal" href="constructor.html">Elliptic curve constructor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="jacobian.html">Construct elliptic curves as Jacobians</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ell_point.html">Points on elliptic curves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ell_generic.html">Elliptic curves over a general ring</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ell_field.html">Elliptic curves over a general field</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ell_finite_field.html">Elliptic curves over finite fields</a></li>
+<li class="toctree-l1"><a class="reference internal" href="formal_group.html">Formal groups of elliptic curves</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="hom.html">Elliptic-curve morphisms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hom_composite.html">Composite morphisms of elliptic curves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hom_sum.html">Sums of morphisms of elliptic curves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="weierstrass_morphism.html">Isomorphisms between Weierstrass models of elliptic curves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ell_curve_isogeny.html">Isogenies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hom_velusqrt.html">Square‑root Vélu algorithm for elliptic-curve isogenies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hom_scalar.html">Scalar-multiplication morphisms of elliptic curves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hom_frobenius.html">Frobenius isogenies of elliptic curves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hom_fractional.html">Fractional morphisms of elliptic curves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="isogeny_small_degree.html">Isogenies of small prime degree</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mod_poly.html">Modular polynomials for elliptic curves</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ell_rational_field.html">Elliptic curves over the rational numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ec_database.html">Tables of elliptic curves of given rank</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ell_number_field.html">Elliptic curves over number fields</a></li>
+<li class="toctree-l1"><a class="reference internal" href="height.html">Canonical heights for elliptic curves over number fields</a></li>
+<li class="toctree-l1"><a class="reference internal" href="saturation.html">Saturation of Mordell-Weil groups of elliptic curves over number fields</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ell_torsion.html">Torsion subgroups of elliptic curves over number fields (including <span class="math notranslate nohighlight">\(\QQ\)</span>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gal_reps.html">Galois representations attached to elliptic curves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gal_reps_number_field.html">Galois representations for elliptic curves over number fields</a></li>
+<li class="toctree-l1"><a class="reference internal" href="isogeny_class.html">Isogeny class of elliptic curves over number fields</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sha_tate.html">Tate-Shafarevich group</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Complex multiplication for elliptic curves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Qcurves.html">Testing whether elliptic curves over number fields are <span class="math notranslate nohighlight">\(\QQ\)</span>-curves</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ell_local_data.html">Local data for elliptic curves over number fields</a></li>
+<li class="toctree-l1"><a class="reference internal" href="kodaira_symbol.html">Kodaira symbols</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ell_tate_curve.html">Tate’s parametrisation of <span class="math notranslate nohighlight">\(p\)</span>-adic curves with multiplicative reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ell_padic_field.html">Elliptic curves over <span class="math notranslate nohighlight">\(p\)</span>-adic fields</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ell_wp.html">Weierstrass <span class="math notranslate nohighlight">\(\wp\)</span>-function for elliptic curves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="period_lattice.html">Period lattices of elliptic curves and related functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="period_lattice_region.html">Regions in fundamental domains of period lattices</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="modular_parametrization.html">Modular parametrization of elliptic curves over <span class="math notranslate nohighlight">\(\QQ\)</span></a></li>
+<li class="toctree-l1"><a class="reference internal" href="ell_modular_symbols.html">Modular symbols attached to elliptic curves over <span class="math notranslate nohighlight">\(\QQ\)</span></a></li>
+<li class="toctree-l1"><a class="reference internal" href="mod_sym_num.html">Modular symbols by numerical integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lseries_ell.html"><span class="math notranslate nohighlight">\(L\)</span>-series for elliptic curves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="heegner.html">Heegner points on elliptic curves over the rational numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="padic_lseries.html"><span class="math notranslate nohighlight">\(p\)</span>-adic <span class="math notranslate nohighlight">\(L\)</span>-functions of elliptic curves</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="BSD.html">Birch and Swinnerton-Dyer formulas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cardinality.html">Specific algorithms to compute cardinality of elliptic curves over a finite field</a></li>
+<li class="toctree-l1"><a class="reference internal" href="descent_two_isogeny.html">Descent on elliptic curves over <span class="math notranslate nohighlight">\(\QQ\)</span> with a 2-isogeny</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ell_egros.html">Elliptic curves with prescribed good reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gp_simon.html">Denis Simon’s PARI scripts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="kraus.html">Global and semi-global minimal models for elliptic curves over number fields</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mod5family.html">Elliptic curves with congruent mod-5 representation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="weierstrass_transform.html">Morphism to bring a genus-one curve into Weierstrass form</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../hyperelliptic_curves/constructor.html">Constructor for hyperelliptic curves using the smooth model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hyperelliptic_curves/hyperelliptic_generic.html">Hyperelliptic curves (smooth model) over a field</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hyperelliptic_curves/hyperelliptic_finite_field.html">Hyperelliptic curves (smooth model) over a finite field</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hyperelliptic_curves/hyperelliptic_padic_field.html">Hyperelliptic curves (smooth model) over a p-adic field</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hyperelliptic_curves/hyperelliptic_rational_field.html">Hyperelliptic curves (smooth model) over the rationals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hyperelliptic_curves/hyperelliptic_g2.html">Hyperelliptic curves of genus 2 in the smooth model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hyperelliptic_curves/invariants.html">Compute invariants of quintics and sextics via ‘Ueberschiebung’</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hyperelliptic_curves/mestre.html">Mestre’s algorithm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hyperelliptic_curves/monsky_washnitzer.html">Computation of Frobenius matrix on Monsky-Washnitzer cohomology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hyperelliptic_curves/hypellfrob.html">UNABLE TO IMPORT MODULE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interfaces/genus2reduction.html">Conductor and reduction types for genus 2 curves</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../hyperelliptic_curves/jacobian_generic.html">Jacobian of a general hyperelliptic curve</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hyperelliptic_curves/jacobian_homset_generic.html">Rational point sets on a Jacobian of a general hyperelliptic curve</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hyperelliptic_curves/jacobian_homset_ramified.html">Rational point sets on a Jacobian of a hyperelliptic curve (ramified case)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hyperelliptic_curves/jacobian_homset_split.html">Rational point sets on a Jacobian of a hyperelliptic curve (split case)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hyperelliptic_curves/jacobian_homset_inert.html">Rational point sets on a Jacobian of a hyperelliptic curve (inert case)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hyperelliptic_curves/jacobian_g2_generic.html">Jacobians of genus-2 hyperelliptic curves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hyperelliptic_curves/jacobian_g2_homset_ramified.html">Rational point sets of Jacobians of genus-2 curves (ramified case)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hyperelliptic_curves/jacobian_g2_homset_split.html">Rational point sets of Jacobians of genus-2 curves (split case)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hyperelliptic_curves/jacobian_g2_homset_inert.html">Rational point sets of Jacobians of genus-2 curves (inert case)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hyperelliptic_curves/jacobian_morphism.html">Arithmetic on the Jacobian</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/sagemath/sage/blob/develop/src\sage/schemes/elliptic_curves/cm.py" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/sagemath/sage/edit/develop/src\sage/schemes/elliptic_curves/cm.py" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="complex-multiplication-for-elliptic-curves">
+<span id="sage-schemes-elliptic-curves-cm"></span><h1>Complex multiplication for elliptic curves<a class="headerlink" href="#complex-multiplication-for-elliptic-curves" title="Link to this heading">¶</a></h1>
+<p id="module-sage.schemes.elliptic_curves.cm">This module implements the functions</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">hilbert_class_polynomial</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">is_HCP</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cm_j_invariants</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cm_orders</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">discriminants_with_bounded_class_number</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cm_j_invariants_and_orders</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">largest_fundamental_disc_with_class_number</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">is_cm_j_invariant</span></code></p></li>
+</ul>
+<p>AUTHORS:</p>
+<ul class="simple">
+<li><p>Robert Bradshaw</p></li>
+<li><p>John Cremona</p></li>
+<li><p>William Stein</p></li>
+</ul>
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.schemes.elliptic_curves.cm.OrderClassNumber">
+<span class="sig-prename descclassname"><span class="pre">sage.schemes.elliptic_curves.cm.</span></span><span class="sig-name descname"><span class="pre">OrderClassNumber</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">D0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">h0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">f</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/schemes/elliptic_curves/cm.py#L290"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.schemes.elliptic_curves.cm.OrderClassNumber" title="Link to this definition">¶</a></dt>
+<dd><p>Return the class number h(f**2 * D0), given h(D0)=h0.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">D0</span></code> – integer; a negative fundamental discriminant</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">h0</span></code> – integer; the class number of the (maximal) imaginary quadratic order of discriminant <code class="docutils literal notranslate"><span class="pre">D0</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">f</span></code> – positive integer</p></li>
+</ul>
+<p>OUTPUT:</p>
+<p>(integer) the class number of the imaginary quadratic order of discriminant <code class="docutils literal notranslate"><span class="pre">D0*f**2</span></code></p>
+<p>ALGORITHM:</p>
+<dl class="simple">
+<dt>We use the formula for the class number of the order <span class="math notranslate nohighlight">\(\mathcal{O}_{D}\)</span> in terms of the class number of the</dt><dd><p>maximal order  <span class="math notranslate nohighlight">\(\mathcal{O}_{D_0}\)</span>; see <a class="reference internal" href="../../../..%5Creferences%5Cindex.html#cox1989" id="id1"><span>[Cox1989]</span></a> Theorem 7.24:</p>
+</dd>
+</dl>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[h(D) = \frac{h(D_0)f}{[\mathcal{O}_{D_0}^\times:\mathcal{O}_{D}^\times]}\prod_{p\,|\,f}\left(1-\left(\frac{D_0}{p}\right)\frac{1}{p}\right)\]</div>
+</div>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--0-input--1" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="c1"># needs sage.libs.pari</span>
+<span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.schemes.elliptic_curves.cm</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrderClassNumber</span>
+<span class="gp">sage:</span> <span class="n">D0</span> <span class="o">=</span> <span class="o">-</span><span class="mi">4</span>
+<span class="gp">sage:</span> <span class="n">h</span> <span class="o">=</span> <span class="n">D0</span><span class="o">.</span><span class="n">class_number</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="p">[</span><span class="n">OrderClassNumber</span><span class="p">(</span><span class="n">D0</span><span class="p">,</span><span class="n">h</span><span class="p">,</span><span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">srange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">20</span><span class="p">)]</span>
+<span class="go">[1, 1, 2, 2, 2, 4, 4, 4, 6, 4, 6, 8, 6, 8, 8, 8, 8, 12, 10]</span>
+<span class="gp">sage:</span> <span class="nb">all</span><span class="p">(</span><span class="n">OrderClassNumber</span><span class="p">(</span><span class="n">D0</span><span class="p">,</span><span class="n">h</span><span class="p">,</span><span class="n">f</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">D0</span><span class="o">*</span><span class="n">f</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">class_number</span><span class="p">()</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">srange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">20</span><span class="p">))</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--0-input--2" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="c1"># needs sage.libs.pari</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.schemes.elliptic_curves.cm</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrderClassNumber</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">D0</span> <span class="o">=</span> <span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">h</span> <span class="o">=</span> <span class="n">D0</span><span class="o">.</span><span class="n">class_number</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="p">[</span><span class="n">OrderClassNumber</span><span class="p">(</span><span class="n">D0</span><span class="p">,</span><span class="n">h</span><span class="p">,</span><span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">srange</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">20</span><span class="p">))]</span>
+<span class="go">[1, 1, 2, 2, 2, 4, 4, 4, 6, 4, 6, 8, 6, 8, 8, 8, 8, 12, 10]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">all</span><span class="p">(</span><span class="n">OrderClassNumber</span><span class="p">(</span><span class="n">D0</span><span class="p">,</span><span class="n">h</span><span class="p">,</span><span class="n">f</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">D0</span><span class="o">*</span><span class="n">f</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span><span class="o">.</span><span class="n">class_number</span><span class="p">()</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">srange</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">20</span><span class="p">)))</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.schemes.elliptic_curves.cm.cm_j_invariants">
+<span class="sig-prename descclassname"><span class="pre">sage.schemes.elliptic_curves.cm.</span></span><span class="sig-name descname"><span class="pre">cm_j_invariants</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">proof</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/schemes/elliptic_curves/cm.py#L343"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.schemes.elliptic_curves.cm.cm_j_invariants" title="Link to this definition">¶</a></dt>
+<dd><p>Return a list of all CM <span class="math notranslate nohighlight">\(j\)</span>-invariants in the field <span class="math notranslate nohighlight">\(K\)</span>.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">K</span></code> – a number field</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">proof</span></code> – (default: proof.number_field())</p></li>
+</ul>
+<p>OUTPUT:</p>
+<p>(list) – A list of CM <span class="math notranslate nohighlight">\(j\)</span>-invariants in the field <span class="math notranslate nohighlight">\(K\)</span>.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--1-input--1" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">cm_j_invariants</span><span class="p">(</span><span class="n">QQ</span><span class="p">)</span>
+<span class="go">[-262537412640768000, -147197952000, -884736000, -12288000, -884736,</span>
+<span class="go"> -32768, -3375, 0, 1728, 8000, 54000, 287496, 16581375]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--1-input--2" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">cm_j_invariants</span><span class="p">(</span><span class="n">QQ</span><span class="p">)</span>
+<span class="go">[-262537412640768000, -147197952000, -884736000, -12288000, -884736,</span>
+<span class="go"> -32768, -3375, 0, 1728, 8000, 54000, 287496, 16581375]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Over imaginary quadratic fields there are no more than over <span class="math notranslate nohighlight">\(QQ\)</span>:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--2-input--1" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">cm_j_invariants</span><span class="p">(</span><span class="n">QuadraticField</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="s1">&#39;i&#39;</span><span class="p">))</span>                                  <span class="c1"># needs sage.rings.number_field</span>
+<span class="go">[-262537412640768000, -147197952000, -884736000, -12288000, -884736,</span>
+<span class="go"> -32768, -3375, 0, 1728, 8000, 54000, 287496, 16581375]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--2-input--2" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">cm_j_invariants</span><span class="p">(</span><span class="n">QuadraticField</span><span class="p">(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="s1">&#39;i&#39;</span><span class="p">))</span>                                  <span class="c1"># needs sage.rings.number_field</span>
+<span class="go">[-262537412640768000, -147197952000, -884736000, -12288000, -884736,</span>
+<span class="go"> -32768, -3375, 0, 1728, 8000, 54000, 287496, 16581375]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Over real quadratic fields there may be more, for example:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--3-input--1" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="nb">len</span><span class="p">(</span><span class="n">cm_j_invariants</span><span class="p">(</span><span class="n">QuadraticField</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="s1">&#39;a&#39;</span><span class="p">)))</span>                              <span class="c1"># needs sage.rings.number_field</span>
+<span class="go">31</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--3-input--2" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">cm_j_invariants</span><span class="p">(</span><span class="n">QuadraticField</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="s1">&#39;a&#39;</span><span class="p">)))</span>                              <span class="c1"># needs sage.rings.number_field</span>
+<span class="go">31</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Over number fields K of many higher degrees this also works:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--4-input--1" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="c1"># needs sage.rings.number_field</span>
+<span class="gp">sage:</span> <span class="n">x</span> <span class="o">=</span> <span class="n">polygen</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">K</span><span class="o">.&lt;</span><span class="n">a</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">NumberField</span><span class="p">(</span><span class="n">x</span><span class="o">^</span><span class="mi">3</span> <span class="o">-</span> <span class="mi">2</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">cm_j_invariants</span><span class="p">(</span><span class="n">K</span><span class="p">)</span>
+<span class="go">[-262537412640768000, -147197952000, -884736000, -884736, -32768,</span>
+<span class="go"> 8000, -3375, 16581375, 1728, 287496, 0, 54000, -12288000,</span>
+<span class="go"> 31710790944000*a^2 + 39953093016000*a + 50337742902000]</span>
+<span class="gp">sage:</span> <span class="n">K</span><span class="o">.&lt;</span><span class="n">a</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">NumberField</span><span class="p">(</span><span class="n">x</span><span class="o">^</span><span class="mi">4</span> <span class="o">-</span> <span class="mi">2</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="nb">len</span><span class="p">(</span><span class="n">cm_j_invariants</span><span class="p">(</span><span class="n">K</span><span class="p">))</span>
+<span class="go">23</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--4-input--2" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="c1"># needs sage.rings.number_field</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">x</span> <span class="o">=</span> <span class="n">polygen</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">K</span> <span class="o">=</span> <span class="n">NumberField</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="o">-</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">names</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;a&#39;</span><span class="p">,));</span> <span class="p">(</span><span class="n">a</span><span class="p">,)</span> <span class="o">=</span> <span class="n">K</span><span class="o">.</span><span class="n">_first_ngens</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">cm_j_invariants</span><span class="p">(</span><span class="n">K</span><span class="p">)</span>
+<span class="go">[-262537412640768000, -147197952000, -884736000, -884736, -32768,</span>
+<span class="go"> 8000, -3375, 16581375, 1728, 287496, 0, 54000, -12288000,</span>
+<span class="go"> 31710790944000*a^2 + 39953093016000*a + 50337742902000]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">K</span> <span class="o">=</span> <span class="n">NumberField</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span> <span class="o">-</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">names</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;a&#39;</span><span class="p">,));</span> <span class="p">(</span><span class="n">a</span><span class="p">,)</span> <span class="o">=</span> <span class="n">K</span><span class="o">.</span><span class="n">_first_ngens</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">cm_j_invariants</span><span class="p">(</span><span class="n">K</span><span class="p">))</span>
+<span class="go">23</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.schemes.elliptic_curves.cm.cm_j_invariants_and_orders">
+<span class="sig-prename descclassname"><span class="pre">sage.schemes.elliptic_curves.cm.</span></span><span class="sig-name descname"><span class="pre">cm_j_invariants_and_orders</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">proof</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/schemes/elliptic_curves/cm.py#L390"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.schemes.elliptic_curves.cm.cm_j_invariants_and_orders" title="Link to this definition">¶</a></dt>
+<dd><p>Return a list of all CM <span class="math notranslate nohighlight">\(j\)</span>-invariants in the field <span class="math notranslate nohighlight">\(K\)</span>, together with the associated orders.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">K</span></code> – a number field</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">proof</span></code> – (default: proof.number_field())</p></li>
+</ul>
+<p>OUTPUT:</p>
+<p>A list of 3-tuples <span class="math notranslate nohighlight">\((D,f,j)\)</span> where <span class="math notranslate nohighlight">\(j\)</span> is a CM <span class="math notranslate nohighlight">\(j\)</span>-invariant in <span class="math notranslate nohighlight">\(K\)</span> with
+quadratic fundamental discriminant <span class="math notranslate nohighlight">\(D\)</span> and conductor <span class="math notranslate nohighlight">\(f\)</span>.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--5-input--1" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">cm_j_invariants_and_orders</span><span class="p">(</span><span class="n">QQ</span><span class="p">)</span>
+<span class="go">[(-3, 3, -12288000), (-3, 2, 54000), (-3, 1, 0), (-4, 2, 287496), (-4, 1, 1728),</span>
+<span class="go"> (-7, 2, 16581375), (-7, 1, -3375), (-8, 1, 8000), (-11, 1, -32768),</span>
+<span class="go"> (-19, 1, -884736), (-43, 1, -884736000), (-67, 1, -147197952000),</span>
+<span class="go"> (-163, 1, -262537412640768000)]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--5-input--2" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">cm_j_invariants_and_orders</span><span class="p">(</span><span class="n">QQ</span><span class="p">)</span>
+<span class="go">[(-3, 3, -12288000), (-3, 2, 54000), (-3, 1, 0), (-4, 2, 287496), (-4, 1, 1728),</span>
+<span class="go"> (-7, 2, 16581375), (-7, 1, -3375), (-8, 1, 8000), (-11, 1, -32768),</span>
+<span class="go"> (-19, 1, -884736), (-43, 1, -884736000), (-67, 1, -147197952000),</span>
+<span class="go"> (-163, 1, -262537412640768000)]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Over an imaginary quadratic field there are no more than over <span class="math notranslate nohighlight">\(QQ\)</span>:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--6-input--1" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">cm_j_invariants_and_orders</span><span class="p">(</span><span class="n">QuadraticField</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="s1">&#39;i&#39;</span><span class="p">))</span>                       <span class="c1"># needs sage.rings.number_field</span>
+<span class="go">[(-163, 1, -262537412640768000), (-67, 1, -147197952000),</span>
+<span class="go"> (-43, 1, -884736000), (-19, 1, -884736), (-11, 1, -32768),</span>
+<span class="go"> (-8, 1, 8000), (-7, 1, -3375), (-7, 2, 16581375), (-4, 1, 1728),</span>
+<span class="go"> (-4, 2, 287496), (-3, 1, 0), (-3, 2, 54000), (-3, 3, -12288000)]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--6-input--2" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">cm_j_invariants_and_orders</span><span class="p">(</span><span class="n">QuadraticField</span><span class="p">(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="s1">&#39;i&#39;</span><span class="p">))</span>                       <span class="c1"># needs sage.rings.number_field</span>
+<span class="go">[(-163, 1, -262537412640768000), (-67, 1, -147197952000),</span>
+<span class="go"> (-43, 1, -884736000), (-19, 1, -884736), (-11, 1, -32768),</span>
+<span class="go"> (-8, 1, 8000), (-7, 1, -3375), (-7, 2, 16581375), (-4, 1, 1728),</span>
+<span class="go"> (-4, 2, 287496), (-3, 1, 0), (-3, 2, 54000), (-3, 3, -12288000)]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Over real quadratic fields there may be more:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--7-input--1" name="tab-set--7" type="radio" /><label class="tab-label" for="tab-set--7-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">v</span> <span class="o">=</span> <span class="n">cm_j_invariants_and_orders</span><span class="p">(</span><span class="n">QuadraticField</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="s1">&#39;a&#39;</span><span class="p">));</span> <span class="nb">len</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>             <span class="c1"># needs sage.rings.number_field</span>
+<span class="go">31</span>
+<span class="gp">sage:</span> <span class="p">[(</span><span class="n">D</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">D</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">v</span> <span class="k">if</span> <span class="n">j</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">QQ</span><span class="p">]</span>                                  <span class="c1"># needs sage.rings.number_field</span>
+<span class="go">[(-235, 1), (-235, 1), (-115, 1), (-115, 1), (-40, 1), (-40, 1),</span>
+<span class="go"> (-35, 1), (-35, 1), (-20, 1), (-20, 1), (-15, 1), (-15, 1), (-15, 2),</span>
+<span class="go"> (-15, 2), (-4, 5), (-4, 5), (-3, 5), (-3, 5)]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--7-input--2" name="tab-set--7" type="radio" /><label class="tab-label" for="tab-set--7-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">v</span> <span class="o">=</span> <span class="n">cm_j_invariants_and_orders</span><span class="p">(</span><span class="n">QuadraticField</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span><span class="s1">&#39;a&#39;</span><span class="p">));</span> <span class="nb">len</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>             <span class="c1"># needs sage.rings.number_field</span>
+<span class="go">31</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="p">[(</span><span class="n">D</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">D</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">v</span> <span class="k">if</span> <span class="n">j</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">QQ</span><span class="p">]</span>                                  <span class="c1"># needs sage.rings.number_field</span>
+<span class="go">[(-235, 1), (-235, 1), (-115, 1), (-115, 1), (-40, 1), (-40, 1),</span>
+<span class="go"> (-35, 1), (-35, 1), (-20, 1), (-20, 1), (-15, 1), (-15, 1), (-15, 2),</span>
+<span class="go"> (-15, 2), (-4, 5), (-4, 5), (-3, 5), (-3, 5)]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Over number fields K of many higher degrees this also works:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--8-input--1" name="tab-set--8" type="radio" /><label class="tab-label" for="tab-set--8-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">x</span> <span class="o">=</span> <span class="n">polygen</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">K</span><span class="o">.&lt;</span><span class="n">a</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">NumberField</span><span class="p">(</span><span class="n">x</span><span class="o">^</span><span class="mi">3</span> <span class="o">-</span> <span class="mi">2</span><span class="p">)</span>                                              <span class="c1"># needs sage.rings.number_field</span>
+<span class="gp">sage:</span> <span class="n">cm_j_invariants_and_orders</span><span class="p">(</span><span class="n">K</span><span class="p">)</span>                                             <span class="c1"># needs sage.rings.number_field</span>
+<span class="go">[(-163, 1, -262537412640768000), (-67, 1, -147197952000),</span>
+<span class="go"> (-43, 1, -884736000), (-19, 1, -884736), (-11, 1, -32768),</span>
+<span class="go"> (-8, 1, 8000), (-7, 1, -3375), (-7, 2, 16581375), (-4, 1, 1728),</span>
+<span class="go"> (-4, 2, 287496), (-3, 1, 0), (-3, 2, 54000), (-3, 3, -12288000),</span>
+<span class="go"> (-3, 6, 31710790944000*a^2 + 39953093016000*a + 50337742902000)]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--8-input--2" name="tab-set--8" type="radio" /><label class="tab-label" for="tab-set--8-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">x</span> <span class="o">=</span> <span class="n">polygen</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">K</span> <span class="o">=</span> <span class="n">NumberField</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="o">-</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">names</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;a&#39;</span><span class="p">,));</span> <span class="p">(</span><span class="n">a</span><span class="p">,)</span> <span class="o">=</span> <span class="n">K</span><span class="o">.</span><span class="n">_first_ngens</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="c1"># needs sage.rings.number_field</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">cm_j_invariants_and_orders</span><span class="p">(</span><span class="n">K</span><span class="p">)</span>                                             <span class="c1"># needs sage.rings.number_field</span>
+<span class="go">[(-163, 1, -262537412640768000), (-67, 1, -147197952000),</span>
+<span class="go"> (-43, 1, -884736000), (-19, 1, -884736), (-11, 1, -32768),</span>
+<span class="go"> (-8, 1, 8000), (-7, 1, -3375), (-7, 2, 16581375), (-4, 1, 1728),</span>
+<span class="go"> (-4, 2, 287496), (-3, 1, 0), (-3, 2, 54000), (-3, 3, -12288000),</span>
+<span class="go"> (-3, 6, 31710790944000*a^2 + 39953093016000*a + 50337742902000)]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.schemes.elliptic_curves.cm.cm_orders">
+<span class="sig-prename descclassname"><span class="pre">sage.schemes.elliptic_curves.cm.</span></span><span class="sig-name descname"><span class="pre">cm_orders</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">proof</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/schemes/elliptic_curves/cm.py#L469"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.schemes.elliptic_curves.cm.cm_orders" title="Link to this definition">¶</a></dt>
+<dd><p>Return a list of all pairs <span class="math notranslate nohighlight">\((D,f)\)</span> where there is a CM order of
+discriminant <span class="math notranslate nohighlight">\(D f^2\)</span> with class number h, with <span class="math notranslate nohighlight">\(D\)</span> a fundamental
+discriminant.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">h</span></code> – positive integer</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">proof</span></code> – (default: proof.number_field())</p></li>
+</ul>
+<p>OUTPUT: list of 2-tuples <span class="math notranslate nohighlight">\((D,f)\)</span> sorted lexicographically by <span class="math notranslate nohighlight">\((|D|, f)\)</span></p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--9-input--1" name="tab-set--9" type="radio" /><label class="tab-label" for="tab-set--9-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">cm_orders</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="go">[]</span>
+<span class="gp">sage:</span> <span class="n">v</span> <span class="o">=</span> <span class="n">cm_orders</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span> <span class="n">v</span>
+<span class="go">[(-3, 1), (-3, 2), (-3, 3), (-4, 1), (-4, 2), (-7, 1), (-7, 2), (-8, 1),</span>
+<span class="go"> (-11, 1), (-19, 1), (-43, 1), (-67, 1), (-163, 1)]</span>
+<span class="gp">sage:</span> <span class="nb">type</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">type</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">])</span>
+<span class="go">(&lt;... &#39;sage.rings.integer.Integer&#39;&gt;, &lt;... &#39;sage.rings.integer.Integer&#39;&gt;)</span>
+<span class="gp">sage:</span> <span class="c1"># needs sage.libs.pari</span>
+<span class="gp">sage:</span> <span class="n">v</span> <span class="o">=</span> <span class="n">cm_orders</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span> <span class="n">v</span>
+<span class="go"> [(-3, 4), (-3, 5), (-3, 7), (-4, 3), (-4, 4), (-4, 5), (-7, 4), (-8, 2),</span>
+<span class="go">  (-8, 3), (-11, 3), (-15, 1), (-15, 2), (-20, 1), (-24, 1), (-35, 1),</span>
+<span class="go">  (-40, 1), (-51, 1), (-52, 1), (-88, 1), (-91, 1), (-115, 1), (-123, 1),</span>
+<span class="go">  (-148, 1), (-187, 1), (-232, 1), (-235, 1), (-267, 1), (-403, 1), (-427, 1)]</span>
+<span class="gp">sage:</span> <span class="nb">len</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+<span class="go">29</span>
+<span class="gp">sage:</span> <span class="nb">set</span><span class="p">([</span><span class="n">hilbert_class_polynomial</span><span class="p">(</span><span class="n">D</span><span class="o">*</span><span class="n">f</span><span class="o">^</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">degree</span><span class="p">()</span> <span class="k">for</span> <span class="n">D</span><span class="p">,</span><span class="n">f</span> <span class="ow">in</span> <span class="n">v</span><span class="p">])</span>
+<span class="go">{2}</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--9-input--2" name="tab-set--9" type="radio" /><label class="tab-label" for="tab-set--9-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">cm_orders</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+<span class="go">[]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">v</span> <span class="o">=</span> <span class="n">cm_orders</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">));</span> <span class="n">v</span>
+<span class="go">[(-3, 1), (-3, 2), (-3, 3), (-4, 1), (-4, 2), (-7, 1), (-7, 2), (-8, 1),</span>
+<span class="go"> (-11, 1), (-19, 1), (-43, 1), (-67, 1), (-163, 1)]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">type</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)][</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]),</span> <span class="nb">type</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)][</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)])</span>
+<span class="go">(&lt;... &#39;sage.rings.integer.Integer&#39;&gt;, &lt;... &#39;sage.rings.integer.Integer&#39;&gt;)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="c1"># needs sage.libs.pari</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">v</span> <span class="o">=</span> <span class="n">cm_orders</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">));</span> <span class="n">v</span>
+<span class="go"> [(-3, 4), (-3, 5), (-3, 7), (-4, 3), (-4, 4), (-4, 5), (-7, 4), (-8, 2),</span>
+<span class="go">  (-8, 3), (-11, 3), (-15, 1), (-15, 2), (-20, 1), (-24, 1), (-35, 1),</span>
+<span class="go">  (-40, 1), (-51, 1), (-52, 1), (-88, 1), (-91, 1), (-115, 1), (-123, 1),</span>
+<span class="go">  (-148, 1), (-187, 1), (-232, 1), (-235, 1), (-267, 1), (-403, 1), (-427, 1)]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+<span class="go">29</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">set</span><span class="p">([</span><span class="n">hilbert_class_polynomial</span><span class="p">(</span><span class="n">D</span><span class="o">*</span><span class="n">f</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span><span class="o">.</span><span class="n">degree</span><span class="p">()</span> <span class="k">for</span> <span class="n">D</span><span class="p">,</span><span class="n">f</span> <span class="ow">in</span> <span class="n">v</span><span class="p">])</span>
+<span class="go">{2}</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Any degree up to 100 is implemented, but may be slow:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--10-input--1" name="tab-set--10" type="radio" /><label class="tab-label" for="tab-set--10-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="c1"># needs sage.libs.pari</span>
+<span class="gp">sage:</span> <span class="n">cm_orders</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="go">[(-3, 6), (-3, 9), (-11, 2), (-19, 2), (-23, 1), (-23, 2), (-31, 1), (-31, 2),</span>
+<span class="go"> (-43, 2), (-59, 1), (-67, 2), (-83, 1), (-107, 1), (-139, 1), (-163, 2),</span>
+<span class="go"> (-211, 1), (-283, 1), (-307, 1), (-331, 1), (-379, 1), (-499, 1), (-547, 1),</span>
+<span class="go"> (-643, 1), (-883, 1), (-907, 1)]</span>
+<span class="gp">sage:</span> <span class="nb">len</span><span class="p">(</span><span class="n">cm_orders</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+<span class="go">84</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--10-input--2" name="tab-set--10" type="radio" /><label class="tab-label" for="tab-set--10-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="c1"># needs sage.libs.pari</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">cm_orders</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="go">[(-3, 6), (-3, 9), (-11, 2), (-19, 2), (-23, 1), (-23, 2), (-31, 1), (-31, 2),</span>
+<span class="go"> (-43, 2), (-59, 1), (-67, 2), (-83, 1), (-107, 1), (-139, 1), (-163, 2),</span>
+<span class="go"> (-211, 1), (-283, 1), (-307, 1), (-331, 1), (-379, 1), (-499, 1), (-547, 1),</span>
+<span class="go"> (-643, 1), (-883, 1), (-907, 1)]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">cm_orders</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">)))</span>
+<span class="go">84</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.schemes.elliptic_curves.cm.discriminants_with_bounded_class_number">
+<span class="sig-prename descclassname"><span class="pre">sage.schemes.elliptic_curves.cm.</span></span><span class="sig-name descname"><span class="pre">discriminants_with_bounded_class_number</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">hmax</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">B</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">proof</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/schemes/elliptic_curves/cm.py#L729"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.schemes.elliptic_curves.cm.discriminants_with_bounded_class_number" title="Link to this definition">¶</a></dt>
+<dd><p>Return a dictionary with keys class numbers <span class="math notranslate nohighlight">\(h\le hmax\)</span> and values the
+list of all pairs <span class="math notranslate nohighlight">\((D_0, f)\)</span>, with <span class="math notranslate nohighlight">\(D_0&lt;0\)</span> a fundamental discriminant such
+that <span class="math notranslate nohighlight">\(D=D_0f^2\)</span> has class number <span class="math notranslate nohighlight">\(h\)</span>.  If the optional bound <span class="math notranslate nohighlight">\(B\)</span> is given,
+return only those pairs with <span class="math notranslate nohighlight">\(|D| \le B\)</span>.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">hmax</span></code> – integer</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">B</span></code> – integer or <code class="docutils literal notranslate"><span class="pre">None</span></code>; if <code class="docutils literal notranslate"><span class="pre">None</span></code> returns all pairs</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">proof</span></code> – this code calls the PARI function <a class="extlink-pari reference external" href="https://pari.math.u-bordeaux.fr/dochtml/help/qfbclassno">pari:qfbclassno</a>, so it
+could give wrong answers when <code class="docutils literal notranslate"><span class="pre">proof``==``False</span></code> (though only for
+discriminants greater than <span class="math notranslate nohighlight">\(2\cdot10^{10}\)</span>).  The default is
+the current value of <code class="docutils literal notranslate"><span class="pre">proof.number_field()</span></code>.</p></li>
+</ul>
+<p>OUTPUT: dictionary</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In case <span class="math notranslate nohighlight">\(B\)</span> is not given, then <code class="docutils literal notranslate"><span class="pre">hmax</span></code> must be at most 100; we
+use the tables from <a class="reference internal" href="../../../..%5Creferences%5Cindex.html#watkins2004" id="id2"><span>[Watkins2004]</span></a> and <a class="reference internal" href="../../../..%5Creferences%5Cindex.html#klaise2012" id="id3"><span>[Klaise2012]</span></a> to compute
+a <span class="math notranslate nohighlight">\(B\)</span> that captures all <span class="math notranslate nohighlight">\(h\)</span> up to <span class="math notranslate nohighlight">\(hmax\)</span>.</p>
+</div>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--11-input--1" name="tab-set--11" type="radio" /><label class="tab-label" for="tab-set--11-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="c1"># needs sage.libs.pari</span>
+<span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.schemes.elliptic_curves.cm</span><span class="w"> </span><span class="kn">import</span> <span class="n">discriminants_with_bounded_class_number</span>
+<span class="gp">sage:</span> <span class="n">v</span> <span class="o">=</span> <span class="n">discriminants_with_bounded_class_number</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+<span class="go">[1, 2, 3]</span>
+<span class="gp">sage:</span> <span class="n">v</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<span class="go">[(-3, 1), (-3, 2), (-3, 3), (-4, 1), (-4, 2), (-7, 1), (-7, 2), (-8, 1),</span>
+<span class="go"> (-11, 1), (-19, 1), (-43, 1), (-67, 1), (-163, 1)]</span>
+<span class="gp">sage:</span> <span class="n">v</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+<span class="go">[(-3, 4), (-3, 5), (-3, 7), (-4, 3), (-4, 4), (-4, 5), (-7, 4), (-8, 2),</span>
+<span class="go"> (-8, 3), (-11, 3), (-15, 1), (-15, 2), (-20, 1), (-24, 1), (-35, 1), (-40, 1),</span>
+<span class="go"> (-51, 1), (-52, 1), (-88, 1), (-91, 1), (-115, 1), (-123, 1), (-148, 1),</span>
+<span class="go"> (-187, 1), (-232, 1), (-235, 1), (-267, 1), (-403, 1), (-427, 1)]</span>
+<span class="gp">sage:</span> <span class="n">v</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
+<span class="go">[(-3, 6), (-3, 9), (-11, 2), (-19, 2), (-23, 1), (-23, 2), (-31, 1), (-31, 2),</span>
+<span class="go"> (-43, 2), (-59, 1), (-67, 2), (-83, 1), (-107, 1), (-139, 1), (-163, 2),</span>
+<span class="go"> (-211, 1), (-283, 1), (-307, 1), (-331, 1), (-379, 1), (-499, 1), (-547, 1),</span>
+<span class="go"> (-643, 1), (-883, 1), (-907, 1)]</span>
+<span class="gp">sage:</span> <span class="n">v</span> <span class="o">=</span> <span class="n">discriminants_with_bounded_class_number</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="n">proof</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="n">h</span><span class="p">])</span> <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="n">v</span><span class="p">)</span>
+<span class="go">[13, 25, 29, 29, 38, 84, 101, 208]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--11-input--2" name="tab-set--11" type="radio" /><label class="tab-label" for="tab-set--11-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="c1"># needs sage.libs.pari</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.schemes.elliptic_curves.cm</span><span class="w"> </span><span class="kn">import</span> <span class="n">discriminants_with_bounded_class_number</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">v</span> <span class="o">=</span> <span class="n">discriminants_with_bounded_class_number</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+<span class="go">[1, 2, 3]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">v</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span>
+<span class="go">[(-3, 1), (-3, 2), (-3, 3), (-4, 1), (-4, 2), (-7, 1), (-7, 2), (-8, 1),</span>
+<span class="go"> (-11, 1), (-19, 1), (-43, 1), (-67, 1), (-163, 1)]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">v</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)]</span>
+<span class="go">[(-3, 4), (-3, 5), (-3, 7), (-4, 3), (-4, 4), (-4, 5), (-7, 4), (-8, 2),</span>
+<span class="go"> (-8, 3), (-11, 3), (-15, 1), (-15, 2), (-20, 1), (-24, 1), (-35, 1), (-40, 1),</span>
+<span class="go"> (-51, 1), (-52, 1), (-88, 1), (-91, 1), (-115, 1), (-123, 1), (-148, 1),</span>
+<span class="go"> (-187, 1), (-232, 1), (-235, 1), (-267, 1), (-403, 1), (-427, 1)]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">v</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)]</span>
+<span class="go">[(-3, 6), (-3, 9), (-11, 2), (-19, 2), (-23, 1), (-23, 2), (-31, 1), (-31, 2),</span>
+<span class="go"> (-43, 2), (-59, 1), (-67, 2), (-83, 1), (-107, 1), (-139, 1), (-163, 2),</span>
+<span class="go"> (-211, 1), (-283, 1), (-307, 1), (-331, 1), (-379, 1), (-499, 1), (-547, 1),</span>
+<span class="go"> (-643, 1), (-883, 1), (-907, 1)]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">v</span> <span class="o">=</span> <span class="n">discriminants_with_bounded_class_number</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">8</span><span class="p">),</span> <span class="n">proof</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="n">h</span><span class="p">])</span> <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="n">v</span><span class="p">)</span>
+<span class="go">[13, 25, 29, 29, 38, 84, 101, 208]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Find all class numbers for discriminant up to 50:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--12-input--1" name="tab-set--12" type="radio" /><label class="tab-label" for="tab-set--12-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">sage</span><span class="o">.</span><span class="n">schemes</span><span class="o">.</span><span class="n">elliptic_curves</span><span class="o">.</span><span class="n">cm</span><span class="o">.</span><span class="n">discriminants_with_bounded_class_number</span><span class="p">(</span><span class="n">hmax</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">B</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+<span class="go">{1: [(-3, 1), (-3, 2), (-3, 3), (-4, 1), (-4, 2), (-7, 1), (-7, 2), (-8, 1), (-11, 1), (-19, 1), (-43, 1)], 2: [(-3, 4), (-4, 3), (-8, 2), (-15, 1), (-20, 1), (-24, 1), (-35, 1), (-40, 1)], 3: [(-11, 2), (-23, 1), (-31, 1)], 4: [(-39, 1)], 5: [(-47, 1)]}</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--12-input--2" name="tab-set--12" type="radio" /><label class="tab-label" for="tab-set--12-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sage</span><span class="o">.</span><span class="n">schemes</span><span class="o">.</span><span class="n">elliptic_curves</span><span class="o">.</span><span class="n">cm</span><span class="o">.</span><span class="n">discriminants_with_bounded_class_number</span><span class="p">(</span><span class="n">hmax</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">B</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">50</span><span class="p">))</span>
+<span class="go">{1: [(-3, 1), (-3, 2), (-3, 3), (-4, 1), (-4, 2), (-7, 1), (-7, 2), (-8, 1), (-11, 1), (-19, 1), (-43, 1)], 2: [(-3, 4), (-4, 3), (-8, 2), (-15, 1), (-20, 1), (-24, 1), (-35, 1), (-40, 1)], 3: [(-11, 2), (-23, 1), (-31, 1)], 4: [(-39, 1)], 5: [(-47, 1)]}</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.schemes.elliptic_curves.cm.hilbert_class_polynomial">
+<span class="sig-prename descclassname"><span class="pre">sage.schemes.elliptic_curves.cm.</span></span><span class="sig-name descname"><span class="pre">hilbert_class_polynomial</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">algorithm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/schemes/elliptic_curves/cm.py#L46"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.schemes.elliptic_curves.cm.hilbert_class_polynomial" title="Link to this definition">¶</a></dt>
+<dd><p>Return the Hilbert class polynomial for discriminant <span class="math notranslate nohighlight">\(D\)</span>.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">D</span></code> – negative integer congruent to 0 or 1 modulo 4</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">algorithm</span></code> – string (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>)</p></li>
+</ul>
+<p>OUTPUT:</p>
+<p>(integer polynomial) The Hilbert class polynomial for the
+discriminant <span class="math notranslate nohighlight">\(D\)</span>.</p>
+<p>ALGORITHM:</p>
+<ul class="simple">
+<li><p>If <code class="docutils literal notranslate"><span class="pre">algorithm</span></code> = “arb” (default): Use FLINT’s implementation inherited
+from Arb which uses complex interval arithmetic.</p></li>
+<li><p>If <code class="docutils literal notranslate"><span class="pre">algorithm</span></code> = “sage”: Use complex approximations to the roots.</p></li>
+<li><p>If <code class="docutils literal notranslate"><span class="pre">algorithm</span></code> = “magma”: Call the appropriate Magma function (if available).</p></li>
+</ul>
+<p>AUTHORS:</p>
+<ul class="simple">
+<li><p>Sage implementation originally by Eduardo Ocampo Alvarez and
+AndreyTimofeev</p></li>
+<li><p>Sage implementation corrected by John Cremona (using corrected precision bounds from Andreas Enge)</p></li>
+<li><p>Magma implementation by David Kohel</p></li>
+</ul>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--13-input--1" name="tab-set--13" type="radio" /><label class="tab-label" for="tab-set--13-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="c1"># needs sage.libs.flint</span>
+<span class="gp">sage:</span> <span class="n">hilbert_class_polynomial</span><span class="p">(</span><span class="o">-</span><span class="mi">4</span><span class="p">)</span>
+<span class="go">x - 1728</span>
+<span class="gp">sage:</span> <span class="n">hilbert_class_polynomial</span><span class="p">(</span><span class="o">-</span><span class="mi">7</span><span class="p">)</span>
+<span class="go">x + 3375</span>
+<span class="gp">sage:</span> <span class="n">hilbert_class_polynomial</span><span class="p">(</span><span class="o">-</span><span class="mi">23</span><span class="p">)</span>
+<span class="go">x^3 + 3491750*x^2 - 5151296875*x + 12771880859375</span>
+<span class="gp">sage:</span> <span class="n">hilbert_class_polynomial</span><span class="p">(</span><span class="o">-</span><span class="mi">37</span><span class="o">*</span><span class="mi">4</span><span class="p">)</span>
+<span class="go">x^2 - 39660183801072000*x - 7898242515936467904000000</span>
+<span class="gp">sage:</span> <span class="n">hilbert_class_polynomial</span><span class="p">(</span><span class="o">-</span><span class="mi">37</span><span class="o">*</span><span class="mi">4</span><span class="p">,</span> <span class="n">algorithm</span><span class="o">=</span><span class="s1">&#39;magma&#39;</span><span class="p">)</span> <span class="c1"># optional - magma</span>
+<span class="go">x^2 - 39660183801072000*x - 7898242515936467904000000</span>
+<span class="gp">sage:</span> <span class="n">hilbert_class_polynomial</span><span class="p">(</span><span class="o">-</span><span class="mi">163</span><span class="p">)</span>
+<span class="go">x + 262537412640768000</span>
+<span class="gp">sage:</span> <span class="n">hilbert_class_polynomial</span><span class="p">(</span><span class="o">-</span><span class="mi">163</span><span class="p">,</span> <span class="n">algorithm</span><span class="o">=</span><span class="s1">&#39;sage&#39;</span><span class="p">)</span>
+<span class="go">x + 262537412640768000</span>
+<span class="gp">sage:</span> <span class="n">hilbert_class_polynomial</span><span class="p">(</span><span class="o">-</span><span class="mi">163</span><span class="p">,</span> <span class="n">algorithm</span><span class="o">=</span><span class="s1">&#39;magma&#39;</span><span class="p">)</span> <span class="c1"># optional - magma</span>
+<span class="go">x + 262537412640768000</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--13-input--2" name="tab-set--13" type="radio" /><label class="tab-label" for="tab-set--13-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="c1"># needs sage.libs.flint</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">hilbert_class_polynomial</span><span class="p">(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+<span class="go">x - 1728</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">hilbert_class_polynomial</span><span class="p">(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">7</span><span class="p">))</span>
+<span class="go">x + 3375</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">hilbert_class_polynomial</span><span class="p">(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">23</span><span class="p">))</span>
+<span class="go">x^3 + 3491750*x^2 - 5151296875*x + 12771880859375</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">hilbert_class_polynomial</span><span class="p">(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">37</span><span class="p">)</span><span class="o">*</span><span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+<span class="go">x^2 - 39660183801072000*x - 7898242515936467904000000</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">hilbert_class_polynomial</span><span class="p">(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">37</span><span class="p">)</span><span class="o">*</span><span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="n">algorithm</span><span class="o">=</span><span class="s1">&#39;magma&#39;</span><span class="p">)</span> <span class="c1"># optional - magma</span>
+<span class="go">x^2 - 39660183801072000*x - 7898242515936467904000000</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">hilbert_class_polynomial</span><span class="p">(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">163</span><span class="p">))</span>
+<span class="go">x + 262537412640768000</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">hilbert_class_polynomial</span><span class="p">(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">163</span><span class="p">),</span> <span class="n">algorithm</span><span class="o">=</span><span class="s1">&#39;sage&#39;</span><span class="p">)</span>
+<span class="go">x + 262537412640768000</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">hilbert_class_polynomial</span><span class="p">(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">163</span><span class="p">),</span> <span class="n">algorithm</span><span class="o">=</span><span class="s1">&#39;magma&#39;</span><span class="p">)</span> <span class="c1"># optional - magma</span>
+<span class="go">x + 262537412640768000</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.schemes.elliptic_curves.cm.is_HCP">
+<span class="sig-prename descclassname"><span class="pre">sage.schemes.elliptic_curves.cm.</span></span><span class="sig-name descname"><span class="pre">is_HCP</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">f</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">check_monic_irreducible</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/schemes/elliptic_curves/cm.py#L178"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.schemes.elliptic_curves.cm.is_HCP" title="Link to this definition">¶</a></dt>
+<dd><p>Determine whether a polynomial is a Hilbert Class Polynomial.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">f</span></code> – a polynomial in <span class="math notranslate nohighlight">\(\ZZ[X]\)</span></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">check_monic_irreducible</span></code> – boolean (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>); if <code class="docutils literal notranslate"><span class="pre">True</span></code>,
+check that <code class="docutils literal notranslate"><span class="pre">f</span></code> is a monic, irreducible, integer polynomial</p></li>
+</ul>
+<p>OUTPUT:</p>
+<p>(integer) – either <span class="math notranslate nohighlight">\(D\)</span> if <code class="docutils literal notranslate"><span class="pre">f</span></code> is the Hilbert Class Polynomial
+<span class="math notranslate nohighlight">\(H_D\)</span> for discriminant <span class="math notranslate nohighlight">\(D\)</span>, or <span class="math notranslate nohighlight">\(0\)</span> if not an HCP.</p>
+<p>ALGORITHM:</p>
+<p>Cremona and Sutherland: Algorithm 2 of <a class="reference internal" href="../../../..%5Creferences%5Cindex.html#cresuth2023" id="id4"><span>[CreSuth2023]</span></a>.</p>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">Even for large degrees this is fast.  We test the largest
+discriminant of class number 100, for which the HCP has coefficients
+with thousands of digits:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--14-input--1" name="tab-set--14" type="radio" /><label class="tab-label" for="tab-set--14-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.schemes.elliptic_curves.cm</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_HCP</span>
+<span class="gp">sage:</span> <span class="n">D</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1856563</span>
+<span class="gp">sage:</span> <span class="n">D</span><span class="o">.</span><span class="n">class_number</span><span class="p">()</span>                                                          <span class="c1"># needs sage.libs.pari</span>
+<span class="go">100</span>
+
+<span class="gp">sage:</span> <span class="c1"># needs sage.libs.flint</span>
+<span class="gp">sage:</span> <span class="n">H</span> <span class="o">=</span> <span class="n">hilbert_class_polynomial</span><span class="p">(</span><span class="n">D</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">H</span><span class="o">.</span><span class="n">degree</span><span class="p">()</span>
+<span class="go">100</span>
+<span class="gp">sage:</span> <span class="nb">max</span><span class="p">(</span><span class="n">H</span><span class="p">)</span><span class="o">.</span><span class="n">ndigits</span><span class="p">()</span>
+<span class="go">2774</span>
+<span class="gp">sage:</span> <span class="n">is_HCP</span><span class="p">(</span><span class="n">H</span><span class="p">)</span>
+<span class="go">-1856563</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--14-input--2" name="tab-set--14" type="radio" /><label class="tab-label" for="tab-set--14-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.schemes.elliptic_curves.cm</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_HCP</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">D</span> <span class="o">=</span> <span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1856563</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">D</span><span class="o">.</span><span class="n">class_number</span><span class="p">()</span>                                                          <span class="c1"># needs sage.libs.pari</span>
+<span class="go">100</span>
+
+<span class="gp">&gt;&gt;&gt;</span> <span class="c1"># needs sage.libs.flint</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">H</span> <span class="o">=</span> <span class="n">hilbert_class_polynomial</span><span class="p">(</span><span class="n">D</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">H</span><span class="o">.</span><span class="n">degree</span><span class="p">()</span>
+<span class="go">100</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">max</span><span class="p">(</span><span class="n">H</span><span class="p">)</span><span class="o">.</span><span class="n">ndigits</span><span class="p">()</span>
+<span class="go">2774</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">is_HCP</span><span class="p">(</span><span class="n">H</span><span class="p">)</span>
+<span class="go">-1856563</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Testing polynomials which are not HCPs is faster:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--15-input--1" name="tab-set--15" type="radio" /><label class="tab-label" for="tab-set--15-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">is_HCP</span><span class="p">(</span><span class="n">H</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span>                                                               <span class="c1"># needs sage.libs.flint</span>
+<span class="go">0</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--15-input--2" name="tab-set--15" type="radio" /><label class="tab-label" for="tab-set--15-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">is_HCP</span><span class="p">(</span><span class="n">H</span><span class="o">+</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>                                                               <span class="c1"># needs sage.libs.flint</span>
+<span class="go">0</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.schemes.elliptic_curves.cm.is_cm_j_invariant">
+<span class="sig-prename descclassname"><span class="pre">sage.schemes.elliptic_curves.cm.</span></span><span class="sig-name descname"><span class="pre">is_cm_j_invariant</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">algorithm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'CremonaSutherland'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/schemes/elliptic_curves/cm.py#L887"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.schemes.elliptic_curves.cm.is_cm_j_invariant" title="Link to this definition">¶</a></dt>
+<dd><p>Return whether or not this is a CM <span class="math notranslate nohighlight">\(j\)</span>-invariant, and the CM discriminant if it is.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">j</span></code> – an element of a number field <span class="math notranslate nohighlight">\(K\)</span></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">algorithm</span></code> – string (default: <code class="docutils literal notranslate"><span class="pre">'CremonaSutherland'</span></code>); the algorithm
+used, either <code class="docutils literal notranslate"><span class="pre">'CremonaSutherland'</span></code> (the default, very much faster
+for all but very small degrees), <code class="docutils literal notranslate"><span class="pre">'exhaustive'</span></code> or <code class="docutils literal notranslate"><span class="pre">'reduction'</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">method</span></code> – string; deprecated name for <code class="docutils literal notranslate"><span class="pre">algorithm</span></code></p></li>
+</ul>
+<p>OUTPUT:</p>
+<p>A pair (bool, (d,f)) which is either (False, None) if <span class="math notranslate nohighlight">\(j\)</span> is not a
+CM j-invariant or (True, (d,f)) if <span class="math notranslate nohighlight">\(j\)</span> is the <span class="math notranslate nohighlight">\(j\)</span>-invariant of the
+imaginary quadratic order of discriminant <span class="math notranslate nohighlight">\(D=df^2\)</span> where <span class="math notranslate nohighlight">\(d\)</span> is
+the associated fundamental discriminant and <span class="math notranslate nohighlight">\(f\)</span> the index.</p>
+<p>ALGORITHM:</p>
+<p>The default algorithm used is to test whether the minimal
+polynomial of <code class="docutils literal notranslate"><span class="pre">j</span></code> is a Hilbert CLass Polynomial, using
+<a class="reference internal" href="#sage.schemes.elliptic_curves.cm.is_HCP" title="sage.schemes.elliptic_curves.cm.is_HCP"><code class="xref py py-func docutils literal notranslate"><span class="pre">is_HCP()</span></code></a> which implements Algorithm 2 of <a class="reference internal" href="../../../..%5Creferences%5Cindex.html#cresuth2023" id="id5"><span>[CreSuth2023]</span></a> by
+Cremona and Sutherland.</p>
+<p>Two older algorithms are available, both of which are much slower
+except for very small degrees.</p>
+<p>Method ‘exhaustive’ makes use of the complete and unconditionsl classification of
+all orders of class number up to 100, and hence will raise an
+error if <span class="math notranslate nohighlight">\(j\)</span> is an algebraic integer of degree greater than
+this.</p>
+<p>Method ‘reduction’ constructs an elliptic curve over the number
+field <span class="math notranslate nohighlight">\(\QQ(j)\)</span> and computes its traces of Frobenius at several
+primes of degree 1.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--16-input--1" name="tab-set--16" type="radio" /><label class="tab-label" for="tab-set--16-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.schemes.elliptic_curves.cm</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_cm_j_invariant</span>
+<span class="gp">sage:</span> <span class="n">is_cm_j_invariant</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="go">(True, (-3, 1))</span>
+<span class="gp">sage:</span> <span class="n">is_cm_j_invariant</span><span class="p">(</span><span class="mi">8000</span><span class="p">)</span>
+<span class="go">(True, (-8, 1))</span>
+
+<span class="gp">sage:</span> <span class="c1"># needs sage.rings.number_field</span>
+<span class="gp">sage:</span> <span class="n">K</span><span class="o">.&lt;</span><span class="n">a</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">QuadraticField</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">is_cm_j_invariant</span><span class="p">(</span><span class="mi">282880</span><span class="o">*</span><span class="n">a</span> <span class="o">+</span> <span class="mi">632000</span><span class="p">)</span>
+<span class="go">(True, (-20, 1))</span>
+<span class="gp">sage:</span> <span class="n">x</span> <span class="o">=</span> <span class="n">polygen</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">K</span><span class="o">.&lt;</span><span class="n">a</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">NumberField</span><span class="p">(</span><span class="n">x</span><span class="o">^</span><span class="mi">3</span> <span class="o">-</span> <span class="mi">2</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">is_cm_j_invariant</span><span class="p">(</span><span class="mi">31710790944000</span><span class="o">*</span><span class="n">a</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">39953093016000</span><span class="o">*</span><span class="n">a</span> <span class="o">+</span> <span class="mi">50337742902000</span><span class="p">)</span>
+<span class="go">(True, (-3, 6))</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--16-input--2" name="tab-set--16" type="radio" /><label class="tab-label" for="tab-set--16-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.schemes.elliptic_curves.cm</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_cm_j_invariant</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">is_cm_j_invariant</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+<span class="go">(True, (-3, 1))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">is_cm_j_invariant</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">8000</span><span class="p">))</span>
+<span class="go">(True, (-8, 1))</span>
+
+<span class="gp">&gt;&gt;&gt;</span> <span class="c1"># needs sage.rings.number_field</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">K</span> <span class="o">=</span> <span class="n">QuadraticField</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">names</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;a&#39;</span><span class="p">,));</span> <span class="p">(</span><span class="n">a</span><span class="p">,)</span> <span class="o">=</span> <span class="n">K</span><span class="o">.</span><span class="n">_first_ngens</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">is_cm_j_invariant</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">282880</span><span class="p">)</span><span class="o">*</span><span class="n">a</span> <span class="o">+</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">632000</span><span class="p">))</span>
+<span class="go">(True, (-20, 1))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">x</span> <span class="o">=</span> <span class="n">polygen</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">K</span> <span class="o">=</span> <span class="n">NumberField</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="o">-</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">names</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;a&#39;</span><span class="p">,));</span> <span class="p">(</span><span class="n">a</span><span class="p">,)</span> <span class="o">=</span> <span class="n">K</span><span class="o">.</span><span class="n">_first_ngens</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">is_cm_j_invariant</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">31710790944000</span><span class="p">)</span><span class="o">*</span><span class="n">a</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">39953093016000</span><span class="p">)</span><span class="o">*</span><span class="n">a</span> <span class="o">+</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">50337742902000</span><span class="p">))</span>
+<span class="go">(True, (-3, 6))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">An example of large degree.  This is only possible using the default algorithm:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--17-input--1" name="tab-set--17" type="radio" /><label class="tab-label" for="tab-set--17-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.schemes.elliptic_curves.cm</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_cm_j_invariant</span>
+<span class="gp">sage:</span> <span class="n">D</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1856563</span>
+<span class="gp">sage:</span> <span class="n">H</span> <span class="o">=</span> <span class="n">hilbert_class_polynomial</span><span class="p">(</span><span class="n">D</span><span class="p">)</span>                                           <span class="c1"># needs sage.libs.flint</span>
+<span class="gp">sage:</span> <span class="n">H</span><span class="o">.</span><span class="n">degree</span><span class="p">()</span>                                                                <span class="c1"># needs sage.libs.flint</span>
+<span class="go">100</span>
+<span class="gp">sage:</span> <span class="n">K</span><span class="o">.&lt;</span><span class="n">j</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">NumberField</span><span class="p">(</span><span class="n">H</span><span class="p">)</span>                                                    <span class="c1"># needs sage.libs.flint sage.rings.number_field</span>
+<span class="gp">sage:</span> <span class="n">is_cm_j_invariant</span><span class="p">(</span><span class="n">j</span><span class="p">)</span>                                                      <span class="c1"># needs sage.libs.flint sage.rings.number_field</span>
+<span class="go">(True, (-1856563, 1))</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--17-input--2" name="tab-set--17" type="radio" /><label class="tab-label" for="tab-set--17-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.schemes.elliptic_curves.cm</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_cm_j_invariant</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">D</span> <span class="o">=</span> <span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1856563</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">H</span> <span class="o">=</span> <span class="n">hilbert_class_polynomial</span><span class="p">(</span><span class="n">D</span><span class="p">)</span>                                           <span class="c1"># needs sage.libs.flint</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">H</span><span class="o">.</span><span class="n">degree</span><span class="p">()</span>                                                                <span class="c1"># needs sage.libs.flint</span>
+<span class="go">100</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">K</span> <span class="o">=</span> <span class="n">NumberField</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;j&#39;</span><span class="p">,));</span> <span class="p">(</span><span class="n">j</span><span class="p">,)</span> <span class="o">=</span> <span class="n">K</span><span class="o">.</span><span class="n">_first_ngens</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="c1"># needs sage.libs.flint sage.rings.number_field</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">is_cm_j_invariant</span><span class="p">(</span><span class="n">j</span><span class="p">)</span>                                                      <span class="c1"># needs sage.libs.flint sage.rings.number_field</span>
+<span class="go">(True, (-1856563, 1))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.schemes.elliptic_curves.cm.largest_disc_with_class_number">
+<span class="sig-prename descclassname"><span class="pre">sage.schemes.elliptic_curves.cm.</span></span><span class="sig-name descname"><span class="pre">largest_disc_with_class_number</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/schemes/elliptic_curves/cm.py#L657"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.schemes.elliptic_curves.cm.largest_disc_with_class_number" title="Link to this definition">¶</a></dt>
+<dd><p>Return largest absolute value of any negative discriminant with
+class number <span class="math notranslate nohighlight">\(h\)</span>, and the number of fundamental negative
+discriminants with that class number.  This is known
+(unconditionally) for <span class="math notranslate nohighlight">\(h\)</span> up to 100, by work of Mark Watkins
+<a class="reference internal" href="../../../..%5Creferences%5Cindex.html#watkins2004" id="id6"><span>[Watkins2004]</span></a> for fundamental discriminants, extended to all
+discriminants of class number <span class="math notranslate nohighlight">\(h\le100\)</span> by Klaise <a class="reference internal" href="../../../..%5Creferences%5Cindex.html#klaise2012" id="id7"><span>[Klaise2012]</span></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The class number of a negative discriminant <span class="math notranslate nohighlight">\(D\)</span> is
+the same as the class number of the unique imaginary quadratic order
+of discriminant <span class="math notranslate nohighlight">\(D\)</span>, so this function gives the number of such
+orders of each class number <span class="math notranslate nohighlight">\(h\le100\)</span>.  It is easy to extend
+this to larger class number conditional on the GRH, but much
+harder to obtain unconditional results.</p>
+</div>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">h</span></code> – integer</p></li>
+</ul>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--18-input--1" name="tab-set--18" type="radio" /><label class="tab-label" for="tab-set--18-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.schemes.elliptic_curves.cm</span><span class="w"> </span><span class="kn">import</span> <span class="n">largest_disc_with_class_number</span>
+<span class="gp">sage:</span> <span class="n">largest_disc_with_class_number</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="go">(0, 0)</span>
+<span class="gp">sage:</span> <span class="n">largest_disc_with_class_number</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="go">(163, 13)</span>
+<span class="gp">sage:</span> <span class="n">largest_disc_with_class_number</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">(427, 29)</span>
+<span class="gp">sage:</span> <span class="n">largest_disc_with_class_number</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="go">(13843, 123)</span>
+<span class="gp">sage:</span> <span class="n">largest_disc_with_class_number</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+<span class="go">(1856563, 2311)</span>
+<span class="gp">sage:</span> <span class="n">largest_disc_with_class_number</span><span class="p">(</span><span class="mi">101</span><span class="p">)</span>
+<span class="go">Traceback (most recent call last):</span>
+<span class="gp">...</span>
+<span class="go">NotImplementedError: largest discriminant not available for class number 101</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--18-input--2" name="tab-set--18" type="radio" /><label class="tab-label" for="tab-set--18-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.schemes.elliptic_curves.cm</span><span class="w"> </span><span class="kn">import</span> <span class="n">largest_disc_with_class_number</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">largest_disc_with_class_number</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+<span class="go">(0, 0)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">largest_disc_with_class_number</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="go">(163, 13)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">largest_disc_with_class_number</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">(427, 29)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">largest_disc_with_class_number</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>
+<span class="go">(13843, 123)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">largest_disc_with_class_number</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">100</span><span class="p">))</span>
+<span class="go">(1856563, 2311)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">largest_disc_with_class_number</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">101</span><span class="p">))</span>
+<span class="go">Traceback (most recent call last):</span>
+<span class="gp">...</span>
+<span class="go">NotImplementedError: largest discriminant not available for class number 101</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">For most <span class="math notranslate nohighlight">\(h\le100\)</span>, the largest fundamental discriminant with
+class number <span class="math notranslate nohighlight">\(h\)</span> is also the largest discriminant, but this is not
+the case for some <span class="math notranslate nohighlight">\(h\)</span>:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--19-input--1" name="tab-set--19" type="radio" /><label class="tab-label" for="tab-set--19-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.schemes.elliptic_curves.cm</span><span class="w"> </span><span class="kn">import</span> <span class="n">largest_disc_with_class_number</span><span class="p">,</span> <span class="n">largest_fundamental_disc_with_class_number</span>
+<span class="gp">sage:</span> <span class="p">[</span><span class="n">h</span> <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">101</span><span class="p">)</span> <span class="k">if</span> <span class="n">largest_disc_with_class_number</span><span class="p">(</span><span class="n">h</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">largest_fundamental_disc_with_class_number</span><span class="p">(</span><span class="n">h</span><span class="p">)[</span><span class="mi">0</span><span class="p">]]</span>
+<span class="go">[6, 8, 12, 16, 20, 30, 40, 42, 52, 70]</span>
+<span class="gp">sage:</span> <span class="n">largest_fundamental_disc_with_class_number</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+<span class="go">(3763, 51)</span>
+<span class="gp">sage:</span> <span class="n">largest_disc_with_class_number</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+<span class="go">(4075, 101)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--19-input--2" name="tab-set--19" type="radio" /><label class="tab-label" for="tab-set--19-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.schemes.elliptic_curves.cm</span><span class="w"> </span><span class="kn">import</span> <span class="n">largest_disc_with_class_number</span><span class="p">,</span> <span class="n">largest_fundamental_disc_with_class_number</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="p">[</span><span class="n">h</span> <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">101</span><span class="p">))</span> <span class="k">if</span> <span class="n">largest_disc_with_class_number</span><span class="p">(</span><span class="n">h</span><span class="p">)[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]</span> <span class="o">!=</span> <span class="n">largest_fundamental_disc_with_class_number</span><span class="p">(</span><span class="n">h</span><span class="p">)[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]]</span>
+<span class="go">[6, 8, 12, 16, 20, 30, 40, 42, 52, 70]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">largest_fundamental_disc_with_class_number</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+<span class="go">(3763, 51)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">largest_disc_with_class_number</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+<span class="go">(4075, 101)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.schemes.elliptic_curves.cm.largest_fundamental_disc_with_class_number">
+<span class="sig-prename descclassname"><span class="pre">sage.schemes.elliptic_curves.cm.</span></span><span class="sig-name descname"><span class="pre">largest_fundamental_disc_with_class_number</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/schemes/elliptic_curves/cm.py#L609"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.schemes.elliptic_curves.cm.largest_fundamental_disc_with_class_number" title="Link to this definition">¶</a></dt>
+<dd><p>Return largest absolute value of any fundamental negative discriminant with
+class number <span class="math notranslate nohighlight">\(h\)</span>, and the number of fundamental negative discriminants with
+that class number.  This is known (unconditionally) for <span class="math notranslate nohighlight">\(h\)</span> up to 100,
+by work of Mark Watkins (<a class="reference internal" href="../../../..%5Creferences%5Cindex.html#watkins2004" id="id8"><span>[Watkins2004]</span></a>).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The class number of a fundamental negative discriminant <span class="math notranslate nohighlight">\(D\)</span> is
+the same as the class number of the imaginary quadratic field
+<span class="math notranslate nohighlight">\(\QQ(\sqrt{D})\)</span>, so this function gives the number of such
+fields of each class number <span class="math notranslate nohighlight">\(h\le100\)</span>.  It is easy to extend
+this to larger class number conditional on the GRH, but much
+harder to obtain unconditional results.</p>
+</div>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">h</span></code> – integer</p></li>
+</ul>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--20-input--1" name="tab-set--20" type="radio" /><label class="tab-label" for="tab-set--20-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.schemes.elliptic_curves.cm</span><span class="w"> </span><span class="kn">import</span> <span class="n">largest_fundamental_disc_with_class_number</span>
+<span class="gp">sage:</span> <span class="n">largest_fundamental_disc_with_class_number</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="go">(0, 0)</span>
+<span class="gp">sage:</span> <span class="n">largest_fundamental_disc_with_class_number</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="go">(163, 9)</span>
+<span class="gp">sage:</span> <span class="n">largest_fundamental_disc_with_class_number</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">(427, 18)</span>
+<span class="gp">sage:</span> <span class="n">largest_fundamental_disc_with_class_number</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="go">(13843, 87)</span>
+<span class="gp">sage:</span> <span class="n">largest_fundamental_disc_with_class_number</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+<span class="go">(1856563, 1736)</span>
+<span class="gp">sage:</span> <span class="n">largest_fundamental_disc_with_class_number</span><span class="p">(</span><span class="mi">101</span><span class="p">)</span>
+<span class="go">Traceback (most recent call last):</span>
+<span class="gp">...</span>
+<span class="go">NotImplementedError: largest fundamental discriminant not available for class number 101</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--20-input--2" name="tab-set--20" type="radio" /><label class="tab-label" for="tab-set--20-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.schemes.elliptic_curves.cm</span><span class="w"> </span><span class="kn">import</span> <span class="n">largest_fundamental_disc_with_class_number</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">largest_fundamental_disc_with_class_number</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+<span class="go">(0, 0)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">largest_fundamental_disc_with_class_number</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="go">(163, 9)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">largest_fundamental_disc_with_class_number</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">(427, 18)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">largest_fundamental_disc_with_class_number</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>
+<span class="go">(13843, 87)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">largest_fundamental_disc_with_class_number</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">100</span><span class="p">))</span>
+<span class="go">(1856563, 1736)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">largest_fundamental_disc_with_class_number</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">101</span><span class="p">))</span>
+<span class="go">Traceback (most recent call last):</span>
+<span class="gp">...</span>
+<span class="go">NotImplementedError: largest fundamental discriminant not available for class number 101</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="Qcurves.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Testing whether elliptic curves over number fields are <span class="math notranslate nohighlight">\(\QQ\)</span>-curves</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="sha_tate.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Tate-Shafarevich group</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2005--2026, The Sage Development Team
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Complex multiplication for elliptic curves</a><ul>
+<li><a class="reference internal" href="#sage.schemes.elliptic_curves.cm.OrderClassNumber"><code class="docutils literal notranslate"><span class="pre">OrderClassNumber()</span></code></a></li>
+<li><a class="reference internal" href="#sage.schemes.elliptic_curves.cm.cm_j_invariants"><code class="docutils literal notranslate"><span class="pre">cm_j_invariants()</span></code></a></li>
+<li><a class="reference internal" href="#sage.schemes.elliptic_curves.cm.cm_j_invariants_and_orders"><code class="docutils literal notranslate"><span class="pre">cm_j_invariants_and_orders()</span></code></a></li>
+<li><a class="reference internal" href="#sage.schemes.elliptic_curves.cm.cm_orders"><code class="docutils literal notranslate"><span class="pre">cm_orders()</span></code></a></li>
+<li><a class="reference internal" href="#sage.schemes.elliptic_curves.cm.discriminants_with_bounded_class_number"><code class="docutils literal notranslate"><span class="pre">discriminants_with_bounded_class_number()</span></code></a></li>
+<li><a class="reference internal" href="#sage.schemes.elliptic_curves.cm.hilbert_class_polynomial"><code class="docutils literal notranslate"><span class="pre">hilbert_class_polynomial()</span></code></a></li>
+<li><a class="reference internal" href="#sage.schemes.elliptic_curves.cm.is_HCP"><code class="docutils literal notranslate"><span class="pre">is_HCP()</span></code></a></li>
+<li><a class="reference internal" href="#sage.schemes.elliptic_curves.cm.is_cm_j_invariant"><code class="docutils literal notranslate"><span class="pre">is_cm_j_invariant()</span></code></a></li>
+<li><a class="reference internal" href="#sage.schemes.elliptic_curves.cm.largest_disc_with_class_number"><code class="docutils literal notranslate"><span class="pre">largest_disc_with_class_number()</span></code></a></li>
+<li><a class="reference internal" href="#sage.schemes.elliptic_curves.cm.largest_fundamental_disc_with_class_number"><code class="docutils literal notranslate"><span class="pre">largest_fundamental_disc_with_class_number()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../../_static/documentation_options.js"></script>
+    <script src="../../../_static/doctools.js"></script>
+    <script src="../../../_static/sphinx_highlight.js"></script>
+    <script src="../../../_static/scripts/furo.js"></script>
+    <script src="../../../_static/clipboard.min.js"></script>
+    <script src="../../../_static/copybutton.js"></script>
+    <script src="../../../_static/tabs.js"></script>
+    <script src="../../../_static/thebelab-helper.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script>window.MathJax = {"tex": {"macros": {"ZZ": "\\Bold{Z}", "NN": "\\Bold{N}", "RR": "\\Bold{R}", "CC": "\\Bold{C}", "QQ": "\\Bold{Q}", "QQbar": "\\overline{\\QQ}", "GF": ["\\Bold{F}_{#1}", 1], "Zp": ["\\Bold{Z}_{#1}", 1], "Qp": ["\\Bold{Q}_{#1}", 1], "Zmod": ["\\ZZ/#1\\ZZ", 1], "CDF": "\\Bold{C}", "CIF": "\\Bold{C}", "CLF": "\\Bold{C}", "RDF": "\\Bold{R}", "RIF": "\\Bold{I} \\Bold{R}", "RLF": "\\Bold{R}", "SL": "\\mathrm{SL}", "PSL": "\\mathrm{PSL}", "lcm": "\\mathop{\\operatorname{lcm}}", "dist": "\\mathrm{dist}", "Bold": ["\\mathbf{#1}", 1]}, "inlineMath": [["$", "$"], ["\\(", "\\)"]], "maxBuffer": 51200, "autoload": {"color": [], "colorv2": ["color"]}}}</script>
+    <script defer="defer" src="../../../../../../_static/mathjax/tex-chtml.js"></script>
+    <script src="../../../_static/jupyter-sphinx-furo.js"></script>
+    </body>
+</html>

@@ -1,0 +1,36 @@
+# This file is run by Sage when initializing libgap via GAP_Initialize, and may
+# contain bug fixes/workarounds and/or any Sage-specific patches necessary for
+# Sage's libgap interface.
+
+# Disable color in the prompt, it interferes with parsing.
+ColorPrompt(false);
+
+# Load the GAP packages that GAP itself tries to autoload in the
+# default configuration (see "PackagesToLoad" in lib/package.gi). The
+# combination of passing -A to gap and these LoadPackage statements
+# allows us to load the usual set of packages, but only if they are
+# installed. So most people will get exactly the default behavior,
+# but minimal installations won't throw warnings and fail tests.
+#
+# We also temporarily lower the InfoLevel of the InfoWarning class so
+# that e.g.,
+#
+#  #I  polycyclic package is not available. Check that the name is correct
+#  #I  and it is present in one of the GAP root directories (see '??RootPaths')
+#
+# is not output to the console.
+#
+_orig_warn_level := InfoLevel(InfoWarning);
+SetInfoLevel(InfoWarning, 0);
+
+_autoloads := [ "autpgrp", "alnuth", "crisp", "ctbllib", "factint", "fga",
+                "irredsol", "laguna", "polenta", "polycyclic", "resclasses",
+                "sophus", "tomlib" ];
+# [native-Windows port] The official GAP installation contains several of
+# these packages, but they require GAP kernel modules (dynamic loading) which
+# the native MSVC build of GAP does not support, and the Cygwin-built modules
+# cannot be loaded anyway.  Skipping the autoloads lets libgap initialise.
+# (The corresponding GAP functionality will be unavailable on Windows.)
+_autoloads := [];
+
+SetInfoLevel(InfoWarning, _orig_warn_level);

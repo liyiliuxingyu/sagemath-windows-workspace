@@ -1,0 +1,1327 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../../..%5Cgenindex.html"><link rel="search" title="Search" href="../../../..%5Csearch.html"><link rel="next" title="Distributions used in implementing Hidden Markov Models" href="distributions.html"><link rel="prev" title="Hidden Markov Models" href="hmm.html">
+        <link rel="prefetch" href="../../../_static/logo_sagemath_black.svg" as="image">
+        <link rel="prefetch" href="../../../_static/logo_sagemath_white.svg" as="image">
+
+    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>Continuous Emission Hidden Markov Models - Statistics</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=9e535fb7" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/plot_directive.css?v=7f9a90b1" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/jupyter-sphinx.css?v=572af1d6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/thebelab.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom-furo.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom-jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom-codemirror-monokai.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom-tabs.css" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #eeffcc;
+  --color-code-foreground: black;
+  --color-brand-primary: #0f0fff;
+  --color-brand-content: #0f0fff;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../../index.html"><div class="brand">Statistics</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><div class="sidebar-scroll"><a class="sidebar-brand" href="..\..\..\..\index.html">
+  
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../../../_static/logo_sagemath_black.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../../../_static/logo_sagemath_white.svg" alt="Dark Logo"/>
+  </div>
+  
+      <span class="sidebar-brand-text">Version 10.10 Reference Manual</span>
+  
+</a><div class="select-wrapper">
+  <select id="versions-menu" onchange="changeVersion()">
+    <option value="" selected>other version</option>
+    <option value="https://doc-develop--sagemath.netlify.app">develop</option>
+  </select>
+</div><form class="sidebar-search-container" method="get" action="../../../..%5Csearch.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-home">
+  <div class="sidebar-tree">
+    <ul><li class="toctree-l1">
+      <a class="reference internal" href="../../../index.html">Home - Statistics</a>
+    </li></ul>
+  </div>
+</div><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../basic_stats.html">Basic Statistics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../intlist.html">C Int Lists</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../time_series.html">Time Series</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hmm.html">Hidden Markov Models</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Continuous Emission Hidden Markov Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="distributions.html">Distributions used in implementing Hidden Markov Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="util.html">Hidden Markov Models – Utility functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../distributions/discrete_gaussian_integer.html">Discrete Gaussian Samplers over the Integers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../distributions/discrete_gaussian_polynomial.html">Discrete Gaussian Samplers for <span class="math notranslate nohighlight">\(\ZZ[x]\)</span></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../distributions/discrete_gaussian_lattice.html">Discrete Gaussian Samplers over Lattices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../r.html">T-test using R</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/sagemath/sage/blob/develop/src\sage/stats/hmm/chmm.pyx" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/sagemath/sage/edit/develop/src\sage/stats/hmm/chmm.pyx" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="continuous-emission-hidden-markov-models">
+<span id="sage-stats-hmm-chmm"></span><h1>Continuous Emission Hidden Markov Models<a class="headerlink" href="#continuous-emission-hidden-markov-models" title="Link to this heading">¶</a></h1>
+<p id="module-sage.stats.hmm.chmm">AUTHOR:</p>
+<ul class="simple">
+<li><p>William Stein, 2010-03</p></li>
+</ul>
+<dl class="py class">
+<dt class="sig sig-object py" id="sage.stats.hmm.chmm.GaussianHiddenMarkovModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sage.stats.hmm.chmm.</span></span><span class="sig-name descname"><span class="pre">GaussianHiddenMarkovModel</span></span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/stats/hmm/chmm.pyx#L70"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.stats.hmm.chmm.GaussianHiddenMarkovModel" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="hmm.html#sage.stats.hmm.hmm.HiddenMarkovModel" title="sage.stats.hmm.hmm.HiddenMarkovModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">HiddenMarkovModel</span></code></a></p>
+<p>Gaussian emissions Hidden Markov Model.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">A</span></code> – matrix; the <span class="math notranslate nohighlight">\(N \times N\)</span> transition matrix</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">B</span></code> – list of pairs <code class="docutils literal notranslate"><span class="pre">(mu,</span> <span class="pre">sigma)</span></code> that define the distributions</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pi</span></code> – initial state probabilities</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">normalize</span></code> – boolean (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</p></li>
+</ul>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">We illustrate the primary functions with an example 2-state Gaussian HMM:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--0-input--1" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">m</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianHiddenMarkovModel</span><span class="p">([[</span><span class="mf">.1</span><span class="p">,</span><span class="mf">.9</span><span class="p">],[</span><span class="mf">.5</span><span class="p">,</span><span class="mf">.5</span><span class="p">]],</span>
+<span class="gp">....:</span>                                   <span class="p">[(</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">)],</span>
+<span class="gp">....:</span>                                   <span class="p">[</span><span class="mf">.5</span><span class="p">,</span><span class="mf">.5</span><span class="p">]);</span> <span class="n">m</span>
+<span class="go">Gaussian Hidden Markov Model with 2 States</span>
+<span class="go">Transition matrix:</span>
+<span class="go">[0.1 0.9]</span>
+<span class="go">[0.5 0.5]</span>
+<span class="go">Emission parameters:</span>
+<span class="go">[(1.0, 1.0), (-1.0, 1.0)]</span>
+<span class="go">Initial probabilities: [0.5000, 0.5000]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--0-input--2" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianHiddenMarkovModel</span><span class="p">([[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.1&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.9&#39;</span><span class="p">)],[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.5&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.5&#39;</span><span class="p">)]],</span>
+<span class="gp">...</span>                                   <span class="p">[(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)),</span> <span class="p">(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))],</span>
+<span class="gp">...</span>                                   <span class="p">[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.5&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.5&#39;</span><span class="p">)]);</span> <span class="n">m</span>
+<span class="go">Gaussian Hidden Markov Model with 2 States</span>
+<span class="go">Transition matrix:</span>
+<span class="go">[0.1 0.9]</span>
+<span class="go">[0.5 0.5]</span>
+<span class="go">Emission parameters:</span>
+<span class="go">[(1.0, 1.0), (-1.0, 1.0)]</span>
+<span class="go">Initial probabilities: [0.5000, 0.5000]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">We query the defining transition matrix, emission parameters, and
+initial state probabilities:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--1-input--1" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">m</span><span class="o">.</span><span class="n">transition_matrix</span><span class="p">()</span>
+<span class="go">[0.1 0.9]</span>
+<span class="go">[0.5 0.5]</span>
+<span class="gp">sage:</span> <span class="n">m</span><span class="o">.</span><span class="n">emission_parameters</span><span class="p">()</span>
+<span class="go">[(1.0, 1.0), (-1.0, 1.0)]</span>
+<span class="gp">sage:</span> <span class="n">m</span><span class="o">.</span><span class="n">initial_probabilities</span><span class="p">()</span>
+<span class="go">[0.5000, 0.5000]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--1-input--2" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span><span class="o">.</span><span class="n">transition_matrix</span><span class="p">()</span>
+<span class="go">[0.1 0.9]</span>
+<span class="go">[0.5 0.5]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span><span class="o">.</span><span class="n">emission_parameters</span><span class="p">()</span>
+<span class="go">[(1.0, 1.0), (-1.0, 1.0)]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span><span class="o">.</span><span class="n">initial_probabilities</span><span class="p">()</span>
+<span class="go">[0.5000, 0.5000]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">We obtain a sample sequence with 10 entries in it, and compute the
+logarithm of the probability of obtaining this sequence, given the
+model:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--2-input--1" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">obs</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="mi">5</span><span class="p">);</span> <span class="n">obs</span>  <span class="c1"># random</span>
+<span class="go">[-1.6835, 0.0635, -2.1688, 0.3043, -0.3188]</span>
+<span class="gp">sage:</span> <span class="n">log_likelihood</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">log_likelihood</span><span class="p">(</span><span class="n">obs</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">counter</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="gp">sage:</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="gp">sage:</span> <span class="k">def</span><span class="w"> </span><span class="nf">add_samples</span><span class="p">(</span><span class="n">i</span><span class="p">):</span>
+<span class="gp">....:</span>     <span class="k">global</span> <span class="n">counter</span><span class="p">,</span> <span class="n">n</span>
+<span class="gp">....:</span>     <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span><span class="p">):</span>
+<span class="gp">....:</span>         <span class="n">n</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="gp">....:</span>         <span class="n">obs2</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="gp">....:</span>         <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">obs2</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">obs</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="o">&lt;</span> <span class="mf">0.25</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)):</span>
+<span class="gp">....:</span>             <span class="n">counter</span> <span class="o">+=</span> <span class="mi">1</span>
+
+<span class="gp">sage:</span> <span class="n">add_samples</span><span class="p">(</span><span class="mi">10000</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="k">while</span> <span class="nb">abs</span><span class="p">(</span><span class="n">log_likelihood</span> <span class="o">-</span> <span class="n">log</span><span class="p">(</span><span class="n">counter</span><span class="o">*</span><span class="mf">1.0</span><span class="o">/</span><span class="n">n</span><span class="o">/</span><span class="mf">0.5</span><span class="o">^</span><span class="mi">5</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mf">0.1</span><span class="p">:</span>
+<span class="gp">....:</span>     <span class="n">add_samples</span><span class="p">(</span><span class="mi">10000</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--2-input--2" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">obs</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">));</span> <span class="n">obs</span>  <span class="c1"># random</span>
+<span class="go">[-1.6835, 0.0635, -2.1688, 0.3043, -0.3188]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">log_likelihood</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">log_likelihood</span><span class="p">(</span><span class="n">obs</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">counter</span> <span class="o">=</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">n</span> <span class="o">=</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="k">def</span><span class="w"> </span><span class="nf">add_samples</span><span class="p">(</span><span class="n">i</span><span class="p">):</span>
+<span class="gp">...</span>     <span class="k">global</span> <span class="n">counter</span><span class="p">,</span> <span class="n">n</span>
+<span class="gp">...</span>     <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span><span class="p">):</span>
+<span class="gp">...</span>         <span class="n">n</span> <span class="o">+=</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">...</span>         <span class="n">obs2</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<span class="gp">...</span>         <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">obs2</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">obs</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="o">&lt;</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.25&#39;</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">))):</span>
+<span class="gp">...</span>             <span class="n">counter</span> <span class="o">+=</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">add_samples</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">10000</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="k">while</span> <span class="nb">abs</span><span class="p">(</span><span class="n">log_likelihood</span> <span class="o">-</span> <span class="n">log</span><span class="p">(</span><span class="n">counter</span><span class="o">*</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;1.0&#39;</span><span class="p">)</span><span class="o">/</span><span class="n">n</span><span class="o">/</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.5&#39;</span><span class="p">)</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">)))</span> <span class="o">&lt;</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.1&#39;</span><span class="p">):</span>
+<span class="gp">...</span>     <span class="n">add_samples</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">10000</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">We compute the Viterbi path, and probability that the given path
+of states produced obs:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--3-input--1" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">m</span><span class="o">.</span><span class="n">viterbi</span><span class="p">(</span><span class="n">obs</span><span class="p">)</span>  <span class="c1"># random</span>
+<span class="go">([1, 0, 1, 0, 1], -8.714092684611794)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--3-input--2" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span><span class="o">.</span><span class="n">viterbi</span><span class="p">(</span><span class="n">obs</span><span class="p">)</span>  <span class="c1"># random</span>
+<span class="go">([1, 0, 1, 0, 1], -8.714092684611794)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">We use the Baum-Welch iterative algorithm to find another model
+for which our observation sequence is more likely:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--4-input--1" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="k">try</span><span class="p">:</span>
+<span class="gp">....:</span>     <span class="n">p</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">baum_welch</span><span class="p">(</span><span class="n">obs</span><span class="p">)</span>
+<span class="gp">....:</span>     <span class="k">assert</span> <span class="n">p</span> <span class="o">&gt;</span> <span class="n">log_likelihood</span>
+<span class="gp">....:</span>     <span class="k">assert</span> <span class="p">(</span><span class="mi">1</span> <span class="o">&lt;=</span> <span class="n">s</span> <span class="o">&lt;=</span> <span class="mi">500</span><span class="p">)</span>
+<span class="gp">....:</span> <span class="k">except</span> <span class="ne">RuntimeError</span><span class="p">:</span>
+<span class="gp">....:</span>     <span class="k">pass</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--4-input--2" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="k">try</span><span class="p">:</span>
+<span class="gp">...</span>     <span class="n">p</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">baum_welch</span><span class="p">(</span><span class="n">obs</span><span class="p">)</span>
+<span class="gp">...</span>     <span class="k">assert</span> <span class="n">p</span> <span class="o">&gt;</span> <span class="n">log_likelihood</span>
+<span class="gp">...</span>     <span class="k">assert</span> <span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">s</span> <span class="o">&lt;=</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">500</span><span class="p">))</span>
+<span class="gp">...</span> <span class="k">except</span> <span class="ne">RuntimeError</span><span class="p">:</span>
+<span class="gp">...</span>     <span class="k">pass</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Notice that running Baum-Welch changed our model:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--5-input--1" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">m</span>  <span class="c1"># random</span>
+<span class="go">Gaussian Hidden Markov Model with 2 States</span>
+<span class="go">Transition matrix:</span>
+<span class="go">[   0.4154981366185841     0.584501863381416]</span>
+<span class="go">[   0.9999993174253741 6.825746258991804e-07]</span>
+<span class="go">Emission parameters:</span>
+<span class="go">[(0.4178882427119503, 0.5173109664360919),</span>
+<span class="go"> (-1.5025208631331122, 0.5085512836055119)]</span>
+<span class="go">Initial probabilities: [0.0000, 1.0000]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--5-input--2" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span>  <span class="c1"># random</span>
+<span class="go">Gaussian Hidden Markov Model with 2 States</span>
+<span class="go">Transition matrix:</span>
+<span class="go">[   0.4154981366185841     0.584501863381416]</span>
+<span class="go">[   0.9999993174253741 6.825746258991804e-07]</span>
+<span class="go">Emission parameters:</span>
+<span class="go">[(0.4178882427119503, 0.5173109664360919),</span>
+<span class="go"> (-1.5025208631331122, 0.5085512836055119)]</span>
+<span class="go">Initial probabilities: [0.0000, 1.0000]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.stats.hmm.chmm.GaussianHiddenMarkovModel.baum_welch">
+<span class="sig-name descname"><span class="pre">baum_welch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_iter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">500</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_likelihood_cutoff</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_sd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fix_emissions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/stats/hmm/chmm.pyx#L852"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.stats.hmm.chmm.GaussianHiddenMarkovModel.baum_welch" title="Link to this definition">¶</a></dt>
+<dd><p>Given an observation sequence <code class="docutils literal notranslate"><span class="pre">obs</span></code>, improve this HMM using the
+Baum-Welch algorithm to increase the probability of observing <code class="docutils literal notranslate"><span class="pre">obs</span></code>.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">obs</span></code> – a time series of emissions</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">max_iter</span></code> – integer (default: 500); maximum number
+of Baum-Welch steps to take</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">log_likelihood_cutoff</span></code> – positive float (default: 1e-4);
+the minimal improvement in likelihood with respect to
+the last iteration required to continue. Relative value
+to log likelihood.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">min_sd</span></code> – positive float (default: 0.01); when
+reestimating, the standard deviation of emissions is not
+allowed to be less than <code class="docutils literal notranslate"><span class="pre">min_sd</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fix_emissions</span></code> – boolean (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>); if <code class="docutils literal notranslate"><span class="pre">True</span></code>, do not
+change emissions when updating</p></li>
+</ul>
+<p>OUTPUT:</p>
+<p>changes the model in place, and returns the log
+likelihood and number of iterations.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--6-input--1" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">m</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianHiddenMarkovModel</span><span class="p">([[</span><span class="mf">.1</span><span class="p">,</span><span class="mf">.9</span><span class="p">],[</span><span class="mf">.5</span><span class="p">,</span><span class="mf">.5</span><span class="p">]],</span>
+<span class="gp">....:</span>                                   <span class="p">[(</span><span class="mi">1</span><span class="p">,</span><span class="mf">.5</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">)],</span>
+<span class="gp">....:</span>                                   <span class="p">[</span><span class="mf">.1</span><span class="p">,</span><span class="mf">.9</span><span class="p">])</span>
+<span class="gp">sage:</span> <span class="n">m</span><span class="o">.</span><span class="n">log_likelihood</span><span class="p">([</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mf">.1</span><span class="p">,</span><span class="mf">0.1</span><span class="p">])</span>
+<span class="go">-8.858282215986275</span>
+<span class="gp">sage:</span> <span class="n">m</span><span class="o">.</span><span class="n">baum_welch</span><span class="p">([</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mf">.1</span><span class="p">,</span><span class="mf">0.1</span><span class="p">])</span>
+<span class="go">(4.534646052182..., 7)</span>
+<span class="gp">sage:</span> <span class="n">m</span><span class="o">.</span><span class="n">log_likelihood</span><span class="p">([</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mf">.1</span><span class="p">,</span><span class="mf">0.1</span><span class="p">])</span>
+<span class="go">4.534646052182...</span>
+<span class="gp">sage:</span> <span class="n">m</span>  <span class="c1"># rel tol 3e-14</span>
+<span class="go">Gaussian Hidden Markov Model with 2 States</span>
+<span class="go">Transition matrix:</span>
+<span class="go">[   0.9999999992430161 7.569839394440382e-10]</span>
+<span class="go">[  0.49998462791192644    0.5000153720880736]</span>
+<span class="go">Emission parameters:</span>
+<span class="go">[(0.09999999999999999, 0.01), (-1.4999508147591902, 0.5000710504895474)]</span>
+<span class="go">Initial probabilities: [0.0000, 1.0000]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--6-input--2" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianHiddenMarkovModel</span><span class="p">([[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.1&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.9&#39;</span><span class="p">)],[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.5&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.5&#39;</span><span class="p">)]],</span>
+<span class="gp">...</span>                                   <span class="p">[(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.5&#39;</span><span class="p">)),</span> <span class="p">(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">))],</span>
+<span class="gp">...</span>                                   <span class="p">[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.1&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.9&#39;</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span><span class="o">.</span><span class="n">log_likelihood</span><span class="p">([</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.1&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.1&#39;</span><span class="p">)])</span>
+<span class="go">-8.858282215986275</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span><span class="o">.</span><span class="n">baum_welch</span><span class="p">([</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.1&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.1&#39;</span><span class="p">)])</span>
+<span class="go">(4.534646052182..., 7)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span><span class="o">.</span><span class="n">log_likelihood</span><span class="p">([</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.1&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.1&#39;</span><span class="p">)])</span>
+<span class="go">4.534646052182...</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span>  <span class="c1"># rel tol 3e-14</span>
+<span class="go">Gaussian Hidden Markov Model with 2 States</span>
+<span class="go">Transition matrix:</span>
+<span class="go">[   0.9999999992430161 7.569839394440382e-10]</span>
+<span class="go">[  0.49998462791192644    0.5000153720880736]</span>
+<span class="go">Emission parameters:</span>
+<span class="go">[(0.09999999999999999, 0.01), (-1.4999508147591902, 0.5000710504895474)]</span>
+<span class="go">Initial probabilities: [0.0000, 1.0000]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">We illustrate bounding the standard deviation below.  Note that above we had
+different emission parameters when the <code class="docutils literal notranslate"><span class="pre">min_sd</span></code> was the default of 0.01:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--7-input--1" name="tab-set--7" type="radio" /><label class="tab-label" for="tab-set--7-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">m</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianHiddenMarkovModel</span><span class="p">([[</span><span class="mf">.1</span><span class="p">,</span><span class="mf">.9</span><span class="p">],[</span><span class="mf">.5</span><span class="p">,</span><span class="mf">.5</span><span class="p">]],</span>
+<span class="gp">....:</span>                                   <span class="p">[(</span><span class="mi">1</span><span class="p">,</span><span class="mf">.5</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">)],</span>
+<span class="gp">....:</span>                                   <span class="p">[</span><span class="mf">.1</span><span class="p">,</span><span class="mf">.9</span><span class="p">])</span>
+<span class="gp">sage:</span> <span class="n">m</span><span class="o">.</span><span class="n">baum_welch</span><span class="p">([</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mf">.1</span><span class="p">,</span><span class="mf">0.1</span><span class="p">],</span> <span class="n">min_sd</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="go">(-4.07939572755..., 32)</span>
+<span class="gp">sage:</span> <span class="n">m</span><span class="o">.</span><span class="n">emission_parameters</span><span class="p">()</span>
+<span class="go">[(-0.2663018798..., 1.0), (-1.99850979..., 1.0)]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--7-input--2" name="tab-set--7" type="radio" /><label class="tab-label" for="tab-set--7-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianHiddenMarkovModel</span><span class="p">([[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.1&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.9&#39;</span><span class="p">)],[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.5&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.5&#39;</span><span class="p">)]],</span>
+<span class="gp">...</span>                                   <span class="p">[(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.5&#39;</span><span class="p">)),</span> <span class="p">(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">))],</span>
+<span class="gp">...</span>                                   <span class="p">[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.1&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.9&#39;</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span><span class="o">.</span><span class="n">baum_welch</span><span class="p">([</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.1&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.1&#39;</span><span class="p">)],</span> <span class="n">min_sd</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="go">(-4.07939572755..., 32)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span><span class="o">.</span><span class="n">emission_parameters</span><span class="p">()</span>
+<span class="go">[(-0.2663018798..., 1.0), (-1.99850979..., 1.0)]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">We watch the log likelihoods of the model converge, step by
+step. We set the random seed beforehand so that the output is
+predictable (and guaranteed to avoid random floating point
+issues):</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--8-input--1" name="tab-set--8" type="radio" /><label class="tab-label" for="tab-set--8-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">set_random_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">m</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianHiddenMarkovModel</span><span class="p">([[</span><span class="mf">.1</span><span class="p">,</span><span class="mf">.9</span><span class="p">],[</span><span class="mf">.5</span><span class="p">,</span><span class="mf">.5</span><span class="p">]],</span>
+<span class="gp">....:</span>                                   <span class="p">[(</span><span class="mi">1</span><span class="p">,</span><span class="mf">.5</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">)],</span>
+<span class="gp">....:</span>                                   <span class="p">[</span><span class="mf">.1</span><span class="p">,</span><span class="mf">.9</span><span class="p">])</span>
+<span class="gp">sage:</span> <span class="n">v</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">l</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">TimeSeries</span><span class="p">([</span><span class="n">m</span><span class="o">.</span><span class="n">baum_welch</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+<span class="gp">....:</span>                       <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">v</span><span class="p">))])</span>
+<span class="gp">sage:</span> <span class="nb">all</span><span class="p">(</span><span class="n">l</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">l</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.0001</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">9</span><span class="p">))</span>
+<span class="go">True</span>
+<span class="gp">sage:</span> <span class="n">l</span>
+<span class="go">[-20.1167, -17.7611, -16.9814, -16.9364, -16.9314,</span>
+<span class="go"> -16.9309, -16.9309, -16.9309, -16.9309, -16.9309]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--8-input--2" name="tab-set--8" type="radio" /><label class="tab-label" for="tab-set--8-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">set_random_seed</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianHiddenMarkovModel</span><span class="p">([[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.1&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.9&#39;</span><span class="p">)],[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.5&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.5&#39;</span><span class="p">)]],</span>
+<span class="gp">...</span>                                   <span class="p">[(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.5&#39;</span><span class="p">)),</span> <span class="p">(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">))],</span>
+<span class="gp">...</span>                                   <span class="p">[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.1&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.9&#39;</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">v</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">l</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">TimeSeries</span><span class="p">([</span><span class="n">m</span><span class="o">.</span><span class="n">baum_welch</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]</span>
+<span class="gp">...</span>                       <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">v</span><span class="p">))])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">all</span><span class="p">(</span><span class="n">l</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">l</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span> <span class="o">+</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.0001&#39;</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">9</span><span class="p">)))</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">l</span>
+<span class="go">[-20.1167, -17.7611, -16.9814, -16.9364, -16.9314,</span>
+<span class="go"> -16.9309, -16.9309, -16.9309, -16.9309, -16.9309]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">We illustrate fixing emissions; again the random seed is fixed
+to ensure that the output is what we expect it to be:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--9-input--1" name="tab-set--9" type="radio" /><label class="tab-label" for="tab-set--9-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">set_random_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">m</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianHiddenMarkovModel</span><span class="p">([[</span><span class="mf">.1</span><span class="p">,</span><span class="mf">.9</span><span class="p">],[</span><span class="mf">.9</span><span class="p">,</span><span class="mf">.1</span><span class="p">]],</span>
+<span class="gp">....:</span>                                   <span class="p">[(</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">),(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mf">.5</span><span class="p">)],</span>
+<span class="gp">....:</span>                                   <span class="p">[</span><span class="mf">.3</span><span class="p">,</span><span class="mf">.7</span><span class="p">])</span>
+<span class="gp">sage:</span> <span class="n">v</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">m</span><span class="o">.</span><span class="n">baum_welch</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="n">fix_emissions</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="go">(-164.72944548204..., 23)</span>
+<span class="gp">sage:</span> <span class="n">m</span><span class="o">.</span><span class="n">emission_parameters</span><span class="p">()</span>
+<span class="go">[(1.0, 2.0), (-1.0, 0.5)]</span>
+<span class="gp">sage:</span> <span class="n">m</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianHiddenMarkovModel</span><span class="p">([[</span><span class="mf">.1</span><span class="p">,</span><span class="mf">.9</span><span class="p">],[</span><span class="mf">.9</span><span class="p">,</span><span class="mf">.1</span><span class="p">]],</span>
+<span class="gp">....:</span>                                   <span class="p">[(</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">),(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mf">.5</span><span class="p">)],</span>
+<span class="gp">....:</span>                                   <span class="p">[</span><span class="mf">.3</span><span class="p">,</span><span class="mf">.7</span><span class="p">])</span>
+<span class="gp">sage:</span> <span class="n">m</span><span class="o">.</span><span class="n">baum_welch</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+<span class="go">(-162.854370397998..., 49)</span>
+<span class="gp">sage:</span> <span class="n">m</span><span class="o">.</span><span class="n">emission_parameters</span><span class="p">()</span>  <span class="c1"># rel tol 3e-14</span>
+<span class="go">[(1.2722419172602375, 2.371368751761901),</span>
+<span class="go"> (-0.9486174675179113, 0.5762360385123765)]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--9-input--2" name="tab-set--9" type="radio" /><label class="tab-label" for="tab-set--9-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">set_random_seed</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianHiddenMarkovModel</span><span class="p">([[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.1&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.9&#39;</span><span class="p">)],[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.9&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.1&#39;</span><span class="p">)]],</span>
+<span class="gp">...</span>                                   <span class="p">[(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)),(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.5&#39;</span><span class="p">))],</span>
+<span class="gp">...</span>                                   <span class="p">[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.3&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.7&#39;</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">v</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">100</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span><span class="o">.</span><span class="n">baum_welch</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="n">fix_emissions</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="go">(-164.72944548204..., 23)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span><span class="o">.</span><span class="n">emission_parameters</span><span class="p">()</span>
+<span class="go">[(1.0, 2.0), (-1.0, 0.5)]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianHiddenMarkovModel</span><span class="p">([[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.1&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.9&#39;</span><span class="p">)],[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.9&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.1&#39;</span><span class="p">)]],</span>
+<span class="gp">...</span>                                   <span class="p">[(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)),(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.5&#39;</span><span class="p">))],</span>
+<span class="gp">...</span>                                   <span class="p">[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.3&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.7&#39;</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span><span class="o">.</span><span class="n">baum_welch</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+<span class="go">(-162.854370397998..., 49)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span><span class="o">.</span><span class="n">emission_parameters</span><span class="p">()</span>  <span class="c1"># rel tol 3e-14</span>
+<span class="go">[(1.2722419172602375, 2.371368751761901),</span>
+<span class="go"> (-0.9486174675179113, 0.5762360385123765)]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.stats.hmm.chmm.GaussianHiddenMarkovModel.emission_parameters">
+<span class="sig-name descname"><span class="pre">emission_parameters</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/stats/hmm/chmm.pyx#L301"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.stats.hmm.chmm.GaussianHiddenMarkovModel.emission_parameters" title="Link to this definition">¶</a></dt>
+<dd><p>Return the parameters that define the normal distributions
+associated to all of the states.</p>
+<p>OUTPUT:</p>
+<p>a list <code class="docutils literal notranslate"><span class="pre">B</span></code> of pairs <code class="docutils literal notranslate"><span class="pre">B[i]</span> <span class="pre">=</span> <span class="pre">(mu,</span> <span class="pre">std)</span></code>, such that the
+distribution associated to state <span class="math notranslate nohighlight">\(i\)</span> is normal with mean
+<code class="docutils literal notranslate"><span class="pre">mu</span></code> and standard deviation <code class="docutils literal notranslate"><span class="pre">std</span></code>.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--10-input--1" name="tab-set--10" type="radio" /><label class="tab-label" for="tab-set--10-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">M</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianHiddenMarkovModel</span><span class="p">([[</span><span class="mf">.1</span><span class="p">,</span><span class="mf">.9</span><span class="p">],[</span><span class="mf">.5</span><span class="p">,</span><span class="mf">.5</span><span class="p">]],</span>
+<span class="gp">....:</span>                                   <span class="p">[(</span><span class="mi">1</span><span class="p">,</span><span class="mf">.5</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">)],</span>
+<span class="gp">....:</span>                                   <span class="p">[</span><span class="mf">.1</span><span class="p">,</span><span class="mf">.9</span><span class="p">])</span>
+<span class="gp">sage:</span> <span class="n">M</span><span class="o">.</span><span class="n">emission_parameters</span><span class="p">()</span>
+<span class="go">[(1.0, 0.5), (-1.0, 3.0)]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--10-input--2" name="tab-set--10" type="radio" /><label class="tab-label" for="tab-set--10-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianHiddenMarkovModel</span><span class="p">([[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.1&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.9&#39;</span><span class="p">)],[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.5&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.5&#39;</span><span class="p">)]],</span>
+<span class="gp">...</span>                                   <span class="p">[(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.5&#39;</span><span class="p">)),</span> <span class="p">(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">))],</span>
+<span class="gp">...</span>                                   <span class="p">[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.1&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.9&#39;</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M</span><span class="o">.</span><span class="n">emission_parameters</span><span class="p">()</span>
+<span class="go">[(1.0, 0.5), (-1.0, 3.0)]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.stats.hmm.chmm.GaussianHiddenMarkovModel.generate_sequence">
+<span class="sig-name descname"><span class="pre">generate_sequence</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">length</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">starting_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/stats/hmm/chmm.pyx#L339"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.stats.hmm.chmm.GaussianHiddenMarkovModel.generate_sequence" title="Link to this definition">¶</a></dt>
+<dd><p>Return a sample of the given length from this HMM.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">length</span></code> – positive integer</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">starting_state</span></code> – integer (or <code class="docutils literal notranslate"><span class="pre">None</span></code>); if specified then
+generate a sequence using this model starting with the given state
+instead of the initial probabilities to determine the
+starting state.</p></li>
+</ul>
+<p>OUTPUT:</p>
+<ul class="simple">
+<li><p>an <a class="reference internal" href="../intlist.html#sage.stats.intlist.IntList" title="sage.stats.intlist.IntList"><code class="xref py py-class docutils literal notranslate"><span class="pre">IntList</span></code></a> or list of emission symbols</p></li>
+<li><p><a class="reference internal" href="../time_series.html#sage.stats.time_series.TimeSeries" title="sage.stats.time_series.TimeSeries"><code class="xref py py-class docutils literal notranslate"><span class="pre">TimeSeries</span></code></a> of emissions</p></li>
+</ul>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--11-input--1" name="tab-set--11" type="radio" /><label class="tab-label" for="tab-set--11-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">m</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianHiddenMarkovModel</span><span class="p">([[</span><span class="mf">.1</span><span class="p">,</span><span class="mf">.9</span><span class="p">],[</span><span class="mf">.5</span><span class="p">,</span><span class="mf">.5</span><span class="p">]],</span>
+<span class="gp">....:</span>                                   <span class="p">[(</span><span class="mi">1</span><span class="p">,</span><span class="mf">.5</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">)],</span>
+<span class="gp">....:</span>                                   <span class="p">[</span><span class="mf">.1</span><span class="p">,</span><span class="mf">.9</span><span class="p">])</span>
+<span class="gp">sage:</span> <span class="n">m</span><span class="o">.</span><span class="n">generate_sequence</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>  <span class="c1"># random</span>
+<span class="go">([-3.0505, 0.5317, -4.5065, 0.6521, 1.0435], [1, 0, 1, 0, 1])</span>
+<span class="gp">sage:</span> <span class="n">m</span><span class="o">.</span><span class="n">generate_sequence</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="go">([], [])</span>
+<span class="gp">sage:</span> <span class="n">m</span><span class="o">.</span><span class="n">generate_sequence</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<span class="go">Traceback (most recent call last):</span>
+<span class="gp">...</span>
+<span class="go">ValueError: length must be nonnegative</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--11-input--2" name="tab-set--11" type="radio" /><label class="tab-label" for="tab-set--11-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianHiddenMarkovModel</span><span class="p">([[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.1&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.9&#39;</span><span class="p">)],[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.5&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.5&#39;</span><span class="p">)]],</span>
+<span class="gp">...</span>                                   <span class="p">[(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.5&#39;</span><span class="p">)),</span> <span class="p">(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">))],</span>
+<span class="gp">...</span>                                   <span class="p">[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.1&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.9&#39;</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span><span class="o">.</span><span class="n">generate_sequence</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>  <span class="c1"># random</span>
+<span class="go">([-3.0505, 0.5317, -4.5065, 0.6521, 1.0435], [1, 0, 1, 0, 1])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span><span class="o">.</span><span class="n">generate_sequence</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+<span class="go">([], [])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span><span class="o">.</span><span class="n">generate_sequence</span><span class="p">(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="go">Traceback (most recent call last):</span>
+<span class="gp">...</span>
+<span class="go">ValueError: length must be nonnegative</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Verify numerically that the starting state is 0 with probability about 0.1:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--12-input--1" name="tab-set--12" type="radio" /><label class="tab-label" for="tab-set--12-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">counter</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="gp">sage:</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="gp">sage:</span> <span class="k">def</span><span class="w"> </span><span class="nf">add_samples</span><span class="p">(</span><span class="n">i</span><span class="p">):</span>
+<span class="gp">....:</span>     <span class="k">global</span> <span class="n">counter</span><span class="p">,</span> <span class="n">n</span>
+<span class="gp">....:</span>     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span><span class="p">):</span>
+<span class="gp">....:</span>         <span class="n">n</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="gp">....:</span>         <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">generate_sequence</span><span class="p">(</span><span class="mi">1</span><span class="p">)[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="gp">....:</span>             <span class="n">counter</span> <span class="o">+=</span> <span class="mi">1</span>
+
+<span class="gp">sage:</span> <span class="n">add_samples</span><span class="p">(</span><span class="mi">10</span><span class="o">^</span><span class="mi">5</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="k">while</span> <span class="nb">abs</span><span class="p">(</span><span class="n">counter</span><span class="o">*</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">n</span> <span class="o">-</span> <span class="mf">0.1</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">0.01</span><span class="p">:</span> <span class="n">add_samples</span><span class="p">(</span><span class="mi">10</span><span class="o">^</span><span class="mi">5</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--12-input--2" name="tab-set--12" type="radio" /><label class="tab-label" for="tab-set--12-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">counter</span> <span class="o">=</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">n</span> <span class="o">=</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="k">def</span><span class="w"> </span><span class="nf">add_samples</span><span class="p">(</span><span class="n">i</span><span class="p">):</span>
+<span class="gp">...</span>     <span class="k">global</span> <span class="n">counter</span><span class="p">,</span> <span class="n">n</span>
+<span class="gp">...</span>     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span><span class="p">):</span>
+<span class="gp">...</span>         <span class="n">n</span> <span class="o">+=</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">...</span>         <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">generate_sequence</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)][</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]</span> <span class="o">==</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">):</span>
+<span class="gp">...</span>             <span class="n">counter</span> <span class="o">+=</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">add_samples</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="k">while</span> <span class="nb">abs</span><span class="p">(</span><span class="n">counter</span><span class="o">*</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;1.0&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span> <span class="o">-</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.1&#39;</span><span class="p">))</span> <span class="o">&gt;</span> <span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.01&#39;</span><span class="p">):</span> <span class="n">add_samples</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Example in which the starting state is 0 (see <a class="extlink-issue reference external" href="https://github.com/sagemath/sage/issues/11452">Issue #11452</a>):</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--13-input--1" name="tab-set--13" type="radio" /><label class="tab-label" for="tab-set--13-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">set_random_seed</span><span class="p">(</span><span class="mi">23</span><span class="p">);</span>  <span class="n">m</span><span class="o">.</span><span class="n">generate_sequence</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">([0.6501, -2.0151], [0, 1])</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--13-input--2" name="tab-set--13" type="radio" /><label class="tab-label" for="tab-set--13-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">set_random_seed</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">23</span><span class="p">));</span>  <span class="n">m</span><span class="o">.</span><span class="n">generate_sequence</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">([0.6501, -2.0151], [0, 1])</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Force a starting state of 1 even though as we saw above it would be 0:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--14-input--1" name="tab-set--14" type="radio" /><label class="tab-label" for="tab-set--14-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">set_random_seed</span><span class="p">(</span><span class="mi">23</span><span class="p">);</span>  <span class="n">m</span><span class="o">.</span><span class="n">generate_sequence</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">starting_state</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="go">([-3.1491, -1.0244], [1, 1])</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--14-input--2" name="tab-set--14" type="radio" /><label class="tab-label" for="tab-set--14-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">set_random_seed</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">23</span><span class="p">));</span>  <span class="n">m</span><span class="o">.</span><span class="n">generate_sequence</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">starting_state</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="go">([-3.1491, -1.0244], [1, 1])</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.stats.hmm.chmm.GaussianHiddenMarkovModel.log_likelihood">
+<span class="sig-name descname"><span class="pre">log_likelihood</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/stats/hmm/chmm.pyx#L524"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.stats.hmm.chmm.GaussianHiddenMarkovModel.log_likelihood" title="Link to this definition">¶</a></dt>
+<dd><p>Return the logarithm of a continuous analogue of the
+probability that this model produced the given observation
+sequence.</p>
+<p>Note that the “continuous analogue of the probability” above can
+be bigger than 1, hence the logarithm can be positive.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">obs</span></code> – sequence of observations</p></li>
+</ul>
+<p>OUTPUT: float</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--15-input--1" name="tab-set--15" type="radio" /><label class="tab-label" for="tab-set--15-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">m</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianHiddenMarkovModel</span><span class="p">([[</span><span class="mf">.1</span><span class="p">,</span><span class="mf">.9</span><span class="p">],[</span><span class="mf">.5</span><span class="p">,</span><span class="mf">.5</span><span class="p">]],</span>
+<span class="gp">....:</span>                                   <span class="p">[(</span><span class="mi">1</span><span class="p">,</span><span class="mf">.5</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">)],</span>
+<span class="gp">....:</span>                                   <span class="p">[</span><span class="mf">.1</span><span class="p">,</span><span class="mf">.9</span><span class="p">])</span>
+<span class="gp">sage:</span> <span class="n">m</span><span class="o">.</span><span class="n">log_likelihood</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
+<span class="go">-4.297880766072486</span>
+<span class="gp">sage:</span> <span class="n">s</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="o">-</span><span class="mi">80</span> <span class="o">&lt;</span> <span class="n">m</span><span class="o">.</span><span class="n">log_likelihood</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mi">20</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--15-input--2" name="tab-set--15" type="radio" /><label class="tab-label" for="tab-set--15-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianHiddenMarkovModel</span><span class="p">([[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.1&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.9&#39;</span><span class="p">)],[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.5&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.5&#39;</span><span class="p">)]],</span>
+<span class="gp">...</span>                                   <span class="p">[(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.5&#39;</span><span class="p">)),</span> <span class="p">(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">))],</span>
+<span class="gp">...</span>                                   <span class="p">[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.1&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.9&#39;</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span><span class="o">.</span><span class="n">log_likelihood</span><span class="p">([</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)])</span>
+<span class="go">-4.297880766072486</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">s</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">20</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">m</span><span class="o">.</span><span class="n">log_likelihood</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">&lt;</span> <span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.stats.hmm.chmm.GaussianHiddenMarkovModel.viterbi">
+<span class="sig-name descname"><span class="pre">viterbi</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/stats/hmm/chmm.pyx#L612"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.stats.hmm.chmm.GaussianHiddenMarkovModel.viterbi" title="Link to this definition">¶</a></dt>
+<dd><p>Determine “the” hidden sequence of states that is most likely
+to produce the given sequence <code class="docutils literal notranslate"><span class="pre">obs</span></code> of observations, along with
+the probability that this hidden sequence actually produced
+the observation.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">obs</span></code> – sequence of emitted ints or symbols</p></li>
+</ul>
+<p>OUTPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">list</span></code> – “the” most probable sequence of hidden states, i.e.,
+the Viterbi path</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">float</span></code> – log of probability that the observed sequence
+was produced by the Viterbi sequence of states</p></li>
+</ul>
+<p>EXAMPLES:</p>
+<p class="with-sage-tab with-python-tab">We find the optimal state sequence for a given model:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--16-input--1" name="tab-set--16" type="radio" /><label class="tab-label" for="tab-set--16-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">m</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianHiddenMarkovModel</span><span class="p">([[</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">0.5</span><span class="p">],[</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">0.5</span><span class="p">]],</span>
+<span class="gp">....:</span>                                   <span class="p">[(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">),(</span><span class="mi">10</span><span class="p">,</span><span class="mi">1</span><span class="p">)],</span>
+<span class="gp">....:</span>                                   <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">0.5</span><span class="p">])</span>
+<span class="gp">sage:</span> <span class="n">m</span><span class="o">.</span><span class="n">viterbi</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">10</span><span class="p">,</span><span class="mi">10</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
+<span class="go">([0, 0, 1, 1, 0], -9.0604285688230...)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--16-input--2" name="tab-set--16" type="radio" /><label class="tab-label" for="tab-set--16-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianHiddenMarkovModel</span><span class="p">([[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.5&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.5&#39;</span><span class="p">)],[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.5&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.5&#39;</span><span class="p">)]],</span>
+<span class="gp">...</span>                                   <span class="p">[(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)),(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))],</span>
+<span class="gp">...</span>                                   <span class="p">[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.5&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.5&#39;</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span><span class="o">.</span><span class="n">viterbi</span><span class="p">([</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)])</span>
+<span class="go">([0, 0, 1, 1, 0], -9.0604285688230...)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Another example in which the most likely states change based
+on the last observation:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--17-input--1" name="tab-set--17" type="radio" /><label class="tab-label" for="tab-set--17-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">m</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianHiddenMarkovModel</span><span class="p">([[</span><span class="mf">.1</span><span class="p">,</span><span class="mf">.9</span><span class="p">],[</span><span class="mf">.5</span><span class="p">,</span><span class="mf">.5</span><span class="p">]],</span>
+<span class="gp">....:</span>                                   <span class="p">[(</span><span class="mi">1</span><span class="p">,</span><span class="mf">.5</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">)],</span>
+<span class="gp">....:</span>                                   <span class="p">[</span><span class="mf">.1</span><span class="p">,</span><span class="mf">.9</span><span class="p">])</span>
+<span class="gp">sage:</span> <span class="n">m</span><span class="o">.</span><span class="n">viterbi</span><span class="p">([</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mf">.1</span><span class="p">,</span><span class="mf">0.1</span><span class="p">])</span>
+<span class="go">([1, 1, 0, 1], -9.61823698847639...)</span>
+<span class="gp">sage:</span> <span class="n">m</span><span class="o">.</span><span class="n">viterbi</span><span class="p">([</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mf">.1</span><span class="p">,</span><span class="mf">0.3</span><span class="p">])</span>
+<span class="go">([1, 1, 1, 0], -9.566023653378513)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--17-input--2" name="tab-set--17" type="radio" /><label class="tab-label" for="tab-set--17-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianHiddenMarkovModel</span><span class="p">([[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.1&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.9&#39;</span><span class="p">)],[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.5&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.5&#39;</span><span class="p">)]],</span>
+<span class="gp">...</span>                                   <span class="p">[(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.5&#39;</span><span class="p">)),</span> <span class="p">(</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">))],</span>
+<span class="gp">...</span>                                   <span class="p">[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.1&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.9&#39;</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span><span class="o">.</span><span class="n">viterbi</span><span class="p">([</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.1&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.1&#39;</span><span class="p">)])</span>
+<span class="go">([1, 1, 0, 1], -9.61823698847639...)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span><span class="o">.</span><span class="n">viterbi</span><span class="p">([</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.1&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.3&#39;</span><span class="p">)])</span>
+<span class="go">([1, 1, 1, 0], -9.566023653378513)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="sage.stats.hmm.chmm.GaussianMixtureHiddenMarkovModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sage.stats.hmm.chmm.</span></span><span class="sig-name descname"><span class="pre">GaussianMixtureHiddenMarkovModel</span></span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/stats/hmm/chmm.pyx#L1072"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.stats.hmm.chmm.GaussianMixtureHiddenMarkovModel" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#sage.stats.hmm.chmm.GaussianHiddenMarkovModel" title="sage.stats.hmm.chmm.GaussianHiddenMarkovModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">GaussianHiddenMarkovModel</span></code></a></p>
+<p>Gaussian mixture Hidden Markov Model.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">A</span></code> – matrix; the <span class="math notranslate nohighlight">\(N \times N\)</span> transition matrix</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">B</span></code> – list of mixture definitions for each state.  Each
+state may have a varying number of gaussians with selection
+probabilities that sum to 1 and encoded as <code class="docutils literal notranslate"><span class="pre">(p,</span> <span class="pre">(mu,sigma))</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pi</span></code> – initial state probabilities</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">normalize</span></code> – boolean (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>); if given, input is
+normalized to define valid probability distributions,
+e.g., the entries of <span class="math notranslate nohighlight">\(A\)</span> are made nonnegative and the rows
+sum to 1, and the probabilities in <code class="docutils literal notranslate"><span class="pre">pi</span></code> are normalized.</p></li>
+</ul>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--18-input--1" name="tab-set--18" type="radio" /><label class="tab-label" for="tab-set--18-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">A</span> <span class="o">=</span> <span class="p">[[</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">0.5</span><span class="p">],[</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">0.5</span><span class="p">]]</span>
+<span class="gp">sage:</span> <span class="n">B</span> <span class="o">=</span> <span class="p">[[(</span><span class="mf">0.9</span><span class="p">,(</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">1.0</span><span class="p">)),</span> <span class="p">(</span><span class="mf">0.1</span><span class="p">,(</span><span class="mi">1</span><span class="p">,</span><span class="mi">10000</span><span class="p">))],[(</span><span class="mi">1</span><span class="p">,(</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">)),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,(</span><span class="mi">0</span><span class="p">,</span><span class="mf">0.1</span><span class="p">))]]</span>
+<span class="gp">sage:</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianMixtureHiddenMarkovModel</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">])</span>
+<span class="go">Gaussian Mixture Hidden Markov Model with 2 States</span>
+<span class="go">Transition matrix:</span>
+<span class="go">[0.5 0.5]</span>
+<span class="go">[0.5 0.5]</span>
+<span class="go">Emission parameters:</span>
+<span class="go">[0.9*N(0.0,1.0) + 0.1*N(1.0,10000.0), 1.0*N(1.0,1.0) + 0.0*N(0.0,0.1)]</span>
+<span class="go">Initial probabilities: [1.0000, 0.0000]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--18-input--2" name="tab-set--18" type="radio" /><label class="tab-label" for="tab-set--18-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span> <span class="o">=</span> <span class="p">[[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.5&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.5&#39;</span><span class="p">)],[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.5&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.5&#39;</span><span class="p">)]]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">B</span> <span class="o">=</span> <span class="p">[[(</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.9&#39;</span><span class="p">),(</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.0&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;1.0&#39;</span><span class="p">))),</span> <span class="p">(</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.1&#39;</span><span class="p">),(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">10000</span><span class="p">)))],[(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))),</span> <span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.1&#39;</span><span class="p">)))]]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianMixtureHiddenMarkovModel</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)])</span>
+<span class="go">Gaussian Mixture Hidden Markov Model with 2 States</span>
+<span class="go">Transition matrix:</span>
+<span class="go">[0.5 0.5]</span>
+<span class="go">[0.5 0.5]</span>
+<span class="go">Emission parameters:</span>
+<span class="go">[0.9*N(0.0,1.0) + 0.1*N(1.0,10000.0), 1.0*N(1.0,1.0) + 0.0*N(0.0,0.1)]</span>
+<span class="go">Initial probabilities: [1.0000, 0.0000]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.stats.hmm.chmm.GaussianMixtureHiddenMarkovModel.baum_welch">
+<span class="sig-name descname"><span class="pre">baum_welch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_iter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_likelihood_cutoff</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-12</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_sd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fix_emissions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/stats/hmm/chmm.pyx#L1368"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.stats.hmm.chmm.GaussianMixtureHiddenMarkovModel.baum_welch" title="Link to this definition">¶</a></dt>
+<dd><p>Given an observation sequence <code class="docutils literal notranslate"><span class="pre">obs</span></code>, improve this HMM using the
+Baum-Welch algorithm to increase the probability of observing <code class="docutils literal notranslate"><span class="pre">obs</span></code>.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">obs</span></code> – a time series of emissions</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">max_iter</span></code> – integer (default: 1000); maximum number
+of Baum-Welch steps to take</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">log_likelihood_cutoff</span></code> – positive float (default: 1e-12);
+the minimal improvement in likelihood with respect to
+the last iteration required to continue. Relative value
+to log likelihood.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">min_sd</span></code> – positive float (default: 0.01); when
+reestimating, the standard deviation of emissions is not
+allowed to be less than <code class="docutils literal notranslate"><span class="pre">min_sd</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fix_emissions</span></code> – boolean (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>); if <code class="docutils literal notranslate"><span class="pre">True</span></code>, do not
+change emissions when updating</p></li>
+</ul>
+<p>OUTPUT:</p>
+<p>changes the model in place, and returns the log
+likelihood and number of iterations.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--19-input--1" name="tab-set--19" type="radio" /><label class="tab-label" for="tab-set--19-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">m</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianMixtureHiddenMarkovModel</span><span class="p">(</span>
+<span class="gp">....:</span>         <span class="p">[[</span><span class="mf">.9</span><span class="p">,</span><span class="mf">.1</span><span class="p">],[</span><span class="mf">.4</span><span class="p">,</span><span class="mf">.6</span><span class="p">]],</span>
+<span class="gp">....:</span>         <span class="p">[[(</span><span class="mf">.4</span><span class="p">,(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">)),</span> <span class="p">(</span><span class="mf">.6</span><span class="p">,(</span><span class="mi">1</span><span class="p">,</span><span class="mf">0.1</span><span class="p">))],</span> <span class="p">[(</span><span class="mi">1</span><span class="p">,(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">))]],</span>
+<span class="gp">....:</span>         <span class="p">[</span><span class="mf">.7</span><span class="p">,</span><span class="mf">.3</span><span class="p">])</span>
+<span class="gp">sage:</span> <span class="n">set_random_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span> <span class="n">v</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="mi">10</span><span class="p">);</span> <span class="n">v</span>
+<span class="go">[0.3576, -0.9365, 0.9449, -0.6957, 1.0217,</span>
+<span class="go"> 0.9644, 0.9987, -0.5950, -1.0219, 0.6477]</span>
+<span class="gp">sage:</span> <span class="n">m</span><span class="o">.</span><span class="n">log_likelihood</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+<span class="go">-8.31408655939536...</span>
+<span class="gp">sage:</span> <span class="n">m</span><span class="o">.</span><span class="n">baum_welch</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+<span class="go">(2.18905068682..., 15)</span>
+<span class="gp">sage:</span> <span class="n">m</span><span class="o">.</span><span class="n">log_likelihood</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+<span class="go">2.18905068682...</span>
+<span class="gp">sage:</span> <span class="n">m</span>  <span class="c1"># rel tol 6e-12</span>
+<span class="go">Gaussian Mixture Hidden Markov Model with 2 States</span>
+<span class="go">Transition matrix:</span>
+<span class="go">[   0.8746363339773399   0.12536366602266016]</span>
+<span class="go">[                  1.0 1.451685202290174e-40]</span>
+<span class="go">Emission parameters:</span>
+<span class="go">[0.500161629343*N(-0.812298726239,0.173329026744)</span>
+<span class="go">  + 0.499838370657*N(0.982433690378,0.029719932009),</span>
+<span class="go"> 1.0*N(0.503260056832,0.145881515324)]</span>
+<span class="go">Initial probabilities: [0.0000, 1.0000]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--19-input--2" name="tab-set--19" type="radio" /><label class="tab-label" for="tab-set--19-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianMixtureHiddenMarkovModel</span><span class="p">(</span>
+<span class="gp">...</span>         <span class="p">[[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.9&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.1&#39;</span><span class="p">)],[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.4&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.6&#39;</span><span class="p">)]],</span>
+<span class="gp">...</span>         <span class="p">[[(</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.4&#39;</span><span class="p">),(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))),</span> <span class="p">(</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.6&#39;</span><span class="p">),(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.1&#39;</span><span class="p">)))],</span> <span class="p">[(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)))]],</span>
+<span class="gp">...</span>         <span class="p">[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.7&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.3&#39;</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">set_random_seed</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">));</span> <span class="n">v</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">));</span> <span class="n">v</span>
+<span class="go">[0.3576, -0.9365, 0.9449, -0.6957, 1.0217,</span>
+<span class="go"> 0.9644, 0.9987, -0.5950, -1.0219, 0.6477]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span><span class="o">.</span><span class="n">log_likelihood</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+<span class="go">-8.31408655939536...</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span><span class="o">.</span><span class="n">baum_welch</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+<span class="go">(2.18905068682..., 15)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span><span class="o">.</span><span class="n">log_likelihood</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+<span class="go">2.18905068682...</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span>  <span class="c1"># rel tol 6e-12</span>
+<span class="go">Gaussian Mixture Hidden Markov Model with 2 States</span>
+<span class="go">Transition matrix:</span>
+<span class="go">[   0.8746363339773399   0.12536366602266016]</span>
+<span class="go">[                  1.0 1.451685202290174e-40]</span>
+<span class="go">Emission parameters:</span>
+<span class="go">[0.500161629343*N(-0.812298726239,0.173329026744)</span>
+<span class="go">  + 0.499838370657*N(0.982433690378,0.029719932009),</span>
+<span class="go"> 1.0*N(0.503260056832,0.145881515324)]</span>
+<span class="go">Initial probabilities: [0.0000, 1.0000]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">We illustrate bounding the standard deviation below.  Note that above we had
+different emission parameters when the min_sd was the default of 0.01:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--20-input--1" name="tab-set--20" type="radio" /><label class="tab-label" for="tab-set--20-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">m</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianMixtureHiddenMarkovModel</span><span class="p">(</span>
+<span class="gp">....:</span>         <span class="p">[[</span><span class="mf">.9</span><span class="p">,</span><span class="mf">.1</span><span class="p">],[</span><span class="mf">.4</span><span class="p">,</span><span class="mf">.6</span><span class="p">]],</span>
+<span class="gp">....:</span>         <span class="p">[[(</span><span class="mf">.4</span><span class="p">,(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">)),</span> <span class="p">(</span><span class="mf">.6</span><span class="p">,(</span><span class="mi">1</span><span class="p">,</span><span class="mf">0.1</span><span class="p">))],</span> <span class="p">[(</span><span class="mi">1</span><span class="p">,(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">))]],</span>
+<span class="gp">....:</span>         <span class="p">[</span><span class="mf">.7</span><span class="p">,</span><span class="mf">.3</span><span class="p">])</span>
+<span class="gp">sage:</span> <span class="n">m</span><span class="o">.</span><span class="n">baum_welch</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">min_sd</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="go">(-12.617885761692..., 1000)</span>
+<span class="gp">sage:</span> <span class="n">m</span><span class="o">.</span><span class="n">emission_parameters</span><span class="p">()</span>  <span class="c1"># rel tol 6e-12</span>
+<span class="go">[0.503545634447*N(0.200166509595,1.0) + 0.496454365553*N(0.200166509595,1.0),</span>
+<span class="go"> 1.0*N(0.0543433426535,1.0)]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--20-input--2" name="tab-set--20" type="radio" /><label class="tab-label" for="tab-set--20-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianMixtureHiddenMarkovModel</span><span class="p">(</span>
+<span class="gp">...</span>         <span class="p">[[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.9&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.1&#39;</span><span class="p">)],[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.4&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.6&#39;</span><span class="p">)]],</span>
+<span class="gp">...</span>         <span class="p">[[(</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.4&#39;</span><span class="p">),(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))),</span> <span class="p">(</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.6&#39;</span><span class="p">),(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.1&#39;</span><span class="p">)))],</span> <span class="p">[(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)))]],</span>
+<span class="gp">...</span>         <span class="p">[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.7&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.3&#39;</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span><span class="o">.</span><span class="n">baum_welch</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">min_sd</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="go">(-12.617885761692..., 1000)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span><span class="o">.</span><span class="n">emission_parameters</span><span class="p">()</span>  <span class="c1"># rel tol 6e-12</span>
+<span class="go">[0.503545634447*N(0.200166509595,1.0) + 0.496454365553*N(0.200166509595,1.0),</span>
+<span class="go"> 1.0*N(0.0543433426535,1.0)]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">We illustrate fixing all emissions:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--21-input--1" name="tab-set--21" type="radio" /><label class="tab-label" for="tab-set--21-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">m</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianMixtureHiddenMarkovModel</span><span class="p">(</span>
+<span class="gp">....:</span>         <span class="p">[[</span><span class="mf">.9</span><span class="p">,</span><span class="mf">.1</span><span class="p">],[</span><span class="mf">.4</span><span class="p">,</span><span class="mf">.6</span><span class="p">]],</span>
+<span class="gp">....:</span>         <span class="p">[[(</span><span class="mf">.4</span><span class="p">,(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">)),</span> <span class="p">(</span><span class="mf">.6</span><span class="p">,(</span><span class="mi">1</span><span class="p">,</span><span class="mf">0.1</span><span class="p">))],</span> <span class="p">[(</span><span class="mi">1</span><span class="p">,(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">))]],</span>
+<span class="gp">....:</span>         <span class="p">[</span><span class="mf">.7</span><span class="p">,</span><span class="mf">.3</span><span class="p">])</span>
+<span class="gp">sage:</span> <span class="n">set_random_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span> <span class="n">v</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">m</span><span class="o">.</span><span class="n">baum_welch</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">fix_emissions</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="go">(-7.58656858997..., 36)</span>
+<span class="gp">sage:</span> <span class="n">m</span><span class="o">.</span><span class="n">emission_parameters</span><span class="p">()</span>
+<span class="go">[0.4*N(0.0,1.0) + 0.6*N(1.0,0.1),</span>
+<span class="go"> 1.0*N(0.0,1.0)]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--21-input--2" name="tab-set--21" type="radio" /><label class="tab-label" for="tab-set--21-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianMixtureHiddenMarkovModel</span><span class="p">(</span>
+<span class="gp">...</span>         <span class="p">[[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.9&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.1&#39;</span><span class="p">)],[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.4&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.6&#39;</span><span class="p">)]],</span>
+<span class="gp">...</span>         <span class="p">[[(</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.4&#39;</span><span class="p">),(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))),</span> <span class="p">(</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.6&#39;</span><span class="p">),(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.1&#39;</span><span class="p">)))],</span> <span class="p">[(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)))]],</span>
+<span class="gp">...</span>         <span class="p">[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.7&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.3&#39;</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">set_random_seed</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">));</span> <span class="n">v</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span><span class="o">.</span><span class="n">baum_welch</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">fix_emissions</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="go">(-7.58656858997..., 36)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span><span class="o">.</span><span class="n">emission_parameters</span><span class="p">()</span>
+<span class="go">[0.4*N(0.0,1.0) + 0.6*N(1.0,0.1),</span>
+<span class="go"> 1.0*N(0.0,1.0)]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.stats.hmm.chmm.GaussianMixtureHiddenMarkovModel.emission_parameters">
+<span class="sig-name descname"><span class="pre">emission_parameters</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/stats/hmm/chmm.pyx#L1257"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.stats.hmm.chmm.GaussianMixtureHiddenMarkovModel.emission_parameters" title="Link to this definition">¶</a></dt>
+<dd><p>Return a list of all the emission distributions.</p>
+<p>OUTPUT: list of Gaussian mixtures</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--22-input--1" name="tab-set--22" type="radio" /><label class="tab-label" for="tab-set--22-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">m</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianMixtureHiddenMarkovModel</span><span class="p">([[</span><span class="mf">.9</span><span class="p">,</span><span class="mf">.1</span><span class="p">],[</span><span class="mf">.4</span><span class="p">,</span><span class="mf">.6</span><span class="p">]],</span>
+<span class="gp">....:</span>                                          <span class="p">[[(</span><span class="mf">.4</span><span class="p">,(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">)),</span> <span class="p">(</span><span class="mf">.6</span><span class="p">,(</span><span class="mi">1</span><span class="p">,</span><span class="mf">0.1</span><span class="p">))],</span> <span class="p">[(</span><span class="mi">1</span><span class="p">,(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">))]],</span>
+<span class="gp">....:</span>                                          <span class="p">[</span><span class="mf">.7</span><span class="p">,</span><span class="mf">.3</span><span class="p">])</span>
+<span class="gp">sage:</span> <span class="n">m</span><span class="o">.</span><span class="n">emission_parameters</span><span class="p">()</span>
+<span class="go">[0.4*N(0.0,1.0) + 0.6*N(1.0,0.1), 1.0*N(0.0,1.0)]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--22-input--2" name="tab-set--22" type="radio" /><label class="tab-label" for="tab-set--22-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianMixtureHiddenMarkovModel</span><span class="p">([[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.9&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.1&#39;</span><span class="p">)],[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.4&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.6&#39;</span><span class="p">)]],</span>
+<span class="gp">...</span>                                          <span class="p">[[(</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.4&#39;</span><span class="p">),(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))),</span> <span class="p">(</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.6&#39;</span><span class="p">),(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.1&#39;</span><span class="p">)))],</span> <span class="p">[(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)))]],</span>
+<span class="gp">...</span>                                          <span class="p">[</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.7&#39;</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.3&#39;</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span><span class="o">.</span><span class="n">emission_parameters</span><span class="p">()</span>
+<span class="go">[0.4*N(0.0,1.0) + 0.6*N(1.0,0.1), 1.0*N(0.0,1.0)]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.stats.hmm.chmm.unpickle_gaussian_hmm_v0">
+<span class="sig-prename descclassname"><span class="pre">sage.stats.hmm.chmm.</span></span><span class="sig-name descname"><span class="pre">unpickle_gaussian_hmm_v0</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">A</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">B</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/stats/hmm/chmm.pyx#L1576"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.stats.hmm.chmm.unpickle_gaussian_hmm_v0" title="Link to this definition">¶</a></dt>
+<dd><p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--23-input--1" name="tab-set--23" type="radio" /><label class="tab-label" for="tab-set--23-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">m</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianHiddenMarkovModel</span><span class="p">([[</span><span class="mi">1</span><span class="p">]],</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">)],</span> <span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="gp">sage:</span> <span class="n">sage</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">hmm</span><span class="o">.</span><span class="n">chmm</span><span class="o">.</span><span class="n">unpickle_gaussian_hmm_v0</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">transition_matrix</span><span class="p">(),</span> <span class="n">m</span><span class="o">.</span><span class="n">emission_parameters</span><span class="p">(),</span> <span class="n">m</span><span class="o">.</span><span class="n">initial_probabilities</span><span class="p">(),</span> <span class="s1">&#39;test&#39;</span><span class="p">)</span>
+<span class="go">Gaussian Hidden Markov Model with 1 States</span>
+<span class="go">Transition matrix:</span>
+<span class="go">[1.0]</span>
+<span class="go">Emission parameters:</span>
+<span class="go">[(0.0, 1.0)]</span>
+<span class="go">Initial probabilities: [1.0000]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--23-input--2" name="tab-set--23" type="radio" /><label class="tab-label" for="tab-set--23-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianHiddenMarkovModel</span><span class="p">([[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)]],</span> <span class="p">[(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))],</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sage</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">hmm</span><span class="o">.</span><span class="n">chmm</span><span class="o">.</span><span class="n">unpickle_gaussian_hmm_v0</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">transition_matrix</span><span class="p">(),</span> <span class="n">m</span><span class="o">.</span><span class="n">emission_parameters</span><span class="p">(),</span> <span class="n">m</span><span class="o">.</span><span class="n">initial_probabilities</span><span class="p">(),</span> <span class="s1">&#39;test&#39;</span><span class="p">)</span>
+<span class="go">Gaussian Hidden Markov Model with 1 States</span>
+<span class="go">Transition matrix:</span>
+<span class="go">[1.0]</span>
+<span class="go">Emission parameters:</span>
+<span class="go">[(0.0, 1.0)]</span>
+<span class="go">Initial probabilities: [1.0000]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.stats.hmm.chmm.unpickle_gaussian_hmm_v1">
+<span class="sig-prename descclassname"><span class="pre">sage.stats.hmm.chmm.</span></span><span class="sig-name descname"><span class="pre">unpickle_gaussian_hmm_v1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">A</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">B</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prob</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_out</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/stats/hmm/chmm.pyx#L1592"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.stats.hmm.chmm.unpickle_gaussian_hmm_v1" title="Link to this definition">¶</a></dt>
+<dd><p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--24-input--1" name="tab-set--24" type="radio" /><label class="tab-label" for="tab-set--24-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">m</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianHiddenMarkovModel</span><span class="p">([[</span><span class="mi">1</span><span class="p">]],</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">)],</span> <span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="gp">sage:</span> <span class="n">loads</span><span class="p">(</span><span class="n">dumps</span><span class="p">(</span><span class="n">m</span><span class="p">))</span> <span class="o">==</span> <span class="n">m</span>   <span class="c1"># indirect test</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--24-input--2" name="tab-set--24" type="radio" /><label class="tab-label" for="tab-set--24-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianHiddenMarkovModel</span><span class="p">([[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)]],</span> <span class="p">[(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))],</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">loads</span><span class="p">(</span><span class="n">dumps</span><span class="p">(</span><span class="n">m</span><span class="p">))</span> <span class="o">==</span> <span class="n">m</span>   <span class="c1"># indirect test</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.stats.hmm.chmm.unpickle_gaussian_mixture_hmm_v1">
+<span class="sig-prename descclassname"><span class="pre">sage.stats.hmm.chmm.</span></span><span class="sig-name descname"><span class="pre">unpickle_gaussian_mixture_hmm_v1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">A</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">B</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mixture</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/stats/hmm/chmm.pyx#L1609"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.stats.hmm.chmm.unpickle_gaussian_mixture_hmm_v1" title="Link to this definition">¶</a></dt>
+<dd><p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--25-input--1" name="tab-set--25" type="radio" /><label class="tab-label" for="tab-set--25-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">m</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianMixtureHiddenMarkovModel</span><span class="p">([[</span><span class="mi">1</span><span class="p">]],</span> <span class="p">[[(</span><span class="mf">.4</span><span class="p">,(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">)),</span> <span class="p">(</span><span class="mf">.6</span><span class="p">,(</span><span class="mi">1</span><span class="p">,</span><span class="mf">0.1</span><span class="p">))]],</span> <span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="gp">sage:</span> <span class="n">loads</span><span class="p">(</span><span class="n">dumps</span><span class="p">(</span><span class="n">m</span><span class="p">))</span> <span class="o">==</span> <span class="n">m</span>   <span class="c1"># indirect test</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--25-input--2" name="tab-set--25" type="radio" /><label class="tab-label" for="tab-set--25-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">GaussianMixtureHiddenMarkovModel</span><span class="p">([[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)]],</span> <span class="p">[[(</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.4&#39;</span><span class="p">),(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))),</span> <span class="p">(</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;.6&#39;</span><span class="p">),(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">RealNumber</span><span class="p">(</span><span class="s1">&#39;0.1&#39;</span><span class="p">)))]],</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">loads</span><span class="p">(</span><span class="n">dumps</span><span class="p">(</span><span class="n">m</span><span class="p">))</span> <span class="o">==</span> <span class="n">m</span>   <span class="c1"># indirect test</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="distributions.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Distributions used in implementing Hidden Markov Models</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="hmm.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Hidden Markov Models</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2005--2026, The Sage Development Team
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Continuous Emission Hidden Markov Models</a><ul>
+<li><a class="reference internal" href="#sage.stats.hmm.chmm.GaussianHiddenMarkovModel"><code class="docutils literal notranslate"><span class="pre">GaussianHiddenMarkovModel</span></code></a><ul>
+<li><a class="reference internal" href="#sage.stats.hmm.chmm.GaussianHiddenMarkovModel.baum_welch"><code class="docutils literal notranslate"><span class="pre">baum_welch()</span></code></a></li>
+<li><a class="reference internal" href="#sage.stats.hmm.chmm.GaussianHiddenMarkovModel.emission_parameters"><code class="docutils literal notranslate"><span class="pre">emission_parameters()</span></code></a></li>
+<li><a class="reference internal" href="#sage.stats.hmm.chmm.GaussianHiddenMarkovModel.generate_sequence"><code class="docutils literal notranslate"><span class="pre">generate_sequence()</span></code></a></li>
+<li><a class="reference internal" href="#sage.stats.hmm.chmm.GaussianHiddenMarkovModel.log_likelihood"><code class="docutils literal notranslate"><span class="pre">log_likelihood()</span></code></a></li>
+<li><a class="reference internal" href="#sage.stats.hmm.chmm.GaussianHiddenMarkovModel.viterbi"><code class="docutils literal notranslate"><span class="pre">viterbi()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#sage.stats.hmm.chmm.GaussianMixtureHiddenMarkovModel"><code class="docutils literal notranslate"><span class="pre">GaussianMixtureHiddenMarkovModel</span></code></a><ul>
+<li><a class="reference internal" href="#sage.stats.hmm.chmm.GaussianMixtureHiddenMarkovModel.baum_welch"><code class="docutils literal notranslate"><span class="pre">baum_welch()</span></code></a></li>
+<li><a class="reference internal" href="#sage.stats.hmm.chmm.GaussianMixtureHiddenMarkovModel.emission_parameters"><code class="docutils literal notranslate"><span class="pre">emission_parameters()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#sage.stats.hmm.chmm.unpickle_gaussian_hmm_v0"><code class="docutils literal notranslate"><span class="pre">unpickle_gaussian_hmm_v0()</span></code></a></li>
+<li><a class="reference internal" href="#sage.stats.hmm.chmm.unpickle_gaussian_hmm_v1"><code class="docutils literal notranslate"><span class="pre">unpickle_gaussian_hmm_v1()</span></code></a></li>
+<li><a class="reference internal" href="#sage.stats.hmm.chmm.unpickle_gaussian_mixture_hmm_v1"><code class="docutils literal notranslate"><span class="pre">unpickle_gaussian_mixture_hmm_v1()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../../_static/documentation_options.js"></script>
+    <script src="../../../_static/doctools.js"></script>
+    <script src="../../../_static/sphinx_highlight.js"></script>
+    <script src="../../../_static/scripts/furo.js"></script>
+    <script src="../../../_static/clipboard.min.js"></script>
+    <script src="../../../_static/copybutton.js"></script>
+    <script src="../../../_static/tabs.js"></script>
+    <script src="../../../_static/thebelab-helper.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script>window.MathJax = {"tex": {"macros": {"ZZ": "\\Bold{Z}", "NN": "\\Bold{N}", "RR": "\\Bold{R}", "CC": "\\Bold{C}", "QQ": "\\Bold{Q}", "QQbar": "\\overline{\\QQ}", "GF": ["\\Bold{F}_{#1}", 1], "Zp": ["\\Bold{Z}_{#1}", 1], "Qp": ["\\Bold{Q}_{#1}", 1], "Zmod": ["\\ZZ/#1\\ZZ", 1], "CDF": "\\Bold{C}", "CIF": "\\Bold{C}", "CLF": "\\Bold{C}", "RDF": "\\Bold{R}", "RIF": "\\Bold{I} \\Bold{R}", "RLF": "\\Bold{R}", "SL": "\\mathrm{SL}", "PSL": "\\mathrm{PSL}", "lcm": "\\mathop{\\operatorname{lcm}}", "dist": "\\mathrm{dist}", "Bold": ["\\mathbf{#1}", 1]}, "inlineMath": [["$", "$"], ["\\(", "\\)"]], "maxBuffer": 51200, "autoload": {"color": [], "colorv2": ["color"]}}}</script>
+    <script defer="defer" src="../../../../../../_static/mathjax/tex-chtml.js"></script>
+    <script src="../../../_static/jupyter-sphinx-furo.js"></script>
+    </body>
+</html>

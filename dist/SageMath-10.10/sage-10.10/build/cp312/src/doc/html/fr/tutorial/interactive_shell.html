@@ -1,0 +1,1756 @@
+<!doctype html>
+<html class="no-js" lang="fr" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Recherche" href="search.html"><link rel="next" title="Interfaces" href="interfaces.html"><link rel="prev" title="Quelques mathématiques plus avancées" href="tour_advanced.html">
+        <link rel="prefetch" href="_static/logo_sagemath_black.svg" as="image">
+        <link rel="prefetch" href="_static/logo_sagemath_white.svg" as="image">
+
+    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>La ligne de commande interactive - Tutoriel Sage</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="_static/thebelab.css" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/custom-furo.css?v=d2ecc25a" />
+    <link rel="stylesheet" type="text/css" href="_static/custom-jupyter-sphinx.css?v=75860c6b" />
+    <link rel="stylesheet" type="text/css" href="_static/custom-codemirror-monokai.css?v=b5588f12" />
+    <link rel="stylesheet" type="text/css" href="_static/custom-tabs.css?v=8a724d73" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #eeffcc;
+  --color-code-foreground: black;
+  --color-brand-primary: #0f0fff;
+  --color-brand-content: #0f0fff;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">Tutoriel Sage</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><div class="sidebar-scroll"><a class="sidebar-brand" href="..\..\en\index.html">
+  
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="_static/logo_sagemath_black.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="_static/logo_sagemath_white.svg" alt="Dark Logo"/>
+  </div>
+  
+      <span class="sidebar-brand-text">Version 10.10 Documentation</span>
+  
+</a><div class="select-wrapper">
+  <select id="versions-menu" onchange="changeVersion()">
+    <option value="" selected>other version</option>
+    <option value="https://doc-develop--sagemath.netlify.app">develop</option>
+  </select>
+</div><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Recherche" name="q" aria-label="Recherche">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-home">
+  <div class="sidebar-tree">
+    <ul><li class="toctree-l1">
+      <a class="reference internal" href="index.html">Home - Tutoriel Sage</a>
+    </li></ul>
+  </div>
+</div><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="tour.html">Visite guidée</a><input aria-label="Toggle navigation of Visite guidée" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="tour_assignment.html">Affectation, égalité et arithmétique</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tour_help.html">Obtenir de l’aide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tour_help.html#fonctions-indentation-et-iteration">Fonctions, indentation et itération</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tour_algebra.html">Algèbre de base et calcul infinitésimal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tour_plotting.html">Graphiques</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tour_functions.html">Problèmes fréquents concernant les fonctions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tour_rings.html">Anneaux de base</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tour_polynomial.html">Polynômes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tour_coercion.html">Parents, conversions, coercitions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tour_linalg.html">Algèbre linéaire</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tour_groups.html">Groupes finis, groupes abéliens</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tour_numtheory.html">Théorie des nombres</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tour_advanced.html">Quelques mathématiques plus avancées</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">La ligne de commande interactive</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interfaces.html">Interfaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="latex.html">Sage, LaTeX et compagnie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="programming.html">Programmation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sagetex.html">Utiliser SageTeX</a></li>
+<li class="toctree-l1"><a class="reference internal" href="afterword.html">Postface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix.html">Annexe</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bibliography.html">Bibliographie</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/sagemath/sage/blob/develop/src/doc/fr/tutorial\interactive_shell.rst" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/sagemath/sage/edit/develop/src/doc/fr/tutorial\interactive_shell.rst" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="la-ligne-de-commande-interactive">
+<span id="chapter-interactive-shell"></span><h1>La ligne de commande interactive<a class="headerlink" href="#la-ligne-de-commande-interactive" title="Lien vers cette rubrique">¶</a></h1>
+<p>Dans la plus grande partie de ce tutoriel, nous supposons que vous avez
+lancé l’interpréteur Sage avec la commande <code class="docutils literal notranslate"><span class="pre">sage</span></code>. Cela démarre une
+version adaptée du shell (interpréteur de commandes) IPython et importe
+un grand nombre de fonctions et de classes qui sont ainsi prêtes à
+l’emploi depuis l’invite de commande. D’autres personnalisations sont
+possibles en éditant le fichier <code class="docutils literal notranslate"><span class="pre">$SAGE_ROOT/ipythonrc</span></code>. Au démarrage,
+le shell Sage affiche un message de ce genre :</p>
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="go">┌────────────────────────────────────────────────────────────────────┐</span>
+<span class="go">│ SageMath version 9.7, Release Date: 2022-01-10                     │</span>
+<span class="go">│ Using Python 3.10.4. Type &quot;help()&quot; for help.                       │</span>
+<span class="go">└────────────────────────────────────────────────────────────────────┘</span>
+
+
+<span class="gp">sage:</span>
+</pre></div>
+</div>
+<p>Pour quitter Sage, tapez Ctrl-D ou tapez <code class="docutils literal notranslate"><span class="pre">quit</span></code> ou <code class="docutils literal notranslate"><span class="pre">exit</span></code>.</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--0-input--1" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">quit</span>
+<span class="go">Exiting Sage (CPU time 0m0.00s, Wall time 0m0.89s)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--0-input--2" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">quit</span>
+<span class="go">Exiting Sage (CPU time 0m0.00s, Wall time 0m0.89s)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>L’indication <em>wall time</em> donne le temps écoulé à votre montre (ou
+l’horloge suspendue au mur) pendant l’exécution. C’est une donnée
+pertinente car le temps processeur (<em>CPU time</em>) ne tient pas compte du
+temps utilisé par les sous-processus comme GAP et Singular.</p>
+<p>(Il vaut mieux éviter de tuer un processus Sage depuis un terminal avec
+<code class="docutils literal notranslate"><span class="pre">kill</span> <span class="pre">-9</span></code>, car il est possible que Sage ne tue pas ses processus
+enfants, par exemple des processus Maple qu’il aurait lancés, ou encore
+qu’il ne nettoie pas les fichiers temporaires de
+<code class="docutils literal notranslate"><span class="pre">$HOME/.sage/tmp</span></code>.)</p>
+<section id="votre-session-sage">
+<h2>Votre session Sage<a class="headerlink" href="#votre-session-sage" title="Lien vers cette rubrique">¶</a></h2>
+<p>Une session est la suite des entrées et sorties qui interviennent entre
+le moment où vous démarrez Sage et celui où vous le quittez. Sage
+enregistre un journal de toutes les entrées via IPython. Si vous
+utilisez le shell interactif (par opposition à l’interface <em>jupyter</em>),
+vous pouvez taper <code class="docutils literal notranslate"><span class="pre">%history</span></code> (ou <code class="docutils literal notranslate"><span class="pre">%hist</span></code>) à n’importe
+quel moment pour obtenir la
+liste de toutes les lignes de commandes entrées depuis le début de la
+session. Tapez <code class="docutils literal notranslate"><span class="pre">?</span></code> à l’invite de commande Sage pour plus
+d’informations sur IPython. Par exemple : « IPython fournit des invites
+de commande numérotées […] avec un cache des entrées-sorties. Toutes
+les entrées sont sauvegardées et peuvent être rappelées comme variables
+(en plus de la navigation habituelle dans l’historique avec les flèches
+du clavier). Les variables GLOBALES suivantes existent toujours (ne les
+écrasez pas !) » :</p>
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="go">_ : dernière entrée</span>
+<span class="go">__ : avant-dernière entrée</span>
+<span class="go">_oh : liste de toutes les entrées précédentes</span>
+</pre></div>
+</div>
+<p>Voici un exemple :</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--1-input--1" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">factor</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+<span class="go"> _1 = 2^2 * 5^2</span>
+<span class="gp">sage:</span> <span class="n">kronecker_symbol</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">5</span><span class="p">)</span>
+<span class="go"> _2 = -1</span>
+<span class="gp">sage:</span> <span class="o">%</span><span class="k">hist</span>   #Fonctionne depuis le shell mais pas depuis le bloc-note.
+<span class="go">1: factor(100)</span>
+<span class="go">2: kronecker_symbol(3,5)</span>
+<span class="go">3: %hist</span>
+<span class="gp">sage:</span> <span class="n">_oh</span>
+<span class="go"> _4 = {1: 2^2 * 5^2, 2: -1}</span>
+<span class="gp">sage:</span> <span class="n">_i1</span>
+<span class="go"> _5 = &#39;factor(ZZ(100))\n&#39;</span>
+<span class="gp">sage:</span> <span class="nb">eval</span><span class="p">(</span><span class="n">_i1</span><span class="p">)</span>
+<span class="go"> _6 = 2^2 * 5^2</span>
+<span class="gp">sage:</span> <span class="o">%</span><span class="k">hist</span>
+<span class="go">1: factor(100)</span>
+<span class="go">2: kronecker_symbol(3,5)</span>
+<span class="go">3: %hist</span>
+<span class="go">4: _oh</span>
+<span class="go">5: _i1</span>
+<span class="go">6: eval(_i1)</span>
+<span class="go">7: %hist</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--1-input--2" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">factor</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">100</span><span class="p">))</span>
+<span class="go"> _1 = 2^2 * 5^2</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">kronecker_symbol</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<span class="go"> _2 = -1</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="o">%</span><span class="k">hist</span>   #Fonctionne depuis le shell mais pas depuis le bloc-note.
+<span class="go">1: factor(100)</span>
+<span class="go">2: kronecker_symbol(3,5)</span>
+<span class="go">3: %hist</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">_oh</span>
+<span class="go"> _4 = {1: 2^2 * 5^2, 2: -1}</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">_i1</span>
+<span class="go"> _5 = &#39;factor(ZZ(100))\n&#39;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">eval</span><span class="p">(</span><span class="n">_i1</span><span class="p">)</span>
+<span class="go"> _6 = 2^2 * 5^2</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="o">%</span><span class="k">hist</span>
+<span class="go">1: factor(100)</span>
+<span class="go">2: kronecker_symbol(3,5)</span>
+<span class="go">3: %hist</span>
+<span class="go">4: _oh</span>
+<span class="go">5: _i1</span>
+<span class="go">6: eval(_i1)</span>
+<span class="go">7: %hist</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Dans la suite de ce tutoriel et le reste de la documentation de Sage,
+nous omettrons la numérotation des sorties.</p>
+<p>Il est possible de créer (pour la durée d’une session) une macro qui
+rappelle une liste de plusieurs lignes d’entrée.</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--2-input--1" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">E</span> <span class="o">=</span> <span class="n">EllipticCurve</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">])</span>
+<span class="gp">sage:</span> <span class="n">M</span> <span class="o">=</span> <span class="n">ModularSymbols</span><span class="p">(</span><span class="mi">37</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="o">%</span><span class="k">hist</span>
+<span class="go">1: E = EllipticCurve([1,2,3,4,5])</span>
+<span class="go">2: M = ModularSymbols(37)</span>
+<span class="go">3: %hist</span>
+<span class="gp">sage:</span> <span class="o">%</span><span class="k">macro</span> em 1-2
+<span class="go">Macro `em` created. To execute, type its name (without quotes).</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--2-input--2" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">E</span> <span class="o">=</span> <span class="n">EllipticCurve</span><span class="p">([</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M</span> <span class="o">=</span> <span class="n">ModularSymbols</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">37</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="o">%</span><span class="k">hist</span>
+<span class="go">1: E = EllipticCurve([1,2,3,4,5])</span>
+<span class="go">2: M = ModularSymbols(37)</span>
+<span class="go">3: %hist</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="o">%</span><span class="k">macro</span> em Integer(1)-Integer(2)
+<span class="go">Macro `em` created. To execute, type its name (without quotes).</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--3-input--1" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">E</span>
+<span class="go">Elliptic Curve defined by y^2 + x*y + 3*y = x^3 + 2*x^2 + 4*x + 5 over</span>
+<span class="go">Rational Field</span>
+<span class="gp">sage:</span> <span class="n">E</span> <span class="o">=</span> <span class="mi">5</span>
+<span class="gp">sage:</span> <span class="n">M</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="gp">sage:</span> <span class="n">em</span>
+<span class="go">Executing Macro...</span>
+<span class="gp">sage:</span> <span class="n">E</span>
+<span class="go">Elliptic Curve defined by y^2 + x*y + 3*y = x^3 + 2*x^2 + 4*x + 5 over</span>
+<span class="go">Rational Field</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--3-input--2" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">E</span>
+<span class="go">Elliptic Curve defined by y^2 + x*y + 3*y = x^3 + 2*x^2 + 4*x + 5 over</span>
+<span class="go">Rational Field</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">E</span> <span class="o">=</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">em</span>
+<span class="go">Executing Macro...</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">E</span>
+<span class="go">Elliptic Curve defined by y^2 + x*y + 3*y = x^3 + 2*x^2 + 4*x + 5 over</span>
+<span class="go">Rational Field</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Depuis le shell interactif Sage, il est possible d’exécuter une commande
+Unix en la faisant précéder d’un point d’exclamation <code class="docutils literal notranslate"><span class="pre">!</span></code>. Par exemple,</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--4-input--1" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="o">!</span>ls
+<span class="go">auto  example.sage glossary.tex  t  tmp  tut.log  tut.tex</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--4-input--2" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="o">!</span>ls
+<span class="go">auto  example.sage glossary.tex  t  tmp  tut.log  tut.tex</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>renvoie la liste des fichiers du répertoire courant.</p>
+<p>Dans ce contexte, le <code class="docutils literal notranslate"><span class="pre">PATH</span></code> commence par le répertoire des binaires
+de Sage, de sorte que les commandes <code class="docutils literal notranslate"><span class="pre">gp</span></code>, <code class="docutils literal notranslate"><span class="pre">gap</span></code>, <code class="docutils literal notranslate"><span class="pre">singular</span></code>,
+<code class="docutils literal notranslate"><span class="pre">maxima</span></code>, etc. appellent les versions inclues dans Sage.</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--5-input--1" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="o">!</span>gp
+<span class="go">Reading GPRC: /etc/gprc ...Done.</span>
+
+<span class="go">                           GP/PARI CALCULATOR Version 2.2.11 (alpha)</span>
+<span class="go">                  i686 running linux (ix86/GMP-4.1.4 kernel) 32-bit version</span>
+<span class="gp">...</span>
+<span class="gp">sage:</span> <span class="o">!</span>singular
+<span class="go">                     SINGULAR                             /  Development</span>
+<span class="go"> A Computer Algebra System for Polynomial Computations   /   version 3-0-1</span>
+<span class="go">                                                       0&lt;</span>
+<span class="go">     by: G.-M. Greuel, G. Pfister, H. Schoenemann        \   October 2005</span>
+<span class="go">FB Mathematik der Universitaet, D-67653 Kaiserslautern    \</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--5-input--2" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="o">!</span>gp
+<span class="go">Reading GPRC: /etc/gprc ...Done.</span>
+
+<span class="go">                           GP/PARI CALCULATOR Version 2.2.11 (alpha)</span>
+<span class="go">                  i686 running linux (ix86/GMP-4.1.4 kernel) 32-bit version</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="o">!</span>singular
+<span class="go">                     SINGULAR                             /  Development</span>
+<span class="go"> A Computer Algebra System for Polynomial Computations   /   version 3-0-1</span>
+<span class="go">                                                       0&lt;</span>
+<span class="go">     by: G.-M. Greuel, G. Pfister, H. Schoenemann        \   October 2005</span>
+<span class="go">FB Mathematik der Universitaet, D-67653 Kaiserslautern    \</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="journal-des-entrees-sorties">
+<h2>Journal des entrées-sorties<a class="headerlink" href="#journal-des-entrees-sorties" title="Lien vers cette rubrique">¶</a></h2>
+<p>Enregistrer le journal d’une session Sage n’est pas la même chose que
+sauvegarder la session (voir <a class="reference internal" href="#section-save"><span class="std std-ref">Enregister et recharger des sessions entières</span></a> pour cette possibilité).
+Pour tenir un journal des entrées (et optionnellement des sorties) de
+Sage, utilisez la commande <code class="docutils literal notranslate"><span class="pre">logstart</span></code>. Tapez <code class="docutils literal notranslate"><span class="pre">logsatart?</span></code> pour plus
+d’informations. Cette commande permet d’enregistrer toutes les entrées que
+vous tapez, toutes les sorties, et de rejouer ces entrées dans une
+session future (en rechargeant le fichier journal).</p>
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="go">was@form:~$ sage</span>
+<span class="go">┌────────────────────────────────────────────────────────────────────┐</span>
+<span class="go">│ SageMath version 9.7, Release Date: 2022-01-10                     │</span>
+<span class="go">│ Using Python 3.10.4. Type &quot;help()&quot; for help.                       │</span>
+<span class="go">└────────────────────────────────────────────────────────────────────┘</span>
+
+<span class="gp">sage:</span> <span class="n">logstart</span> <span class="n">setup</span>
+<span class="go">Activating auto-logging. Current session state plus future input saved.</span>
+<span class="go">Filename       : setup</span>
+<span class="go">Mode           : backup</span>
+<span class="go">Output logging : False</span>
+<span class="go">Timestamping   : False</span>
+<span class="go">State          : active</span>
+<span class="gp">sage:</span> <span class="n">E</span> <span class="o">=</span> <span class="n">EllipticCurve</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">])</span><span class="o">.</span><span class="n">minimal_model</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">F</span> <span class="o">=</span> <span class="n">QQ</span><span class="o">^</span><span class="mi">3</span>
+<span class="gp">sage:</span> <span class="n">x</span><span class="p">,</span><span class="n">y</span> <span class="o">=</span> <span class="n">QQ</span><span class="p">[</span><span class="s1">&#39;x,y&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">gens</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">G</span> <span class="o">=</span> <span class="n">E</span><span class="o">.</span><span class="n">gens</span><span class="p">()</span>
+<span class="gp">sage:</span>
+<span class="go">Exiting Sage (CPU time 0m0.61s, Wall time 0m50.39s).</span>
+<span class="go">was@form:~$ sage</span>
+<span class="go">┌────────────────────────────────────────────────────────────────────┐</span>
+<span class="go">│ SageMath version 9.7, Release Date: 2022-01-10                     │</span>
+<span class="go">│ Using Python 3.10.4. Type &quot;help()&quot; for help.                       │</span>
+<span class="go">└────────────────────────────────────────────────────────────────────┘</span>
+
+<span class="gp">sage:</span> <span class="n">load</span><span class="p">(</span><span class="s2">&quot;setup&quot;</span><span class="p">)</span>
+<span class="go">Loading log file &lt;setup&gt; one line at a time...</span>
+<span class="go">Finished replaying log file &lt;setup&gt;</span>
+<span class="gp">sage:</span> <span class="n">E</span>
+<span class="go">Elliptic Curve defined by y^2 + x*y  = x^3 - x^2 + 4*x + 3 over Rational</span>
+<span class="go">Field</span>
+<span class="gp">sage:</span> <span class="n">x</span><span class="o">*</span><span class="n">y</span>
+<span class="go">x*y</span>
+<span class="gp">sage:</span> <span class="n">G</span>
+<span class="go">[(2 : 3 : 1)]</span>
+</pre></div>
+</div>
+<p>Si vous utilisez le terminal Konsole de KDE, vous pouvez aussi sauver votre
+session comme suit : après avoir lancé Sage dans la <code class="docutils literal notranslate"><span class="pre">konsole</span></code>, ouvrez
+le menu « Configuration » et choisissez « Historique… » puis comme
+nombre de lignes « Illimité ». Ensuite, lorsque vous souhaitez
+enregistrer l’état de votre session, sélectionnez « Enregistrer
+l’historique sous… » dans le menu « Édition » et entrez le nom d’un
+fichier où enregistrer le texte de votre session. Une fois le fichier
+sauvegardé, vous pouvez par exemple l’ouvrir dans un éditeur comme xemacs et
+l’imprimer.</p>
+</section>
+<section id="coller-du-texte-ignore-les-invites">
+<h2>Coller du texte ignore les invites<a class="headerlink" href="#coller-du-texte-ignore-les-invites" title="Lien vers cette rubrique">¶</a></h2>
+<p>Imaginons que vous lisiez une session Sage ou Python et que vous vouliez
+copier-coller les calculs dans Sage. Le problème est qu’il y a des
+invites <code class="docutils literal notranslate"><span class="pre">&gt;&gt;&gt;</span></code> ou <code class="docutils literal notranslate"><span class="pre">sage:</span></code> en plus des entrées. En fait, vous pouvez
+tout à fait copier un exemple complet, invites comprises : par défaut,
+l’analyseur syntaxique de Sage supprime les <code class="docutils literal notranslate"><span class="pre">&gt;&gt;&gt;</span></code> et <code class="docutils literal notranslate"><span class="pre">sage:</span></code> en
+début de ligne avant de passer la ligne à Python. Par exemple, les
+lignes suivantes sont interprétées correctement :</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--6-input--1" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="mi">2</span><span class="o">^</span><span class="mi">10</span>
+<span class="go">1024</span>
+<span class="gp">sage:</span> <span class="n">sage</span><span class="p">:</span> <span class="n">sage</span><span class="p">:</span> <span class="mi">2</span><span class="o">^</span><span class="mi">10</span>
+<span class="go">1024</span>
+<span class="gp">sage:</span> <span class="o">&gt;&gt;&gt;</span> <span class="mi">2</span><span class="o">^</span><span class="mi">10</span>
+<span class="go">1024</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--6-input--2" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="go">1024</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">sage</span><span class="p">:</span> <span class="n">sage</span><span class="p">:</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="go">1024</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="o">&gt;&gt;&gt;</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="go">1024</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="mesure-du-temps-d-execution-d-une-commande">
+<h2>Mesure du temps d’exécution d’une commande<a class="headerlink" href="#mesure-du-temps-d-execution-d-une-commande" title="Lien vers cette rubrique">¶</a></h2>
+<p>Si une ligne d’entrée commence par <code class="docutils literal notranslate"><span class="pre">%time</span></code>, le temps d’exécution de la
+commande correspondante est affiché après la sortie. Nous pouvons par
+exemple comparer le temps que prend le calcul d’une certaine puissance
+entière par diverses méthodes. Les temps de calcul ci-dessous seront
+sans doute très différents suivant l’ordinateur, voire la version de
+Sage utilisés. Premièrement, en pur Python :</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--7-input--1" name="tab-set--7" type="radio" /><label class="tab-label" for="tab-set--7-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="o">%</span><span class="k">time</span> a = int(1938)^int(99484)
+<span class="go">CPU times: user 0.66 s, sys: 0.00 s, total: 0.66 s</span>
+<span class="go">Wall time: 0.66</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--7-input--2" name="tab-set--7" type="radio" /><label class="tab-label" for="tab-set--7-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="o">%</span><span class="k">time</span> a = int(Integer(1938))**int(Integer(99484))
+<span class="go">CPU times: user 0.66 s, sys: 0.00 s, total: 0.66 s</span>
+<span class="go">Wall time: 0.66</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Le calcul a pris 0.66 seconde, pendant un intervalle de <em>wall time</em> (le
+temps de votre montre) lui aussi de 0.66 seconde. Si d’autres programmes
+qui s’exécutent en même temps que Sage chargent l’ordinateur avec de gros
+calculs, le <em>wall time</em> peut être nettement plus important que le temps
+processeur.</p>
+<p>Chronométrons maintenant le calcul de la même puissance avec le type
+<code class="docutils literal notranslate"><span class="pre">Integer</span></code> de Sage, qui est implémenté (en Cython) en utilisant la
+bibliothèque GMP :</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--8-input--1" name="tab-set--8" type="radio" /><label class="tab-label" for="tab-set--8-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="o">%</span><span class="k">time</span> a = 1938^99484
+<span class="go">CPU times: user 0.04 s, sys: 0.00 s, total: 0.04 s</span>
+<span class="go">Wall time: 0.04</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--8-input--2" name="tab-set--8" type="radio" /><label class="tab-label" for="tab-set--8-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="o">%</span><span class="k">time</span> a = Integer(1938)**Integer(99484)
+<span class="go">CPU times: user 0.04 s, sys: 0.00 s, total: 0.04 s</span>
+<span class="go">Wall time: 0.04</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Avec l’interface à la bibliothèque C PARI :</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--9-input--1" name="tab-set--9" type="radio" /><label class="tab-label" for="tab-set--9-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="o">%</span><span class="k">time</span> a = pari(1938)^pari(99484)
+<span class="go">CPU times: user 0.05 s, sys: 0.00 s, total: 0.05 s</span>
+<span class="go">Wall time: 0.05</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--9-input--2" name="tab-set--9" type="radio" /><label class="tab-label" for="tab-set--9-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="o">%</span><span class="k">time</span> a = pari(Integer(1938))**pari(Integer(99484))
+<span class="go">CPU times: user 0.05 s, sys: 0.00 s, total: 0.05 s</span>
+<span class="go">Wall time: 0.05</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>GMP est plus rapide, mais de peu (ce n’est pas une surprise, car la
+version de PARI incluse dans Sage utilise GMP pour l’arithmétique
+entière).</p>
+<p class="with-sage-tab with-python-tab">Il est aussi possible de chronométrer tout un bloc de commandes avec la
+commande <code class="docutils literal notranslate"><span class="pre">cputime</span></code>, comme dans l’exemple suivant :</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--10-input--1" name="tab-set--10" type="radio" /><label class="tab-label" for="tab-set--10-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">t</span> <span class="o">=</span> <span class="n">cputime</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">a</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="mi">1938</span><span class="p">)</span><span class="o">^</span><span class="nb">int</span><span class="p">(</span><span class="mi">99484</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1938</span><span class="o">^</span><span class="mi">99484</span>
+<span class="gp">sage:</span> <span class="n">c</span> <span class="o">=</span> <span class="n">pari</span><span class="p">(</span><span class="mi">1938</span><span class="p">)</span><span class="o">^</span><span class="n">pari</span><span class="p">(</span><span class="mi">99484</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">cputime</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>                       <span class="c1">#random</span>
+<span class="go">0.64</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--10-input--2" name="tab-set--10" type="radio" /><label class="tab-label" for="tab-set--10-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">t</span> <span class="o">=</span> <span class="n">cputime</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">a</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1938</span><span class="p">))</span><span class="o">**</span><span class="nb">int</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">99484</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">b</span> <span class="o">=</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1938</span><span class="p">)</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">99484</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">c</span> <span class="o">=</span> <span class="n">pari</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1938</span><span class="p">))</span><span class="o">**</span><span class="n">pari</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">99484</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">cputime</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>                       <span class="c1">#random</span>
+<span class="go">0.64</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--11-input--1" name="tab-set--11" type="radio" /><label class="tab-label" for="tab-set--11-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> cputime<span class="o">?</span>
+<span class="gp">...</span>
+<span class="go">    Return the time in CPU second since Sage started, or with optional</span>
+<span class="go">    argument t, return the time since time t.</span>
+<span class="go">    INPUT:</span>
+<span class="go">        t -- (optional) float, time in CPU seconds</span>
+<span class="go">    OUTPUT:</span>
+<span class="go">        float -- time in CPU seconds</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--11-input--2" name="tab-set--11" type="radio" /><label class="tab-label" for="tab-set--11-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> cputime<span class="o">?</span>
+<span class="gp">...</span>
+<span class="go">    Return the time in CPU second since Sage started, or with optional</span>
+<span class="go">    argument t, return the time since time t.</span>
+<span class="go">    INPUT:</span>
+<span class="go">        t -- (optional) float, time in CPU seconds</span>
+<span class="go">    OUTPUT:</span>
+<span class="go">        float -- time in CPU seconds</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>La commande <code class="docutils literal notranslate"><span class="pre">walltime</span></code> fonctionne comme <code class="docutils literal notranslate"><span class="pre">cputime</span></code>, à ceci près
+qu’elle mesure le temps total écoulé « à la montre ».</p>
+<p>Nous pouvons aussi faire faire le calcul de puissance ci-dessus à chacun
+des systèmes de calcul formel inclus dans Sage. Dans chaque cas, nous
+commençons par lancer une commande triviale dans le système en question,
+de façon à démarrer son serveur. La mesure la plus pertinente est le
+<em>wall time</em>. Cependant, si la différence entre celui-ci et le temps
+processeur est importante, cela peut indiquer un problème de performance
+qui mérite d’être examiné.</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--12-input--1" name="tab-set--12" type="radio" /><label class="tab-label" for="tab-set--12-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">time</span> <span class="mi">1938</span><span class="o">^</span><span class="mi">99484</span><span class="p">;</span>
+<span class="go">CPU times: user 0.01 s, sys: 0.00 s, total: 0.01 s</span>
+<span class="go">Wall time: 0.01</span>
+<span class="gp">sage:</span> <span class="n">gp</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="go">0</span>
+<span class="gp">sage:</span> <span class="n">time</span> <span class="n">g</span> <span class="o">=</span> <span class="n">gp</span><span class="p">(</span><span class="s1">&#39;1938^99484&#39;</span><span class="p">)</span>
+<span class="go">CPU times: user 0.00 s, sys: 0.00 s, total: 0.00 s</span>
+<span class="go">Wall time: 0.04</span>
+<span class="gp">sage:</span> <span class="n">maxima</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="go">0</span>
+<span class="gp">sage:</span> <span class="n">time</span> <span class="n">g</span> <span class="o">=</span> <span class="n">maxima</span><span class="p">(</span><span class="s1">&#39;1938^99484&#39;</span><span class="p">)</span>
+<span class="go">CPU times: user 0.00 s, sys: 0.00 s, total: 0.00 s</span>
+<span class="go">Wall time: 0.30</span>
+<span class="gp">sage:</span> <span class="n">kash</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="go">0</span>
+<span class="gp">sage:</span> <span class="n">time</span> <span class="n">g</span> <span class="o">=</span> <span class="n">kash</span><span class="p">(</span><span class="s1">&#39;1938^99484&#39;</span><span class="p">)</span>
+<span class="go">CPU times: user 0.00 s, sys: 0.00 s, total: 0.00 s</span>
+<span class="go">Wall time: 0.04</span>
+<span class="gp">sage:</span> <span class="n">mathematica</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="go">        0</span>
+<span class="gp">sage:</span> <span class="n">time</span> <span class="n">g</span> <span class="o">=</span> <span class="n">mathematica</span><span class="p">(</span><span class="s1">&#39;1938^99484&#39;</span><span class="p">)</span>
+<span class="go">CPU times: user 0.00 s, sys: 0.00 s, total: 0.00 s</span>
+<span class="go">Wall time: 0.03</span>
+<span class="gp">sage:</span> <span class="n">maple</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="go">0</span>
+<span class="gp">sage:</span> <span class="n">time</span> <span class="n">g</span> <span class="o">=</span> <span class="n">maple</span><span class="p">(</span><span class="s1">&#39;1938^99484&#39;</span><span class="p">)</span>
+<span class="go">CPU times: user 0.00 s, sys: 0.00 s, total: 0.00 s</span>
+<span class="go">Wall time: 0.11</span>
+<span class="gp">sage:</span> <span class="n">libgap</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="go">0</span>
+<span class="gp">sage:</span> <span class="n">time</span> <span class="n">g</span> <span class="o">=</span> <span class="n">libgap</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="s1">&#39;1938^99484;&#39;</span><span class="p">)</span>
+<span class="go">CPU times: user 0.00 s, sys: 0.00 s, total: 0.00 s</span>
+<span class="go">Wall time: 1.02</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--12-input--2" name="tab-set--12" type="radio" /><label class="tab-label" for="tab-set--12-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">time</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1938</span><span class="p">)</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">99484</span><span class="p">);</span>
+<span class="go">CPU times: user 0.01 s, sys: 0.00 s, total: 0.01 s</span>
+<span class="go">Wall time: 0.01</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">gp</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+<span class="go">0</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">time</span> <span class="n">g</span> <span class="o">=</span> <span class="n">gp</span><span class="p">(</span><span class="s1">&#39;1938^99484&#39;</span><span class="p">)</span>
+<span class="go">CPU times: user 0.00 s, sys: 0.00 s, total: 0.00 s</span>
+<span class="go">Wall time: 0.04</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">maxima</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+<span class="go">0</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">time</span> <span class="n">g</span> <span class="o">=</span> <span class="n">maxima</span><span class="p">(</span><span class="s1">&#39;1938^99484&#39;</span><span class="p">)</span>
+<span class="go">CPU times: user 0.00 s, sys: 0.00 s, total: 0.00 s</span>
+<span class="go">Wall time: 0.30</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">kash</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+<span class="go">0</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">time</span> <span class="n">g</span> <span class="o">=</span> <span class="n">kash</span><span class="p">(</span><span class="s1">&#39;1938^99484&#39;</span><span class="p">)</span>
+<span class="go">CPU times: user 0.00 s, sys: 0.00 s, total: 0.00 s</span>
+<span class="go">Wall time: 0.04</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">mathematica</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+<span class="go">        0</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">time</span> <span class="n">g</span> <span class="o">=</span> <span class="n">mathematica</span><span class="p">(</span><span class="s1">&#39;1938^99484&#39;</span><span class="p">)</span>
+<span class="go">CPU times: user 0.00 s, sys: 0.00 s, total: 0.00 s</span>
+<span class="go">Wall time: 0.03</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">maple</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+<span class="go">0</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">time</span> <span class="n">g</span> <span class="o">=</span> <span class="n">maple</span><span class="p">(</span><span class="s1">&#39;1938^99484&#39;</span><span class="p">)</span>
+<span class="go">CPU times: user 0.00 s, sys: 0.00 s, total: 0.00 s</span>
+<span class="go">Wall time: 0.11</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">libgap</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+<span class="go">0</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">time</span> <span class="n">g</span> <span class="o">=</span> <span class="n">libgap</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="s1">&#39;1938^99484;&#39;</span><span class="p">)</span>
+<span class="go">CPU times: user 0.00 s, sys: 0.00 s, total: 0.00 s</span>
+<span class="go">Wall time: 1.02</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Nous voyons que GAP et Maxima sont les plus lents sur ce test (lancé sur
+la machine <code class="docutils literal notranslate"><span class="pre">sage.math.washington.edu</span></code>). Mais en raison du surcoût de
+l’interface pexpect, la comparaison avec Sage, qui est le plus rapide,
+n’est pas vraiment équitable.</p>
+</section>
+<section id="trucs-et-astuces-ipython">
+<h2>Trucs et astuces IPython<a class="headerlink" href="#trucs-et-astuces-ipython" title="Lien vers cette rubrique">¶</a></h2>
+<p>Comme signalé plus haut, Sage utilise l’interpréteur de commandes IPython, et
+met donc à votre disposition toutes les commandes et fonctionnalités de
+celui-ci. Vous voudrez peut-être consulter la <a class="reference external" href="https://ipython.readthedocs.io/en/stable/">documentation complète de IPython</a>. Voici en attendant quelques
+astuces utiles – qui reposent sur ce que IPython appelle des « commandes
+magiques » :</p>
+<ul>
+<li><p>Lorsque l’on souhaite saisir un morceau de code complexe, on peut utiliser
+<code class="docutils literal notranslate"><span class="pre">%edit</span></code> (ou <code class="docutils literal notranslate"><span class="pre">%ed</span></code>, ou <code class="docutils literal notranslate"><span class="pre">ed</span></code>) pour ouvrir un éditeur de texte.
+Assurez-vous que la variable d’environnement <span class="target" id="index-0"></span><a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/repl/environ.html#envvar-EDITOR" title="(dans The Sage Command Line v10.10)"><code class="xref std std-envvar docutils literal notranslate"><span class="pre">EDITOR</span></code></a> est réglée à
+votre éditeur favori au démarrage de Sage (en plaçant si nécessaire quelque
+chose du genre <code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">EDITOR=/usr/bin/emacs</span></code> ou encore  <code class="docutils literal notranslate"><span class="pre">export</span>
+<span class="pre">EDITOR=/usr/bin/vim</span></code> dans un fichier de configuration convenable, par
+exemple <code class="docutils literal notranslate"><span class="pre">.profile</span></code>). La commande <code class="docutils literal notranslate"><span class="pre">%edit</span></code> à l’invite de Sage ouvrira
+l’éditeur sélectionné. Vous pouvez alors par exemple saisir une définition de
+fonction:</p>
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="go">def some_function(n):</span>
+<span class="go">    return n**2 + 3*n + 2</span>
+</pre></div>
+</div>
+<p>puis enregistrer le fichier et quitter l’éditeur. La fonction
+<code class="docutils literal notranslate"><span class="pre">some_function</span></code> est désormais disponible dans votre session Sage, et vous
+pouvez la modifier en saisissant <code class="docutils literal notranslate"><span class="pre">edit</span> <span class="pre">some_function</span></code> à l’invite de
+commande.</p>
+</li>
+<li><p class="with-sage-tab with-python-tab">Si vous souhaitez reprendre une version modifiée du résultat d’un calcul dans
+une nouvelle commande, tapez <code class="docutils literal notranslate"><span class="pre">%rep</span></code> après avoir fait le calcul. Cela
+récupère le texte du résultat et le place sur la ligne de commande, prêt à
+être modifié.</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--13-input--1" name="tab-set--13" type="radio" /><label class="tab-label" for="tab-set--13-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">=</span> <span class="n">cos</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">derivative</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="go">-sin(x)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--13-input--2" name="tab-set--13" type="radio" /><label class="tab-label" for="tab-set--13-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">__tmp__</span><span class="o">=</span><span class="n">var</span><span class="p">(</span><span class="s2">&quot;x&quot;</span><span class="p">);</span> <span class="n">f</span> <span class="o">=</span> <span class="n">symbolic_expression</span><span class="p">(</span><span class="n">cos</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="o">.</span><span class="n">function</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">derivative</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="go">-sin(x)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Ainsi, après les commandes ci-dessus, la commande <code class="docutils literal notranslate"><span class="pre">%rep</span></code> fournit un nouvel
+invite de commande pré-rempli avec le texte <code class="docutils literal notranslate"><span class="pre">-sin(x)</span></code> et le curseur en fin
+de ligne.</p>
+</li>
+</ul>
+<p>Pour plus d’information, entrez la commande <code class="docutils literal notranslate"><span class="pre">%quickref</span></code> pour un résumé des
+possibilités de IPython. Au moment où cette documentation est écrite
+(avril 2011), Sage emploie IPython 0.9.1. La <a class="reference external" href="https://ipython.org/ipython-doc/dev/interactive/tutorial.html#magic-functions">documentation des commandes
+magiques</a>
+est disponible en ligne, et divers aspects un peu plus avancés de leur
+fonctionnement sont décrits <a class="reference external" href="https://ipython.org/ipython-doc/stable/interactive/reference.html#magic-command-system">ici</a>.</p>
+</section>
+<section id="erreurs-et-exceptions">
+<h2>Erreurs et exceptions<a class="headerlink" href="#erreurs-et-exceptions" title="Lien vers cette rubrique">¶</a></h2>
+<p>Quand quelque chose ne marche pas, cela se manifeste habituellement par
+une « exception » Python. Python essaie de plus de donner une idée de ce
+qui a pu déclencher l’exception. Bien souvent, il affiche le nom de
+l’exception (par exemple <a class="reference external" href="https://docs.python.org/library/exceptions.html#NameError" title="(dans Python v3.12)"><code class="xref py py-class docutils literal notranslate"><span class="pre">NameError</span></code></a> ou <a class="reference external" href="https://docs.python.org/library/exceptions.html#ValueError" title="(dans Python v3.12)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></a>, voir
+le manuel de référence de la bibliothèque de Python <a class="reference internal" href="bibliography.html#pylr" id="id1"><span>[PyLR]</span></a> pour une liste
+complète). Par exemple :</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--14-input--1" name="tab-set--14" type="radio" /><label class="tab-label" for="tab-set--14-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="mi">3_2</span>
+<span class="gt">------------------------------------------------------------</span>
+   <span class="n">File</span> <span class="s2">&quot;&lt;console&gt;&quot;</span><span class="p">,</span> <span class="n">line</span> <span class="mi">1</span>
+     <span class="n">ZZ</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="n">_2</span>
+           <span class="o">^</span>
+<span class="ne">SyntaxError</span>: invalid ...
+
+<span class="gp">sage:</span> <span class="n">EllipticCurve</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="n">infinity</span><span class="p">])</span>
+<span class="gt">------------------------------------------------------------</span>
+<span class="n">Traceback</span> <span class="p">(</span><span class="n">most</span> <span class="n">recent</span> <span class="n">call</span> <span class="n">last</span><span class="p">):</span>
+<span class="o">...</span>
+<span class="ne">TypeError</span>: Unable to coerce Infinity (&lt;class &#39;sage...Infinity&#39;&gt;) to Rational
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--14-input--2" name="tab-set--14" type="radio" /><label class="tab-label" for="tab-set--14-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">3_2</span><span class="p">)</span>
+<span class="gt">------------------------------------------------------------</span>
+   <span class="n">File</span> <span class="s2">&quot;&lt;console&gt;&quot;</span><span class="p">,</span> <span class="n">line</span> <span class="mi">1</span>
+     <span class="n">ZZ</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="n">_2</span>
+           <span class="o">^</span>
+<span class="ne">SyntaxError</span>: invalid ...
+
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">EllipticCurve</span><span class="p">([</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="n">infinity</span><span class="p">])</span>
+<span class="gt">------------------------------------------------------------</span>
+<span class="n">Traceback</span> <span class="p">(</span><span class="n">most</span> <span class="n">recent</span> <span class="n">call</span> <span class="n">last</span><span class="p">):</span>
+<span class="o">...</span>
+<span class="ne">TypeError</span>: Unable to coerce Infinity (&lt;class &#39;sage...Infinity&#39;&gt;) to Rational
+</pre></div>
+</div>
+</div>
+</div>
+<p>Le débogueur interactif est parfois utile pour comprendre ce qu’il s’est
+passé. Il s’active ou se désactive avec <code class="docutils literal notranslate"><span class="pre">%pdb</span></code> (et est désactivé par
+défaut). L’invite <code class="docutils literal notranslate"><span class="pre">ipdb&gt;&gt;</span></code> du débogueur apparaît si une exception a
+lieu alors que celui-ci est actif. Le débogueur permet d’afficher l’état
+de n’importe quelle variable locale et de monter ou descendre dans la
+pile d’exécution. Par exemple :</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--15-input--1" name="tab-set--15" type="radio" /><label class="tab-label" for="tab-set--15-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="o">%</span><span class="k">pdb</span>
+<span class="go">Automatic pdb calling has been turned ON</span>
+<span class="gp">sage:</span> <span class="n">EllipticCurve</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="n">infinity</span><span class="p">])</span>
+<span class="gt">---------------------------------------------------------------------------</span>
+<span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="err">&#39;</span><span class="nc">exceptions</span><span class="o">.</span><span class="n">TypeError</span><span class="s1">&#39;&gt;             Traceback (most recent call last)</span>
+<span class="o">...</span>
+
+<span class="n">ipdb</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--15-input--2" name="tab-set--15" type="radio" /><label class="tab-label" for="tab-set--15-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="o">%</span><span class="k">pdb</span>
+<span class="go">Automatic pdb calling has been turned ON</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">EllipticCurve</span><span class="p">([</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">infinity</span><span class="p">])</span>
+<span class="gt">---------------------------------------------------------------------------</span>
+<span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="err">&#39;</span><span class="nc">exceptions</span><span class="o">.</span><span class="n">TypeError</span><span class="s1">&#39;&gt;             Traceback (most recent call last)</span>
+<span class="o">...</span>
+
+<span class="n">ipdb</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Pour obtenir une liste des commandes disponibles dans le débogueur,
+tapez <code class="docutils literal notranslate"><span class="pre">?</span></code> à l’invite <code class="docutils literal notranslate"><span class="pre">ipdb&gt;</span></code> :</p>
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="go">ipdb&gt; ?</span>
+
+<span class="go">Documented commands (type help &lt;topic&gt;):</span>
+<span class="go">========================================</span>
+<span class="go">EOF    break  commands   debug    h       l     pdef   quit    tbreak</span>
+<span class="go">a      bt     condition  disable  help    list  pdoc   r       u</span>
+<span class="go">alias  c      cont       down     ignore  n     pinfo  return  unalias</span>
+<span class="go">args   cl     continue   enable   j       next  pp     s       up</span>
+<span class="go">b      clear  d          exit     jump    p     q      step    w</span>
+<span class="go">whatis where</span>
+
+<span class="go">Miscellaneous help topics:</span>
+<span class="go">==========================</span>
+<span class="go">exec  pdb</span>
+
+<span class="go">Undocumented commands:</span>
+<span class="go">======================</span>
+<span class="go">retval  rv</span>
+</pre></div>
+</div>
+<p>Tapez Ctrl-D ou <code class="docutils literal notranslate"><span class="pre">quit</span></code> pour revenir à Sage.</p>
+</section>
+<section id="recherche-en-arriere-et-completion-de-ligne-de-commande">
+<span id="section-tabcompletion"></span><h2>Recherche en arrière et complétion de ligne de commande<a class="headerlink" href="#recherche-en-arriere-et-completion-de-ligne-de-commande" title="Lien vers cette rubrique">¶</a></h2>
+<p class="with-sage-tab with-python-tab">Commençons par créer l’espace vectoriel de dimension trois
+<span class="math notranslate nohighlight">\(V=\QQ^3\)</span> comme suit :</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--16-input--1" name="tab-set--16" type="radio" /><label class="tab-label" for="tab-set--16-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">V</span> <span class="o">=</span> <span class="n">VectorSpace</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">V</span>
+<span class="go">Vector space of dimension 3 over Rational Field</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--16-input--2" name="tab-set--16" type="radio" /><label class="tab-label" for="tab-set--16-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">V</span> <span class="o">=</span> <span class="n">VectorSpace</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">V</span>
+<span class="go">Vector space of dimension 3 over Rational Field</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Nous pouvons aussi utiliser la variante plus concise :</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--17-input--1" name="tab-set--17" type="radio" /><label class="tab-label" for="tab-set--17-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">V</span> <span class="o">=</span> <span class="n">QQ</span><span class="o">^</span><span class="mi">3</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--17-input--2" name="tab-set--17" type="radio" /><label class="tab-label" for="tab-set--17-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">V</span> <span class="o">=</span> <span class="n">QQ</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Tapez ensuite le début d’une commande, puis <code class="docutils literal notranslate"><span class="pre">Ctrl-p</span></code> (ou flèche vers
+le haut) pour passer en revue les lignes qui commencent par les mêmes
+lettres parmi celles que vous avez entrées jusque-là. Cela fonctionne
+même si vous avez quitté et relancé Sage entre-temps. Vous pouvez aussi
+rechercher une portion de commande en remontant dans l’historique avec
+<code class="docutils literal notranslate"><span class="pre">Ctrl-r</span></code>. Toutes ces fonctionnalités reposent sur la bibliothèque
+<code class="docutils literal notranslate"><span class="pre">readline</span></code>, qui existe pour la plupart des variantes de Linux.</p>
+<p>La complétion de ligne de commande permet d’obtenir facilement la liste
+des fonctions membres de <span class="math notranslate nohighlight">\(V\)</span> : tapez simplement <code class="docutils literal notranslate"><span class="pre">V.</span></code> puis
+appuyez sur la touche tabulation.</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--18-input--1" name="tab-set--18" type="radio" /><label class="tab-label" for="tab-set--18-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">V</span><span class="o">.</span><span class="p">[</span><span class="n">tab</span> <span class="n">key</span><span class="p">]</span>
+<span class="go">V._VectorSpace_generic__base_field</span>
+<span class="gp">...</span>
+<span class="go">V.ambient_space</span>
+<span class="go">V.base_field</span>
+<span class="go">V.base_ring</span>
+<span class="go">V.basis</span>
+<span class="go">V.coordinates</span>
+<span class="gp">...</span>
+<span class="go">V.zero_vector</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--18-input--2" name="tab-set--18" type="radio" /><label class="tab-label" for="tab-set--18-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">V</span><span class="o">.</span><span class="p">[</span><span class="n">tab</span> <span class="n">key</span><span class="p">]</span>
+<span class="go">V._VectorSpace_generic__base_field</span>
+<span class="gp">...</span>
+<span class="go">V.ambient_space</span>
+<span class="go">V.base_field</span>
+<span class="go">V.base_ring</span>
+<span class="go">V.basis</span>
+<span class="go">V.coordinates</span>
+<span class="gp">...</span>
+<span class="go">V.zero_vector</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Si vous tapez les quelques premières lettres d’un nom de fonction avant
+d’appuyer sur <code class="docutils literal notranslate"><span class="pre">tab</span></code>, vous n’obtiendrez que les fonctions qui
+commencent par ces quelques lettres :</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--19-input--1" name="tab-set--19" type="radio" /><label class="tab-label" for="tab-set--19-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">V</span><span class="o">.</span><span class="n">i</span><span class="p">[</span><span class="n">tab</span> <span class="n">key</span><span class="p">]</span>
+<span class="go">V.is_ambient  V.is_dense    V.is_full     V.is_sparse</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--19-input--2" name="tab-set--19" type="radio" /><label class="tab-label" for="tab-set--19-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">V</span><span class="o">.</span><span class="n">i</span><span class="p">[</span><span class="n">tab</span> <span class="n">key</span><span class="p">]</span>
+<span class="go">V.is_ambient  V.is_dense    V.is_full     V.is_sparse</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Si vous cherchez à savoir ce que fait une fonction, par exemple la
+fonction coordinates, <code class="docutils literal notranslate"><span class="pre">V.coordinates?</span></code> affiche un message d’aide et
+<code class="docutils literal notranslate"><span class="pre">V.coordinates??</span></code> le code source de la fonction, comme expliqué dans
+la section suivante.</p>
+</section>
+<section id="aide-en-ligne">
+<h2>Aide en ligne<a class="headerlink" href="#aide-en-ligne" title="Lien vers cette rubrique">¶</a></h2>
+<p>Sage dispose d’un système d’aide intégré. Pour obtenir la documentation
+d’une fonction, tapez son nom suivi d’un point d’interrogation.</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--20-input--1" name="tab-set--20" type="radio" /><label class="tab-label" for="tab-set--20-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">V</span> <span class="o">=</span> <span class="n">QQ</span><span class="o">^</span><span class="mi">3</span>
+<span class="gp">sage:</span> V.coordinates<span class="o">?</span>
+<span class="go">Type:           instancemethod</span>
+<span class="go">Base Class:     &lt;class &#39;instancemethod&#39;&gt;</span>
+<span class="go">String Form:    &lt;bound method FreeModule_ambient_field.coordinates of Vector</span>
+<span class="go">space of dimension 3 over Rational Field&gt;</span>
+<span class="go">Namespace:      Interactive</span>
+<span class="go">File:           /home/was/s/local/lib/python2.4/site-packages/sage/modules/f</span>
+<span class="go">ree_module.py</span>
+<span class="go">Definition:     V.coordinates(self, v)</span>
+<span class="go">Docstring:</span>
+<span class="go">    Write v in terms of the basis for self.</span>
+
+<span class="go">    Returns a list c such that if B is the basis for self, then</span>
+
+<span class="go">            sum c_i B_i = v.</span>
+
+<span class="go">    If v is not in self, raises an ArithmeticError exception.</span>
+
+<span class="go">    EXAMPLES:</span>
+<span class="go">        sage: M = FreeModule(IntegerRing(), 2); M0,M1=M.gens()</span>
+<span class="go">        sage: W = M.submodule([M0 + M1, M0 - 2*M1])</span>
+<span class="go">        sage: W.coordinates(2*M0-M1)</span>
+<span class="go">        [2, -1]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--20-input--2" name="tab-set--20" type="radio" /><label class="tab-label" for="tab-set--20-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">V</span> <span class="o">=</span> <span class="n">QQ</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> V.coordinates<span class="o">?</span>
+<span class="go">Type:           instancemethod</span>
+<span class="go">Base Class:     &lt;class &#39;instancemethod&#39;&gt;</span>
+<span class="go">String Form:    &lt;bound method FreeModule_ambient_field.coordinates of Vector</span>
+<span class="go">space of dimension 3 over Rational Field&gt;</span>
+<span class="go">Namespace:      Interactive</span>
+<span class="go">File:           /home/was/s/local/lib/python2.4/site-packages/sage/modules/f</span>
+<span class="go">ree_module.py</span>
+<span class="go">Definition:     V.coordinates(self, v)</span>
+<span class="go">Docstring:</span>
+<span class="go">    Write v in terms of the basis for self.</span>
+
+<span class="go">    Returns a list c such that if B is the basis for self, then</span>
+
+<span class="go">            sum c_i B_i = v.</span>
+
+<span class="go">    If v is not in self, raises an ArithmeticError exception.</span>
+
+<span class="go">    EXAMPLES:</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M</span> <span class="o">=</span> <span class="n">FreeModule</span><span class="p">(</span><span class="n">IntegerRing</span><span class="p">(),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">));</span> <span class="n">M0</span><span class="p">,</span><span class="n">M1</span><span class="o">=</span><span class="n">M</span><span class="o">.</span><span class="n">gens</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">W</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">submodule</span><span class="p">([</span><span class="n">M0</span> <span class="o">+</span> <span class="n">M1</span><span class="p">,</span> <span class="n">M0</span> <span class="o">-</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">*</span><span class="n">M1</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">W</span><span class="o">.</span><span class="n">coordinates</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">*</span><span class="n">M0</span><span class="o">-</span><span class="n">M1</span><span class="p">)</span>
+<span class="go">        [2, -1]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Comme nous pouvons le voir ci-dessus, la sortie indique le type de
+l’objet, le nom du fichier où il est défini, et donne une description
+de l’effet de la fonction, avec des exemples que vous pouvez copier dans
+votre session Sage. Pratiquement tous ces exemples sont automatiquement
+testés régulièrement pour s’assurer qu’ils se comportent exactement
+comme indiqué.</p>
+<p>Une autre fonctionnalité, nettement dans l’esprit du caractère ouvert de
+Sage, est que lorsque <code class="docutils literal notranslate"><span class="pre">f</span></code> est une fonction Python, taper <code class="docutils literal notranslate"><span class="pre">f??</span></code>
+affiche son code source. Par exemple,</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--21-input--1" name="tab-set--21" type="radio" /><label class="tab-label" for="tab-set--21-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">V</span> <span class="o">=</span> <span class="n">QQ</span><span class="o">^</span><span class="mi">3</span>
+<span class="gp">sage:</span> V.coordinates<span class="o">??</span>
+<span class="go">Type:           instancemethod</span>
+<span class="gp">...</span>
+<span class="go">Source:</span>
+<span class="go">def coordinates(self, v):</span>
+<span class="go">        &quot;&quot;&quot;</span>
+<span class="go">        Write $v$ in terms of the basis for self.</span>
+<span class="go">        ...</span>
+<span class="go">        &quot;&quot;&quot;</span>
+<span class="go">        return self.coordinate_vector(v).list()</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--21-input--2" name="tab-set--21" type="radio" /><label class="tab-label" for="tab-set--21-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">V</span> <span class="o">=</span> <span class="n">QQ</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> V.coordinates<span class="o">??</span>
+<span class="go">Type:           instancemethod</span>
+<span class="gp">...</span>
+<span class="go">Source:</span>
+<span class="go">def coordinates(self, v):</span>
+<span class="go">        &quot;&quot;&quot;</span>
+<span class="go">        Write $v$ in terms of the basis for self.</span>
+<span class="go">        ...</span>
+<span class="go">        &quot;&quot;&quot;</span>
+<span class="go">        return self.coordinate_vector(v).list()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Nous voyons que la fonction <code class="docutils literal notranslate"><span class="pre">coordinates</span></code> ne fait qu’appeler
+<code class="docutils literal notranslate"><span class="pre">coordinate_vector</span></code> et transformer le résultat en une liste. Mais alors,
+que fait la fonction <code class="docutils literal notranslate"><span class="pre">coordinate_vector</span></code> ?</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--22-input--1" name="tab-set--22" type="radio" /><label class="tab-label" for="tab-set--22-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">V</span> <span class="o">=</span> <span class="n">QQ</span><span class="o">^</span><span class="mi">3</span>
+<span class="gp">sage:</span> V.coordinate_vector<span class="o">??</span>
+<span class="gp">...</span>
+<span class="go">def coordinate_vector(self, v):</span>
+<span class="go">        ...</span>
+<span class="go">        return self.ambient_vector_space()(v)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--22-input--2" name="tab-set--22" type="radio" /><label class="tab-label" for="tab-set--22-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">V</span> <span class="o">=</span> <span class="n">QQ</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> V.coordinate_vector<span class="o">??</span>
+<span class="gp">...</span>
+<span class="go">def coordinate_vector(self, v):</span>
+<span class="go">        ...</span>
+<span class="go">        return self.ambient_vector_space()(v)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>La fonction <code class="docutils literal notranslate"><span class="pre">coordinate_vector</span></code> convertit son entrée en un élément de
+l’espace ambiant, ce qui a pour effet de calculer le vecteur des
+coefficients de  <span class="math notranslate nohighlight">\(v\)</span> dans <span class="math notranslate nohighlight">\(V\)</span>. L’espace <span class="math notranslate nohighlight">\(V\)</span> est déjà
+« l’espace ambiant » puisque c’est simplement <span class="math notranslate nohighlight">\(\QQ^3\)</span>. Il y
+a aussi une fonction <code class="docutils literal notranslate"><span class="pre">coordinate_vector</span></code> différente pour les
+sous-espaces. Créons un sous-espace et examinons-là :</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--23-input--1" name="tab-set--23" type="radio" /><label class="tab-label" for="tab-set--23-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">V</span> <span class="o">=</span> <span class="n">QQ</span><span class="o">^</span><span class="mi">3</span><span class="p">;</span> <span class="n">W</span> <span class="o">=</span> <span class="n">V</span><span class="o">.</span><span class="n">span_of_basis</span><span class="p">([</span><span class="n">V</span><span class="mf">.0</span><span class="p">,</span> <span class="n">V</span><span class="mf">.1</span><span class="p">])</span>
+<span class="gp">sage:</span> W.coordinate_vector<span class="o">??</span>
+<span class="gp">...</span>
+<span class="go">def coordinate_vector(self, v):</span>
+<span class="go">        &quot;&quot;&quot;</span>
+<span class="go">         ...</span>
+<span class="go">        &quot;&quot;&quot;</span>
+<span class="go">        # First find the coordinates of v wrt echelon basis.</span>
+<span class="go">        w = self.echelon_coordinate_vector(v)</span>
+<span class="go">        # Next use transformation matrix from echelon basis to</span>
+<span class="go">        # user basis.</span>
+<span class="go">        T = self.echelon_to_user_matrix()</span>
+<span class="go">        return T.linear_combination_of_rows(w)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--23-input--2" name="tab-set--23" type="radio" /><label class="tab-label" for="tab-set--23-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">V</span> <span class="o">=</span> <span class="n">QQ</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">);</span> <span class="n">W</span> <span class="o">=</span> <span class="n">V</span><span class="o">.</span><span class="n">span_of_basis</span><span class="p">([</span><span class="n">V</span><span class="o">.</span><span class="n">gen</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">V</span><span class="o">.</span><span class="n">gen</span><span class="p">(</span><span class="mi">1</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt;</span> W.coordinate_vector<span class="o">??</span>
+<span class="gp">...</span>
+<span class="go">def coordinate_vector(self, v):</span>
+<span class="go">        &quot;&quot;&quot;</span>
+<span class="go">         ...</span>
+<span class="go">        &quot;&quot;&quot;</span>
+<span class="go">        # First find the coordinates of v wrt echelon basis.</span>
+<span class="go">        w = self.echelon_coordinate_vector(v)</span>
+<span class="go">        # Next use transformation matrix from echelon basis to</span>
+<span class="go">        # user basis.</span>
+<span class="go">        T = self.echelon_to_user_matrix()</span>
+<span class="go">        return T.linear_combination_of_rows(w)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>(Si vous pensez que cette implémentation est inefficace, venez nous
+aider à optimiser l’algèbre linéaire !)</p>
+<p>Vous pouvez aussi taper <code class="docutils literal notranslate"><span class="pre">help(commande)</span></code> ou <code class="docutils literal notranslate"><span class="pre">help(classe)</span></code> pour
+appeler une sorte de page de manuel relative à une commande ou une
+classe.</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--24-input--1" name="tab-set--24" type="radio" /><label class="tab-label" for="tab-set--24-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">help</span><span class="p">(</span><span class="n">VectorSpace</span><span class="p">)</span>
+<span class="go">Help on function VectorSpace in module sage.modules.free_module:</span>
+
+<span class="go">VectorSpace(K, dimension_or_basis_keys=None, sparse=False, inner_product_matrix=None, *,</span>
+<span class="go">            with_basis=&#39;standard&#39;, dimension=None, basis_keys=None, **args)</span>
+<span class="go">EXAMPLES:</span>
+
+<span class="go">The base can be complicated, as long as it is a field.</span>
+
+<span class="go">::</span>
+
+<span class="go">    sage: V = VectorSpace(FractionField(PolynomialRing(ZZ,&#39;x&#39;)),3)</span>
+<span class="go">    sage: V</span>
+<span class="go">    Vector space of dimension 3 over Fraction Field of Univariate Polynomial Ring in x</span>
+<span class="go">     over Integer Ring</span>
+<span class="go">    sage: V.basis()</span>
+<span class="go">    [</span>
+<span class="go">    (1, 0, 0),</span>
+<span class="go">    (0, 1, 0),</span>
+<span class="go">--More--</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--24-input--2" name="tab-set--24" type="radio" /><label class="tab-label" for="tab-set--24-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">help</span><span class="p">(</span><span class="n">VectorSpace</span><span class="p">)</span>
+<span class="go">Help on function VectorSpace in module sage.modules.free_module:</span>
+
+<span class="go">VectorSpace(K, dimension_or_basis_keys=None, sparse=False, inner_product_matrix=None, *,</span>
+<span class="go">            with_basis=&#39;standard&#39;, dimension=None, basis_keys=None, **args)</span>
+<span class="go">EXAMPLES:</span>
+
+<span class="go">The base can be complicated, as long as it is a field.</span>
+
+<span class="go">::</span>
+
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">V</span> <span class="o">=</span> <span class="n">VectorSpace</span><span class="p">(</span><span class="n">FractionField</span><span class="p">(</span><span class="n">PolynomialRing</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span><span class="s1">&#39;x&#39;</span><span class="p">)),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">V</span>
+<span class="go">    Vector space of dimension 3 over Fraction Field of Univariate Polynomial Ring in x</span>
+<span class="go">     over Integer Ring</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">V</span><span class="o">.</span><span class="n">basis</span><span class="p">()</span>
+<span class="go">    [</span>
+<span class="go">    (1, 0, 0),</span>
+<span class="go">    (0, 1, 0),</span>
+<span class="go">--More--</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Pour quitter la page d’aide, appuyez sur <code class="docutils literal notranslate"><span class="pre">q</span></code>. Votre session revient à
+l’écran comme elle était : contrairement à la sortie de <code class="docutils literal notranslate"><span class="pre">fonction?</span></code>,
+celle de <code class="docutils literal notranslate"><span class="pre">help</span></code> n’encombre pas votre session. Une possibilité
+particulièrement utile est de consulter l’aide d’un module entier avec
+<code class="docutils literal notranslate"><span class="pre">help(nom_du_module</span></code>. Par exemple, les espaces vectoriels sont définis
+dans  <code class="docutils literal notranslate"><span class="pre">sage.modules.free_module</span></code>, et on accède à la documentation de
+ce module en tapant <code class="docutils literal notranslate"><span class="pre">help(sage.modules.free_module)</span></code>. Lorsque vous
+lisez une page de documentation avec la commande <code class="docutils literal notranslate"><span class="pre">help</span></code>, vous pouvez
+faire des recherches en avant en tapant <code class="docutils literal notranslate"><span class="pre">/</span></code> et en arrière en tapant
+<code class="docutils literal notranslate"><span class="pre">?</span></code>.</p>
+</section>
+<section id="enregistrer-et-charger-des-objets-individuellement">
+<h2>Enregistrer et charger des objets individuellement<a class="headerlink" href="#enregistrer-et-charger-des-objets-individuellement" title="Lien vers cette rubrique">¶</a></h2>
+<p>Imaginons que nous calculions une matrice, ou pire, un espace compliqué
+de symboles modulaires, et que nous souhaitions les sauvegarder pour
+un usage futur. Les systèmes de calcul formel ont différentes approches
+pour permettre cela.</p>
+<ol class="arabic simple">
+<li><p><strong>Sauver la partie :</strong> il n’est possible de sauver que la session
+entière (p.ex. GAP, Magma).</p></li>
+<li><p><strong>Format d’entrée/sortie unifié :</strong> chaque objet est
+affiché sous une forme qui peut être relue (GP/PARI).</p></li>
+<li><p><strong>Eval :</strong> permettre d’évaluer facilement du code arbitraire dans
+l’interpréteur (p.ex. Singular, PARI).</p></li>
+</ol>
+<p>Utilisant Python, Sage adopte une approche différente, à savoir que tous
+les objets peuvent être sérialisés, i.e. transformés en chaînes de
+caractères à partir desquelles ils peuvent être reconstruits. C’est une
+méthode semblable dans l’esprit à l’unification des entrées et sorties
+de PARI, avec l’avantage que l’affichage normal des objets n’a pas
+besoin d’être trop compliqué. En outre, cette fonction de sauvegarde et
+de relecture des objets ne nécessite (dans la plupart des cas) aucune
+programmation supplémentaire : il s’agit simplement une fonctionnalité de
+Python fournie par le langage depuis la base.</p>
+<p>Quasiment n’importe quel objet Sage <code class="docutils literal notranslate"><span class="pre">x</span></code> peut être enregistré sur le
+disque, dans un format compressé, avec <code class="docutils literal notranslate"><span class="pre">save(x,</span> <span class="pre">nom_de_fichier)</span></code> (ou
+dans bien des cas <code class="docutils literal notranslate"><span class="pre">x.save(nom_de_fichier)</span></code>). Pour recharger les
+objets, on utilise <code class="docutils literal notranslate"><span class="pre">load(nom_de_fichier)</span></code>.</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--25-input--1" name="tab-set--25" type="radio" /><label class="tab-label" for="tab-set--25-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">A</span> <span class="o">=</span> <span class="n">MatrixSpace</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span><span class="mi">3</span><span class="p">)(</span><span class="nb">range</span><span class="p">(</span><span class="mi">9</span><span class="p">))</span><span class="o">^</span><span class="mi">2</span>
+<span class="gp">sage:</span> <span class="n">A</span>
+<span class="go">[ 15  18  21]</span>
+<span class="go">[ 42  54  66]</span>
+<span class="go">[ 69  90 111]</span>
+<span class="gp">sage:</span> <span class="n">save</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="s1">&#39;A&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--25-input--2" name="tab-set--25" type="radio" /><label class="tab-label" for="tab-set--25-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span> <span class="o">=</span> <span class="n">MatrixSpace</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">))(</span><span class="nb">range</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">9</span><span class="p">)))</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span>
+<span class="go">[ 15  18  21]</span>
+<span class="go">[ 42  54  66]</span>
+<span class="go">[ 69  90 111]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">save</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="s1">&#39;A&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Quittez puis redémarrez maintenant Sage. Vous pouvez récupérer <code class="docutils literal notranslate"><span class="pre">A</span></code> :</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--26-input--1" name="tab-set--26" type="radio" /><label class="tab-label" for="tab-set--26-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">A</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s1">&#39;A&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">A</span>
+<span class="go">[ 15  18  21]</span>
+<span class="go">[ 42  54  66]</span>
+<span class="go">[ 69  90 111]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--26-input--2" name="tab-set--26" type="radio" /><label class="tab-label" for="tab-set--26-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s1">&#39;A&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span>
+<span class="go">[ 15  18  21]</span>
+<span class="go">[ 42  54  66]</span>
+<span class="go">[ 69  90 111]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Vous pouvez faire de même avec des objets plus compliqués, par exemple
+des courbes elliptiques. Toute l’information en cache sur l’objet est
+stockée avec celui-ci :</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--27-input--1" name="tab-set--27" type="radio" /><label class="tab-label" for="tab-set--27-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">E</span> <span class="o">=</span> <span class="n">EllipticCurve</span><span class="p">(</span><span class="s1">&#39;11a&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">v</span> <span class="o">=</span> <span class="n">E</span><span class="o">.</span><span class="n">anlist</span><span class="p">(</span><span class="mi">100000</span><span class="p">)</span>              <span class="c1"># prend un moment</span>
+<span class="gp">sage:</span> <span class="n">save</span><span class="p">(</span><span class="n">E</span><span class="p">,</span> <span class="s1">&#39;E&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">quit</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--27-input--2" name="tab-set--27" type="radio" /><label class="tab-label" for="tab-set--27-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">E</span> <span class="o">=</span> <span class="n">EllipticCurve</span><span class="p">(</span><span class="s1">&#39;11a&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">v</span> <span class="o">=</span> <span class="n">E</span><span class="o">.</span><span class="n">anlist</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">100000</span><span class="p">))</span>              <span class="c1"># prend un moment</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">save</span><span class="p">(</span><span class="n">E</span><span class="p">,</span> <span class="s1">&#39;E&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">quit</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Ainsi, la version sauvegardée de <code class="docutils literal notranslate"><span class="pre">E</span></code> prend 153 kilo-octets car elle
+contient les 100000 premiers <span class="math notranslate nohighlight">\(a_n\)</span>.</p>
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="go">~/tmp$ ls -l E.sobj</span>
+<span class="go">-rw-r--r--  1 was was 153500 2006-01-28 19:23 E.sobj</span>
+<span class="go">~/tmp$ sage [...]</span>
+<span class="gp">sage:</span> <span class="n">E</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s1">&#39;E&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">v</span> <span class="o">=</span> <span class="n">E</span><span class="o">.</span><span class="n">anlist</span><span class="p">(</span><span class="mi">100000</span><span class="p">)</span>              <span class="c1"># instantané !</span>
+</pre></div>
+</div>
+<p>(En Python, les sauvegardes et rechargements s’effectuent à l’aide du
+module <code class="docutils literal notranslate"><span class="pre">pickle</span></code>. En particulier, on peut sauver un objet Sage <code class="docutils literal notranslate"><span class="pre">x</span></code>
+par la commande <code class="docutils literal notranslate"><span class="pre">pickle.dumps(x,</span> <span class="pre">2)</span></code>.  Attention au <code class="docutils literal notranslate"><span class="pre">2</span></code> !)</p>
+<p>Sage n’est pas capable de sauvegarder les objets créés dans d’autres systèmes
+de calcul formel comme GAP, Singular, Maxima etc. : au rechargement, ils
+sont dans un état marqué « invalide ». Concernant GAP, un certain
+nombre d’objets sont affichés sous une forme qui permet de les
+reconstruire, mais d’autres non, aussi la reconstruction d’objets GAP
+à partir de leur affichage est intentionnellement interdite.</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--28-input--1" name="tab-set--28" type="radio" /><label class="tab-label" for="tab-set--28-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">a</span> <span class="o">=</span> <span class="n">libgap</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">a</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s1">&#39;a&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">load</span><span class="p">(</span><span class="s1">&#39;a&#39;</span><span class="p">)</span>
+<span class="go">Traceback (most recent call last):</span>
+<span class="gp">...</span>
+<span class="go">ValueError: The session in which this object was defined is no longer</span>
+<span class="go">running.</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--28-input--2" name="tab-set--28" type="radio" /><label class="tab-label" for="tab-set--28-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">a</span> <span class="o">=</span> <span class="n">libgap</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">a</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s1">&#39;a&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">load</span><span class="p">(</span><span class="s1">&#39;a&#39;</span><span class="p">)</span>
+<span class="go">Traceback (most recent call last):</span>
+<span class="gp">...</span>
+<span class="go">ValueError: The session in which this object was defined is no longer</span>
+<span class="go">running.</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Les objets GP/PARI, en revanche, peuvent être sauvegardés et rechargés,
+puisque la forme imprimée d’un objet suffit à reconstruire celui-ci.</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--29-input--1" name="tab-set--29" type="radio" /><label class="tab-label" for="tab-set--29-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">a</span> <span class="o">=</span> <span class="n">gp</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">a</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s1">&#39;a&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">load</span><span class="p">(</span><span class="s1">&#39;a&#39;</span><span class="p">)</span>
+<span class="go">2</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--29-input--2" name="tab-set--29" type="radio" /><label class="tab-label" for="tab-set--29-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">a</span> <span class="o">=</span> <span class="n">gp</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">a</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s1">&#39;a&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">load</span><span class="p">(</span><span class="s1">&#39;a&#39;</span><span class="p">)</span>
+<span class="go">2</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Un objet sauvegardé peut être rechargé y compris sur un ordinateur doté
+d’une architecture ou d’un système d’exploitation différent. Ainsi, il
+est possible de sauvegarder une immense matrice sur un OS-X 32 bits, la
+recharger sur un Linux 64 bits, l’y mettre en forme échelon et rapatrier
+le résultat. Bien souvent, un objet peut même être rechargé avec une
+version de Sage différente de celle utilisée pour le sauver, pourvu que
+le code qui gère cet objet n’ait pas trop changé d’une version sur
+l’autre. Sauver un objet enregistre tous ses attributs ainsi que la
+classe à laquelle il appartient (mais pas son code source). Si cette
+classe n’existe plus dans une version ultérieure de Sage, l’objet ne
+peut pas y être rechargé. Mais il demeure possible de le charger dans
+l’ancienne version pour récupérer son dictionnaire (avec
+<code class="docutils literal notranslate"><span class="pre">x.__dict__</span></code>), sauver celui-ci, et le recharger dans la nouvelle
+version.</p>
+<section id="enregistrer-un-objet-comme-texte">
+<h3>Enregistrer un objet comme texte<a class="headerlink" href="#enregistrer-un-objet-comme-texte" title="Lien vers cette rubrique">¶</a></h3>
+<p>Une autre possibilité consiste à sauvegarder la représentation texte ASCII
+dans un fichier texte brut, ce qui se fait simplement en ouvrant le
+fichier en écriture et en y écrivant la représentation de l’objet (il
+est tout à fait possible d’écrire plusieurs objets). Une fois l’écriture
+terminée, nous refermons le fichier.</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--30-input--1" name="tab-set--30" type="radio" /><label class="tab-label" for="tab-set--30-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">R</span><span class="o">.&lt;</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">PolynomialRing</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">f</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span><span class="o">+</span><span class="n">y</span><span class="p">)</span><span class="o">^</span><span class="mi">7</span>
+<span class="gp">sage:</span> <span class="n">o</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s1">&#39;file.txt&#39;</span><span class="p">,</span><span class="s1">&#39;w&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">o</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">f</span><span class="p">))</span>
+<span class="gp">sage:</span> <span class="n">o</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--30-input--2" name="tab-set--30" type="radio" /><label class="tab-label" for="tab-set--30-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">R</span> <span class="o">=</span> <span class="n">PolynomialRing</span><span class="p">(</span><span class="n">QQ</span><span class="p">,</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">names</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="s1">&#39;y&#39;</span><span class="p">,));</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,)</span> <span class="o">=</span> <span class="n">R</span><span class="o">.</span><span class="n">_first_ngens</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">f</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span><span class="o">+</span><span class="n">y</span><span class="p">)</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">o</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s1">&#39;file.txt&#39;</span><span class="p">,</span><span class="s1">&#39;w&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">o</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">f</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">o</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="enregister-et-recharger-des-sessions-entieres">
+<span id="section-save"></span><h2>Enregister et recharger des sessions entières<a class="headerlink" href="#enregister-et-recharger-des-sessions-entieres" title="Lien vers cette rubrique">¶</a></h2>
+<p>Sage dispose de fonctions très souples de sauvegarde et relecture de
+sessions entières.</p>
+<p>La commande <code class="docutils literal notranslate"><span class="pre">save_session(nom_de_session)</span></code> enregistre toutes les
+variables définies dans la session courante sous forme de dictionnaire
+dans le fichier <code class="docutils literal notranslate"><span class="pre">nom_de_session.sobj</span></code>. (Les éventuelles variables qui
+ne supportent pas la sauvegarde sont ignorées.) Le fichier <code class="docutils literal notranslate"><span class="pre">.sobj</span></code> obtenu
+peut être rechargé comme n’importe quel objet sauvegardé ; on obtient en
+le rechargeant un dictionnaire dont les clés sont les noms de variables
+et les valeurs les objets correspondants.</p>
+<p>La commande <code class="docutils literal notranslate"><span class="pre">reload_session(nom_de_session)</span></code> charge toutes les
+variables sauvées dans <code class="docutils literal notranslate"><span class="pre">nom_de_session</span></code>. Cela n’efface pas les
+variables déjà définies dans la session courante : les deux sessions
+sont fusionnées.</p>
+<p>Commençons par démarrer Sage et par définir quelques variables.</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--31-input--1" name="tab-set--31" type="radio" /><label class="tab-label" for="tab-set--31-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">E</span> <span class="o">=</span> <span class="n">EllipticCurve</span><span class="p">(</span><span class="s1">&#39;11a&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">M</span> <span class="o">=</span> <span class="n">ModularSymbols</span><span class="p">(</span><span class="mi">37</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">a</span> <span class="o">=</span> <span class="mi">389</span>
+<span class="gp">sage:</span> <span class="n">t</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">T</span><span class="p">(</span><span class="mi">2003</span><span class="p">)</span><span class="o">.</span><span class="n">matrix</span><span class="p">();</span> <span class="n">t</span><span class="o">.</span><span class="n">charpoly</span><span class="p">()</span><span class="o">.</span><span class="n">factor</span><span class="p">()</span>
+<span class="go"> _4 = (x - 2004) * (x - 12)^2 * (x + 54)^2</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--31-input--2" name="tab-set--31" type="radio" /><label class="tab-label" for="tab-set--31-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">E</span> <span class="o">=</span> <span class="n">EllipticCurve</span><span class="p">(</span><span class="s1">&#39;11a&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M</span> <span class="o">=</span> <span class="n">ModularSymbols</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">37</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">a</span> <span class="o">=</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">389</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">t</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">T</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2003</span><span class="p">))</span><span class="o">.</span><span class="n">matrix</span><span class="p">();</span> <span class="n">t</span><span class="o">.</span><span class="n">charpoly</span><span class="p">()</span><span class="o">.</span><span class="n">factor</span><span class="p">()</span>
+<span class="go"> _4 = (x - 2004) * (x - 12)^2 * (x + 54)^2</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Nous sauvons maintenant notre session, ce qui a pour effet d’enregistrer
+dans un même fichier toutes les variables ci-dessus. Nous pouvons
+constater que le fichier fait environ 3 ko.</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--32-input--1" name="tab-set--32" type="radio" /><label class="tab-label" for="tab-set--32-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">save_session</span><span class="p">(</span><span class="s1">&#39;misc&#39;</span><span class="p">)</span>
+<span class="go">Saving a</span>
+<span class="go">Saving M</span>
+<span class="go">Saving t</span>
+<span class="go">Saving E</span>
+<span class="gp">sage:</span> <span class="n">quit</span>
+<span class="go">was@form:~/tmp$ ls -l misc.sobj</span>
+<span class="go">-rw-r--r--  1 was was 2979 2006-01-28 19:47 misc.sobj</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--32-input--2" name="tab-set--32" type="radio" /><label class="tab-label" for="tab-set--32-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">save_session</span><span class="p">(</span><span class="s1">&#39;misc&#39;</span><span class="p">)</span>
+<span class="go">Saving a</span>
+<span class="go">Saving M</span>
+<span class="go">Saving t</span>
+<span class="go">Saving E</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">quit</span>
+<span class="go">was@form:~/tmp$ ls -l misc.sobj</span>
+<span class="go">-rw-r--r--  1 was was 2979 2006-01-28 19:47 misc.sobj</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Enfin, nous redémarrons Sage, nous définissons une nouvelle variable, et
+nous rechargeons la session précédente.</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--33-input--1" name="tab-set--33" type="radio" /><label class="tab-label" for="tab-set--33-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">19</span>
+<span class="gp">sage:</span> <span class="n">load_session</span><span class="p">(</span><span class="s1">&#39;misc&#39;</span><span class="p">)</span>
+<span class="go">Loading a</span>
+<span class="go">Loading M</span>
+<span class="go">Loading E</span>
+<span class="go">Loading t</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--33-input--2" name="tab-set--33" type="radio" /><label class="tab-label" for="tab-set--33-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">b</span> <span class="o">=</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">19</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">load_session</span><span class="p">(</span><span class="s1">&#39;misc&#39;</span><span class="p">)</span>
+<span class="go">Loading a</span>
+<span class="go">Loading M</span>
+<span class="go">Loading E</span>
+<span class="go">Loading t</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Toutes les variables sauvegardées sont à nouveau disponibles. En outre,
+la variable <code class="docutils literal notranslate"><span class="pre">b</span></code> n’a pas été écrasée.</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--34-input--1" name="tab-set--34" type="radio" /><label class="tab-label" for="tab-set--34-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">M</span>
+<span class="go">Full Modular Symbols space for Gamma_0(37) of weight 2 with sign 0</span>
+<span class="go">and dimension 5 over Rational Field</span>
+<span class="gp">sage:</span> <span class="n">E</span>
+<span class="go">Elliptic Curve defined by y^2 + y = x^3 - x^2 - 10*x - 20 over Rational</span>
+<span class="go">Field</span>
+<span class="gp">sage:</span> <span class="n">b</span>
+<span class="go">19</span>
+<span class="gp">sage:</span> <span class="n">a</span>
+<span class="go">389</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--34-input--2" name="tab-set--34" type="radio" /><label class="tab-label" for="tab-set--34-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M</span>
+<span class="go">Full Modular Symbols space for Gamma_0(37) of weight 2 with sign 0</span>
+<span class="go">and dimension 5 over Rational Field</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">E</span>
+<span class="go">Elliptic Curve defined by y^2 + y = x^3 - x^2 - 10*x - 20 over Rational</span>
+<span class="go">Field</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">b</span>
+<span class="go">19</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">a</span>
+<span class="go">389</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="interfaces.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Interfaces</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="tour_advanced.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Quelques mathématiques plus avancées</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2005--2026, The Sage Development Team
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">La ligne de commande interactive</a><ul>
+<li><a class="reference internal" href="#votre-session-sage">Votre session Sage</a></li>
+<li><a class="reference internal" href="#journal-des-entrees-sorties">Journal des entrées-sorties</a></li>
+<li><a class="reference internal" href="#coller-du-texte-ignore-les-invites">Coller du texte ignore les invites</a></li>
+<li><a class="reference internal" href="#mesure-du-temps-d-execution-d-une-commande">Mesure du temps d’exécution d’une commande</a></li>
+<li><a class="reference internal" href="#trucs-et-astuces-ipython">Trucs et astuces IPython</a></li>
+<li><a class="reference internal" href="#erreurs-et-exceptions">Erreurs et exceptions</a></li>
+<li><a class="reference internal" href="#recherche-en-arriere-et-completion-de-ligne-de-commande">Recherche en arrière et complétion de ligne de commande</a></li>
+<li><a class="reference internal" href="#aide-en-ligne">Aide en ligne</a></li>
+<li><a class="reference internal" href="#enregistrer-et-charger-des-objets-individuellement">Enregistrer et charger des objets individuellement</a><ul>
+<li><a class="reference internal" href="#enregistrer-un-objet-comme-texte">Enregistrer un objet comme texte</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#enregister-et-recharger-des-sessions-entieres">Enregister et recharger des sessions entières</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=32f18f24"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=a929ab5d"></script>
+    <script src="_static/tabs.js?v=3ee01567"></script>
+    <script src="_static/thebelab-helper.js"></script>
+    <script src="_static/translations.js?v=e6b791cb"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script>window.MathJax = {"tex": {"macros": {"ZZ": "\\Bold{Z}", "NN": "\\Bold{N}", "RR": "\\Bold{R}", "CC": "\\Bold{C}", "QQ": "\\Bold{Q}", "QQbar": "\\overline{\\QQ}", "GF": ["\\Bold{F}_{#1}", 1], "Zp": ["\\Bold{Z}_{#1}", 1], "Qp": ["\\Bold{Q}_{#1}", 1], "Zmod": ["\\ZZ/#1\\ZZ", 1], "CDF": "\\Bold{C}", "CIF": "\\Bold{C}", "CLF": "\\Bold{C}", "RDF": "\\Bold{R}", "RIF": "\\Bold{I} \\Bold{R}", "RLF": "\\Bold{R}", "SL": "\\mathrm{SL}", "PSL": "\\mathrm{PSL}", "lcm": "\\mathop{\\operatorname{lcm}}", "dist": "\\mathrm{dist}", "Bold": ["\\mathbf{#1}", 1]}, "inlineMath": [["$", "$"], ["\\(", "\\)"]], "maxBuffer": 51200, "autoload": {"color": [], "colorv2": ["color"]}}}</script>
+    <script defer="defer" src="../../_static/mathjax/tex-chtml.js"></script>
+    <script src="_static/jupyter-sphinx-furo.js?v=24b7fe9d"></script>
+    </body>
+</html>

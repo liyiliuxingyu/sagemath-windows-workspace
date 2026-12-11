@@ -1,0 +1,1567 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="How to write your own classes for coding theory" href="structures_in_coding_theory.html"><link rel="prev" title="Number Theory and the RSA Public Key Cryptosystem" href="numtheory_rsa.html">
+        <link rel="prefetch" href="_static/logo_sagemath_black.svg" as="image">
+        <link rel="prefetch" href="_static/logo_sagemath_white.svg" as="image">
+
+    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>Coding Theory in Sage - Thematic Tutorials</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="_static/thebelab.css" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/custom-furo.css?v=d2ecc25a" />
+    <link rel="stylesheet" type="text/css" href="_static/custom-jupyter-sphinx.css?v=75860c6b" />
+    <link rel="stylesheet" type="text/css" href="_static/custom-codemirror-monokai.css?v=b5588f12" />
+    <link rel="stylesheet" type="text/css" href="_static/custom-tabs.css?v=8a724d73" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #eeffcc;
+  --color-code-foreground: black;
+  --color-brand-primary: #0f0fff;
+  --color-brand-content: #0f0fff;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">Thematic Tutorials</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><div class="sidebar-scroll"><a class="sidebar-brand" href="..\index.html">
+  
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="_static/logo_sagemath_black.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="_static/logo_sagemath_white.svg" alt="Dark Logo"/>
+  </div>
+  
+      <span class="sidebar-brand-text">Version 10.10 Documentation</span>
+  
+</a><div class="select-wrapper">
+  <select id="versions-menu" onchange="changeVersion()">
+    <option value="" selected>other version</option>
+    <option value="https://doc-develop--sagemath.netlify.app">develop</option>
+  </select>
+</div><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-home">
+  <div class="sidebar-tree">
+    <ul><li class="toctree-l1">
+      <a class="reference internal" href="index.html">Home - Thematic Tutorials</a>
+    </li></ul>
+  </div>
+</div><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="toctree.html">Thematic tutorial document tree</a><input aria-label="Toggle navigation of Thematic tutorial document tree" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="algebraic_combinatorics.html">Algebraic Combinatorics in Sage</a><input aria-label="Toggle navigation of Algebraic Combinatorics in Sage" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="algebraic_combinatorics/walks.html">Walks in graphs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algebraic_combinatorics/n_cube.html"><span class="math notranslate nohighlight">\(n\)</span>-Cube</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algebraic_combinatorics/tsetlin_library.html">The Tsetlin library</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algebraic_combinatorics/rsk.html">Young’s lattice and the RSK algorithm</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="sandpile.html">Abelian Sandpile Model</a><input aria-label="Toggle navigation of Abelian Sandpile Model" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="group_theory.html">Group Theory and Sage</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="lie.html">Lie Methods and Related Combinatorics in Sage</a><input aria-label="Toggle navigation of Lie Methods and Related Combinatorics in Sage" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="lie/introduction.html">The Scope of this Document</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lie/lie_basics.html">Lie Group Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lie/weyl_character_ring.html">The Weyl Character Ring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lie/branching_rules.html">Maximal Subgroups and Branching Rules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lie/weyl_groups.html">Weyl Groups, Coxeter Groups and the Bruhat Order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lie/crystals.html">Classical Crystals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lie/affine.html">Affine Root System Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lie/integrable.html">Integrable Highest Weight Representations of Affine Lie algebras</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lie/affine_finite_crystals.html">Affine Finite Crystals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lie/affine_hw_crystals.html">Affine Highest Weight Crystals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lie/elementary_crystals.html">Elementary crystals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lie/infinity_crystals.html">Infinity Crystals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lie/iwahori_hecke_algebra.html">Iwahori Hecke Algebras</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lie/kazhdan_lusztig_polynomials.html">Kazhdan-Lusztig Polynomials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lie/bibliography.html">Bibliography</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="vector_calculus.html">Tutorial: Vector Calculus in Euclidean Spaces</a><input aria-label="Toggle navigation of Tutorial: Vector Calculus in Euclidean Spaces" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="vector_calculus/vector_calc_cartesian.html">How to compute a gradient, a divergence or a curl</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vector_calculus/vector_calc_curvilinear.html">How to perform vector calculus in curvilinear coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vector_calculus/vector_calc_change.html">How to change coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vector_calculus/vector_calc_advanced.html">Advanced aspects: the Euclidean space as a Riemannian manifold</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vector_calculus/vector_calc_plane.html">Vector calculus in the Euclidean plane</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="linear_programming.html">Linear Programming (Mixed Integer)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="numtheory_rsa.html">Number Theory and the RSA Public Key Cryptosystem</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Coding Theory in Sage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="structures_in_coding_theory.html">How to write your own classes for coding theory</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="geometry.html">Polyhedra</a><input aria-label="Toggle navigation of Polyhedra" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="geometry/polyhedra_quicktutorial.html">A Brief Introduction to Polytopes in Sage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="geometry/polyhedra_tutorial.html">A Longer Introduction to Polyhedral Computations in Sage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="geometry/polyhedra_quickref.html">Quick reference for polyhedra in Sage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="geometry/tips.html">Polyhedra tips and tricks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="geometry/visualization.html">Visualization of polyhedron objects in Sage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="geometry/polytope_tikz.html">Draw polytopes in LaTeX using TikZ</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="steenrod_algebra_modules.html">Steenrod Algebra Modules</a><input aria-label="Toggle navigation of Steenrod Algebra Modules" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-programming-python.html">Tutorial: Programming in Python and Sage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-comprehensions.html">Tutorial: Comprehensions, Iterators, and Iterables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-objects-and-classes.html">Tutorial: Objects and Classes in Python and Sage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="functional_programming.html">Functional Programming for Mathematicians</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coercion_and_categories.html">How to implement new algebraic structures in Sage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-implementing-algebraic-structures.html">Tutorial: Implementing Algebraic Structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cython_interface.html">How to call a C code (or a compiled library) from Sage ?</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="numerical_sage/index.html">Numerical Computing with Sage</a><input aria-label="Toggle navigation of Numerical Computing with Sage" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="numerical_sage/numerical_tools.html">Numerical Tools</a><input aria-label="Toggle navigation of Numerical Tools" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="numerical_sage/numpy.html">NumPy</a></li>
+<li class="toctree-l4"><a class="reference internal" href="numerical_sage/scipy.html">SciPy</a></li>
+<li class="toctree-l4"><a class="reference internal" href="numerical_sage/cvxopt.html">Cvxopt</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="numerical_sage/using_compiled_code_iteractively.html">Using Compiled Code Interactively</a><input aria-label="Toggle navigation of Using Compiled Code Interactively" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="numerical_sage/f2py.html">f2py</a></li>
+<li class="toctree-l4"><a class="reference internal" href="numerical_sage/f2py_examples.html">More Interesting Examples with f2py</a></li>
+<li class="toctree-l4"><a class="reference internal" href="numerical_sage/ctypes.html">Ctypes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="numerical_sage/ctypes_examples.html">More complicated ctypes example</a></li>
+<li class="toctree-l4"><a class="reference internal" href="numerical_sage/comparison_to_cython.html">Comparison to Cython/Pyrex</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="numerical_sage/parallel_computation.html">Parallel Computation</a><input aria-label="Toggle navigation of Parallel Computation" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="numerical_sage/mpi4py.html">mpi4py</a></li>
+<li class="toctree-l4"><a class="reference internal" href="numerical_sage/parallel_laplace_solver.html">Parallel Laplace Solver</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="explicit_methods_in_number_theory/index.html">Three Lectures about Explicit Methods in Number Theory Using Sage</a><input aria-label="Toggle navigation of Three Lectures about Explicit Methods in Number Theory Using Sage" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="explicit_methods_in_number_theory/introduction.html">Introduction</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="explicit_methods_in_number_theory/number_fields.html">Number Fields</a><input aria-label="Toggle navigation of Number Fields" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="explicit_methods_in_number_theory/nf_introduction.html">Introduction to Number Fields</a></li>
+<li class="toctree-l4"><a class="reference internal" href="explicit_methods_in_number_theory/nf_galois_groups.html">Number Fields: Galois Groups and Class Groups</a></li>
+<li class="toctree-l4"><a class="reference internal" href="explicit_methods_in_number_theory/nf_orders.html">Orders and Relative Extensions</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="explicit_methods_in_number_theory/birds_eye_view.html">A Bird’s Eye View</a><input aria-label="Toggle navigation of A Bird’s Eye View" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="explicit_methods_in_number_theory/integer_factorization.html">Integer Factorization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="explicit_methods_in_number_theory/elliptic_curves.html">Elliptic Curves</a></li>
+<li class="toctree-l4"><a class="reference internal" href="explicit_methods_in_number_theory/birds_other.html">The Matrix of Frobenius on Hyperelliptic Curves</a></li>
+<li class="toctree-l4"><a class="reference internal" href="explicit_methods_in_number_theory/birds_other.html#modular-symbols">Modular Symbols</a></li>
+<li class="toctree-l4"><a class="reference internal" href="explicit_methods_in_number_theory/birds_other.html#enumerating-totally-real-number-fields">Enumerating Totally Real Number Fields</a></li>
+<li class="toctree-l4"><a class="reference internal" href="explicit_methods_in_number_theory/birds_other.html#bernoulli-numbers">Bernoulli Numbers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="explicit_methods_in_number_theory/birds_other.html#polynomial-arithmetic">Polynomial Arithmetic</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="explicit_methods_in_number_theory/modular_forms.html">Modular Forms</a><input aria-label="Toggle navigation of Modular Forms" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="explicit_methods_in_number_theory/modular_forms_and_hecke_operators.html">Modular Forms and Hecke Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="explicit_methods_in_number_theory/modular_symbols.html">Modular Symbols</a></li>
+<li class="toctree-l4"><a class="reference internal" href="explicit_methods_in_number_theory/method_of_graphs.html">Method of Graphs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="explicit_methods_in_number_theory/level_one_forms.html">Level One Modular Forms</a></li>
+<li class="toctree-l4"><a class="reference internal" href="explicit_methods_in_number_theory/half_integral.html">Half Integral Weight Forms</a></li>
+<li class="toctree-l4"><a class="reference internal" href="explicit_methods_in_number_theory/generators_for_rings.html">Generators for Rings of Modular Forms</a></li>
+<li class="toctree-l4"><a class="reference internal" href="explicit_methods_in_number_theory/l_series.html"><span class="math notranslate nohighlight">\(L\)</span>-series</a></li>
+<li class="toctree-l4"><a class="reference internal" href="explicit_methods_in_number_theory/modabvar.html">Modular Abelian Varieties</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="profiling.html">Profiling in Sage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sws2rst.html">Creating a Tutorial from an old Sage Worksheet (.sws)</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/sagemath/sage/blob/develop/src/doc/en/thematic_tutorials\coding_theory.rst" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/sagemath/sage/edit/develop/src/doc/en/thematic_tutorials\coding_theory.rst" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="coding-theory-in-sage">
+<span id="coding-theory"></span><h1><a class="toc-backref" href="#id1" role="doc-backlink">Coding Theory in Sage</a><a class="headerlink" href="#coding-theory-in-sage" title="Link to this heading">¶</a></h1>
+<p><em>Author: David Joyner and Robert Miller (2008), edited by Ralf Stephan
+for the initial version. David Lucas (2016) for this version.
+Marketa Slukova (2019) for the latest version.</em></p>
+<p>This tutorial, designed for beginners who want to discover how to use Sage
+for their work (research, experimentation, teaching) on coding theory,
+will present several key features of Sage’s coding theory library
+and explain how to find classes and methods you look for.</p>
+<p>During this tutorial, we will cover the following parts:</p>
+<ul class="simple">
+<li><p>what can you do with <strong>generic linear codes and associated methods</strong>,</p></li>
+<li><p>what can you do with <strong>structured code families</strong>,</p></li>
+<li><p>what can you do to   <strong>encode and recover messages, correct errors</strong> and</p></li>
+<li><p>what can you do to   <strong>easily add errors to codewords</strong>,</p></li>
+<li><p>what can you do with <strong>codes in general</strong>.</p></li>
+</ul>
+<p>The goal of this tutorial is to give a quick overview of what can be done
+with the library and how to use the main functionalities.
+It is neither a comprehensive description of all methods nor of specific
+classes. If one needs some specific information on the behaviour of a
+class/method related to coding theory, one should check the documentation
+for this class/method.</p>
+<nav class="contents this-will-duplicate-information-and-it-is-still-useful-here" id="table-of-contents">
+<p class="topic-title">Table of contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#coding-theory-in-sage" id="id1">Coding Theory in Sage</a></p>
+<ul>
+<li><p><a class="reference internal" href="#i-generic-linear-codes-and-associated-methods" id="id2">I. Generic Linear codes and associated methods</a></p></li>
+<li><p><a class="reference internal" href="#ii-structured-code-families-and-an-overview-of-the-encoding-and-decoding-system" id="id3">II. Structured code families and an overview of the encoding and decoding system</a></p>
+<ul>
+<li><p><a class="reference internal" href="#ii-1-create-specific-codes-in-sage" id="id4">II.1 Create specific codes in Sage</a></p></li>
+<li><p><a class="reference internal" href="#ii-2-encode-and-decode-in-sage" id="id5">II.2 Encode and decode in Sage</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#iii-a-deeper-view-of-the-encoder-and-decoder-structure" id="id6">III. A deeper view of the Encoder and Decoder structure</a></p>
+<ul>
+<li><p><a class="reference internal" href="#iii-1-message-spaces" id="id7">III.1 Message spaces</a></p></li>
+<li><p><a class="reference internal" href="#iii-2-generator-matrices" id="id8">III.2 Generator matrices</a></p></li>
+<li><p><a class="reference internal" href="#iii-3-decoders-and-messages" id="id9">III.3 Decoders and messages</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#iv-a-deeper-look-at-channels" id="id10">IV. A deeper look at channels</a></p>
+<ul>
+<li><p><a class="reference internal" href="#a-channel-for-errors-and-erasures" id="id11">A channel for errors and erasures</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#v-codes-in-general" id="id12">V. Codes in General</a></p></li>
+<li><p><a class="reference internal" href="#vi-conclusion-afterword" id="id13">VI. Conclusion - Afterword</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+<section id="i-generic-linear-codes-and-associated-methods">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">I. Generic Linear codes and associated methods</a><a class="headerlink" href="#i-generic-linear-codes-and-associated-methods" title="Link to this heading">¶</a></h2>
+<p>Let us start with the most basic code one can build: a generic linear code
+without any specific structure.</p>
+<p class="with-sage-tab with-python-tab">To build such a code, one just need to provide
+its generator matrix, as follows:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--0-input--1" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">G</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">(</span><span class="n">GF</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+<span class="gp">....:</span>                    <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+<span class="gp">....:</span>                    <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">]])</span>
+<span class="gp">sage:</span> <span class="n">C</span> <span class="o">=</span> <span class="n">LinearCode</span><span class="p">(</span><span class="n">G</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--0-input--2" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">(</span><span class="n">GF</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)),</span> <span class="p">[[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)],</span>
+<span class="gp">...</span>                    <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)],</span>
+<span class="gp">...</span>                    <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)]])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span> <span class="o">=</span> <span class="n">LinearCode</span><span class="p">(</span><span class="n">G</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">With these lines, you just created a linear code, congratulations!
+Note that if you pass a matrix which is not full rank, Sage will turn
+it into a full-rank matrix before building the code,
+as illustrated in the following example:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--1-input--1" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">G</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">(</span><span class="n">GF</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+<span class="gp">....:</span>                    <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+<span class="gp">....:</span>                    <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>
+<span class="gp">....:</span>                    <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span> <span class="c1">#r3 = r0 + r2</span>
+<span class="gp">sage:</span> <span class="n">C</span> <span class="o">=</span> <span class="n">LinearCode</span><span class="p">(</span><span class="n">G</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">generator_matrix</span><span class="p">()</span>
+<span class="go">[1 0 0 0 1 2 1]</span>
+<span class="go">[0 1 0 0 2 1 0]</span>
+<span class="go">[0 0 1 2 2 2 2]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--1-input--2" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">(</span><span class="n">GF</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)),</span> <span class="p">[[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)],</span>
+<span class="gp">...</span>                    <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)],</span>
+<span class="gp">...</span>                    <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)],</span>
+<span class="gp">...</span>                    <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]])</span> <span class="c1">#r3 = r0 + r2</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span> <span class="o">=</span> <span class="n">LinearCode</span><span class="p">(</span><span class="n">G</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">generator_matrix</span><span class="p">()</span>
+<span class="go">[1 0 0 0 1 2 1]</span>
+<span class="go">[0 1 0 0 2 1 0]</span>
+<span class="go">[0 0 1 2 2 2 2]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>We now have a linear code… What can we do with it?
+As we can a lot of things, let us start with the basic functionalities.</p>
+<p class="with-sage-tab with-python-tab">In the example just above, we already asked for the code’s
+generator matrix. It is also possible to ask the code for
+its basic parameters: its <em>length</em> and <em>dimension</em> as illustrated thereafter:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--2-input--1" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">length</span><span class="p">()</span>
+<span class="go">7</span>
+<span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">dimension</span><span class="p">()</span>
+<span class="go">3</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--2-input--2" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">length</span><span class="p">()</span>
+<span class="go">7</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">dimension</span><span class="p">()</span>
+<span class="go">3</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">It is also possible to ask for our code’s minimum distance:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--3-input--1" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">minimum_distance</span><span class="p">()</span>
+<span class="go">3</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--3-input--2" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">minimum_distance</span><span class="p">()</span>
+<span class="go">3</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Of course, as <code class="docutils literal notranslate"><span class="pre">C</span></code> is a generic linear code, an exhaustive search algorithm
+is run to find the minimum distance, which will be slower and slower as the
+code grows.</p>
+<p class="with-sage-tab with-python-tab">By just typing the name of our code, we get a sentence which briefly
+describes it and gives its parameters:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--4-input--1" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">C</span>
+<span class="go">[7, 3] linear code over GF(3)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--4-input--2" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span>
+<span class="go">[7, 3] linear code over GF(3)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>As the aim of this tutorial is not to give a comprehensive view of the methods,
+we won’t describe any other methods.</p>
+<p>If one wants to get all methods that can be run on a linear code, one can:</p>
+<ul>
+<li><p>either check the manual page of the file <a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/coding/sage/coding/linear_code.html#sage-coding-linear-code" title="(in Coding Theory v10.10)"><span>Generic structures for linear codes over the Hamming metric</span></a></p></li>
+<li><p>or type:</p>
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="go">C.&lt;tab&gt;</span>
+</pre></div>
+</div>
+<p>in Sage to get a list of all available methods for <code class="docutils literal notranslate"><span class="pre">C</span></code>.
+Afterwards, typing:</p>
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="go">C.method?</span>
+</pre></div>
+</div>
+<p>will show the manual page for <code class="docutils literal notranslate"><span class="pre">method</span></code>.</p>
+</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Some generic methods require the installation of the optional
+package Guava for Gap. While some work is done to always propose
+a default implementation which <em>does not</em> require an optional package,
+there exist some methods which are not up to date - yet.
+If you’re receiving an error message related to Gap, please check the
+documentation of the method to verify if Guava has to be installed.</p>
+</div>
+</section>
+<section id="ii-structured-code-families-and-an-overview-of-the-encoding-and-decoding-system">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">II. Structured code families and an overview of the encoding and decoding system</a><a class="headerlink" href="#ii-structured-code-families-and-an-overview-of-the-encoding-and-decoding-system" title="Link to this heading">¶</a></h2>
+<section id="ii-1-create-specific-codes-in-sage">
+<h3><a class="toc-backref" href="#id4" role="doc-backlink">II.1 Create specific codes in Sage</a><a class="headerlink" href="#ii-1-create-specific-codes-in-sage" title="Link to this heading">¶</a></h3>
+<p>Now that we know how to create generic codes, we want to go deeper
+and create specific code families. In Sage, all codes families can be
+accessed by typing:</p>
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="go">codes.&lt;tab&gt;</span>
+</pre></div>
+</div>
+<p>Doing so, you will get the comprehensive list of all code families
+Sage can build.</p>
+<p>For the rest of this section, we will illustrate specific functionalities
+of these code families by manipulating
+<a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/coding/sage/coding/grs_code.html#sage.coding.grs_code.GeneralizedReedSolomonCode" title="(in Coding Theory v10.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">sage.coding.grs_code.GeneralizedReedSolomonCode</span></code></a>.</p>
+<p>So, for starters, we want to create a Generalized Reed-Solomon (GRS) code.</p>
+<p>By clicking on the link provided above, or typing:</p>
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="go">codes.GeneralizedReedSolomonCode?</span>
+</pre></div>
+</div>
+<p>one can access the documentation page for GRS codes, find a definition
+of these and learn what is needed to build one in Sage.</p>
+<p>Here we choose to build a [12, 6] GRS code over <span class="math notranslate nohighlight">\(\GF{13}\)</span>.
+To do this, we need up to three elements:</p>
+<ul class="simple">
+<li><p>The <strong>list of evaluation points</strong>,</p></li>
+<li><p>the <strong>dimension of the code</strong>, and</p></li>
+<li><p>optionally, the <strong>list of column multipliers</strong>.</p></li>
+</ul>
+<p class="with-sage-tab with-python-tab">We build our code as follows:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--5-input--1" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">F</span> <span class="o">=</span> <span class="n">GF</span><span class="p">(</span><span class="mi">13</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">length</span><span class="p">,</span> <span class="n">dimension</span> <span class="o">=</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">6</span>
+<span class="gp">sage:</span> <span class="n">evaluation_pts</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">list</span><span class="p">()[:</span><span class="n">length</span><span class="p">]</span>
+<span class="gp">sage:</span> <span class="n">column_mults</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">list</span><span class="p">()[</span><span class="mi">1</span><span class="p">:</span><span class="n">length</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span>
+<span class="gp">sage:</span> <span class="n">C</span> <span class="o">=</span> <span class="n">codes</span><span class="o">.</span><span class="n">GeneralizedReedSolomonCode</span><span class="p">(</span><span class="n">evaluation_pts</span><span class="p">,</span> <span class="n">dimension</span><span class="p">,</span> <span class="n">column_mults</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--5-input--2" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">F</span> <span class="o">=</span> <span class="n">GF</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">13</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">length</span><span class="p">,</span> <span class="n">dimension</span> <span class="o">=</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">12</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">evaluation_pts</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">list</span><span class="p">()[:</span><span class="n">length</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">column_mults</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">list</span><span class="p">()[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">):</span><span class="n">length</span><span class="o">+</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span> <span class="o">=</span> <span class="n">codes</span><span class="o">.</span><span class="n">GeneralizedReedSolomonCode</span><span class="p">(</span><span class="n">evaluation_pts</span><span class="p">,</span> <span class="n">dimension</span><span class="p">,</span> <span class="n">column_mults</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Our GRS code is now created. We can ask for its parameters, as we did in the
+previous section:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--6-input--1" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">length</span><span class="p">()</span>
+<span class="go">12</span>
+<span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">dimension</span><span class="p">()</span>
+<span class="go">6</span>
+<span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">base_ring</span><span class="p">()</span>
+<span class="go">Finite Field of size 13</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--6-input--2" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">length</span><span class="p">()</span>
+<span class="go">12</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">dimension</span><span class="p">()</span>
+<span class="go">6</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">base_ring</span><span class="p">()</span>
+<span class="go">Finite Field of size 13</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>It is also possible to ask for the evaluation points and
+the column multipliers by calling
+<a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/coding/sage/coding/grs_code.html#sage.coding.grs_code.GeneralizedReedSolomonCode.evaluation_points" title="(in Coding Theory v10.10)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sage.coding.grs_code.GeneralizedReedSolomonCode.evaluation_points()</span></code></a> and
+<a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/coding/sage/coding/grs_code.html#sage.coding.grs_code.GeneralizedReedSolomonCode.column_multipliers" title="(in Coding Theory v10.10)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sage.coding.grs_code.GeneralizedReedSolomonCode.column_multipliers()</span></code></a>.</p>
+<p>Now, if you know some theory for GRS codes, you know that it’s especially easy
+to compute their minimum distance, which is:
+<span class="math notranslate nohighlight">\(d = n - k + 1\)</span>, where <span class="math notranslate nohighlight">\(n\)</span> is the length of the code and
+<span class="math notranslate nohighlight">\(k\)</span> is the dimension of the code.</p>
+<p class="with-sage-tab with-python-tab">Because Sage knows <code class="docutils literal notranslate"><span class="pre">C</span></code> is a GRS code, it will not run the exhaustive
+search algorithm presented in section I to find <code class="docutils literal notranslate"><span class="pre">C</span></code>’s minimum distance
+but use the operation introduced above. And you instantly get:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--7-input--1" name="tab-set--7" type="radio" /><label class="tab-label" for="tab-set--7-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">minimum_distance</span><span class="p">()</span>
+<span class="go">7</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--7-input--2" name="tab-set--7" type="radio" /><label class="tab-label" for="tab-set--7-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">minimum_distance</span><span class="p">()</span>
+<span class="go">7</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">All these parameters are summarized inside the string representation
+of our code:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--8-input--1" name="tab-set--8" type="radio" /><label class="tab-label" for="tab-set--8-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">C</span>
+<span class="go">[12, 6, 7] Generalized Reed-Solomon Code over GF(13)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--8-input--2" name="tab-set--8" type="radio" /><label class="tab-label" for="tab-set--8-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span>
+<span class="go">[12, 6, 7] Generalized Reed-Solomon Code over GF(13)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Writing proper classes for code families is a work in progress.
+Some constructions under <code class="docutils literal notranslate"><span class="pre">codes.&lt;tab&gt;</span></code> might thus be functions which
+build a generic linear code, and in that case are only able to use
+generic algorithms.
+Please refer to the documentation of a construction to check if it
+is a function or a class.</p>
+</div>
+</section>
+<section id="ii-2-encode-and-decode-in-sage">
+<h3><a class="toc-backref" href="#id5" role="doc-backlink">II.2 Encode and decode in Sage</a><a class="headerlink" href="#ii-2-encode-and-decode-in-sage" title="Link to this heading">¶</a></h3>
+<p>In the previous part, we learnt how to find specific code families
+in Sage and create instances of these families.</p>
+<p>In this part, we will learn how to encode and decode.</p>
+<p>First of all, we want to generate a codeword to play with.
+There is two different ways to do that:</p>
+<ul>
+<li><p class="with-sage-tab with-python-tab">It is possible to just generate a random element of our code, as follows:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--9-input--1" name="tab-set--9" type="radio" /><label class="tab-label" for="tab-set--9-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">c</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">random_element</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">C</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--9-input--2" name="tab-set--9" type="radio" /><label class="tab-label" for="tab-set--9-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">c</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">random_element</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">C</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+</li>
+<li><p class="with-sage-tab with-python-tab">Alternatively, we can create a message and then encode it into a codeword:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--10-input--1" name="tab-set--10" type="radio" /><label class="tab-label" for="tab-set--10-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">msg</span> <span class="o">=</span> <span class="n">random_vector</span><span class="p">(</span><span class="n">C</span><span class="o">.</span><span class="n">base_field</span><span class="p">(),</span> <span class="n">C</span><span class="o">.</span><span class="n">dimension</span><span class="p">())</span>
+<span class="gp">sage:</span> <span class="n">c</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">C</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--10-input--2" name="tab-set--10" type="radio" /><label class="tab-label" for="tab-set--10-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">msg</span> <span class="o">=</span> <span class="n">random_vector</span><span class="p">(</span><span class="n">C</span><span class="o">.</span><span class="n">base_field</span><span class="p">(),</span> <span class="n">C</span><span class="o">.</span><span class="n">dimension</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">c</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">C</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+</li>
+</ul>
+<p class="with-sage-tab with-python-tab">Either way, we obtained a codeword.
+So, we might want to put some errors in it, and try to correct these
+errors afterwards. We can obviously do it by changing the values at
+some random positions of our codeword, but we propose here something
+more general: communication channels.
+<a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/coding/sage/coding/channel.html#sage.coding.channel.Channel" title="(in Coding Theory v10.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">sage.coding.channel.Channel</span></code></a> objects are meant
+as abstractions for communication channels and for manipulation of
+data representation. In this case, we want to emulate a communication channel
+which adds some, but not too many, errors to a transmitted word:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--11-input--1" name="tab-set--11" type="radio" /><label class="tab-label" for="tab-set--11-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">err</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="gp">sage:</span> <span class="n">Chan</span> <span class="o">=</span> <span class="n">channels</span><span class="o">.</span><span class="n">StaticErrorRateChannel</span><span class="p">(</span><span class="n">C</span><span class="o">.</span><span class="n">ambient_space</span><span class="p">(),</span> <span class="n">err</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">Chan</span>
+<span class="go">Static error rate channel creating 3 errors, of input and output space Vector space of dimension 12 over Finite Field of size 13</span>
+<span class="gp">sage:</span> <span class="n">r</span> <span class="o">=</span> <span class="n">Chan</span><span class="o">.</span><span class="n">transmit</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="nb">len</span><span class="p">((</span><span class="n">c</span><span class="o">-</span><span class="n">r</span><span class="p">)</span><span class="o">.</span><span class="n">nonzero_positions</span><span class="p">())</span>
+<span class="go">3</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--11-input--2" name="tab-set--11" type="radio" /><label class="tab-label" for="tab-set--11-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">err</span> <span class="o">=</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">Chan</span> <span class="o">=</span> <span class="n">channels</span><span class="o">.</span><span class="n">StaticErrorRateChannel</span><span class="p">(</span><span class="n">C</span><span class="o">.</span><span class="n">ambient_space</span><span class="p">(),</span> <span class="n">err</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">Chan</span>
+<span class="go">Static error rate channel creating 3 errors, of input and output space Vector space of dimension 12 over Finite Field of size 13</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">r</span> <span class="o">=</span> <span class="n">Chan</span><span class="o">.</span><span class="n">transmit</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">len</span><span class="p">((</span><span class="n">c</span><span class="o">-</span><span class="n">r</span><span class="p">)</span><span class="o">.</span><span class="n">nonzero_positions</span><span class="p">())</span>
+<span class="go">3</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>If you want to learn more on Channels, please refer to section IV
+of this tutorial.</p>
+<p class="with-sage-tab with-python-tab">Thanks to our channel, we got a “received word`, <code class="docutils literal notranslate"><span class="pre">r</span></code>, as a codeword
+with errors on it. We can try to correct the errors and recover the
+original codeword:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--12-input--1" name="tab-set--12" type="radio" /><label class="tab-label" for="tab-set--12-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">c_dec</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">decode_to_code</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">c_dec</span> <span class="o">==</span> <span class="n">c</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--12-input--2" name="tab-set--12" type="radio" /><label class="tab-label" for="tab-set--12-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">c_dec</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">decode_to_code</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">c_dec</span> <span class="o">==</span> <span class="n">c</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Perhaps we want the original <em>message</em> back rather than the codeword.
+All we have to do then is to <em>unencode</em> it back to the message space:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--13-input--1" name="tab-set--13" type="radio" /><label class="tab-label" for="tab-set--13-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">m_unenc</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">unencode</span><span class="p">(</span><span class="n">c_dec</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">m_unenc</span> <span class="o">==</span> <span class="n">msg</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--13-input--2" name="tab-set--13" type="radio" /><label class="tab-label" for="tab-set--13-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m_unenc</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">unencode</span><span class="p">(</span><span class="n">c_dec</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m_unenc</span> <span class="o">==</span> <span class="n">msg</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">It is also possible to perform the two previous operations
+(correct the errors and recover the original message) in one line,
+as illustrated below:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--14-input--1" name="tab-set--14" type="radio" /><label class="tab-label" for="tab-set--14-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">m_unenc2</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">decode_to_message</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">m_unenc2</span> <span class="o">==</span> <span class="n">msg</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--14-input--2" name="tab-set--14" type="radio" /><label class="tab-label" for="tab-set--14-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m_unenc2</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">decode_to_message</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">m_unenc2</span> <span class="o">==</span> <span class="n">msg</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="iii-a-deeper-view-of-the-encoder-and-decoder-structure">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">III. A deeper view of the Encoder and Decoder structure</a><a class="headerlink" href="#iii-a-deeper-view-of-the-encoder-and-decoder-structure" title="Link to this heading">¶</a></h2>
+<p>In the previous section, we saw that encoding, decoding and unencoding
+a vector can be easily done using methods directly on the code object.
+These methods are actually shortcuts, added for usability, for when one
+does not care more specifically about how encoding and decoding takes place.
+At some point, however, one might need more control.</p>
+<p>This section will thus go into details on the mechanism
+of Encoders and Decoders.</p>
+<p>At the core, the three mentioned operations are handled by
+<a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/coding/sage/coding/encoder.html#sage.coding.encoder.Encoder" title="(in Coding Theory v10.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">sage.coding.encoder.Encoder</span></code></a> and
+<a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/coding/sage/coding/decoder.html#sage.coding.decoder.Decoder" title="(in Coding Theory v10.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">sage.coding.decoder.Decoder</span></code></a>.
+These objects possess their own methods to
+operate on words. When one calls (as seen above):</p>
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="go">C.encode(msg)</span>
+</pre></div>
+</div>
+<p class="with-sage-tab with-python-tab">one actually calls the method <a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/coding/sage/coding/encoder.html#sage.coding.encoder.Encoder.encode" title="(in Coding Theory v10.10)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sage.coding.encoder.Encoder.encode()</span></code></a>
+on the default encoder of <code class="docutils literal notranslate"><span class="pre">C</span></code>.
+Every code object possess a list of encoders and decoders it can use.
+Let us see how one can explore this:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--15-input--1" name="tab-set--15" type="radio" /><label class="tab-label" for="tab-set--15-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">C</span> <span class="o">=</span> <span class="n">codes</span><span class="o">.</span><span class="n">GeneralizedReedSolomonCode</span><span class="p">(</span><span class="n">GF</span><span class="p">(</span><span class="mi">59</span><span class="p">)</span><span class="o">.</span><span class="n">list</span><span class="p">()[:</span><span class="mi">40</span><span class="p">],</span> <span class="mi">12</span><span class="p">,</span> <span class="n">GF</span><span class="p">(</span><span class="mi">59</span><span class="p">)</span><span class="o">.</span><span class="n">list</span><span class="p">()[</span><span class="mi">1</span><span class="p">:</span><span class="mi">41</span><span class="p">])</span>
+<span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">encoders_available</span><span class="p">()</span>
+<span class="go">[&#39;EvaluationPolynomial&#39;, &#39;EvaluationVector&#39;, &#39;Systematic&#39;]</span>
+<span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">decoders_available</span><span class="p">()</span>
+<span class="go">[&#39;BerlekampWelch&#39;,</span>
+<span class="go"> &#39;ErrorErasure&#39;,</span>
+<span class="go"> &#39;Gao&#39;,</span>
+<span class="go"> &#39;GuruswamiSudan&#39;,</span>
+<span class="go"> &#39;InformationSet&#39;,</span>
+<span class="go"> &#39;KeyEquationSyndrome&#39;,</span>
+<span class="go"> &#39;NearestNeighbor&#39;,</span>
+<span class="go"> &#39;Syndrome&#39;]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--15-input--2" name="tab-set--15" type="radio" /><label class="tab-label" for="tab-set--15-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span> <span class="o">=</span> <span class="n">codes</span><span class="o">.</span><span class="n">GeneralizedReedSolomonCode</span><span class="p">(</span><span class="n">GF</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">59</span><span class="p">))</span><span class="o">.</span><span class="n">list</span><span class="p">()[:</span><span class="n">Integer</span><span class="p">(</span><span class="mi">40</span><span class="p">)],</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">12</span><span class="p">),</span> <span class="n">GF</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">59</span><span class="p">))</span><span class="o">.</span><span class="n">list</span><span class="p">()[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">):</span><span class="n">Integer</span><span class="p">(</span><span class="mi">41</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">encoders_available</span><span class="p">()</span>
+<span class="go">[&#39;EvaluationPolynomial&#39;, &#39;EvaluationVector&#39;, &#39;Systematic&#39;]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">decoders_available</span><span class="p">()</span>
+<span class="go">[&#39;BerlekampWelch&#39;,</span>
+<span class="go"> &#39;ErrorErasure&#39;,</span>
+<span class="go"> &#39;Gao&#39;,</span>
+<span class="go"> &#39;GuruswamiSudan&#39;,</span>
+<span class="go"> &#39;InformationSet&#39;,</span>
+<span class="go"> &#39;KeyEquationSyndrome&#39;,</span>
+<span class="go"> &#39;NearestNeighbor&#39;,</span>
+<span class="go"> &#39;Syndrome&#39;]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">We got a list of the available encoders and decoders for our GRS code.
+Rather than using the default ones as we did before,
+we can now ask for specific encoder and decoder:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--16-input--1" name="tab-set--16" type="radio" /><label class="tab-label" for="tab-set--16-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">Evect</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">encoder</span><span class="p">(</span><span class="s2">&quot;EvaluationVector&quot;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">Evect</span>
+<span class="go">Evaluation vector-style encoder for [40, 12, 29] Generalized Reed-Solomon Code over GF(59)</span>
+<span class="gp">sage:</span> <span class="nb">type</span><span class="p">(</span><span class="n">Evect</span><span class="p">)</span>
+<span class="go">&lt;class &#39;sage.coding.grs_code.GRSEvaluationVectorEncoder&#39;&gt;</span>
+<span class="gp">sage:</span> <span class="n">msg</span> <span class="o">=</span> <span class="n">random_vector</span><span class="p">(</span><span class="n">GF</span><span class="p">(</span><span class="mi">59</span><span class="p">),</span> <span class="n">C</span><span class="o">.</span><span class="n">dimension</span><span class="p">())</span> <span class="c1">#random</span>
+<span class="gp">sage:</span> <span class="n">c</span> <span class="o">=</span> <span class="n">Evect</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">NN</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">decoder</span><span class="p">(</span><span class="s2">&quot;NearestNeighbor&quot;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">NN</span>
+<span class="go">Nearest neighbor decoder for [40, 12, 29] Generalized Reed-Solomon Code over GF(59)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--16-input--2" name="tab-set--16" type="radio" /><label class="tab-label" for="tab-set--16-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">Evect</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">encoder</span><span class="p">(</span><span class="s2">&quot;EvaluationVector&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">Evect</span>
+<span class="go">Evaluation vector-style encoder for [40, 12, 29] Generalized Reed-Solomon Code over GF(59)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="nb">type</span><span class="p">(</span><span class="n">Evect</span><span class="p">)</span>
+<span class="go">&lt;class &#39;sage.coding.grs_code.GRSEvaluationVectorEncoder&#39;&gt;</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">msg</span> <span class="o">=</span> <span class="n">random_vector</span><span class="p">(</span><span class="n">GF</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">59</span><span class="p">)),</span> <span class="n">C</span><span class="o">.</span><span class="n">dimension</span><span class="p">())</span> <span class="c1">#random</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">c</span> <span class="o">=</span> <span class="n">Evect</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">NN</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">decoder</span><span class="p">(</span><span class="s2">&quot;NearestNeighbor&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">NN</span>
+<span class="go">Nearest neighbor decoder for [40, 12, 29] Generalized Reed-Solomon Code over GF(59)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Calling:</p>
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="go">C.encoder(encoder_name)</span>
+</pre></div>
+</div>
+<p>is actually a short-hand for constructing the encoder manually,
+by calling the constructor for
+<a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/coding/sage/coding/grs_code.html#sage.coding.grs_code.GRSEvaluationVectorEncoder" title="(in Coding Theory v10.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">sage.coding.grs_code.GRSEvaluationVectorEncoder</span></code></a> yourself.
+If you don’t supply <code class="docutils literal notranslate"><span class="pre">encoder_name</span></code> to
+<a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/coding/sage/coding/abstract_code.html#sage.coding.abstract_code.AbstractCode.encoder" title="(in Coding Theory v10.10)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sage.coding.abstract_code.AbstractCode.encoder()</span></code></a>
+you get the default encoder for the code.
+<a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/coding/sage/coding/abstract_code.html#sage.coding.abstract_code.AbstractCode.encoder" title="(in Coding Theory v10.10)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sage.coding.abstract_code.AbstractCode.encoder()</span></code></a>
+also has an important side-effect: <strong>it caches the constructed encoder</strong>
+before returning it. This means that each time one will access the same
+<code class="docutils literal notranslate"><span class="pre">EvaluationVector</span></code> encoder for <code class="docutils literal notranslate"><span class="pre">C</span></code>, which saves construction time.</p>
+<p>All the above things are similar for Decoders.
+This reinforces that Encoders and Decoders are rarely constructed but used
+many times, which allows them to perform expensive precomputation
+at construction or first use, for the benefit of future use.</p>
+<p>This gives a good idea of how the elements work internally.
+Let us now go a bit more into details on specific points.</p>
+<section id="iii-1-message-spaces">
+<h3><a class="toc-backref" href="#id7" role="doc-backlink">III.1 Message spaces</a><a class="headerlink" href="#iii-1-message-spaces" title="Link to this heading">¶</a></h3>
+<p class="with-sage-tab with-python-tab">The point of an Encoder is to encode messages into the code.
+These messages are often just vectors over the base field of the code
+and whose length matches the code’s dimension.
+But it could be anything: vectors over other fields, polynomials, or even
+something quite different.
+Therefore, each Encoder has a <a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/coding/sage/coding/encoder.html#sage.coding.encoder.Encoder.message_space" title="(in Coding Theory v10.10)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sage.coding.encoder.Encoder.message_space()</span></code></a>.
+For instance, we saw earlier that our GRS code has two possible encoders;
+let us investigate the one we left behind in the part just before:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--17-input--1" name="tab-set--17" type="radio" /><label class="tab-label" for="tab-set--17-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">Epoly</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">encoder</span><span class="p">(</span><span class="s2">&quot;EvaluationPolynomial&quot;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">Epoly</span>
+<span class="go">Evaluation polynomial-style encoder for [40, 12, 29] Generalized Reed-Solomon Code over GF(59)</span>
+<span class="gp">sage:</span> <span class="n">Epoly</span><span class="o">.</span><span class="n">message_space</span><span class="p">()</span>
+<span class="go">Univariate Polynomial Ring in x over Finite Field of size 59</span>
+<span class="gp">sage:</span> <span class="n">msg_p</span> <span class="o">=</span> <span class="n">Epoly</span><span class="o">.</span><span class="n">message_space</span><span class="p">()</span><span class="o">.</span><span class="n">random_element</span><span class="p">(</span><span class="n">degree</span><span class="o">=</span><span class="n">C</span><span class="o">.</span><span class="n">dimension</span><span class="p">()</span><span class="o">-</span><span class="mi">1</span><span class="p">);</span> <span class="n">msg_p</span> <span class="c1">#random</span>
+<span class="go">31*x^11 + 49*x^10 + 56*x^9 + 31*x^8 + 36*x^6 + 58*x^5 + 9*x^4 + 17*x^3 + 29*x^2 + 50*x + 46</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--17-input--2" name="tab-set--17" type="radio" /><label class="tab-label" for="tab-set--17-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">Epoly</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">encoder</span><span class="p">(</span><span class="s2">&quot;EvaluationPolynomial&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">Epoly</span>
+<span class="go">Evaluation polynomial-style encoder for [40, 12, 29] Generalized Reed-Solomon Code over GF(59)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">Epoly</span><span class="o">.</span><span class="n">message_space</span><span class="p">()</span>
+<span class="go">Univariate Polynomial Ring in x over Finite Field of size 59</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">msg_p</span> <span class="o">=</span> <span class="n">Epoly</span><span class="o">.</span><span class="n">message_space</span><span class="p">()</span><span class="o">.</span><span class="n">random_element</span><span class="p">(</span><span class="n">degree</span><span class="o">=</span><span class="n">C</span><span class="o">.</span><span class="n">dimension</span><span class="p">()</span><span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">));</span> <span class="n">msg_p</span> <span class="c1">#random</span>
+<span class="go">31*x^11 + 49*x^10 + 56*x^9 + 31*x^8 + 36*x^6 + 58*x^5 + 9*x^4 + 17*x^3 + 29*x^2 + 50*x + 46</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Epoly</span></code> reflects that GRS codes are often constructed
+as evaluations of polynomials, and that a natural way to consider
+their messages is as polynomials of degree at most <span class="math notranslate nohighlight">\(k-1\)</span>,
+where <span class="math notranslate nohighlight">\(k\)</span> is the dimension of the code.
+Notice that the message space of <code class="docutils literal notranslate"><span class="pre">Epoly</span></code> is all univariate polynomials:
+<code class="docutils literal notranslate"><span class="pre">message_space</span></code> is the ambient space of the messages, and sometimes an Encoder
+demands that the messages are actually picked from a subspace hereof.</p>
+<p>The default encoder of a code always has a vector space as message space,
+so when we call
+<a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/coding/sage/coding/abstract_code.html#sage.coding.abstract_code.AbstractCode.decode_to_message" title="(in Coding Theory v10.10)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sage.coding.abstract_code.AbstractCode.decode_to_message()</span></code></a> or
+<a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/coding/sage/coding/abstract_code.html#sage.coding.abstract_code.AbstractCode.unencode" title="(in Coding Theory v10.10)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sage.coding.abstract_code.AbstractCode.unencode()</span></code></a> on the code itself,
+as illustrated on the first example, this will always return
+vectors whose length is the dimension of the code.</p>
+</section>
+<section id="iii-2-generator-matrices">
+<h3><a class="toc-backref" href="#id8" role="doc-backlink">III.2 Generator matrices</a><a class="headerlink" href="#iii-2-generator-matrices" title="Link to this heading">¶</a></h3>
+<p>Whenever the message space of an Encoder is a vector space
+and it encodes using a linear map, the Encoder will
+possess a generator matrix (note that this notion does not
+make sense for other types of encoders), which specifies that linear map.</p>
+<p>Generator matrices have been placed on Encoder objects since a code
+has many generator matrices, and each of these will encode messages differently.
+One will also find
+<a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/coding/sage/coding/linear_code_no_metric.html#sage.coding.linear_code_no_metric.AbstractLinearCodeNoMetric.generator_matrix" title="(in Coding Theory v10.10)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sage.coding.linear_code_no_metric.AbstractLinearCodeNoMetric.generator_matrix()</span></code></a>
+on code objects, but this is again simply a convenience method which forwards
+the query to the default encoder.</p>
+<p class="with-sage-tab with-python-tab">Let us see this in Sage, using the first encoder we constructed:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--18-input--1" name="tab-set--18" type="radio" /><label class="tab-label" for="tab-set--18-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">Evect</span><span class="o">.</span><span class="n">message_space</span><span class="p">()</span>
+<span class="go">Vector space of dimension 12 over Finite Field of size 59</span>
+<span class="gp">sage:</span> <span class="n">G</span> <span class="o">=</span> <span class="n">Evect</span><span class="o">.</span><span class="n">generator_matrix</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">G</span> <span class="o">==</span> <span class="n">C</span><span class="o">.</span><span class="n">generator_matrix</span><span class="p">()</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--18-input--2" name="tab-set--18" type="radio" /><label class="tab-label" for="tab-set--18-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">Evect</span><span class="o">.</span><span class="n">message_space</span><span class="p">()</span>
+<span class="go">Vector space of dimension 12 over Finite Field of size 59</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span> <span class="o">=</span> <span class="n">Evect</span><span class="o">.</span><span class="n">generator_matrix</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span> <span class="o">==</span> <span class="n">C</span><span class="o">.</span><span class="n">generator_matrix</span><span class="p">()</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="iii-3-decoders-and-messages">
+<h3><a class="toc-backref" href="#id9" role="doc-backlink">III.3 Decoders and messages</a><a class="headerlink" href="#iii-3-decoders-and-messages" title="Link to this heading">¶</a></h3>
+<p>As we saw before, any code has two generic methods for decoding, called
+<code class="docutils literal notranslate"><span class="pre">decode_to_codeword</span></code> and <code class="docutils literal notranslate"><span class="pre">decode_to_message</span></code>.
+Every Decoder also has these two methods, and the methods on the code
+simply forward the calls to the default decoder of this code.</p>
+<p>There are two reasons for having these two methods: convenience and speed.
+Convenience is clear: having both methods provides a useful shortcut
+depending on the user’s needs.
+Concerning speed, some decoders naturally decode directly to a codeword,
+while others directly to a message space.
+Supporting both methods therefore avoids unnecessary work
+in encoding and unencoding.</p>
+<p class="with-sage-tab with-python-tab">However, <code class="docutils literal notranslate"><span class="pre">decode_to_message</span></code> implies that there is a message space
+and an encoding from that space to the code behind the scenes.
+A Decoder has methods <code class="docutils literal notranslate"><span class="pre">message_space</span></code> and <code class="docutils literal notranslate"><span class="pre">connected_encoder</span></code>
+to inform the user about this. Let us illustrate that by a long example:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--19-input--1" name="tab-set--19" type="radio" /><label class="tab-label" for="tab-set--19-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">C</span> <span class="o">=</span> <span class="n">codes</span><span class="o">.</span><span class="n">GeneralizedReedSolomonCode</span><span class="p">(</span><span class="n">GF</span><span class="p">(</span><span class="mi">59</span><span class="p">)</span><span class="o">.</span><span class="n">list</span><span class="p">()[</span><span class="mi">1</span><span class="p">:</span><span class="mi">41</span><span class="p">],</span> <span class="mi">3</span><span class="p">,</span> <span class="n">GF</span><span class="p">(</span><span class="mi">59</span><span class="p">)</span><span class="o">.</span><span class="n">list</span><span class="p">()[</span><span class="mi">1</span><span class="p">:</span><span class="mi">41</span><span class="p">])</span>
+<span class="gp">sage:</span> <span class="n">c</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">random_element</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">C</span>
+<span class="go">True</span>
+
+<span class="go">#Create two decoders: Syndrome and Gao</span>
+<span class="gp">sage:</span> <span class="n">Syn</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">decoder</span><span class="p">(</span><span class="s2">&quot;KeyEquationSyndrome&quot;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">Gao</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">decoder</span><span class="p">(</span><span class="s2">&quot;Gao&quot;</span><span class="p">)</span>
+
+<span class="go">#Check their message spaces</span>
+<span class="gp">sage:</span> <span class="n">Syn</span><span class="o">.</span><span class="n">message_space</span><span class="p">()</span>
+<span class="go">Vector space of dimension 3 over Finite Field of size 59</span>
+<span class="gp">sage:</span> <span class="n">Gao</span><span class="o">.</span><span class="n">message_space</span><span class="p">()</span>
+<span class="go">Univariate Polynomial Ring in x over Finite Field of size 59</span>
+
+<span class="go">#and now we unencode</span>
+<span class="gp">sage:</span> <span class="n">Syn</span><span class="o">.</span><span class="n">decode_to_message</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="c1">#random</span>
+<span class="go">(55,9,43)</span>
+
+<span class="gp">sage:</span> <span class="n">Gao</span><span class="o">.</span><span class="n">decode_to_message</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="c1">#random</span>
+<span class="go">43*x^2 + 9*x + 55</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--19-input--2" name="tab-set--19" type="radio" /><label class="tab-label" for="tab-set--19-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span> <span class="o">=</span> <span class="n">codes</span><span class="o">.</span><span class="n">GeneralizedReedSolomonCode</span><span class="p">(</span><span class="n">GF</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">59</span><span class="p">))</span><span class="o">.</span><span class="n">list</span><span class="p">()[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">):</span><span class="n">Integer</span><span class="p">(</span><span class="mi">41</span><span class="p">)],</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">GF</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">59</span><span class="p">))</span><span class="o">.</span><span class="n">list</span><span class="p">()[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">):</span><span class="n">Integer</span><span class="p">(</span><span class="mi">41</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">c</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">random_element</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">C</span>
+<span class="go">True</span>
+
+<span class="go">#Create two decoders: Syndrome and Gao</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">Syn</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">decoder</span><span class="p">(</span><span class="s2">&quot;KeyEquationSyndrome&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">Gao</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">decoder</span><span class="p">(</span><span class="s2">&quot;Gao&quot;</span><span class="p">)</span>
+
+<span class="go">#Check their message spaces</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">Syn</span><span class="o">.</span><span class="n">message_space</span><span class="p">()</span>
+<span class="go">Vector space of dimension 3 over Finite Field of size 59</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">Gao</span><span class="o">.</span><span class="n">message_space</span><span class="p">()</span>
+<span class="go">Univariate Polynomial Ring in x over Finite Field of size 59</span>
+
+<span class="go">#and now we unencode</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">Syn</span><span class="o">.</span><span class="n">decode_to_message</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="c1">#random</span>
+<span class="go">(55,9,43)</span>
+
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">Gao</span><span class="o">.</span><span class="n">decode_to_message</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="c1">#random</span>
+<span class="go">43*x^2 + 9*x + 55</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="iv-a-deeper-look-at-channels">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">IV. A deeper look at channels</a><a class="headerlink" href="#iv-a-deeper-look-at-channels" title="Link to this heading">¶</a></h2>
+<p>In Section II, we briefly introduced the Channel objects as
+a way to put errors in a word.
+In this section, we will look deeper at their functionality and
+introduce a second Channel.</p>
+<blockquote>
+<div><div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Once again, we chose a specific class as a running example through
+all this section, as we do not want to make an exhaustive catalog
+of all channels.
+If one wants to get this list, one can access it by typing:</p>
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="go">channels.&lt;tab&gt;</span>
+</pre></div>
+</div>
+<p>in Sage.</p>
+</div>
+</div></blockquote>
+<p>Consider again the
+<a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/coding/sage/coding/channel.html#sage.coding.channel.StaticErrorRateChannel" title="(in Coding Theory v10.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">sage.coding.channel.StaticErrorRateChannel</span></code></a> from before.
+This is a channel that places errors in the transmitted vector
+but within controlled boundaries.
+We can describe these boundaries in two ways:</p>
+<ul>
+<li><p class="with-sage-tab with-python-tab">The first one was illustrated in Section II and consists in passing
+an integer, as shown below:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--20-input--1" name="tab-set--20" type="radio" /><label class="tab-label" for="tab-set--20-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">C</span> <span class="o">=</span> <span class="n">codes</span><span class="o">.</span><span class="n">GeneralizedReedSolomonCode</span><span class="p">(</span><span class="n">GF</span><span class="p">(</span><span class="mi">59</span><span class="p">)</span><span class="o">.</span><span class="n">list</span><span class="p">()[:</span><span class="mi">40</span><span class="p">],</span> <span class="mi">12</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">t</span> <span class="o">=</span> <span class="mi">14</span>
+<span class="gp">sage:</span> <span class="n">Chan</span> <span class="o">=</span> <span class="n">channels</span><span class="o">.</span><span class="n">StaticErrorRateChannel</span><span class="p">(</span><span class="n">C</span><span class="o">.</span><span class="n">ambient_space</span><span class="p">(),</span> <span class="n">t</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">Chan</span>
+<span class="go">Static error rate channel creating 14 errors, of input and output space Vector space of dimension 40 over Finite Field of size 59</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--20-input--2" name="tab-set--20" type="radio" /><label class="tab-label" for="tab-set--20-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span> <span class="o">=</span> <span class="n">codes</span><span class="o">.</span><span class="n">GeneralizedReedSolomonCode</span><span class="p">(</span><span class="n">GF</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">59</span><span class="p">))</span><span class="o">.</span><span class="n">list</span><span class="p">()[:</span><span class="n">Integer</span><span class="p">(</span><span class="mi">40</span><span class="p">)],</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">12</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">t</span> <span class="o">=</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">14</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">Chan</span> <span class="o">=</span> <span class="n">channels</span><span class="o">.</span><span class="n">StaticErrorRateChannel</span><span class="p">(</span><span class="n">C</span><span class="o">.</span><span class="n">ambient_space</span><span class="p">(),</span> <span class="n">t</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">Chan</span>
+<span class="go">Static error rate channel creating 14 errors, of input and output space Vector space of dimension 40 over Finite Field of size 59</span>
+</pre></div>
+</div>
+</div>
+</div>
+</li>
+<li><p class="with-sage-tab with-python-tab">We can also pass a tuple of two integers, the first smaller than the second.
+Then each time a word is transmitted, a random number of errors
+between these two integers will be added:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--21-input--1" name="tab-set--21" type="radio" /><label class="tab-label" for="tab-set--21-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">t</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">14</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">Chan</span> <span class="o">=</span> <span class="n">channels</span><span class="o">.</span><span class="n">StaticErrorRateChannel</span><span class="p">(</span><span class="n">C</span><span class="o">.</span><span class="n">ambient_space</span><span class="p">(),</span> <span class="n">t</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">Chan</span>
+<span class="go">Static error rate channel creating between 1 and 14 errors, of input and output space Vector space of dimension 40 over Finite Field of size 59</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--21-input--2" name="tab-set--21" type="radio" /><label class="tab-label" for="tab-set--21-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">t</span> <span class="o">=</span> <span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">14</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">Chan</span> <span class="o">=</span> <span class="n">channels</span><span class="o">.</span><span class="n">StaticErrorRateChannel</span><span class="p">(</span><span class="n">C</span><span class="o">.</span><span class="n">ambient_space</span><span class="p">(),</span> <span class="n">t</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">Chan</span>
+<span class="go">Static error rate channel creating between 1 and 14 errors, of input and output space Vector space of dimension 40 over Finite Field of size 59</span>
+</pre></div>
+</div>
+</div>
+</div>
+</li>
+</ul>
+<p class="with-sage-tab with-python-tab">We already know that a channel has a
+<a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/coding/sage/coding/channel.html#sage.coding.channel.Channel.transmit" title="(in Coding Theory v10.10)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sage.coding.channel.Channel.transmit()</span></code></a> method which will
+perform transmission over the channel; in this case it will return
+the transmitted word with some errors in it.
+This method will always check if the provided word belongs to
+the input space of the channel.
+In a case one is absolutely certain that one’s word is in the input space,
+one might want to avoid this check, which is time consuming - especially
+if one is simulating millions of transmissions.
+For this usage there is
+<a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/coding/sage/coding/channel.html#sage.coding.channel.Channel.transmit_unsafe" title="(in Coding Theory v10.10)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sage.coding.channel.Channel.transmit_unsafe()</span></code></a> which does
+the same as
+<a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/coding/sage/coding/channel.html#sage.coding.channel.Channel.transmit" title="(in Coding Theory v10.10)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sage.coding.channel.Channel.transmit()</span></code></a>
+but without checking the input, as illustrated thereafter:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--22-input--1" name="tab-set--22" type="radio" /><label class="tab-label" for="tab-set--22-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">c</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">random_element</span><span class="p">()</span>
+<span class="gp">sage:</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">C</span>
+<span class="go">True</span>
+<span class="gp">sage:</span> <span class="n">c_trans</span> <span class="o">=</span> <span class="n">Chan</span><span class="o">.</span><span class="n">transmit_unsafe</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">c_trans</span> <span class="ow">in</span> <span class="n">C</span>
+<span class="go">False</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--22-input--2" name="tab-set--22" type="radio" /><label class="tab-label" for="tab-set--22-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">c</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">random_element</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">C</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">c_trans</span> <span class="o">=</span> <span class="n">Chan</span><span class="o">.</span><span class="n">transmit_unsafe</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">c_trans</span> <span class="ow">in</span> <span class="n">C</span>
+<span class="go">False</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Note there exists a useful shortcut for
+<a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/coding/sage/coding/channel.html#sage.coding.channel.Channel.transmit" title="(in Coding Theory v10.10)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sage.coding.channel.Channel.transmit()</span></code></a></p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--23-input--1" name="tab-set--23" type="radio" /><label class="tab-label" for="tab-set--23-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">r</span> <span class="o">=</span> <span class="n">Chan</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">C</span>
+<span class="go">False</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--23-input--2" name="tab-set--23" type="radio" /><label class="tab-label" for="tab-set--23-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">r</span> <span class="o">=</span> <span class="n">Chan</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">C</span>
+<span class="go">False</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="a-channel-for-errors-and-erasures">
+<h3><a class="toc-backref" href="#id11" role="doc-backlink">A channel for errors and erasures</a><a class="headerlink" href="#a-channel-for-errors-and-erasures" title="Link to this heading">¶</a></h3>
+<p class="with-sage-tab with-python-tab">Let us introduce a new Channel object which adds errors and erasures.
+When it transmits a word, it both adds some errors
+as well as it erases some positions:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--24-input--1" name="tab-set--24" type="radio" /><label class="tab-label" for="tab-set--24-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">Chan</span> <span class="o">=</span> <span class="n">channels</span><span class="o">.</span><span class="n">ErrorErasureChannel</span><span class="p">(</span><span class="n">C</span><span class="o">.</span><span class="n">ambient_space</span><span class="p">(),</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">Chan</span>
+<span class="go">Error-and-erasure channel creating 3 errors and 4 erasures of input space Vector space of dimension 40 over Finite Field of size 59 and output space The Cartesian product of (Vector space of dimension 40 over Finite Field of size 59, Vector space of dimension 40 over Finite Field of size 2)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--24-input--2" name="tab-set--24" type="radio" /><label class="tab-label" for="tab-set--24-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">Chan</span> <span class="o">=</span> <span class="n">channels</span><span class="o">.</span><span class="n">ErrorErasureChannel</span><span class="p">(</span><span class="n">C</span><span class="o">.</span><span class="n">ambient_space</span><span class="p">(),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">Chan</span>
+<span class="go">Error-and-erasure channel creating 3 errors and 4 erasures of input space Vector space of dimension 40 over Finite Field of size 59 and output space The Cartesian product of (Vector space of dimension 40 over Finite Field of size 59, Vector space of dimension 40 over Finite Field of size 2)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">The first parameter is the input space of the channel.
+The next two are (respectively) the number of errors
+and the number or erasures.
+Each of these can be tuples too, just as it was with
+<a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/coding/sage/coding/channel.html#sage.coding.channel.StaticErrorRateChannel" title="(in Coding Theory v10.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">sage.coding.channel.StaticErrorRateChannel</span></code></a>.
+As opposed to this channel though, the output of
+<a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/coding/sage/coding/channel.html#sage.coding.channel.ErrorErasureChannel" title="(in Coding Theory v10.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">sage.coding.channel.ErrorErasureChannel</span></code></a>
+is not the same as its input space, i.e. the ambient space of C.
+Rather, it will return two vectors: the first is the transmitted word
+with the errors added and erased positions set to 0.
+The second one is the erasure vector whose erased positions contain ones.
+This is reflected in <a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/coding/sage/coding/channel.html#sage.coding.channel.Channel.output_space" title="(in Coding Theory v10.10)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sage.coding.channel.Channel.output_space()</span></code></a>:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--25-input--1" name="tab-set--25" type="radio" /><label class="tab-label" for="tab-set--25-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">C</span> <span class="o">=</span> <span class="n">codes</span><span class="o">.</span><span class="n">random_linear_code</span><span class="p">(</span><span class="n">GF</span><span class="p">(</span><span class="mi">7</span><span class="p">),</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">Chan</span><span class="o">.</span><span class="n">output_space</span><span class="p">()</span>
+<span class="go">The Cartesian product of (Vector space of dimension 40 over Finite Field of size 59, Vector space of dimension 40 over Finite Field of size 2)</span>
+<span class="gp">sage:</span> <span class="n">Chan</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="c1"># random</span>
+<span class="go">((0, 3, 6, 4, 4, 0, 1, 0, 0, 1),</span>
+<span class="go"> (1, 0, 0, 0, 0, 1, 0, 0, 1, 0))</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--25-input--2" name="tab-set--25" type="radio" /><label class="tab-label" for="tab-set--25-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span> <span class="o">=</span> <span class="n">codes</span><span class="o">.</span><span class="n">random_linear_code</span><span class="p">(</span><span class="n">GF</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">7</span><span class="p">)),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">Chan</span><span class="o">.</span><span class="n">output_space</span><span class="p">()</span>
+<span class="go">The Cartesian product of (Vector space of dimension 40 over Finite Field of size 59, Vector space of dimension 40 over Finite Field of size 2)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">Chan</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="c1"># random</span>
+<span class="go">((0, 3, 6, 4, 4, 0, 1, 0, 0, 1),</span>
+<span class="go"> (1, 0, 0, 0, 0, 1, 0, 0, 1, 0))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Note it is guaranteed by construction that errors and erasures
+will never overlap, so when you ask for <code class="docutils literal notranslate"><span class="pre">e</span></code> errors and <code class="docutils literal notranslate"><span class="pre">t</span></code> erasures,
+you will always receive a vector with <code class="docutils literal notranslate"><span class="pre">e</span></code> errors and <code class="docutils literal notranslate"><span class="pre">t</span></code> erased positions.</p>
+</section>
+</section>
+<section id="v-codes-in-general">
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">V. Codes in General</a><a class="headerlink" href="#v-codes-in-general" title="Link to this heading">¶</a></h2>
+<p>So far we have talked only about codes which are linear and over the Hamming
+metric. Sage also supports codes which are non-linear and/or over a different
+metric. Since working with these usually involves creating new classes, they are
+covered in detail in <a class="reference internal" href="structures_in_coding_theory.html#structures-in-coding-theory"><span class="std std-ref">How to write your own classes for coding theory</span></a>.</p>
+<p>For this tutorial, we include a small example of a linear code over the rank
+metric. Unlike the Hamming metric, where the distance between two words is the
+number of positions in which their differ, rank metric takes distance to be the
+rank of the difference of two codewords, which are represented as matrices.</p>
+<p class="with-sage-tab with-python-tab">We are going to create a generic linear code over the rank metric without any
+additional structure. To build such a code, we only need a generator matrix:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--26-input--1" name="tab-set--26" type="radio" /><label class="tab-label" for="tab-set--26-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">G</span> <span class="o">=</span> <span class="n">Matrix</span><span class="p">(</span><span class="n">GF</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]])</span>
+<span class="gp">sage:</span> <span class="n">C</span> <span class="o">=</span> <span class="n">codes</span><span class="o">.</span><span class="n">LinearRankMetricCode</span><span class="p">(</span><span class="n">G</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--26-input--2" name="tab-set--26" type="radio" /><label class="tab-label" for="tab-set--26-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G</span> <span class="o">=</span> <span class="n">Matrix</span><span class="p">(</span><span class="n">GF</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">)),</span> <span class="p">[[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)],</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)]])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span> <span class="o">=</span> <span class="n">codes</span><span class="o">.</span><span class="n">LinearRankMetricCode</span><span class="p">(</span><span class="n">G</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>We can do all the things that we did with our example of a linear code over the
+Hamming metric. Therefore we are going to focus on the different metric.</p>
+<p class="with-sage-tab with-python-tab">Take a word in our code:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--27-input--1" name="tab-set--27" type="radio" /><label class="tab-label" for="tab-set--27-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">c</span> <span class="o">=</span> <span class="n">C</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<span class="gp">sage:</span> <span class="n">c</span>
+<span class="go">(1, 1, 0)</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--27-input--2" name="tab-set--27" type="radio" /><label class="tab-label" for="tab-set--27-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">c</span> <span class="o">=</span> <span class="n">C</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">c</span>
+<span class="go">(1, 1, 0)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Over the usual Hamming metric, the weight of this word would be <span class="math notranslate nohighlight">\(2\)</span>. However,
+over the rank metric, we get a different result:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--28-input--1" name="tab-set--28" type="radio" /><label class="tab-label" for="tab-set--28-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">rank_weight_of_vector</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+<span class="go">1</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--28-input--2" name="tab-set--28" type="radio" /><label class="tab-label" for="tab-set--28-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">rank_weight_of_vector</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+<span class="go">1</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">The weight of a word in the rank metric is simply the rank of the matrix form of
+the word:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--29-input--1" name="tab-set--29" type="radio" /><label class="tab-label" for="tab-set--29-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">matrix_form_of_vector</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+<span class="go">[1 1 0]</span>
+<span class="go">[0 0 0]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--29-input--2" name="tab-set--29" type="radio" /><label class="tab-label" for="tab-set--29-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">matrix_form_of_vector</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+<span class="go">[1 1 0]</span>
+<span class="go">[0 0 0]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">As we said before, the distance between two words is the rank of their
+difference:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--30-input--1" name="tab-set--30" type="radio" /><label class="tab-label" for="tab-set--30-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">d</span> <span class="o">=</span> <span class="n">C</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+<span class="gp">sage:</span> <span class="n">d</span>
+<span class="go">(z2, z2, 0)</span>
+<span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">rank_distance_between_vectors</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
+<span class="go">1</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--30-input--2" name="tab-set--30" type="radio" /><label class="tab-label" for="tab-set--30-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">d</span> <span class="o">=</span> <span class="n">C</span><span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">d</span>
+<span class="go">(z2, z2, 0)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">rank_distance_between_vectors</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
+<span class="go">1</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p class="with-sage-tab with-python-tab">Even though the words <span class="math notranslate nohighlight">\(c\)</span> and <span class="math notranslate nohighlight">\(d\)</span> differ in two positions, their distance over
+the rank metric is <span class="math notranslate nohighlight">\(1\)</span>:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--31-input--1" name="tab-set--31" type="radio" /><label class="tab-label" for="tab-set--31-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">matrix_form_of_vector</span><span class="p">(</span><span class="n">c</span> <span class="o">-</span> <span class="n">d</span><span class="p">)</span>
+<span class="go">[1 1 0]</span>
+<span class="go">[1 1 0]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--31-input--2" name="tab-set--31" type="radio" /><label class="tab-label" for="tab-set--31-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">matrix_form_of_vector</span><span class="p">(</span><span class="n">c</span> <span class="o">-</span> <span class="n">d</span><span class="p">)</span>
+<span class="go">[1 1 0]</span>
+<span class="go">[1 1 0]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>For more details on the linear rank metric code, see
+<a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/coding/sage/coding/linear_rank_metric.html#sage-coding-linear-rank-metric" title="(in Coding Theory v10.10)"><span>Generic structures for linear codes over the rank metric</span></a>.</p>
+</section>
+<section id="vi-conclusion-afterword">
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">VI. Conclusion - Afterword</a><a class="headerlink" href="#vi-conclusion-afterword" title="Link to this heading">¶</a></h2>
+<p>This last section concludes our tutorial on coding theory.</p>
+<p>After reading this, you should know enough to create
+and manipulate codes in Sage!</p>
+<p>We did not illustrate all the content of the library in this tutorial.
+For instance, we did not mention how Sage manages bounds on codes.</p>
+<p>All objects, constructions and methods related to coding theory are hidden
+under the prefix <code class="docutils literal notranslate"><span class="pre">codes</span></code> in Sage.</p>
+<p>For instance, it is possible to find all encoders you can build by typing:</p>
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="go">codes.encoders.&lt;tab&gt;</span>
+</pre></div>
+</div>
+<p>So, if you are looking for a specific object related to code, you should always
+type:</p>
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="go">codes.&lt;tab&gt;</span>
+</pre></div>
+</div>
+<p>and check if there’s a subcategory which matches your needs.</p>
+<p>Despite all the hard work we put on it, there’s always much to do!</p>
+<p>Maybe at some point you might want to create your own codes for Sage.
+If it’s the case and if you don’t know how to do that, don’t panic!
+We also wrote a tutorial for this specific case, which you can find here:
+<a class="reference internal" href="structures_in_coding_theory.html#structures-in-coding-theory"><span class="std std-ref">How to write your own classes for coding theory</span></a>.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="structures_in_coding_theory.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">How to write your own classes for coding theory</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="numtheory_rsa.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Number Theory and the RSA Public Key Cryptosystem</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2005--2026, The Sage Development Team
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Coding Theory in Sage</a><ul>
+<li><a class="reference internal" href="#i-generic-linear-codes-and-associated-methods">I. Generic Linear codes and associated methods</a></li>
+<li><a class="reference internal" href="#ii-structured-code-families-and-an-overview-of-the-encoding-and-decoding-system">II. Structured code families and an overview of the encoding and decoding system</a><ul>
+<li><a class="reference internal" href="#ii-1-create-specific-codes-in-sage">II.1 Create specific codes in Sage</a></li>
+<li><a class="reference internal" href="#ii-2-encode-and-decode-in-sage">II.2 Encode and decode in Sage</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#iii-a-deeper-view-of-the-encoder-and-decoder-structure">III. A deeper view of the Encoder and Decoder structure</a><ul>
+<li><a class="reference internal" href="#iii-1-message-spaces">III.1 Message spaces</a></li>
+<li><a class="reference internal" href="#iii-2-generator-matrices">III.2 Generator matrices</a></li>
+<li><a class="reference internal" href="#iii-3-decoders-and-messages">III.3 Decoders and messages</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#iv-a-deeper-look-at-channels">IV. A deeper look at channels</a><ul>
+<li><a class="reference internal" href="#a-channel-for-errors-and-erasures">A channel for errors and erasures</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#v-codes-in-general">V. Codes in General</a></li>
+<li><a class="reference internal" href="#vi-conclusion-afterword">VI. Conclusion - Afterword</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=ba7d6326"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=a929ab5d"></script>
+    <script src="_static/tabs.js?v=3ee01567"></script>
+    <script src="_static/thebelab-helper.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script>window.MathJax = {"tex": {"macros": {"ZZ": "\\Bold{Z}", "NN": "\\Bold{N}", "RR": "\\Bold{R}", "CC": "\\Bold{C}", "QQ": "\\Bold{Q}", "QQbar": "\\overline{\\QQ}", "GF": ["\\Bold{F}_{#1}", 1], "Zp": ["\\Bold{Z}_{#1}", 1], "Qp": ["\\Bold{Q}_{#1}", 1], "Zmod": ["\\ZZ/#1\\ZZ", 1], "CDF": "\\Bold{C}", "CIF": "\\Bold{C}", "CLF": "\\Bold{C}", "RDF": "\\Bold{R}", "RIF": "\\Bold{I} \\Bold{R}", "RLF": "\\Bold{R}", "SL": "\\mathrm{SL}", "PSL": "\\mathrm{PSL}", "lcm": "\\mathop{\\operatorname{lcm}}", "dist": "\\mathrm{dist}", "Bold": ["\\mathbf{#1}", 1]}, "inlineMath": [["$", "$"], ["\\(", "\\)"]], "maxBuffer": 51200, "autoload": {"color": [], "colorv2": ["color"]}}}</script>
+    <script defer="defer" src="../../_static/mathjax/tex-chtml.js"></script>
+    <script src="_static/jupyter-sphinx-furo.js?v=24b7fe9d"></script>
+    </body>
+</html>

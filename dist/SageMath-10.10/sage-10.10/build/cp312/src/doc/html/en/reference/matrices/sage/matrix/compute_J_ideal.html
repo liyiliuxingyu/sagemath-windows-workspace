@@ -1,0 +1,1324 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../..%5Cgenindex.html"><link rel="search" title="Search" href="../../..%5Csearch.html"><link rel="next" title="Benchmarks for matrices" href="benchmark.html"><link rel="prev" title="Calculate symplectic bases for matrices over fields and the integers." href="symplectic_basis.html">
+        <link rel="prefetch" href="../../_static/logo_sagemath_black.svg" as="image">
+        <link rel="prefetch" href="../../_static/logo_sagemath_white.svg" as="image">
+
+    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>\(J\)-ideals of matrices - Matrices and Spaces of Matrices</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=9e535fb7" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tabs.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css?v=7f9a90b1" />
+    <link rel="stylesheet" type="text/css" href="../../_static/jupyter-sphinx.css?v=572af1d6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/thebelab.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom-furo.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom-jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom-codemirror-monokai.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom-tabs.css" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #eeffcc;
+  --color-code-foreground: black;
+  --color-brand-primary: #0f0fff;
+  --color-brand-content: #0f0fff;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">Matrices and Spaces of Matrices</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><div class="sidebar-scroll"><a class="sidebar-brand" href="..\..\..\index.html">
+  
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../../_static/logo_sagemath_black.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../../_static/logo_sagemath_white.svg" alt="Dark Logo"/>
+  </div>
+  
+      <span class="sidebar-brand-text">Version 10.10 Reference Manual</span>
+  
+</a><div class="select-wrapper">
+  <select id="versions-menu" onchange="changeVersion()">
+    <option value="" selected>other version</option>
+    <option value="https://doc-develop--sagemath.netlify.app">develop</option>
+  </select>
+</div><form class="sidebar-search-container" method="get" action="../../..%5Csearch.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-home">
+  <div class="sidebar-tree">
+    <ul><li class="toctree-l1">
+      <a class="reference internal" href="../../index.html">Home - Matrices and Spaces of Matrices</a>
+    </li></ul>
+  </div>
+</div><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="matrix_space.html">Matrix Spaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="constructor.html">General matrix Constructor and display options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="special.html">Constructors for special matrices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="args.html">Helpers for creating matrices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="docs.html">Matrices over an arbitrary ring</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix0.html">Base class for matrices, part 0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix1.html">Base class for matrices, part 1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix2.html">Base class for matrices, part 2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="strassen.html">Generic Asymptotically Fast Strassen Algorithms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="berlekamp_massey.html">Minimal Polynomials of Linear Recurrence Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix_dense.html">Base class for dense matrices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix_sparse.html">Base class for sparse matrices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix_generic_dense.html">Dense Matrices over a general ring</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix_generic_sparse.html">Sparse Matrices over a general ring</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix_integer_dense.html">Dense matrices over the integer ring</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix_integer_sparse.html">Sparse integer matrices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix_integer_dense_hnf.html">Modular algorithm to compute Hermite normal forms of integer matrices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix_integer_dense_saturation.html">Saturation over ZZ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix_rational_dense.html">Dense matrices over the rational field</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix_rational_sparse.html">UNABLE TO IMPORT MODULE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix_numpy_dense.html">Dense matrices using a NumPy backend</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix_double_dense.html">Dense matrices using a NumPy backend</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix_real_double_dense.html">Dense matrices over the Real Double Field using NumPy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix_mod2_dense.html">Dense matrices over GF(2) using the M4RI library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix_gf2e_dense.html">Dense matrices over <span class="math notranslate nohighlight">\(\GF{2^e}\)</span> for <span class="math notranslate nohighlight">\(2 \leq e \leq 16\)</span> using the M4RIE library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix_modn_dense_double.html">UNABLE TO IMPORT MODULE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix_modn_dense_float.html">UNABLE TO IMPORT MODULE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix_modn_dense_flint.html">Dense matrices over <span class="math notranslate nohighlight">\(\Zmod{n}\)</span> for <span class="math notranslate nohighlight">\(n &lt; 2^{64}\)</span> using FLINT</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix_modn_sparse.html">Sparse matrices over <span class="math notranslate nohighlight">\(\ZZ/n\ZZ\)</span> for <span class="math notranslate nohighlight">\(n\)</span> small</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix_symbolic_dense.html">Symbolic dense matrices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix_symbolic_sparse.html">Symbolic sparse matrices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix_complex_double_dense.html">Dense matrices over the Complex Double Field using NumPy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix_complex_ball_dense.html">Arbitrary precision complex ball matrices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix_polynomial_dense.html">Dense matrices over univariate polynomials over fields</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix_mpolynomial_dense.html">Dense matrices over multivariate polynomials over fields</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix_cyclo_dense.html">UNABLE TO IMPORT MODULE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="operation_table.html">Operation Tables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="action.html">Actions used by the coercion model for matrix and vector multiplications</a></li>
+<li class="toctree-l1"><a class="reference internal" href="change_ring.html">Functions for changing the base ring of matrices quickly</a></li>
+<li class="toctree-l1"><a class="reference internal" href="echelon_matrix.html">Echelon matrices over finite fields.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix_misc.html">Miscellaneous matrix functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix_window.html">Matrix windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="misc.html">UNABLE TO IMPORT MODULE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="misc_mpfr.html">Misc matrix algorithms using MPFR</a></li>
+<li class="toctree-l1"><a class="reference internal" href="misc_flint.html">Misc matrix algorithms using FLINT</a></li>
+<li class="toctree-l1"><a class="reference internal" href="symplectic_basis.html">Calculate symplectic bases for matrices over fields and the integers.</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#"><span class="math notranslate nohighlight">\(J\)</span>-ideals of matrices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="benchmark.html">Benchmarks for matrices</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/sagemath/sage/blob/develop/src\sage/matrix/compute_J_ideal.py" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/sagemath/sage/edit/develop/src\sage/matrix/compute_J_ideal.py" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="j-ideals-of-matrices">
+<span id="sage-matrix-compute-j-ideal"></span><h1><span class="math notranslate nohighlight">\(J\)</span>-ideals of matrices<a class="headerlink" href="#j-ideals-of-matrices" title="Link to this heading">¶</a></h1>
+<p id="module-sage.matrix.compute_J_ideal">Let <span class="math notranslate nohighlight">\(B\)</span> be an <span class="math notranslate nohighlight">\(n\times n\)</span>-matrix over a principal ideal domain <span class="math notranslate nohighlight">\(D\)</span>.</p>
+<p>For an ideal <span class="math notranslate nohighlight">\(J\)</span>, the <span class="math notranslate nohighlight">\(J\)</span>-ideal of <span class="math notranslate nohighlight">\(B\)</span> is defined to be
+<span class="math notranslate nohighlight">\(N_J(B) = \{ f\in D[X] \mid f(B) \in M_n(J) \}\)</span>.</p>
+<p>For a prime element <span class="math notranslate nohighlight">\(p\)</span> of <span class="math notranslate nohighlight">\(D\)</span> and <span class="math notranslate nohighlight">\(t\ge 0\)</span>, a <span class="math notranslate nohighlight">\((p^t)\)</span>-minimal polynomial of <span class="math notranslate nohighlight">\(B\)</span>
+is a monic polynomial <span class="math notranslate nohighlight">\(f\in N_{(p^t)}(B)\)</span> of minimal degree.</p>
+<p>This module computes these minimal polynomials.</p>
+<p>Let <span class="math notranslate nohighlight">\(p\)</span> be a prime element of <span class="math notranslate nohighlight">\(D\)</span>. Then there is a finite set <span class="math notranslate nohighlight">\(\mathcal{S}_p\)</span> of
+positive integers and monic polynomials <span class="math notranslate nohighlight">\(\nu_{ps}\)</span> for <span class="math notranslate nohighlight">\(s\in\mathcal{S}_p\)</span> such
+that for <span class="math notranslate nohighlight">\(t\ge 1\)</span>,</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}N_{(p^t)}(B) = \mu_BD[X] + p^tD[X]
+    + \sum_{\substack{s\in\mathcal{S}_p \\ s \le b(t) }}
+        p^{\max\{0,t-s\}}\nu_{ps}D[X]\end{split}\]</div>
+</div>
+<p>holds where <span class="math notranslate nohighlight">\(b(t) = \min\{r\in \mathcal{S}_p \mid r \ge s\}\)</span>. The
+degree of <span class="math notranslate nohighlight">\(\nu_{ps}\)</span> is strictly increasing in <span class="math notranslate nohighlight">\(s\in \mathcal{S}_p\)</span> and
+<span class="math notranslate nohighlight">\(\nu_{ps}\)</span> is a <span class="math notranslate nohighlight">\((p^s)\)</span>-minimal polynomial. If <span class="math notranslate nohighlight">\(t\le \max\mathcal{S}_p\)</span>,
+then the summand <span class="math notranslate nohighlight">\(\mu_BD[X]\)</span> can be omitted.</p>
+<p>All computations are done by the class
+<a class="reference internal" href="#sage.matrix.compute_J_ideal.ComputeMinimalPolynomials" title="sage.matrix.compute_J_ideal.ComputeMinimalPolynomials"><code class="xref py py-class docutils literal notranslate"><span class="pre">ComputeMinimalPolynomials</span></code></a> where various intermediate results
+are cached. It provides the following methods:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#sage.matrix.compute_J_ideal.ComputeMinimalPolynomials.p_minimal_polynomials" title="sage.matrix.compute_J_ideal.ComputeMinimalPolynomials.p_minimal_polynomials"><code class="xref py py-meth docutils literal notranslate"><span class="pre">p_minimal_polynomials()</span></code></a>
+computes <span class="math notranslate nohighlight">\(\mathcal{S}_p\)</span> and the monic polynomials <span class="math notranslate nohighlight">\(\nu_{ps}\)</span>.</p></li>
+<li><p><a class="reference internal" href="#sage.matrix.compute_J_ideal.ComputeMinimalPolynomials.null_ideal" title="sage.matrix.compute_J_ideal.ComputeMinimalPolynomials.null_ideal"><code class="xref py py-meth docutils literal notranslate"><span class="pre">null_ideal()</span></code></a> determines <span class="math notranslate nohighlight">\(N_{(p^t)}(B)\)</span>.</p></li>
+<li><p><a class="reference internal" href="#sage.matrix.compute_J_ideal.ComputeMinimalPolynomials.prime_candidates" title="sage.matrix.compute_J_ideal.ComputeMinimalPolynomials.prime_candidates"><code class="xref py py-meth docutils literal notranslate"><span class="pre">prime_candidates()</span></code></a> determines all primes <span class="math notranslate nohighlight">\(p\)</span>
+where <span class="math notranslate nohighlight">\(\mathcal{S}_p\)</span> might be non-empty.</p></li>
+<li><p><a class="reference internal" href="#sage.matrix.compute_J_ideal.ComputeMinimalPolynomials.integer_valued_polynomials_generators" title="sage.matrix.compute_J_ideal.ComputeMinimalPolynomials.integer_valued_polynomials_generators"><code class="xref py py-meth docutils literal notranslate"><span class="pre">integer_valued_polynomials_generators()</span></code></a>
+determines the generators of the ring <span class="math notranslate nohighlight">\(\{f \in K[X] \mid f(B) \in M_n(D)\}\)</span>
+of integer valued polynomials on <span class="math notranslate nohighlight">\(B\)</span>.</p></li>
+</ul>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--0-input--1" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matrix.compute_J_ideal</span><span class="w"> </span><span class="kn">import</span> <span class="n">ComputeMinimalPolynomials</span>
+<span class="gp">sage:</span> <span class="n">B</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span>
+<span class="gp">sage:</span> <span class="n">C</span> <span class="o">=</span> <span class="n">ComputeMinimalPolynomials</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">prime_candidates</span><span class="p">()</span>
+<span class="go">[2, 3, 5]</span>
+<span class="gp">sage:</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span>
+<span class="gp">....:</span>     <span class="nb">print</span><span class="p">(</span><span class="n">C</span><span class="o">.</span><span class="n">null_ideal</span><span class="p">(</span><span class="mi">2</span><span class="o">^</span><span class="n">t</span><span class="p">))</span>
+<span class="go">Principal ideal (1) of</span>
+<span class="go">    Univariate Polynomial Ring in x over Integer Ring</span>
+<span class="go">Ideal (2, x^2 + x) of</span>
+<span class="go">    Univariate Polynomial Ring in x over Integer Ring</span>
+<span class="go">Ideal (4, x^2 + 3*x + 2) of</span>
+<span class="go">    Univariate Polynomial Ring in x over Integer Ring</span>
+<span class="go">Ideal (8, x^3 + x^2 - 12*x - 20, 2*x^2 + 6*x + 4) of</span>
+<span class="go">    Univariate Polynomial Ring in x over Integer Ring</span>
+<span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">p_minimal_polynomials</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">{2: x^2 + 3*x + 2}</span>
+<span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">integer_valued_polynomials_generators</span><span class="p">()</span>
+<span class="go">(x^3 + x^2 - 12*x - 20, [1, 1/4*x^2 + 3/4*x + 1/2])</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--0-input--2" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matrix.compute_J_ideal</span><span class="w"> </span><span class="kn">import</span> <span class="n">ComputeMinimalPolynomials</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">B</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="p">[[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)],</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)],</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span> <span class="o">=</span> <span class="n">ComputeMinimalPolynomials</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">prime_candidates</span><span class="p">()</span>
+<span class="go">[2, 3, 5]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">)):</span>
+<span class="gp">...</span>     <span class="nb">print</span><span class="p">(</span><span class="n">C</span><span class="o">.</span><span class="n">null_ideal</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">**</span><span class="n">t</span><span class="p">))</span>
+<span class="go">Principal ideal (1) of</span>
+<span class="go">    Univariate Polynomial Ring in x over Integer Ring</span>
+<span class="go">Ideal (2, x^2 + x) of</span>
+<span class="go">    Univariate Polynomial Ring in x over Integer Ring</span>
+<span class="go">Ideal (4, x^2 + 3*x + 2) of</span>
+<span class="go">    Univariate Polynomial Ring in x over Integer Ring</span>
+<span class="go">Ideal (8, x^3 + x^2 - 12*x - 20, 2*x^2 + 6*x + 4) of</span>
+<span class="go">    Univariate Polynomial Ring in x over Integer Ring</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">p_minimal_polynomials</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">{2: x^2 + 3*x + 2}</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">integer_valued_polynomials_generators</span><span class="p">()</span>
+<span class="go">(x^3 + x^2 - 12*x - 20, [1, 1/4*x^2 + 3/4*x + 1/2])</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The last output means that</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\{f \in \QQ[X] \mid f(B) \in M_3(\ZZ)\} =
+    (x^3 + x^2 - 12x - 20)\QQ[X] + \ZZ[X]
+    + \frac{1}{4}(x^2 + 3x + 2) \ZZ[X].\]</div>
+</div>
+<div class="admonition-todo admonition" id="id1">
+<p class="admonition-title">Todo</p>
+<p>Test code over PIDs other than ZZ.</p>
+<p>This requires implementation of
+<a class="reference internal" href="matrix_integer_dense.html#sage.matrix.matrix_integer_dense.Matrix_integer_dense.frobenius_form" title="sage.matrix.matrix_integer_dense.Matrix_integer_dense.frobenius_form"><code class="xref py py-meth docutils literal notranslate"><span class="pre">frobenius_form()</span></code></a>
+over more general domains than ZZ.</p>
+<p>Additionally, <a class="reference internal" href="#sage.matrix.compute_J_ideal.lifting" title="sage.matrix.compute_J_ideal.lifting"><code class="xref py py-func docutils literal notranslate"><span class="pre">lifting()</span></code></a> requires modification or a bug
+needs fixing, see
+<a class="reference external" href="https://ask.sagemath.org/question/35555/lifting-a-matrix-from-mathbbqyy-1/">AskSage Question 35555</a>.</p>
+</div>
+<p>REFERENCES:</p>
+<blockquote>
+<div><p><a class="reference internal" href="../../..%5Creferences%5Cindex.html#ris2016" id="id2"><span>[Ris2016]</span></a>, <a class="reference internal" href="../../..%5Creferences%5Cindex.html#hr2016" id="id3"><span>[HR2016]</span></a></p>
+</div></blockquote>
+<p>AUTHORS:</p>
+<ul class="simple">
+<li><p>Clemens Heuberger (2016)</p></li>
+<li><p>Roswitha Rissner (2016)</p></li>
+</ul>
+<p>ACKNOWLEDGEMENT:</p>
+<ul class="simple">
+<li><p>Clemens Heuberger is supported by the Austrian Science Fund (FWF):
+P 24644-N26.</p></li>
+<li><p>Roswitha Rissner is supported by the Austrian Science Fund (FWF):
+P 27816-N26.</p></li>
+</ul>
+<section id="classes-and-methods">
+<h2>Classes and Methods<a class="headerlink" href="#classes-and-methods" title="Link to this heading">¶</a></h2>
+</section>
+<dl class="py class">
+<dt class="sig sig-object py" id="sage.matrix.compute_J_ideal.ComputeMinimalPolynomials">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sage.matrix.compute_J_ideal.</span></span><span class="sig-name descname"><span class="pre">ComputeMinimalPolynomials</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">B</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/matrix/compute_J_ideal.py#L272"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.matrix.compute_J_ideal.ComputeMinimalPolynomials" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="D:/sn/sage-10.10/build/cp312/src/doc/html/en/reference/structure/sage/structure/sage_object.html#sage.structure.sage_object.SageObject" title="(in Parents and Elements v10.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SageObject</span></code></a></p>
+<p>Create an object for computing <span class="math notranslate nohighlight">\((p^t)\)</span>-minimal polynomials and <span class="math notranslate nohighlight">\(J\)</span>-ideals.</p>
+<p>For an ideal <span class="math notranslate nohighlight">\(J\)</span> and a square matrix <span class="math notranslate nohighlight">\(B\)</span> over a principal ideal
+domain <span class="math notranslate nohighlight">\(D\)</span>, the <span class="math notranslate nohighlight">\(J\)</span>-ideal of <span class="math notranslate nohighlight">\(B\)</span> is defined to be
+<span class="math notranslate nohighlight">\(N_J(B) = \{ f\in D[X] \mid f(B) \in M_n(J) \}\)</span>.</p>
+<p>For a prime element <span class="math notranslate nohighlight">\(p\)</span> of <span class="math notranslate nohighlight">\(D\)</span> and <span class="math notranslate nohighlight">\(t\ge 0\)</span>, a <span class="math notranslate nohighlight">\((p^t)\)</span>-minimal
+polynomial of <span class="math notranslate nohighlight">\(B\)</span> is a monic polynomial <span class="math notranslate nohighlight">\(f\in N_{(p^t)}(B)\)</span> of
+minimal degree.</p>
+<p>The characteristic polynomial of <span class="math notranslate nohighlight">\(B\)</span> is denoted by <span class="math notranslate nohighlight">\(\chi_B\)</span>; <span class="math notranslate nohighlight">\(n\)</span>
+is the size of <span class="math notranslate nohighlight">\(B\)</span>.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">B</span></code> – a square matrix over a principal ideal domain <span class="math notranslate nohighlight">\(D\)</span></p></li>
+</ul>
+<p>OUTPUT:</p>
+<p>An object which allows to call <a class="reference internal" href="#sage.matrix.compute_J_ideal.ComputeMinimalPolynomials.p_minimal_polynomials" title="sage.matrix.compute_J_ideal.ComputeMinimalPolynomials.p_minimal_polynomials"><code class="xref py py-meth docutils literal notranslate"><span class="pre">p_minimal_polynomials()</span></code></a>,
+<a class="reference internal" href="#sage.matrix.compute_J_ideal.ComputeMinimalPolynomials.null_ideal" title="sage.matrix.compute_J_ideal.ComputeMinimalPolynomials.null_ideal"><code class="xref py py-meth docutils literal notranslate"><span class="pre">null_ideal()</span></code></a> and <a class="reference internal" href="#sage.matrix.compute_J_ideal.ComputeMinimalPolynomials.integer_valued_polynomials_generators" title="sage.matrix.compute_J_ideal.ComputeMinimalPolynomials.integer_valued_polynomials_generators"><code class="xref py py-meth docutils literal notranslate"><span class="pre">integer_valued_polynomials_generators()</span></code></a>.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--1-input--1" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matrix.compute_J_ideal</span><span class="w"> </span><span class="kn">import</span> <span class="n">ComputeMinimalPolynomials</span>
+<span class="gp">sage:</span> <span class="n">B</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span>
+<span class="gp">sage:</span> <span class="n">C</span> <span class="o">=</span> <span class="n">ComputeMinimalPolynomials</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">prime_candidates</span><span class="p">()</span>
+<span class="go">[2, 3, 5]</span>
+<span class="gp">sage:</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span>
+<span class="gp">....:</span>     <span class="nb">print</span><span class="p">(</span><span class="n">C</span><span class="o">.</span><span class="n">null_ideal</span><span class="p">(</span><span class="mi">2</span><span class="o">^</span><span class="n">t</span><span class="p">))</span>
+<span class="go">Principal ideal (1) of</span>
+<span class="go">    Univariate Polynomial Ring in x over Integer Ring</span>
+<span class="go">Ideal (2, x^2 + x) of</span>
+<span class="go">    Univariate Polynomial Ring in x over Integer Ring</span>
+<span class="go">Ideal (4, x^2 + 3*x + 2) of</span>
+<span class="go">    Univariate Polynomial Ring in x over Integer Ring</span>
+<span class="go">Ideal (8, x^3 + x^2 - 12*x - 20, 2*x^2 + 6*x + 4) of</span>
+<span class="go">    Univariate Polynomial Ring in x over Integer Ring</span>
+<span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">p_minimal_polynomials</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">{2: x^2 + 3*x + 2}</span>
+<span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">integer_valued_polynomials_generators</span><span class="p">()</span>
+<span class="go">(x^3 + x^2 - 12*x - 20, [1, 1/4*x^2 + 3/4*x + 1/2])</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--1-input--2" name="tab-set--1" type="radio" /><label class="tab-label" for="tab-set--1-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matrix.compute_J_ideal</span><span class="w"> </span><span class="kn">import</span> <span class="n">ComputeMinimalPolynomials</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">B</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="p">[[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)],</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)],</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span> <span class="o">=</span> <span class="n">ComputeMinimalPolynomials</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">prime_candidates</span><span class="p">()</span>
+<span class="go">[2, 3, 5]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">)):</span>
+<span class="gp">...</span>     <span class="nb">print</span><span class="p">(</span><span class="n">C</span><span class="o">.</span><span class="n">null_ideal</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">**</span><span class="n">t</span><span class="p">))</span>
+<span class="go">Principal ideal (1) of</span>
+<span class="go">    Univariate Polynomial Ring in x over Integer Ring</span>
+<span class="go">Ideal (2, x^2 + x) of</span>
+<span class="go">    Univariate Polynomial Ring in x over Integer Ring</span>
+<span class="go">Ideal (4, x^2 + 3*x + 2) of</span>
+<span class="go">    Univariate Polynomial Ring in x over Integer Ring</span>
+<span class="go">Ideal (8, x^3 + x^2 - 12*x - 20, 2*x^2 + 6*x + 4) of</span>
+<span class="go">    Univariate Polynomial Ring in x over Integer Ring</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">p_minimal_polynomials</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">{2: x^2 + 3*x + 2}</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">integer_valued_polynomials_generators</span><span class="p">()</span>
+<span class="go">(x^3 + x^2 - 12*x - 20, [1, 1/4*x^2 + 3/4*x + 1/2])</span>
+</pre></div>
+</div>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.matrix.compute_J_ideal.ComputeMinimalPolynomials.current_nu">
+<span class="sig-name descname"><span class="pre">current_nu</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pt_generators</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prev_nu</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/matrix/compute_J_ideal.py#L432"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.matrix.compute_J_ideal.ComputeMinimalPolynomials.current_nu" title="Link to this definition">¶</a></dt>
+<dd><p>Compute <span class="math notranslate nohighlight">\((p^t)\)</span>-minimal polynomial of <span class="math notranslate nohighlight">\(B\)</span>.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">p</span></code> – a prime element of <span class="math notranslate nohighlight">\(D\)</span></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">t</span></code> – positive integer</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pt_generators</span></code> – list <span class="math notranslate nohighlight">\((g_1, \ldots, g_s)\)</span> of polynomials in
+<span class="math notranslate nohighlight">\(D[X]\)</span> such that <span class="math notranslate nohighlight">\(N_{(p^t)}(B) = (g_1, \ldots, g_s) + pN_{(p^{t-1})}(B)\)</span></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">prev_nu</span></code> – a <span class="math notranslate nohighlight">\((p^{t-1})\)</span>-minimal polynomial of <span class="math notranslate nohighlight">\(B\)</span></p></li>
+</ul>
+<p>OUTPUT:</p>
+<p>A <span class="math notranslate nohighlight">\((p^t)\)</span>-minimal polynomial of <span class="math notranslate nohighlight">\(B\)</span>.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--2-input--1" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matrix.compute_J_ideal</span><span class="w"> </span><span class="kn">import</span> <span class="n">ComputeMinimalPolynomials</span>
+<span class="gp">sage:</span> <span class="n">B</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span>
+<span class="gp">sage:</span> <span class="n">C</span> <span class="o">=</span> <span class="n">ComputeMinimalPolynomials</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">x</span> <span class="o">=</span> <span class="n">polygen</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">nu_1</span> <span class="o">=</span> <span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="n">x</span>
+<span class="gp">sage:</span> <span class="n">generators_4</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="o">*</span><span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="mi">2</span><span class="p">]</span>
+<span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">current_nu</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">generators_4</span><span class="p">,</span> <span class="n">nu_1</span><span class="p">)</span>
+<span class="go">x^2 + 3*x + 2</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--2-input--2" name="tab-set--2" type="radio" /><label class="tab-label" for="tab-set--2-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matrix.compute_J_ideal</span><span class="w"> </span><span class="kn">import</span> <span class="n">ComputeMinimalPolynomials</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">B</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="p">[[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)],</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)],</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span> <span class="o">=</span> <span class="n">ComputeMinimalPolynomials</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">x</span> <span class="o">=</span> <span class="n">polygen</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">nu_1</span> <span class="o">=</span> <span class="n">x</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="n">x</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">generators_4</span> <span class="o">=</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">*</span><span class="n">x</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">*</span><span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">current_nu</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">generators_4</span><span class="p">,</span> <span class="n">nu_1</span><span class="p">)</span>
+<span class="go">x^2 + 3*x + 2</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>ALGORITHM:</p>
+<p><a class="reference internal" href="../../..%5Creferences%5Cindex.html#hr2016" id="id4"><span>[HR2016]</span></a>, Algorithm 4.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.matrix.compute_J_ideal.ComputeMinimalPolynomials.find_monic_replacements">
+<span class="sig-name descname"><span class="pre">find_monic_replacements</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pt_generators</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prev_nu</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/matrix/compute_J_ideal.py#L352"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.matrix.compute_J_ideal.ComputeMinimalPolynomials.find_monic_replacements" title="Link to this definition">¶</a></dt>
+<dd><p>Replace possibly non-monic generators of <span class="math notranslate nohighlight">\(N_{(p^t)}(B)\)</span> by monic
+generators.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">p</span></code> – a prime element of <span class="math notranslate nohighlight">\(D\)</span></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">t</span></code> – nonnegative integer</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pt_generators</span></code> – list <span class="math notranslate nohighlight">\((g_1, \ldots, g_s)\)</span> of polynomials in
+<span class="math notranslate nohighlight">\(D[X]\)</span> such that <span class="math notranslate nohighlight">\(N_{(p^t)}(B) = (g_1, \ldots, g_s) + pN_{(p^{t-1})}(B)\)</span></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">prev_nu</span></code> – a <span class="math notranslate nohighlight">\((p^{t-1})\)</span>-minimal polynomial of <span class="math notranslate nohighlight">\(B\)</span></p></li>
+</ul>
+<p>OUTPUT:</p>
+<p>A list <span class="math notranslate nohighlight">\((h_1, \ldots, h_r)\)</span> of monic polynomials such that
+<span class="math notranslate nohighlight">\(N_{(p^t)}(B) = (h_1, \ldots, h_r) + pN_{(p^{t-1})}(B)\)</span>.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--3-input--1" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matrix.compute_J_ideal</span><span class="w"> </span><span class="kn">import</span> <span class="n">ComputeMinimalPolynomials</span>
+<span class="gp">sage:</span> <span class="n">B</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span>
+<span class="gp">sage:</span> <span class="n">C</span> <span class="o">=</span> <span class="n">ComputeMinimalPolynomials</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">x</span> <span class="o">=</span> <span class="n">polygen</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">nu_1</span> <span class="o">=</span> <span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="n">x</span>
+<span class="gp">sage:</span> <span class="n">generators_4</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="o">*</span><span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="mi">2</span><span class="p">]</span>
+<span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">find_monic_replacements</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">generators_4</span><span class="p">,</span> <span class="n">nu_1</span><span class="p">)</span>
+<span class="go">[x^2 + 3*x + 2]</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--3-input--2" name="tab-set--3" type="radio" /><label class="tab-label" for="tab-set--3-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matrix.compute_J_ideal</span><span class="w"> </span><span class="kn">import</span> <span class="n">ComputeMinimalPolynomials</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">B</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="p">[[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)],</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)],</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span> <span class="o">=</span> <span class="n">ComputeMinimalPolynomials</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">x</span> <span class="o">=</span> <span class="n">polygen</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">nu_1</span> <span class="o">=</span> <span class="n">x</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="n">x</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">generators_4</span> <span class="o">=</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">*</span><span class="n">x</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">*</span><span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">find_monic_replacements</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">generators_4</span><span class="p">,</span> <span class="n">nu_1</span><span class="p">)</span>
+<span class="go">[x^2 + 3*x + 2]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>ALGORITHM:</p>
+<p><a class="reference internal" href="../../..%5Creferences%5Cindex.html#hr2016" id="id5"><span>[HR2016]</span></a>, Algorithms 2 and 3.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.matrix.compute_J_ideal.ComputeMinimalPolynomials.integer_valued_polynomials_generators">
+<span class="sig-name descname"><span class="pre">integer_valued_polynomials_generators</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/matrix/compute_J_ideal.py#L898"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.matrix.compute_J_ideal.ComputeMinimalPolynomials.integer_valued_polynomials_generators" title="Link to this definition">¶</a></dt>
+<dd><p>Determine the generators of the ring of integer valued polynomials on <span class="math notranslate nohighlight">\(B\)</span>.</p>
+<p>OUTPUT:</p>
+<p>A pair <code class="docutils literal notranslate"><span class="pre">(mu_B,</span> <span class="pre">P)</span></code> where <code class="docutils literal notranslate"><span class="pre">P</span></code> is a list of polynomials in <span class="math notranslate nohighlight">\(K[X]\)</span>
+such that</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\{f \in K[X] \mid f(B) \in M_n(D)\} = \mu_B K[X]
+    + \sum_{g\in P} g D[X]\]</div>
+</div>
+<p>where <span class="math notranslate nohighlight">\(K\)</span> denotes the fraction field of <span class="math notranslate nohighlight">\(D\)</span>.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--4-input--1" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matrix.compute_J_ideal</span><span class="w"> </span><span class="kn">import</span> <span class="n">ComputeMinimalPolynomials</span>
+<span class="gp">sage:</span> <span class="n">B</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span>
+<span class="gp">sage:</span> <span class="n">C</span> <span class="o">=</span> <span class="n">ComputeMinimalPolynomials</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">integer_valued_polynomials_generators</span><span class="p">()</span>
+<span class="go">(x^3 + x^2 - 12*x - 20, [1, 1/4*x^2 + 3/4*x + 1/2])</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--4-input--2" name="tab-set--4" type="radio" /><label class="tab-label" for="tab-set--4-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matrix.compute_J_ideal</span><span class="w"> </span><span class="kn">import</span> <span class="n">ComputeMinimalPolynomials</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">B</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="p">[[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)],</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)],</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span> <span class="o">=</span> <span class="n">ComputeMinimalPolynomials</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">integer_valued_polynomials_generators</span><span class="p">()</span>
+<span class="go">(x^3 + x^2 - 12*x - 20, [1, 1/4*x^2 + 3/4*x + 1/2])</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.matrix.compute_J_ideal.ComputeMinimalPolynomials.mccoy_column">
+<span class="sig-name descname"><span class="pre">mccoy_column</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nu</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/matrix/compute_J_ideal.py#L517"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.matrix.compute_J_ideal.ComputeMinimalPolynomials.mccoy_column" title="Link to this definition">¶</a></dt>
+<dd><p>Compute matrix for McCoy’s criterion.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">p</span></code> – a prime element in <span class="math notranslate nohighlight">\(D\)</span></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">t</span></code> – positive integer</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nu</span></code> – a <span class="math notranslate nohighlight">\((p^t)\)</span>-minimal polynomial of <span class="math notranslate nohighlight">\(B\)</span></p></li>
+</ul>
+<p>OUTPUT:</p>
+<p>An <span class="math notranslate nohighlight">\((n^2 + 1) \times 1\)</span> matrix <span class="math notranslate nohighlight">\(g\)</span> with first entry <code class="docutils literal notranslate"><span class="pre">nu</span></code> such that
+<span class="math notranslate nohighlight">\(\begin{pmatrix}b&amp; -\chi_B I\end{pmatrix}g \equiv 0\pmod{p^t}\)</span> where <span class="math notranslate nohighlight">\(b\)</span>
+consists of the entries of <span class="math notranslate nohighlight">\(\operatorname{adj}(X-B)\)</span>.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--5-input--1" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matrix.compute_J_ideal</span><span class="w"> </span><span class="kn">import</span> <span class="n">ComputeMinimalPolynomials</span>
+<span class="gp">sage:</span> <span class="n">B</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span>
+<span class="gp">sage:</span> <span class="n">C</span> <span class="o">=</span> <span class="n">ComputeMinimalPolynomials</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">x</span> <span class="o">=</span> <span class="n">polygen</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">nu_4</span> <span class="o">=</span> <span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="mi">2</span>
+<span class="gp">sage:</span> <span class="n">g</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">mccoy_column</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">nu_4</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">b</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">B</span><span class="p">)</span><span class="o">.</span><span class="n">adjugate</span><span class="p">()</span><span class="o">.</span><span class="n">list</span><span class="p">())</span>
+<span class="gp">sage:</span> <span class="n">M</span> <span class="o">=</span> <span class="n">matrix</span><span class="o">.</span><span class="n">block</span><span class="p">([[</span><span class="n">b</span><span class="p">,</span> <span class="o">-</span><span class="n">B</span><span class="o">.</span><span class="n">charpoly</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">*</span><span class="n">matrix</span><span class="o">.</span><span class="n">identity</span><span class="p">(</span><span class="mi">9</span><span class="p">)]])</span>
+<span class="gp">sage:</span> <span class="p">(</span><span class="n">M</span><span class="o">*</span><span class="n">g</span> <span class="o">%</span> <span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">is_zero</span><span class="p">()</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--5-input--2" name="tab-set--5" type="radio" /><label class="tab-label" for="tab-set--5-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matrix.compute_J_ideal</span><span class="w"> </span><span class="kn">import</span> <span class="n">ComputeMinimalPolynomials</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">B</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="p">[[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)],</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)],</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span> <span class="o">=</span> <span class="n">ComputeMinimalPolynomials</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">x</span> <span class="o">=</span> <span class="n">polygen</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">nu_4</span> <span class="o">=</span> <span class="n">x</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">g</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">mccoy_column</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">nu_4</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">b</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">9</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">B</span><span class="p">)</span><span class="o">.</span><span class="n">adjugate</span><span class="p">()</span><span class="o">.</span><span class="n">list</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">M</span> <span class="o">=</span> <span class="n">matrix</span><span class="o">.</span><span class="n">block</span><span class="p">([[</span><span class="n">b</span><span class="p">,</span> <span class="o">-</span><span class="n">B</span><span class="o">.</span><span class="n">charpoly</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">*</span><span class="n">matrix</span><span class="o">.</span><span class="n">identity</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">9</span><span class="p">))]])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="p">(</span><span class="n">M</span><span class="o">*</span><span class="n">g</span> <span class="o">%</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span><span class="o">.</span><span class="n">is_zero</span><span class="p">()</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>ALGORITHM:</p>
+<p><a class="reference internal" href="../../..%5Creferences%5Cindex.html#hr2016" id="id6"><span>[HR2016]</span></a>, Algorithm 5.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.matrix.compute_J_ideal.ComputeMinimalPolynomials.null_ideal">
+<span class="sig-name descname"><span class="pre">null_ideal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">b</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/matrix/compute_J_ideal.py#L806"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.matrix.compute_J_ideal.ComputeMinimalPolynomials.null_ideal" title="Link to this definition">¶</a></dt>
+<dd><p>Return the <span class="math notranslate nohighlight">\((b)\)</span>-ideal <span class="math notranslate nohighlight">\(N_{(b)}(B)=\{f\in D[X] \mid f(B)\in M_n(bD)\}\)</span>.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">b</span></code> – an element of <span class="math notranslate nohighlight">\(D\)</span> (default: 0)</p></li>
+</ul>
+<p>OUTPUT: an ideal in <span class="math notranslate nohighlight">\(D[X]\)</span></p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--6-input--1" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matrix.compute_J_ideal</span><span class="w"> </span><span class="kn">import</span> <span class="n">ComputeMinimalPolynomials</span>
+<span class="gp">sage:</span> <span class="n">B</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span>
+<span class="gp">sage:</span> <span class="n">C</span> <span class="o">=</span> <span class="n">ComputeMinimalPolynomials</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">null_ideal</span><span class="p">()</span>
+<span class="go">Principal ideal (x^3 + x^2 - 12*x - 20) of</span>
+<span class="go">    Univariate Polynomial Ring in x over Integer Ring</span>
+<span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">null_ideal</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">Ideal (2, x^2 + x) of</span>
+<span class="go">    Univariate Polynomial Ring in x over Integer Ring</span>
+<span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">null_ideal</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="go">Ideal (4, x^2 + 3*x + 2) of</span>
+<span class="go">    Univariate Polynomial Ring in x over Integer Ring</span>
+<span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">null_ideal</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span>
+<span class="go">Ideal (8, x^3 + x^2 - 12*x - 20, 2*x^2 + 6*x + 4) of</span>
+<span class="go">    Univariate Polynomial Ring in x over Integer Ring</span>
+<span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">null_ideal</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="go">Ideal (3, x^3 + x^2 - 12*x - 20) of</span>
+<span class="go">    Univariate Polynomial Ring in x over Integer Ring</span>
+<span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">null_ideal</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+<span class="go">Ideal (6, 2*x^3 + 2*x^2 - 24*x - 40, 3*x^2 + 3*x) of</span>
+<span class="go">    Univariate Polynomial Ring in x over Integer Ring</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--6-input--2" name="tab-set--6" type="radio" /><label class="tab-label" for="tab-set--6-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matrix.compute_J_ideal</span><span class="w"> </span><span class="kn">import</span> <span class="n">ComputeMinimalPolynomials</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">B</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="p">[[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)],</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)],</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span> <span class="o">=</span> <span class="n">ComputeMinimalPolynomials</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">null_ideal</span><span class="p">()</span>
+<span class="go">Principal ideal (x^3 + x^2 - 12*x - 20) of</span>
+<span class="go">    Univariate Polynomial Ring in x over Integer Ring</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">null_ideal</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">Ideal (2, x^2 + x) of</span>
+<span class="go">    Univariate Polynomial Ring in x over Integer Ring</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">null_ideal</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+<span class="go">Ideal (4, x^2 + 3*x + 2) of</span>
+<span class="go">    Univariate Polynomial Ring in x over Integer Ring</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">null_ideal</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">8</span><span class="p">))</span>
+<span class="go">Ideal (8, x^3 + x^2 - 12*x - 20, 2*x^2 + 6*x + 4) of</span>
+<span class="go">    Univariate Polynomial Ring in x over Integer Ring</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">null_ideal</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="go">Ideal (3, x^3 + x^2 - 12*x - 20) of</span>
+<span class="go">    Univariate Polynomial Ring in x over Integer Ring</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">null_ideal</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+<span class="go">Ideal (6, 2*x^3 + 2*x^2 - 24*x - 40, 3*x^2 + 3*x) of</span>
+<span class="go">    Univariate Polynomial Ring in x over Integer Ring</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.matrix.compute_J_ideal.ComputeMinimalPolynomials.p_minimal_polynomials">
+<span class="sig-name descname"><span class="pre">p_minimal_polynomials</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">s_max</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/matrix/compute_J_ideal.py#L573"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.matrix.compute_J_ideal.ComputeMinimalPolynomials.p_minimal_polynomials" title="Link to this definition">¶</a></dt>
+<dd><p>Compute <span class="math notranslate nohighlight">\((p^s)\)</span>-minimal polynomials <span class="math notranslate nohighlight">\(\nu_s\)</span> of <span class="math notranslate nohighlight">\(B\)</span>.</p>
+<p>Compute a finite subset <span class="math notranslate nohighlight">\(\mathcal{S}\)</span> of the positive
+integers and <span class="math notranslate nohighlight">\((p^s)\)</span>-minimal polynomials
+<span class="math notranslate nohighlight">\(\nu_s\)</span> for <span class="math notranslate nohighlight">\(s \in \mathcal{S}\)</span>.</p>
+<p>For <span class="math notranslate nohighlight">\(0 &lt; t \le \max \mathcal{S}\)</span>, a <span class="math notranslate nohighlight">\((p^t)\)</span>-minimal polynomial is
+given by <span class="math notranslate nohighlight">\(\nu_s\)</span> where
+<span class="math notranslate nohighlight">\(s = \min\{ r \in \mathcal{S} \mid r\ge t \}\)</span>.
+For <span class="math notranslate nohighlight">\(t &gt; \max \mathcal{S}\)</span>, the minimal polynomial of <span class="math notranslate nohighlight">\(B\)</span> is
+also a <span class="math notranslate nohighlight">\((p^t)\)</span>-minimal polynomial.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">p</span></code> – a prime in <span class="math notranslate nohighlight">\(D\)</span></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">s_max</span></code> – positive integer (default: <code class="docutils literal notranslate"><span class="pre">None</span></code>); if set, only
+<span class="math notranslate nohighlight">\((p^s)\)</span>-minimal polynomials for <code class="docutils literal notranslate"><span class="pre">s</span> <span class="pre">&lt;=</span> <span class="pre">s_max</span></code> are computed
+(see below for details)</p></li>
+</ul>
+<p>OUTPUT:</p>
+<p>A dictionary. Keys are the finite set <span class="math notranslate nohighlight">\(\mathcal{S}\)</span>, the values
+are the associated <span class="math notranslate nohighlight">\((p^s)\)</span>-minimal polynomials <span class="math notranslate nohighlight">\(\nu_s\)</span>,
+<span class="math notranslate nohighlight">\(s \in \mathcal{S}\)</span>.</p>
+<p>Setting <code class="docutils literal notranslate"><span class="pre">s_max</span></code> only affects the output if <code class="docutils literal notranslate"><span class="pre">s_max</span></code> is at
+most <span class="math notranslate nohighlight">\(\max\mathcal{S}\)</span> where <span class="math notranslate nohighlight">\(\mathcal{S}\)</span> denotes the full
+set. In that case, only those <span class="math notranslate nohighlight">\(\nu_s\)</span> with <code class="docutils literal notranslate"><span class="pre">s</span> <span class="pre">&lt;=</span> <span class="pre">s_max</span></code> are
+returned where <code class="docutils literal notranslate"><span class="pre">s_max</span></code> is always included even if it is not
+included in the full set <span class="math notranslate nohighlight">\(\mathcal{S}\)</span>.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--7-input--1" name="tab-set--7" type="radio" /><label class="tab-label" for="tab-set--7-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matrix.compute_J_ideal</span><span class="w"> </span><span class="kn">import</span> <span class="n">ComputeMinimalPolynomials</span>
+<span class="gp">sage:</span> <span class="n">B</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span>
+<span class="gp">sage:</span> <span class="n">C</span> <span class="o">=</span> <span class="n">ComputeMinimalPolynomials</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">p_minimal_polynomials</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">{2: x^2 + 3*x + 2}</span>
+<span class="gp">sage:</span> <span class="n">set_verbose</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">C</span> <span class="o">=</span> <span class="n">ComputeMinimalPolynomials</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">p_minimal_polynomials</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">verbose 1 (...: compute_J_ideal.py, p_minimal_polynomials)</span>
+<span class="gt">------------------------------------------</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="n">p</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span> <span class="n">t</span> <span class="o">=</span> <span class="mi">1</span><span class="p">:</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="n">Result</span> <span class="n">of</span> <span class="n">lifting</span><span class="p">:</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="n">F</span> <span class="o">=</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="p">[</span><span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="n">x</span><span class="p">]</span>
+<span class="p">[</span>      <span class="n">x</span><span class="p">]</span>
+<span class="p">[</span>      <span class="mi">0</span><span class="p">]</span>
+<span class="p">[</span>      <span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span>      <span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span>  <span class="n">x</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span>      <span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span>      <span class="mi">0</span><span class="p">]</span>
+<span class="p">[</span>      <span class="mi">0</span><span class="p">]</span>
+<span class="p">[</span>  <span class="n">x</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">current_nu</span><span class="p">)</span>
+<span class="gt">------------------------------------------</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">current_nu</span><span class="p">)</span>
+<span class="p">(</span><span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="n">x</span><span class="p">)</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">current_nu</span><span class="p">)</span>
+<span class="n">Generators</span> <span class="k">with</span> <span class="p">(</span><span class="n">p</span><span class="o">^</span><span class="n">t</span><span class="p">)</span><span class="o">-</span><span class="n">generating</span> <span class="nb">property</span><span class="p">:</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">current_nu</span><span class="p">)</span>
+<span class="p">[</span><span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="n">x</span><span class="p">]</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="n">nu</span> <span class="o">=</span> <span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="n">x</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="n">corresponding</span> <span class="n">columns</span> <span class="k">for</span> <span class="n">G</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="p">[</span><span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="n">x</span><span class="p">]</span>
+<span class="p">[</span>  <span class="n">x</span> <span class="o">+</span> <span class="mi">2</span><span class="p">]</span>
+<span class="p">[</span>      <span class="mi">0</span><span class="p">]</span>
+<span class="p">[</span>      <span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span>      <span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span>  <span class="n">x</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span>     <span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span>     <span class="mi">10</span><span class="p">]</span>
+<span class="p">[</span>      <span class="mi">0</span><span class="p">]</span>
+<span class="p">[</span>  <span class="n">x</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="gt">------------------------------------------</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="n">p</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span> <span class="n">t</span> <span class="o">=</span> <span class="mi">2</span><span class="p">:</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="n">Result</span> <span class="n">of</span> <span class="n">lifting</span><span class="p">:</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="n">F</span> <span class="o">=</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="p">[</span>  <span class="mi">2</span><span class="o">*</span><span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">x</span> <span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="mi">2</span><span class="p">]</span>
+<span class="p">[</span>          <span class="mi">2</span><span class="o">*</span><span class="n">x</span>         <span class="n">x</span> <span class="o">+</span> <span class="mi">4</span><span class="p">]</span>
+<span class="p">[</span>            <span class="mi">0</span>             <span class="mi">0</span><span class="p">]</span>
+<span class="p">[</span>            <span class="mi">2</span>             <span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span>            <span class="mi">2</span>             <span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span>      <span class="mi">2</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="mi">2</span>         <span class="n">x</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span>            <span class="mi">2</span>            <span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span>            <span class="mi">0</span>            <span class="mi">10</span><span class="p">]</span>
+<span class="p">[</span>            <span class="mi">0</span>             <span class="mi">0</span><span class="p">]</span>
+<span class="p">[</span>      <span class="mi">2</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="mi">2</span>         <span class="n">x</span> <span class="o">+</span> <span class="mi">3</span><span class="p">]</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">current_nu</span><span class="p">)</span>
+<span class="gt">------------------------------------------</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">current_nu</span><span class="p">)</span>
+<span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">current_nu</span><span class="p">)</span>
+<span class="n">Generators</span> <span class="k">with</span> <span class="p">(</span><span class="n">p</span><span class="o">^</span><span class="n">t</span><span class="p">)</span><span class="o">-</span><span class="n">generating</span> <span class="nb">property</span><span class="p">:</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">current_nu</span><span class="p">)</span>
+<span class="p">[</span><span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="mi">2</span><span class="p">]</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="n">nu</span> <span class="o">=</span> <span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="mi">2</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="n">corresponding</span> <span class="n">columns</span> <span class="k">for</span> <span class="n">G</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="p">[</span><span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="mi">2</span><span class="p">]</span>
+<span class="p">[</span>        <span class="n">x</span> <span class="o">+</span> <span class="mi">4</span><span class="p">]</span>
+<span class="p">[</span>            <span class="mi">0</span><span class="p">]</span>
+<span class="p">[</span>            <span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span>            <span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span>        <span class="n">x</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span>           <span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span>           <span class="mi">10</span><span class="p">]</span>
+<span class="p">[</span>            <span class="mi">0</span><span class="p">]</span>
+<span class="p">[</span>        <span class="n">x</span> <span class="o">+</span> <span class="mi">3</span><span class="p">]</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="gt">------------------------------------------</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="n">p</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span> <span class="n">t</span> <span class="o">=</span> <span class="mi">3</span><span class="p">:</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="n">Result</span> <span class="n">of</span> <span class="n">lifting</span><span class="p">:</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="n">F</span> <span class="o">=</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="p">[</span><span class="n">x</span><span class="o">^</span><span class="mi">3</span> <span class="o">+</span> <span class="mi">7</span><span class="o">*</span><span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">6</span><span class="o">*</span><span class="n">x</span> <span class="n">x</span><span class="o">^</span><span class="mi">3</span> <span class="o">+</span> <span class="mi">3</span><span class="o">*</span><span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">x</span><span class="p">]</span>
+<span class="p">[</span>        <span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">8</span><span class="o">*</span><span class="n">x</span>         <span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">4</span><span class="o">*</span><span class="n">x</span><span class="p">]</span>
+<span class="p">[</span>                <span class="mi">0</span>                 <span class="mi">0</span><span class="p">]</span>
+<span class="p">[</span>                <span class="n">x</span>             <span class="n">x</span> <span class="o">+</span> <span class="mi">4</span><span class="p">]</span>
+<span class="p">[</span>            <span class="n">x</span> <span class="o">+</span> <span class="mi">4</span>                 <span class="n">x</span><span class="p">]</span>
+<span class="p">[</span>    <span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">5</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="mi">4</span>           <span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="n">x</span><span class="p">]</span>
+<span class="p">[</span>           <span class="o">-</span><span class="n">x</span> <span class="o">+</span> <span class="mi">4</span>                <span class="o">-</span><span class="n">x</span><span class="p">]</span>
+<span class="p">[</span>             <span class="mi">10</span><span class="o">*</span><span class="n">x</span>              <span class="mi">10</span><span class="o">*</span><span class="n">x</span><span class="p">]</span>
+<span class="p">[</span>                <span class="mi">0</span>                 <span class="mi">0</span><span class="p">]</span>
+<span class="p">[</span>        <span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">7</span><span class="o">*</span><span class="n">x</span>     <span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="mi">4</span><span class="p">]</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">current_nu</span><span class="p">)</span>
+<span class="gt">------------------------------------------</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">current_nu</span><span class="p">)</span>
+<span class="p">(</span><span class="n">x</span><span class="o">^</span><span class="mi">3</span> <span class="o">+</span> <span class="mi">7</span><span class="o">*</span><span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">6</span><span class="o">*</span><span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="o">^</span><span class="mi">3</span> <span class="o">+</span> <span class="mi">3</span><span class="o">*</span><span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">x</span><span class="p">)</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">current_nu</span><span class="p">)</span>
+<span class="n">Generators</span> <span class="k">with</span> <span class="p">(</span><span class="n">p</span><span class="o">^</span><span class="n">t</span><span class="p">)</span><span class="o">-</span><span class="n">generating</span> <span class="nb">property</span><span class="p">:</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">current_nu</span><span class="p">)</span>
+<span class="o">...</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">current_nu</span><span class="p">)</span>
+<span class="p">[</span><span class="n">x</span><span class="o">^</span><span class="mi">3</span> <span class="o">+</span> <span class="mi">3</span><span class="o">*</span><span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">x</span><span class="p">]</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="n">nu</span> <span class="o">=</span> <span class="n">x</span><span class="o">^</span><span class="mi">3</span> <span class="o">+</span> <span class="mi">3</span><span class="o">*</span><span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">x</span>
+<span class="p">{</span><span class="mi">2</span><span class="p">:</span> <span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="mi">2</span><span class="p">}</span>
+<span class="gp">sage:</span> <span class="n">set_verbose</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">p_minimal_polynomials</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">s_max</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="go">{1: x^2 + x}</span>
+<span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">p_minimal_polynomials</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">s_max</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">{2: x^2 + 3*x + 2}</span>
+<span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">p_minimal_polynomials</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">s_max</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="go">{2: x^2 + 3*x + 2}</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--7-input--2" name="tab-set--7" type="radio" /><label class="tab-label" for="tab-set--7-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matrix.compute_J_ideal</span><span class="w"> </span><span class="kn">import</span> <span class="n">ComputeMinimalPolynomials</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">B</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="p">[[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)],</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)],</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span> <span class="o">=</span> <span class="n">ComputeMinimalPolynomials</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">p_minimal_polynomials</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">{2: x^2 + 3*x + 2}</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">set_verbose</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span> <span class="o">=</span> <span class="n">ComputeMinimalPolynomials</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">p_minimal_polynomials</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">verbose 1 (...: compute_J_ideal.py, p_minimal_polynomials)</span>
+<span class="gt">------------------------------------------</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="n">p</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span> <span class="n">t</span> <span class="o">=</span> <span class="mi">1</span><span class="p">:</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="n">Result</span> <span class="n">of</span> <span class="n">lifting</span><span class="p">:</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="n">F</span> <span class="o">=</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="p">[</span><span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="n">x</span><span class="p">]</span>
+<span class="p">[</span>      <span class="n">x</span><span class="p">]</span>
+<span class="p">[</span>      <span class="mi">0</span><span class="p">]</span>
+<span class="p">[</span>      <span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span>      <span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span>  <span class="n">x</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span>      <span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span>      <span class="mi">0</span><span class="p">]</span>
+<span class="p">[</span>      <span class="mi">0</span><span class="p">]</span>
+<span class="p">[</span>  <span class="n">x</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">current_nu</span><span class="p">)</span>
+<span class="gt">------------------------------------------</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">current_nu</span><span class="p">)</span>
+<span class="p">(</span><span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="n">x</span><span class="p">)</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">current_nu</span><span class="p">)</span>
+<span class="n">Generators</span> <span class="k">with</span> <span class="p">(</span><span class="n">p</span><span class="o">^</span><span class="n">t</span><span class="p">)</span><span class="o">-</span><span class="n">generating</span> <span class="nb">property</span><span class="p">:</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">current_nu</span><span class="p">)</span>
+<span class="p">[</span><span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="n">x</span><span class="p">]</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="n">nu</span> <span class="o">=</span> <span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="n">x</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="n">corresponding</span> <span class="n">columns</span> <span class="k">for</span> <span class="n">G</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="p">[</span><span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="n">x</span><span class="p">]</span>
+<span class="p">[</span>  <span class="n">x</span> <span class="o">+</span> <span class="mi">2</span><span class="p">]</span>
+<span class="p">[</span>      <span class="mi">0</span><span class="p">]</span>
+<span class="p">[</span>      <span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span>      <span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span>  <span class="n">x</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span>     <span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span>     <span class="mi">10</span><span class="p">]</span>
+<span class="p">[</span>      <span class="mi">0</span><span class="p">]</span>
+<span class="p">[</span>  <span class="n">x</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="gt">------------------------------------------</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="n">p</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span> <span class="n">t</span> <span class="o">=</span> <span class="mi">2</span><span class="p">:</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="n">Result</span> <span class="n">of</span> <span class="n">lifting</span><span class="p">:</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="n">F</span> <span class="o">=</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="p">[</span>  <span class="mi">2</span><span class="o">*</span><span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">x</span> <span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="mi">2</span><span class="p">]</span>
+<span class="p">[</span>          <span class="mi">2</span><span class="o">*</span><span class="n">x</span>         <span class="n">x</span> <span class="o">+</span> <span class="mi">4</span><span class="p">]</span>
+<span class="p">[</span>            <span class="mi">0</span>             <span class="mi">0</span><span class="p">]</span>
+<span class="p">[</span>            <span class="mi">2</span>             <span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span>            <span class="mi">2</span>             <span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span>      <span class="mi">2</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="mi">2</span>         <span class="n">x</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span>            <span class="mi">2</span>            <span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span>            <span class="mi">0</span>            <span class="mi">10</span><span class="p">]</span>
+<span class="p">[</span>            <span class="mi">0</span>             <span class="mi">0</span><span class="p">]</span>
+<span class="p">[</span>      <span class="mi">2</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="mi">2</span>         <span class="n">x</span> <span class="o">+</span> <span class="mi">3</span><span class="p">]</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">current_nu</span><span class="p">)</span>
+<span class="gt">------------------------------------------</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">current_nu</span><span class="p">)</span>
+<span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">current_nu</span><span class="p">)</span>
+<span class="n">Generators</span> <span class="k">with</span> <span class="p">(</span><span class="n">p</span><span class="o">^</span><span class="n">t</span><span class="p">)</span><span class="o">-</span><span class="n">generating</span> <span class="nb">property</span><span class="p">:</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">current_nu</span><span class="p">)</span>
+<span class="p">[</span><span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="mi">2</span><span class="p">]</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="n">nu</span> <span class="o">=</span> <span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="mi">2</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="n">corresponding</span> <span class="n">columns</span> <span class="k">for</span> <span class="n">G</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="p">[</span><span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="mi">2</span><span class="p">]</span>
+<span class="p">[</span>        <span class="n">x</span> <span class="o">+</span> <span class="mi">4</span><span class="p">]</span>
+<span class="p">[</span>            <span class="mi">0</span><span class="p">]</span>
+<span class="p">[</span>            <span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span>            <span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span>        <span class="n">x</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span>           <span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span>           <span class="mi">10</span><span class="p">]</span>
+<span class="p">[</span>            <span class="mi">0</span><span class="p">]</span>
+<span class="p">[</span>        <span class="n">x</span> <span class="o">+</span> <span class="mi">3</span><span class="p">]</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="gt">------------------------------------------</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="n">p</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span> <span class="n">t</span> <span class="o">=</span> <span class="mi">3</span><span class="p">:</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="n">Result</span> <span class="n">of</span> <span class="n">lifting</span><span class="p">:</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="n">F</span> <span class="o">=</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="p">[</span><span class="n">x</span><span class="o">^</span><span class="mi">3</span> <span class="o">+</span> <span class="mi">7</span><span class="o">*</span><span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">6</span><span class="o">*</span><span class="n">x</span> <span class="n">x</span><span class="o">^</span><span class="mi">3</span> <span class="o">+</span> <span class="mi">3</span><span class="o">*</span><span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">x</span><span class="p">]</span>
+<span class="p">[</span>        <span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">8</span><span class="o">*</span><span class="n">x</span>         <span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">4</span><span class="o">*</span><span class="n">x</span><span class="p">]</span>
+<span class="p">[</span>                <span class="mi">0</span>                 <span class="mi">0</span><span class="p">]</span>
+<span class="p">[</span>                <span class="n">x</span>             <span class="n">x</span> <span class="o">+</span> <span class="mi">4</span><span class="p">]</span>
+<span class="p">[</span>            <span class="n">x</span> <span class="o">+</span> <span class="mi">4</span>                 <span class="n">x</span><span class="p">]</span>
+<span class="p">[</span>    <span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">5</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="mi">4</span>           <span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="n">x</span><span class="p">]</span>
+<span class="p">[</span>           <span class="o">-</span><span class="n">x</span> <span class="o">+</span> <span class="mi">4</span>                <span class="o">-</span><span class="n">x</span><span class="p">]</span>
+<span class="p">[</span>             <span class="mi">10</span><span class="o">*</span><span class="n">x</span>              <span class="mi">10</span><span class="o">*</span><span class="n">x</span><span class="p">]</span>
+<span class="p">[</span>                <span class="mi">0</span>                 <span class="mi">0</span><span class="p">]</span>
+<span class="p">[</span>        <span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">7</span><span class="o">*</span><span class="n">x</span>     <span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="mi">4</span><span class="p">]</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">current_nu</span><span class="p">)</span>
+<span class="gt">------------------------------------------</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">current_nu</span><span class="p">)</span>
+<span class="p">(</span><span class="n">x</span><span class="o">^</span><span class="mi">3</span> <span class="o">+</span> <span class="mi">7</span><span class="o">*</span><span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">6</span><span class="o">*</span><span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="o">^</span><span class="mi">3</span> <span class="o">+</span> <span class="mi">3</span><span class="o">*</span><span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">x</span><span class="p">)</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">current_nu</span><span class="p">)</span>
+<span class="n">Generators</span> <span class="k">with</span> <span class="p">(</span><span class="n">p</span><span class="o">^</span><span class="n">t</span><span class="p">)</span><span class="o">-</span><span class="n">generating</span> <span class="nb">property</span><span class="p">:</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">current_nu</span><span class="p">)</span>
+<span class="o">...</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">current_nu</span><span class="p">)</span>
+<span class="p">[</span><span class="n">x</span><span class="o">^</span><span class="mi">3</span> <span class="o">+</span> <span class="mi">3</span><span class="o">*</span><span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">x</span><span class="p">]</span>
+<span class="n">verbose</span> <span class="mi">1</span> <span class="p">(</span><span class="o">...</span><span class="p">:</span> <span class="n">compute_J_ideal</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">p_minimal_polynomials</span><span class="p">)</span>
+<span class="n">nu</span> <span class="o">=</span> <span class="n">x</span><span class="o">^</span><span class="mi">3</span> <span class="o">+</span> <span class="mi">3</span><span class="o">*</span><span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">x</span>
+<span class="p">{</span><span class="mi">2</span><span class="p">:</span> <span class="n">x</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="mi">2</span><span class="p">}</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">set_verbose</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">p_minimal_polynomials</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">s_max</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="go">{1: x^2 + x}</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">p_minimal_polynomials</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">s_max</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">{2: x^2 + 3*x + 2}</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">p_minimal_polynomials</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">s_max</span><span class="o">=</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="go">{2: x^2 + 3*x + 2}</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>ALGORITHM:</p>
+<p><a class="reference internal" href="../../..%5Creferences%5Cindex.html#hr2016" id="id7"><span>[HR2016]</span></a>, Algorithm 5.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sage.matrix.compute_J_ideal.ComputeMinimalPolynomials.prime_candidates">
+<span class="sig-name descname"><span class="pre">prime_candidates</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/matrix/compute_J_ideal.py#L868"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.matrix.compute_J_ideal.ComputeMinimalPolynomials.prime_candidates" title="Link to this definition">¶</a></dt>
+<dd><p>Determine those primes <span class="math notranslate nohighlight">\(p\)</span> where <span class="math notranslate nohighlight">\(\mu_B\)</span> might not be a
+<span class="math notranslate nohighlight">\((p)\)</span>-minimal polynomial.</p>
+<p>OUTPUT: list of primes</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--8-input--1" name="tab-set--8" type="radio" /><label class="tab-label" for="tab-set--8-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matrix.compute_J_ideal</span><span class="w"> </span><span class="kn">import</span> <span class="n">ComputeMinimalPolynomials</span>
+<span class="gp">sage:</span> <span class="n">B</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span>
+<span class="gp">sage:</span> <span class="n">C</span> <span class="o">=</span> <span class="n">ComputeMinimalPolynomials</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">prime_candidates</span><span class="p">()</span>
+<span class="go">[2, 3, 5]</span>
+<span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">p_minimal_polynomials</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">{2: x^2 + 3*x + 2}</span>
+<span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">p_minimal_polynomials</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="go">{}</span>
+<span class="gp">sage:</span> <span class="n">C</span><span class="o">.</span><span class="n">p_minimal_polynomials</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="go">{}</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--8-input--2" name="tab-set--8" type="radio" /><label class="tab-label" for="tab-set--8-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matrix.compute_J_ideal</span><span class="w"> </span><span class="kn">import</span> <span class="n">ComputeMinimalPolynomials</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">B</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="p">[[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)],</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="o">-</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">)],</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">)]])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span> <span class="o">=</span> <span class="n">ComputeMinimalPolynomials</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">prime_candidates</span><span class="p">()</span>
+<span class="go">[2, 3, 5]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">p_minimal_polynomials</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">{2: x^2 + 3*x + 2}</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">p_minimal_polynomials</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="go">{}</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">C</span><span class="o">.</span><span class="n">p_minimal_polynomials</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<span class="go">{}</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>This means that <span class="math notranslate nohighlight">\(3\)</span> and <span class="math notranslate nohighlight">\(5\)</span> were candidates, but actually, <span class="math notranslate nohighlight">\(\mu_B\)</span> turns
+out to be a <span class="math notranslate nohighlight">\((3)\)</span>-minimal polynomial and a <span class="math notranslate nohighlight">\((5)\)</span>-minimal polynomial.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.matrix.compute_J_ideal.lifting">
+<span class="sig-prename descclassname"><span class="pre">sage.matrix.compute_J_ideal.</span></span><span class="sig-name descname"><span class="pre">lifting</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">A</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">G</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/matrix/compute_J_ideal.py#L125"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.matrix.compute_J_ideal.lifting" title="Link to this definition">¶</a></dt>
+<dd><p>Compute generators of <span class="math notranslate nohighlight">\(\{f \in D[X]^d \mid Af \equiv 0 \pmod{p^{t}}\}\)</span> given
+generators of <span class="math notranslate nohighlight">\(\{f\in D[X]^d \mid Af \equiv 0\pmod{p^{t-1}}\}\)</span>.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">p</span></code> – a prime element of some principal ideal domain <span class="math notranslate nohighlight">\(D\)</span></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">t</span></code> – nonnegative integer</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">A</span></code> – a <span class="math notranslate nohighlight">\(c\times d\)</span> matrix over <span class="math notranslate nohighlight">\(D[X]\)</span></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">G</span></code> – a matrix over <span class="math notranslate nohighlight">\(D[X]\)</span>. The columns of
+<span class="math notranslate nohighlight">\(\begin{pmatrix}p^{t-1}I&amp; G\end{pmatrix}\)</span> are generators
+of <span class="math notranslate nohighlight">\(\{ f\in D[X]^d \mid Af \equiv 0\pmod{p^{t-1}}\}\)</span>;
+can be set to <code class="docutils literal notranslate"><span class="pre">None</span></code> if <code class="docutils literal notranslate"><span class="pre">t</span></code> is zero</p></li>
+</ul>
+<p>OUTPUT:</p>
+<p>A matrix <span class="math notranslate nohighlight">\(F\)</span> over <span class="math notranslate nohighlight">\(D[X]\)</span> such that the columns of
+<span class="math notranslate nohighlight">\(\begin{pmatrix}p^tI&amp;F&amp;pG\end{pmatrix}\)</span> are generators of
+<span class="math notranslate nohighlight">\(\{ f\in D[X]^d \mid Af \equiv 0\pmod{p^t}\}\)</span>.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--9-input--1" name="tab-set--9" type="radio" /><label class="tab-label" for="tab-set--9-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matrix.compute_J_ideal</span><span class="w"> </span><span class="kn">import</span> <span class="n">lifting</span>
+<span class="gp">sage:</span> <span class="n">X</span> <span class="o">=</span> <span class="n">polygen</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="s1">&#39;X&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">A</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="n">X</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="o">*</span><span class="n">X</span><span class="p">,</span> <span class="n">X</span><span class="o">^</span><span class="mi">2</span><span class="p">]])</span>
+<span class="gp">sage:</span> <span class="n">G0</span> <span class="o">=</span> <span class="n">lifting</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">G1</span> <span class="o">=</span> <span class="n">lifting</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">G0</span><span class="p">);</span> <span class="n">G1</span>
+<span class="go">[]</span>
+<span class="gp">sage:</span> <span class="p">(</span><span class="n">A</span><span class="o">*</span><span class="n">G1</span> <span class="o">%</span> <span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">is_zero</span><span class="p">()</span>
+<span class="go">True</span>
+<span class="gp">sage:</span> <span class="n">A</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">X</span><span class="o">^</span><span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="o">*</span><span class="n">X</span><span class="p">,</span> <span class="n">X</span><span class="o">^</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="o">*</span><span class="n">X</span><span class="o">^</span><span class="mi">3</span><span class="p">]])</span>
+<span class="gp">sage:</span> <span class="n">G0</span> <span class="o">=</span> <span class="n">lifting</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">G1</span> <span class="o">=</span> <span class="n">lifting</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">G0</span><span class="p">);</span> <span class="n">G1</span>
+<span class="go">[3*X^2]</span>
+<span class="go">[    X]</span>
+<span class="go">[    1]</span>
+<span class="gp">sage:</span> <span class="p">(</span><span class="n">A</span><span class="o">*</span><span class="n">G1</span> <span class="o">%</span> <span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">is_zero</span><span class="p">()</span>
+<span class="go">True</span>
+<span class="gp">sage:</span> <span class="n">G2</span> <span class="o">=</span> <span class="n">lifting</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">G1</span><span class="p">);</span> <span class="n">G2</span>
+<span class="go">[15*X^2 23*X^2]</span>
+<span class="go">[   5*X      X]</span>
+<span class="go">[     5      1]</span>
+<span class="gp">sage:</span> <span class="p">(</span><span class="n">A</span><span class="o">*</span><span class="n">G2</span> <span class="o">%</span> <span class="mi">25</span><span class="p">)</span><span class="o">.</span><span class="n">is_zero</span><span class="p">()</span>
+<span class="go">True</span>
+<span class="gp">sage:</span> <span class="n">lifting</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">G1</span><span class="p">)</span>
+<span class="go">Traceback (most recent call last):</span>
+<span class="gp">...</span>
+<span class="go">ValueError: A*G not zero mod 5^9</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--9-input--2" name="tab-set--9" type="radio" /><label class="tab-label" for="tab-set--9-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matrix.compute_J_ideal</span><span class="w"> </span><span class="kn">import</span> <span class="n">lifting</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">X</span> <span class="o">=</span> <span class="n">polygen</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="s1">&#39;X&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">([[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">X</span><span class="p">],</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">*</span><span class="n">X</span><span class="p">,</span> <span class="n">X</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)]])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G0</span> <span class="o">=</span> <span class="n">lifting</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">A</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G1</span> <span class="o">=</span> <span class="n">lifting</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">A</span><span class="p">,</span> <span class="n">G0</span><span class="p">);</span> <span class="n">G1</span>
+<span class="go">[]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="p">(</span><span class="n">A</span><span class="o">*</span><span class="n">G1</span> <span class="o">%</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span><span class="o">.</span><span class="n">is_zero</span><span class="p">()</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">A</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">([[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">X</span><span class="p">,</span> <span class="n">X</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)],</span> <span class="p">[</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">*</span><span class="n">X</span><span class="p">,</span> <span class="n">X</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">*</span><span class="n">X</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)]])</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G0</span> <span class="o">=</span> <span class="n">lifting</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">A</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G1</span> <span class="o">=</span> <span class="n">lifting</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">A</span><span class="p">,</span> <span class="n">G0</span><span class="p">);</span> <span class="n">G1</span>
+<span class="go">[3*X^2]</span>
+<span class="go">[    X]</span>
+<span class="go">[    1]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="p">(</span><span class="n">A</span><span class="o">*</span><span class="n">G1</span> <span class="o">%</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span><span class="o">.</span><span class="n">is_zero</span><span class="p">()</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">G2</span> <span class="o">=</span> <span class="n">lifting</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">A</span><span class="p">,</span> <span class="n">G1</span><span class="p">);</span> <span class="n">G2</span>
+<span class="go">[15*X^2 23*X^2]</span>
+<span class="go">[   5*X      X]</span>
+<span class="go">[     5      1]</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="p">(</span><span class="n">A</span><span class="o">*</span><span class="n">G2</span> <span class="o">%</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">25</span><span class="p">))</span><span class="o">.</span><span class="n">is_zero</span><span class="p">()</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">lifting</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="n">A</span><span class="p">,</span> <span class="n">G1</span><span class="p">)</span>
+<span class="go">Traceback (most recent call last):</span>
+<span class="gp">...</span>
+<span class="go">ValueError: A*G not zero mod 5^9</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>ALGORITHM:</p>
+<p><a class="reference internal" href="../../..%5Creferences%5Cindex.html#hr2016" id="id8"><span>[HR2016]</span></a>, Algorithm 1.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="sage.matrix.compute_J_ideal.p_part">
+<span class="sig-prename descclassname"><span class="pre">sage.matrix.compute_J_ideal.</span></span><span class="sig-name descname"><span class="pre">p_part</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">f</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/sagemath/sage/blob/develop/src/sage/matrix/compute_J_ideal.py#L233"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#sage.matrix.compute_J_ideal.p_part" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the <span class="math notranslate nohighlight">\(p\)</span>-part of a polynomial.</p>
+<p>INPUT:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">f</span></code> – a polynomial over <span class="math notranslate nohighlight">\(D\)</span></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">p</span></code> – a prime in <span class="math notranslate nohighlight">\(D\)</span></p></li>
+</ul>
+<p>OUTPUT:</p>
+<p>A polynomial <span class="math notranslate nohighlight">\(g\)</span> such that <span class="math notranslate nohighlight">\(\deg g \le \deg f\)</span> and
+all nonzero coefficients of <span class="math notranslate nohighlight">\(f - p g\)</span> are not divisible by <span class="math notranslate nohighlight">\(p\)</span>.</p>
+<p class="with-sage-tab with-python-tab">EXAMPLES:</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--10-input--1" name="tab-set--10" type="radio" /><label class="tab-label" for="tab-set--10-input--1">Sage</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">sage:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matrix.compute_J_ideal</span><span class="w"> </span><span class="kn">import</span> <span class="n">p_part</span>
+<span class="gp">sage:</span> <span class="n">X</span> <span class="o">=</span> <span class="n">polygen</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="s1">&#39;X&#39;</span><span class="p">)</span>
+<span class="gp">sage:</span> <span class="n">f</span> <span class="o">=</span> <span class="n">X</span><span class="o">^</span><span class="mi">3</span> <span class="o">+</span> <span class="mi">5</span><span class="o">*</span><span class="n">X</span> <span class="o">+</span> <span class="mi">25</span>
+<span class="gp">sage:</span> <span class="n">g</span> <span class="o">=</span> <span class="n">p_part</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="mi">5</span><span class="p">);</span> <span class="n">g</span>
+<span class="go">X + 5</span>
+<span class="gp">sage:</span> <span class="n">f</span> <span class="o">-</span> <span class="mi">5</span><span class="o">*</span><span class="n">g</span>
+<span class="go">X^3</span>
+</pre></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--10-input--2" name="tab-set--10" type="radio" /><label class="tab-label" for="tab-set--10-input--2">Python</label><div class="tab-content docutils container">
+<div class="highlight-ipycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.all</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">sage.matrix.compute_J_ideal</span><span class="w"> </span><span class="kn">import</span> <span class="n">p_part</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">X</span> <span class="o">=</span> <span class="n">polygen</span><span class="p">(</span><span class="n">ZZ</span><span class="p">,</span> <span class="s1">&#39;X&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">f</span> <span class="o">=</span> <span class="n">X</span><span class="o">**</span><span class="n">Integer</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="o">+</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="o">*</span><span class="n">X</span> <span class="o">+</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">25</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">g</span> <span class="o">=</span> <span class="n">p_part</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">));</span> <span class="n">g</span>
+<span class="go">X + 5</span>
+<span class="gp">&gt;&gt;&gt;</span> <span class="n">f</span> <span class="o">-</span> <span class="n">Integer</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="o">*</span><span class="n">g</span>
+<span class="go">X^3</span>
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="benchmark.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Benchmarks for matrices</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="symplectic_basis.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Calculate symplectic bases for matrices over fields and the integers.</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2005--2026, The Sage Development Team
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#"><span class="math notranslate nohighlight">\(J\)</span>-ideals of matrices</a><ul>
+<li><a class="reference internal" href="#classes-and-methods">Classes and Methods</a></li>
+<li><a class="reference internal" href="#sage.matrix.compute_J_ideal.ComputeMinimalPolynomials"><code class="docutils literal notranslate"><span class="pre">ComputeMinimalPolynomials</span></code></a><ul>
+<li><a class="reference internal" href="#sage.matrix.compute_J_ideal.ComputeMinimalPolynomials.current_nu"><code class="docutils literal notranslate"><span class="pre">current_nu()</span></code></a></li>
+<li><a class="reference internal" href="#sage.matrix.compute_J_ideal.ComputeMinimalPolynomials.find_monic_replacements"><code class="docutils literal notranslate"><span class="pre">find_monic_replacements()</span></code></a></li>
+<li><a class="reference internal" href="#sage.matrix.compute_J_ideal.ComputeMinimalPolynomials.integer_valued_polynomials_generators"><code class="docutils literal notranslate"><span class="pre">integer_valued_polynomials_generators()</span></code></a></li>
+<li><a class="reference internal" href="#sage.matrix.compute_J_ideal.ComputeMinimalPolynomials.mccoy_column"><code class="docutils literal notranslate"><span class="pre">mccoy_column()</span></code></a></li>
+<li><a class="reference internal" href="#sage.matrix.compute_J_ideal.ComputeMinimalPolynomials.null_ideal"><code class="docutils literal notranslate"><span class="pre">null_ideal()</span></code></a></li>
+<li><a class="reference internal" href="#sage.matrix.compute_J_ideal.ComputeMinimalPolynomials.p_minimal_polynomials"><code class="docutils literal notranslate"><span class="pre">p_minimal_polynomials()</span></code></a></li>
+<li><a class="reference internal" href="#sage.matrix.compute_J_ideal.ComputeMinimalPolynomials.prime_candidates"><code class="docutils literal notranslate"><span class="pre">prime_candidates()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#sage.matrix.compute_J_ideal.lifting"><code class="docutils literal notranslate"><span class="pre">lifting()</span></code></a></li>
+<li><a class="reference internal" href="#sage.matrix.compute_J_ideal.p_part"><code class="docutils literal notranslate"><span class="pre">p_part()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../_static/documentation_options.js"></script>
+    <script src="../../_static/doctools.js"></script>
+    <script src="../../_static/sphinx_highlight.js"></script>
+    <script src="../../_static/scripts/furo.js"></script>
+    <script src="../../_static/clipboard.min.js"></script>
+    <script src="../../_static/copybutton.js"></script>
+    <script src="../../_static/tabs.js"></script>
+    <script src="../../_static/thebelab-helper.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script>window.MathJax = {"tex": {"macros": {"ZZ": "\\Bold{Z}", "NN": "\\Bold{N}", "RR": "\\Bold{R}", "CC": "\\Bold{C}", "QQ": "\\Bold{Q}", "QQbar": "\\overline{\\QQ}", "GF": ["\\Bold{F}_{#1}", 1], "Zp": ["\\Bold{Z}_{#1}", 1], "Qp": ["\\Bold{Q}_{#1}", 1], "Zmod": ["\\ZZ/#1\\ZZ", 1], "CDF": "\\Bold{C}", "CIF": "\\Bold{C}", "CLF": "\\Bold{C}", "RDF": "\\Bold{R}", "RIF": "\\Bold{I} \\Bold{R}", "RLF": "\\Bold{R}", "SL": "\\mathrm{SL}", "PSL": "\\mathrm{PSL}", "lcm": "\\mathop{\\operatorname{lcm}}", "dist": "\\mathrm{dist}", "Bold": ["\\mathbf{#1}", 1]}, "inlineMath": [["$", "$"], ["\\(", "\\)"]], "maxBuffer": 51200, "autoload": {"color": [], "colorv2": ["color"]}}}</script>
+    <script defer="defer" src="../../../../../_static/mathjax/tex-chtml.js"></script>
+    <script src="../../_static/jupyter-sphinx-furo.js"></script>
+    </body>
+</html>

@@ -1,0 +1,56 @@
+Syntax warning: Unbound global variable in D:/sn/winports/gap/runtime/opt/gap-\
+4.16.1/lib/streams.gi:1474
+            UNIXSelect([fd], [], [], fail, fail);
+            ^^^^^^^^^^
+G := SymmetricGroup(4);[0m
+Sym( [ 1 .. 4 ] )
+S := StabChainImmutable(G);[0m
+<stabilizer chain record, Base [ 1, 2, 3 ], Orbit length 4, Size: 24>
+Print("orbit=", S.orbit, "\n");[0m
+orbit=[ 1, 4, 2, 3 ]
+Print("gens=", Length(S.generators), "\n");[0m
+gens=3
+Print("transversal keys: ", RecNames(S.transversal), "\n");[0m
+Error, no method found! For debugging hints type ?Recovery from NoMethodFound
+Error, no 1st choice method found for `RecNames' on 1 arguments
+Stack trace:
+called from read-eval loop at *stdin*:5
+type 'quit;' to quit to outer loop
+[1m[34m[0m[31mff := function ( S0 )[0m
+Syntax warning: Unbound global variable in *errin*:1
+ff := function ( S0 )
+^^
+[1m[34m[0m[31m    local CosetsStabChain;[0m
+[1m[34m[0m[31m    CosetsStabChain := function(S)[0m
+[1m[34m[0m[31m        local cosets, new_coset, pnt, rep;[0m
+[1m[34m[0m[31m        if Length(S.generators) = 0 then[0m
+[1m[34m[0m[31m            cosets := [ [S.identity] ];[0m
+[1m[34m[0m[31m        else[0m
+[1m[34m[0m[31m            cosets := CosetsStabChain( S.stabilizer );[0m
+[1m[34m[0m[31m            new_coset := [];[0m
+[1m[34m[0m[31m            for pnt in S.orbit do[0m
+[1m[34m[0m[31m                rep := S.identity;[0m
+[1m[34m[0m[31m                while S.orbit[1] ^ rep <> pnt do[0m
+[1m[34m[0m[31m                    rep := LeftQuotient( S.transversal[pnt/rep], rep );[0m
+[1m[34m[0m[31m                od;[0m
+[1m[34m[0m[31m                Add( new_coset, rep );[0m
+[1m[34m[0m[31m            od;[0m
+[1m[34m[0m[31m            Add( cosets, new_coset );[0m
+[1m[34m[0m[31m        fi;[0m
+[1m[34m[0m[31m        return cosets;[0m
+[1m[34m[0m[31m    end;[0m
+[1m[34m[0m[31m    return CosetsStabChain(S0);[0m
+[1m[34m[0m[31mend;[0m
+function( S0 ) ... end
+[1m[34m[0m[31mres := ff(S);[0m
+Syntax warning: Unbound global variable in *errin*:23
+res := ff(S);
+^^^
+[ [ () ], [ (), (3,4) ], [ (), (2,4), (2,3,4) ], 
+  [ (), (1,4), (1,2,4), (1,3,4) ] ]
+[1m[34m[0m[31mPrint("length=", Length(res), "\n");[0m
+length=4
+[1m[34m[0m[31mPrint("OK\n");[0m
+OK
+[1m[34m[0m[31mQUIT;[0m
+RC=-1073741819 
